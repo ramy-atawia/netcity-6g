@@ -4,8 +4,10 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { api } from "@/lib/api";
 import type { Heatmap, HistoryPoint, TwinState, WorldInfo } from "@/lib/types";
 
-const STATE_POLL_MS = 250;
+const POLL_MS = 250;
 const HISTORY_POLL_MS = 2000;
+
+export type Transport = "stream" | "polling" | "connecting";
 
 export function useTwin() {
   const [world, setWorld] = useState<WorldInfo | null>(null);
@@ -13,6 +15,7 @@ export function useTwin() {
   const [heatmap, setHeatmap] = useState<Heatmap | null>(null);
   const [history, setHistory] = useState<HistoryPoint[]>([]);
   const [error, setError] = useState<string | null>(null);
+  const [transport, setTransport] = useState<Transport>("connecting");
   const [worldVersion, setWorldVersion] = useState(0);
   const heatVersion = useRef(-1);
 
@@ -43,26 +46,57 @@ export function useTwin() {
   useEffect(() => {
     if (!world) return;
     let cancelled = false;
-    let timer: ReturnType<typeof setTimeout>;
+    let pollTimer: ReturnType<typeof setTimeout> | undefined;
+    let source: EventSource | null = null;
+    let gotMessage = false;
+
+    const accept = (s: TwinState) => {
+      if (cancelled) return;
+      setState(s);
+      setError(null);
+      if (s.topologyVersion !== heatVersion.current) {
+        heatVersion.current = s.topologyVersion;
+        api.get<Heatmap>("/api/heatmap").then((h) => !cancelled && setHeatmap(h)).catch(() => {});
+      }
+    };
+
     const poll = async () => {
       try {
-        const s = await api.get<TwinState>("/api/state");
-        if (cancelled) return;
-        setState(s);
-        setError(null);
-        if (s.topologyVersion !== heatVersion.current) {
-          heatVersion.current = s.topologyVersion;
-          api.get<Heatmap>("/api/heatmap").then((h) => !cancelled && setHeatmap(h)).catch(() => {});
-        }
+        accept(await api.get<TwinState>("/api/state"));
       } catch (e) {
         if (!cancelled) setError((e as Error).message);
       }
-      if (!cancelled) timer = setTimeout(poll, STATE_POLL_MS);
+      if (!cancelled) pollTimer = setTimeout(poll, POLL_MS);
     };
-    poll();
+
+    const startPolling = () => {
+      if (cancelled || pollTimer) return;
+      source?.close();
+      setTransport("polling");
+      poll();
+    };
+
+    if (typeof EventSource !== "undefined") {
+      source = new EventSource("/api/stream");
+      source.onmessage = (ev) => {
+        gotMessage = true;
+        setTransport("stream");
+        accept(JSON.parse(ev.data) as TwinState);
+      };
+      source.onerror = () => {
+        if (!gotMessage) startPolling();
+      };
+      setTimeout(() => {
+        if (!gotMessage) startPolling();
+      }, 3000);
+    } else {
+      startPolling();
+    }
+
     return () => {
       cancelled = true;
-      clearTimeout(timer);
+      source?.close();
+      clearTimeout(pollTimer);
     };
   }, [world]);
 
@@ -89,5 +123,5 @@ export function useTwin() {
     setWorldVersion((v) => v + 1);
   }, []);
 
-  return { world, state, heatmap, history, error, reloadWorld };
+  return { world, state, heatmap, history, error, transport, reloadWorld };
 }

@@ -128,3 +128,25 @@
     @apply font-sans;
   }
 }
+@keyframes news-ticker {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.news-ticker {
+  animation: news-ticker 60s linear infinite;
+}
+
+.news-ticker:hover {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .news-ticker {
+    animation: none;
+  }
+}

@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import copy
 import threading
 from collections import deque
 from dataclasses import dataclass
@@ -13,7 +14,10 @@ from .mobility.vehicles import make_vehicles
 from .ran.cells import CELL_TYPES, SLICES, Cell
 from .ran.network import QOUT_SINR_DB, RadioNetwork, schedule
 from .smo.agents import INTENTS, Decision, make_agents
-from .traffic import APP_NAMES, Session, TrafficModel, diurnal
+from .advisor import Advisor
+from .insights import Insights
+from .llm import LocalLLM
+from .traffic import APP_LABELS, APP_NAMES, PERSONAS, PROFILES, VEHICLE_TYPES, Session, TrafficModel, diurnal
 from .world import World, build_world
 
 CLOCK_SCALE = 30.0  # simulated wall-clock seconds per physics second (compressed day)
@@ -34,6 +38,7 @@ SCENARIOS = {
 @dataclass
 class UEState:
     kind: str
+    subtype: str
     session: Session
     serving: int = -1
     prev: int = -1
@@ -45,6 +50,7 @@ class UEState:
 class Twin:
     def __init__(self, seed: int = 7, use_sumo: bool = True):
         self.lock = threading.RLock()
+        self.llm = LocalLLM()
         self.seed = seed
         self.use_sumo = use_sumo
         self._build()
@@ -62,7 +68,9 @@ class Twin:
         self.cells: list[Cell] = []
         self._next_cid = 1
         self.ues: dict[str, UEState] = {}
-        self.iot_xy = self._place_iot(80)
+        self.iot_xy = self._place_iot(160)
+        self.profile_key = "weekday"
+        self.profile = copy.deepcopy(PROFILES["weekday"])
         self.t = 0.0
         self.clock = 7.5 * 3600
         self.speed = 2.0
@@ -84,8 +92,13 @@ class Twin:
         self._kinds = np.zeros(0, dtype=object)
         self._demand = np.zeros(0)
         self._thr = np.zeros(0)
+        self._slice = np.zeros(0, dtype=int)
+        self._subtypes: list[str] = []
+        self.insights = Insights(self)
+        self.advisor = Advisor(self)
         self._seed_network()
         self.capex = 0
+        self.insights.post("Good morning! The city wakes up on a weekday profile.", "info")
 
     def _place_iot(self, n: int) -> np.ndarray:
         pts = []
@@ -245,7 +258,8 @@ class Twin:
     def _tick(self) -> None:
         self.t += DT
         self.clock += DT * CLOCK_SCALE
-        load = diurnal(self.hour)
+        prof = self.profile
+        load = diurnal(self.hour, prof["diurnal"])
         extra_veh, hotspot = self._scenario_effects()
 
         for cid, when in list(self.repairs.items()):
@@ -263,18 +277,24 @@ class Twin:
                 self.schedule_repair(c.cid, 0)
 
         # mobility -------------------------------------------------------
-        self.vehicles.target = int(50 + 170 * load + extra_veh)
-        veh = self.vehicles.step(hotspot)
+        self.vehicles.mix = prof["vehicleMix"]
+        self.vehicles.target = int((50 + 170 * load) * prof["vehicleDensity"] + extra_veh)
+        veh = self.vehicles.step(self.hour, hotspot)
         stadium_extra = 220 if hotspot else 0
-        self.pedestrians.resize(int(90 + 230 * load + stadium_extra))
-        self.pedestrians.step(DT, speedup=1.5)
+        self.pedestrians.mix = prof["personaMix"]
+        self.pedestrians.resize(int((90 + 230 * load) * prof["pedDensity"] + stadium_extra))
+        self.pedestrians.step(DT, self.hour, speedup=1.5)
+        self.traffic.xr_adoption = prof["xrAdoption"]
+        n_iot = min(len(self.iot_xy), int(80 * prof["iotDensity"]))
+        iot_xy = self.iot_xy[:n_iot]
 
-        ids = [v.vid for v in veh] + self.pedestrians.ids + [f"iot{i}" for i in range(len(self.iot_xy))]
-        kinds = np.array(["vehicle"] * len(veh) + ["pedestrian"] * len(self.pedestrians.ids) + ["iot"] * len(self.iot_xy), dtype=object)
+        ids = [v.vid for v in veh] + self.pedestrians.ids + [f"iot{i}" for i in range(n_iot)]
+        kinds = np.array(["vehicle"] * len(veh) + ["pedestrian"] * len(self.pedestrians.ids) + ["iot"] * n_iot, dtype=object)
+        subtypes = [v.vtype for v in veh] + [PERSONAS[p] for p in self.pedestrians.persona] + ["iot"] * n_iot
         xy = np.vstack([
             np.array([[v.x, v.y] for v in veh]).reshape(-1, 2),
             self.pedestrians.pos.reshape(-1, 2),
-            self.iot_xy.reshape(-1, 2),
+            iot_xy.reshape(-1, 2),
         ])
         headings = np.concatenate([np.array([v.angle for v in veh]), np.zeros(len(ids) - len(veh))])
 
@@ -282,12 +302,12 @@ class Twin:
         for k in [k for k in self.ues if k not in live]:
             del self.ues[k]
         states = []
-        for uid, kind in zip(ids, kinds):
+        for uid, kind, sub in zip(ids, kinds, subtypes):
             st = self.ues.get(uid)
             if st is None:
-                st = UEState(kind, self.traffic.new_session(kind))
+                st = UEState(kind, sub, self.traffic.new_session(sub))
                 self.ues[uid] = st
-            self.traffic.step(st.session, kind, DT, load)
+            self.traffic.step(st.session, sub, DT, load)
             states.append(st)
         demand = np.array([s.session.rate if s.session.active else 0.0 for s in states])
         slice_idx = np.array([s.session.slice_idx for s in states])
@@ -306,6 +326,7 @@ class Twin:
         thr, lat = schedule(cells, serving, sinr_serv, demand, slice_idx)
 
         self._xy, self._kinds, self._demand, self._thr = xy, kinds, demand, thr
+        self._slice, self._subtypes = slice_idx, subtypes
         for c in cells:
             c.compute_power()
 
@@ -320,6 +341,10 @@ class Twin:
                     self.topology_version += 1
 
         self._compute_kpis(states, kinds, demand, thr, lat, slice_idx, active, serving, load)
+        self.insights.update(xy, active, demand, thr, lat, slice_idx, serving, self.intent_weights()["urllc_target_ms"])
+        self.kpis["happiness"] = round(self.insights.happiness, 1)
+        self.history[-1]["happiness"] = self.kpis["happiness"]
+        self.advisor.step()
         self._snapshot = self._build_snapshot(ids, kinds, xy, headings, serving, sinr_serv, thr, demand, states, cells)
 
     def _mobility_management(self, i: int, st: UEState, lr, cells: list[Cell], idx_of: dict, active: bool) -> int:
@@ -430,8 +455,11 @@ class Twin:
                 "t": np.round(thr, 1).tolist(),
                 "d": np.round(demand, 1).tolist(),
                 "a": [app_idx[s.session.app] if s.session.active else -1 for s in states],
+                "v": [VEHICLE_TYPES.index(s.subtype) if s.kind == "vehicle" else
+                      PERSONAS.index(s.subtype) if s.kind == "pedestrian" else 0 for s in states],
             },
             "apps": APP_NAMES,
+            "signals": self.vehicles.signal_states(),
         }
 
     # ------------------------------------------------------------ outputs
@@ -480,6 +508,12 @@ class Twin:
                               for s in self.scenarios],
                 "topologyVersion": self.topology_version,
                 "mobilityEngine": f"{self.vehicles.engine_name} {getattr(self.vehicles, 'version', '')}".strip(),
+                "profile": {"key": self.profile_key, **{k: v for k, v in self.profile.items() if k != "diurnal"}},
+                "happiness": round(self.insights.happiness, 1),
+                "zones": self.insights.zone_kpis,
+                "alerts": self.insights.alerts_json(),
+                "news": list(self.insights.news)[:20],
+                "advisor": self.advisor.to_json(),
                 **self._snapshot,
             }
 
@@ -496,12 +530,22 @@ class Twin:
                 for k, t in CELL_TYPES.items()
             },
             "scenarios": SCENARIOS,
+            "signals": self.vehicles.signals,
+            "profiles": {k: {"label": v["label"], "description": v["description"]} for k, v in PROFILES.items()},
+            "vehicleTypes": VEHICLE_TYPES,
+            "personas": PERSONAS,
+            "appLabels": APP_LABELS,
             "slices": list(SLICES),
             "clockScale": CLOCK_SCALE,
         }
 
     # ------------------------------------------------------------ controls
     def trigger(self, name: str) -> str:
+        msg = self._trigger(name)
+        self.insights.post(msg, "warn" if name in ("outage", "stadium", "rush_hour") else "info")
+        return msg
+
+    def _trigger(self, name: str) -> str:
         with self.lock:
             if name == "night":
                 self.clock = (self.clock // 86400) * 86400 + 86400 + 3600
@@ -542,6 +586,19 @@ class Twin:
                     self.repairs.pop(cid, None)
             self.topology_version += 1
             return c
+
+    def set_profile(self, key: str | None = None, **overrides) -> dict:
+        with self.lock:
+            if key is not None:
+                if key not in PROFILES:
+                    raise ValueError("unknown profile")
+                self.profile_key = key
+                self.profile = copy.deepcopy(PROFILES[key])
+                self.insights.post(f"Traffic profile switched to {self.profile['label']}: {self.profile['description']}", "info")
+            for k, v in overrides.items():
+                if v is not None:
+                    self.profile[k] = float(v)
+            return self.profile
 
     def reset(self) -> None:
         with self.lock:

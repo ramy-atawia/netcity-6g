@@ -33,7 +33,7 @@ class Building:
 @dataclass
 class Zone:
     name: str
-    kind: str  # park | stadium | downtown
+    kind: str  # park | stadium | downtown | industrial
     x0: float
     y0: float
     x1: float
@@ -185,6 +185,7 @@ def _zone_buildings(rng: np.random.Generator, extent: float) -> tuple[list[Build
                                   center + 0.38 * center, center + 0.38 * center))
             if (bi, bj) in industrial:
                 kind, lots = "industrial", 2
+                zones.append(Zone(f"Industrial {sum(z.kind == 'industrial' for z in zones) + 1}", "industrial", x0, y0, x1, y1))
             elif downtown:
                 kind, lots = "tower", 2
             elif dist < 0.75:

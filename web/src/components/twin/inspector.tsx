@@ -4,6 +4,7 @@ import { Badge } from "@/components/ui/badge";
 import { CELL_COLORS } from "@/components/city/iso";
 import { mbps, pct } from "@/lib/format";
 import type { Cell, TwinState, WorldInfo } from "@/lib/types";
+import { Sparkline } from "./sparkline";
 
 const SLICE_COLORS: Record<string, string> = { eMBB: "#60a5fa", URLLC: "#facc15", mMTC: "#a78bfa" };
 const KIND_LABEL = ["Vehicle", "Pedestrian", "IoT sensor"];
@@ -99,12 +100,36 @@ export function CellInspector({
   );
 }
 
-export function UeInspector({ id, state, onClose }: { id: string; state: TwinState; onClose: () => void }) {
+export interface UeTrace {
+  id: string;
+  sinr: number[];
+  thr: number[];
+  handovers: { clock: string; from: string; to: string }[];
+  lastCell: number | null;
+}
+
+export function UeInspector({
+  id,
+  state,
+  world,
+  trace,
+  following,
+  onFollow,
+  onClose,
+}: {
+  id: string;
+  state: TwinState;
+  world: WorldInfo;
+  trace: UeTrace | null;
+  following: boolean;
+  onFollow: (on: boolean) => void;
+  onClose: () => void;
+}) {
   const i = state.ues.id.indexOf(id);
   if (i < 0) {
     return (
-      <div className="w-64 rounded-xl border border-white/10 bg-slate-950/85 p-3 text-xs text-muted-foreground shadow-2xl backdrop-blur">
-        {id} has left the simulation.
+      <div className="w-72 rounded-xl border border-white/10 bg-slate-950/85 p-3 text-xs text-muted-foreground shadow-2xl backdrop-blur">
+        {id} has reached its destination and left the map.
         <Button size="xs" variant="ghost" className="ml-2" onClick={onClose}>
           Close
         </Button>
@@ -114,23 +139,60 @@ export function UeInspector({ id, state, onClose }: { id: string; state: TwinSta
   const u = state.ues;
   const cell = state.cells.find((c) => c.id === u.c[i]);
   const app = u.a[i] >= 0 ? state.apps[u.a[i]] : null;
+  const subtype = u.k[i] === 0 ? world.vehicleTypes[u.v[i]] : u.k[i] === 1 ? world.personas[u.v[i]] : null;
+  const title = subtype ? subtype.charAt(0).toUpperCase() + subtype.slice(1) : KIND_LABEL[u.k[i]];
   return (
-    <div className="w-64 rounded-xl border border-white/10 bg-slate-950/85 p-3 shadow-2xl backdrop-blur">
+    <div className="w-72 rounded-xl border border-white/10 bg-slate-950/85 p-3 shadow-2xl backdrop-blur" data-testid="ue-inspector">
       <div className="flex items-start justify-between">
         <div>
-          <div className="font-mono text-sm font-semibold">{id}</div>
-          <div className="text-[11px] text-muted-foreground">{KIND_LABEL[u.k[i]]}</div>
+          <div className="text-sm font-semibold">{title}</div>
+          <div className="font-mono text-[11px] text-muted-foreground">
+            {KIND_LABEL[u.k[i]]} · {id}
+          </div>
         </div>
-        <button onClick={onClose} className="rounded p-1 text-muted-foreground hover:bg-white/10" aria-label="Close inspector">
-          <X className="size-4" />
-        </button>
+        <div className="flex items-center gap-1">
+          <Button size="xs" variant={following ? "default" : "secondary"} onClick={() => onFollow(!following)} data-testid="follow-btn">
+            {following ? "Following" : "Follow"}
+          </Button>
+          <button onClick={onClose} className="rounded p-1 text-muted-foreground hover:bg-white/10" aria-label="Close inspector">
+            <X className="size-4" />
+          </button>
+        </div>
       </div>
       <div className="mt-3 space-y-1">
-        <Row k="Application" v={app ? APP_LABEL[app] ?? app : "Idle"} />
-        <Row k="Serving cell" v={cell ? cell.name : "No coverage"} />
+        <Row k="Application" v={app ? world.appLabels[app] ?? APP_LABEL[app] ?? app : "Idle"} />
+        <Row k="Serving cell" v={cell ? `${cell.name} · ${cell.band}` : "No coverage"} />
         <Row k="SINR" v={`${u.s[i]} dB`} />
         <Row k="Throughput" v={app ? `${mbps(u.t[i])} of ${mbps(u.d[i])}` : "—"} />
-        <Row k="Position" v={`${u.x[i].toFixed(0)}, ${u.y[i].toFixed(0)} m`} />
+      </div>
+      {trace && trace.sinr.length > 1 ? (
+        <div className="mt-3 space-y-2">
+          <div>
+            <div className="mb-0.5 text-[10px] text-muted-foreground">SINR, last {trace.sinr.length} s (dB)</div>
+            <Sparkline series={[{ values: trace.sinr, color: "#22d3ee", label: "SINR", fill: true }]} height={40} format={(v) => v.toFixed(0)} />
+          </div>
+          <div>
+            <div className="mb-0.5 text-[10px] text-muted-foreground">Throughput (Mbps)</div>
+            <Sparkline series={[{ values: trace.thr, color: "#4ade80", label: "Mbps", fill: true }]} height={40} min={0} format={(v) => v.toFixed(0)} />
+          </div>
+        </div>
+      ) : null}
+      <div className="mt-3">
+        <div className="mb-1 text-[10px] uppercase tracking-wide text-muted-foreground">Handovers</div>
+        {trace?.handovers.length ? (
+          <div className="max-h-24 space-y-0.5 overflow-y-auto font-mono text-[10px]">
+            {trace.handovers.map((h, k) => (
+              <div key={k} className="flex gap-2">
+                <span className="text-muted-foreground">{h.clock}</span>
+                <span>
+                  {h.from} → {h.to}
+                </span>
+              </div>
+            ))}
+          </div>
+        ) : (
+          <div className="text-[11px] text-muted-foreground">None yet while watching.</div>
+        )}
       </div>
     </div>
   );

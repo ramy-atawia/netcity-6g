@@ -16,7 +16,7 @@ export interface Building {
 
 export interface Zone {
   name: string;
-  kind: "park" | "stadium" | "downtown";
+  kind: "park" | "stadium" | "downtown" | "industrial";
   x0: number;
   y0: number;
   x1: number;
@@ -38,6 +38,11 @@ export interface WorldInfo {
     { label: string; band: string; capex: number; radius: number; bwMHz: number; fcGHz: number }
   >;
   scenarios: Record<string, string>;
+  signals: Signal[];
+  profiles: Record<string, { label: string; description: string }>;
+  vehicleTypes: string[];
+  personas: string[];
+  appLabels: Record<string, string>;
   slices: string[];
   clockScale: number;
 }
@@ -117,6 +122,83 @@ export interface Kpis {
   hysteresisDb: number;
   tttS: number;
   capex: number;
+  happiness?: number;
+}
+
+export interface Signal {
+  tls: string;
+  i: number;
+  x: number;
+  y: number;
+  dx: number;
+  dy: number;
+}
+
+export interface ZoneKpi {
+  key: string;
+  label: string;
+  x: number;
+  y: number;
+  devices: number;
+  active: number;
+  throughputMbps: number;
+  demandMbps: number;
+  satisfaction: number;
+  urllcSla: number;
+  urllcUes: number;
+  connected: number;
+  happiness: number;
+}
+
+export interface Alert {
+  id: number;
+  key: string;
+  kind: "outage" | "congestion" | "sla" | "capacity" | "coverage";
+  severity: "critical" | "warning" | "info";
+  title: string;
+  detail: string;
+  x: number;
+  y: number;
+  target: string;
+  since: number;
+}
+
+export interface NewsItem {
+  t: number;
+  clock: string;
+  text: string;
+  tone: "info" | "warn" | "bad" | "good";
+}
+
+export interface Recommendation {
+  id: number;
+  key: string;
+  kind: string;
+  title: string;
+  detail: string;
+  action: { type: string; cellType?: CellTypeKey; x?: number; y?: number; cellId?: number; agent?: string; intent?: string };
+  impact: { servedMbps?: number; satisfactionPts?: number; powerW?: number };
+  cost: number;
+  x: number | null;
+  y: number | null;
+  priority: number;
+  status: "open" | "applied" | "done" | "dismissed";
+  created: number;
+  narrative: string | null;
+  outcome: string | null;
+  applied_at: number | null;
+}
+
+export interface Profile {
+  key: string;
+  label: string;
+  description: string;
+  vehicleDensity: number;
+  pedDensity: number;
+  xrAdoption: number;
+  iotDensity: number;
+  vehicleMix: Record<string, number>;
+  personaMix: Record<string, number>;
 }
 
 export interface UeColumns {
@@ -130,6 +212,7 @@ export interface UeColumns {
   t: number[];
   d: number[];
   a: number[];
+  v: number[];
 }
 
 export interface TwinState {
@@ -149,6 +232,13 @@ export interface TwinState {
   mobilityEngine: string;
   ues: UeColumns;
   apps: string[];
+  signals: string;
+  profile: Profile;
+  happiness: number;
+  zones: ZoneKpi[];
+  alerts: Alert[];
+  news: NewsItem[];
+  advisor: { open: Recommendation[]; history: Recommendation[] };
 }
 
 export interface Heatmap {
@@ -172,7 +262,7 @@ export type HistoryPoint = Pick<
   | "activeUes"
   | "cellsSleeping"
   | "bitsPerJoule"
->;
+> & { happiness?: number };
 
 export type Tool = "select" | "bulldoze" | CellTypeKey;
 export type Overlay = "sinr" | "band" | "none";

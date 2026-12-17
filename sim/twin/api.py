@@ -3,13 +3,14 @@
 from __future__ import annotations
 
 import asyncio
+import json
 import os
 import time
 from contextlib import asynccontextmanager
 from typing import Literal
 
 from fastapi import FastAPI, HTTPException, Request
-from fastapi.responses import JSONResponse
+from fastapi.responses import JSONResponse, StreamingResponse
 from pydantic import BaseModel, Field
 
 from .engine import SCENARIOS, Twin
@@ -107,6 +108,28 @@ def state():
     return get_twin().state()
 
 
+STREAM_INTERVAL_S = 0.2
+
+
+@app.get("/api/stream")
+async def stream(request: Request):
+    async def gen():
+        last_t = None
+        idle = 0
+        while not await request.is_disconnected():
+            tw = get_twin()
+            if tw.t != last_t or idle >= 10:
+                last_t, idle = tw.t, 0
+                payload = await asyncio.to_thread(lambda: json.dumps(tw.state(), separators=(",", ":")))
+                yield f"data: {payload}\n\n"
+            else:
+                idle += 1
+            await asyncio.sleep(STREAM_INTERVAL_S)
+
+    return StreamingResponse(gen(), media_type="text/event-stream",
+                             headers={"cache-control": "no-cache, no-transform", "x-accel-buffering": "no"})
+
+
 @app.get("/api/history")
 def history():
     return get_twin().history_json()
@@ -181,6 +204,74 @@ def scenario(body: ScenarioIn):
     except ValueError as exc:
         raise HTTPException(400, str(exc)) from exc
     return {"message": msg, "label": SCENARIOS[body.name]}
+
+
+class ProfileIn(BaseModel):
+    key: Literal["weekday", "weekend", "festival", "emergency"] | None = None
+    vehicleDensity: float | None = Field(default=None, ge=0.1, le=3)
+    pedDensity: float | None = Field(default=None, ge=0.1, le=3)
+    xrAdoption: float | None = Field(default=None, ge=0, le=4)
+    iotDensity: float | None = Field(default=None, ge=0, le=2)
+
+
+@app.post("/api/profile")
+def profile(body: ProfileIn):
+    tw = get_twin()
+    try:
+        prof = tw.set_profile(body.key, vehicleDensity=body.vehicleDensity, pedDensity=body.pedDensity,
+                              xrAdoption=body.xrAdoption, iotDensity=body.iotDensity)
+    except ValueError as exc:
+        raise HTTPException(400, str(exc)) from exc
+    return {"key": tw.profile_key, **{k: v for k, v in prof.items() if k != "diurnal"}}
+
+
+@app.post("/api/recommendations/{rid}/apply")
+def apply_recommendation(rid: int):
+    tw = get_twin()
+    try:
+        with tw.lock:
+            rec = tw.advisor.apply(rid)
+    except KeyError as exc:
+        raise HTTPException(404, "recommendation no longer open") from exc
+    except ValueError as exc:
+        raise HTTPException(400, str(exc)) from exc
+    return rec.to_json()
+
+
+@app.post("/api/recommendations/{rid}/dismiss")
+def dismiss_recommendation(rid: int):
+    tw = get_twin()
+    try:
+        with tw.lock:
+            tw.advisor.dismiss(rid)
+    except KeyError as exc:
+        raise HTTPException(404, "recommendation no longer open") from exc
+    return {"ok": True}
+
+
+class AskIn(BaseModel):
+    question: str = Field(min_length=2, max_length=400)
+
+
+@app.get("/api/llm")
+async def llm_status():
+    return await asyncio.to_thread(get_twin().llm.status)
+
+
+@app.post("/api/advisor/ask")
+async def ask(body: AskIn):
+    tw = get_twin()
+    with tw.lock:
+        context = tw.advisor.context()
+        fallback = tw.advisor.fallback_answer()
+    prompt = f"Context from the live twin:\n{context}\n\nOperator question: {body.question.strip()}"
+    try:
+        answer = await asyncio.to_thread(tw.llm.ask, prompt)
+    except RuntimeError as exc:
+        raise HTTPException(429, "The advisor is still answering the previous question") from exc
+    if answer:
+        return {"answer": answer, "source": tw.llm.model}
+    return {"answer": fallback, "source": "built-in", "note": tw.llm.last_error}
 
 
 @app.post("/api/reset")
