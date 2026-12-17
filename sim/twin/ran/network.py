@@ -16,6 +16,7 @@ INTERFERENCE_SUPPRESSION_DB = {"macro": 0.0, "small": -10.0, "subthz": -15.0}
 SUBTHZ_NLOS_BLOCKAGE_DB = 10.0
 LEAVE_MARGIN_DB = 4.0  # A2-style hysteresis: stay on a band until SINR drops this far below its entry threshold
 QOUT_SINR_DB = -10.0
+URLLC_ADMIT_FRACTION = 0.25
 # which RATs each device class supports (IoT modules are FR1-only, cars lack D-band)
 KIND_SUPPORT = {
     "vehicle": {"macro", "small"},
@@ -148,10 +149,22 @@ def schedule(cells: list[Cell], serving: np.ndarray, sinr_serving: np.ndarray, d
                 continue
             se = se_all[smask]
             cap_per_frac = cell.ctype.bw_mhz * share * np.maximum(se, 1e-6)
-            t, used = max_min_fair(demand[smask], np.where(se > 0, 1.0 / cap_per_frac, 1e9))
+            need = np.where(se > 0, 1.0 / cap_per_frac, 1e9)
+            if sname == "URLLC":
+                # GBR admission control: a flow needing over a quarter of the slice is not admitted to the
+                # low-latency queue; it is served best-effort from what the admitted flows leave over.
+                admitted = demand[smask] * need <= URLLC_ADMIT_FRACTION
+                t = np.zeros(int(smask.sum()))
+                t[admitted], used = max_min_fair(demand[smask][admitted], need[admitted])
+                if (~admitted).any() and used < 1.0:
+                    t[~admitted], _ = max_min_fair(demand[smask][~admitted], need[~admitted], 1.0 - used)
+                used_all = used + float((t[~admitted] * need[~admitted]).sum())
+            else:
+                t, used = max_min_fair(demand[smask], need)
+                used_all = used
             thr[smask] = np.where(se > 0, t, 0.0)
             cell.slice_util[sname] = float(used)
-            used_total += used * share
+            used_total += used_all * share
         # work-conserving: PRBs a slice leaves idle are lent to eMBB (3GPP RRM policy "shared" resources)
         spare = 1.0 - used_total
         emask = mask & (slice_idx == 0) & (se_all > 0) & (thr < demand - 1e-6)

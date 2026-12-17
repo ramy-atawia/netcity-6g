@@ -214,7 +214,7 @@ export function CityCanvas({ ref, ...props }: Props) {
       const w = propsRef.current.world.world;
       if (!camRef.current && width > 0) {
         const fit = fitCamera(width, height, w.width, w.height);
-        const zoom = Math.min(MAX_ZOOM, fit.zoom * (width < 640 ? 2.2 : 2.6));
+        const zoom = Math.min(MAX_ZOOM, fit.zoom * (width < 640 ? 2.2 : 1.8));
         const base = project({ x: 0, y: 0, zoom }, w.height, 470, 480, 0);
         camRef.current = { zoom, x: width / 2 - base[0], y: height / 2 - base[1] };
       }

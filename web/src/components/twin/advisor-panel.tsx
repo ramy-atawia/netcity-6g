@@ -238,7 +238,7 @@ export function AdvisorPanel({
             <p className={`text-xs leading-relaxed ${answer.source === "error" ? "text-red-300" : ""}`}>{answer.text}</p>
             <div className="text-[10px] text-muted-foreground">
               {answer.source === "built-in"
-                ? "Built-in analyst (local LLM unavailable)"
+                ? `Built-in analyst${answer.note ? ` (local LLM: ${answer.note})` : " (local LLM unavailable)"}`
                 : answer.source === "error"
                   ? ""
                   : `Answered by ${answer.source} on this machine`}

@@ -160,6 +160,12 @@ class Advisor:
         w = self.twin.world.width
         return float(np.clip(x, 5, w - 5)), float(np.clip(y, 5, w - 5))
 
+    def _corner(self, x: float, y: float) -> str:
+        ave = int(np.clip(round(x / GRID_LEN), 0, 6))
+        st = int(np.clip(round(y / GRID_LEN), 0, 6))
+        ordinal = ["1st", "2nd", "3rd", "4th", "5th", "6th", "7th"][ave]
+        return f"{ordinal} Ave & {'ABCDEFG'[st]} St"
+
     def _capacity(self, base: dict) -> list[Recommendation]:
         tw = self.twin
         xy, demand, thr = tw._xy, tw._demand, tw._thr
@@ -207,7 +213,7 @@ class Advisor:
             who = ", ".join(f"{n} {SUBTYPE_WORDS.get(k, k)}" for k, n in subtypes.most_common(2))
             out.append(Recommendation(
                 0, f"add:{gx}:{gy}", "capacity",
-                f"Deploy a {ct.label} in {zone}",
+                f"Deploy a {ct.label} in {zone} at {self._corner(px, py)}",
                 f"{amount / 1000:.2f} Gbps of demand is unserved around here ({who} worst hit). Re-simulating the "
                 f"current crowd with a {ct.band} site added: {delta['servedMbps']:+.0f} Mbps served city-wide "
                 f"(it also offloads congested neighbours), {delta['powerW']:+.0f} W.",

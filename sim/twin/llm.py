@@ -84,7 +84,8 @@ class LocalLLM:
             text = _strip_think(data["choices"][0]["message"]["content"] or "")
             return text or None
         except (urllib.error.URLError, TimeoutError, KeyError, ValueError) as exc:
-            self.last_error = f"LLM request failed ({type(exc).__name__})"
+            timed_out = isinstance(exc, TimeoutError) or isinstance(getattr(exc, "reason", None), TimeoutError)
+            self.last_error = f"no answer within {TIMEOUT_S:.0f} s" if timed_out else f"request failed ({type(exc).__name__})"
             return None
 
     def submit(self, prompt: str, callback, wanted=None) -> None:

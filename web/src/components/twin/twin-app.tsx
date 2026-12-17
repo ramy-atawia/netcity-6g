@@ -222,7 +222,7 @@ export function TwinApp() {
 
   const selectedCell = selection?.kind === "cell" ? state?.cells.find((c) => c.id === selection.id) : undefined;
   const night = state ? nightFactor(state.hour) > 0.5 : false;
-  const k = state?.kpis;
+  const k = state?.kpis && "capex" in state.kpis ? state.kpis : undefined;
 
   return (
     <div className="dark flex h-dvh flex-col bg-slate-950 text-foreground">
@@ -265,7 +265,7 @@ export function TwinApp() {
           ))}
         </div>
 
-        <div className="hidden items-center gap-1.5 text-[11px] xl:flex">
+        <div className="hidden items-center gap-1.5 text-[11px] 2xl:flex">
           <Badge variant="outline" className="gap-1"><Car className="size-3" /> {state?.mobilityEngine ?? world.world.mobilityEngine} traffic</Badge>
           <Badge variant="outline">3GPP TR 38.901 channel</Badge>
           <Badge variant="outline">O-RAN SMO · RIC</Badge>
@@ -566,7 +566,7 @@ export function TwinApp() {
           ) : null}
         </main>
 
-        <aside className="flex min-h-[70dvh] w-full flex-col lg:min-h-0 border-t border-white/10 bg-slate-900/60 lg:w-[380px] lg:border-t-0 lg:border-l">
+        <aside className="flex min-h-[70dvh] w-full flex-col lg:min-h-0 border-t border-white/10 bg-slate-900/60 lg:w-[410px] lg:border-t-0 lg:border-l">
           <Tabs value={tab} onValueChange={(v) => setTab(String(v))} className="flex min-h-0 flex-1 flex-col gap-0">
             <div className="px-3 pt-3">
               <TabsList className="w-full">
@@ -588,12 +588,7 @@ export function TwinApp() {
                   <Brain /> <span className="hidden sm:inline">SMO</span>
                 </TabsTrigger>
                 <TabsTrigger value="log" title="Agent decisions">
-                  <ListTree />
-                  {state?.decisions.length ? (
-                    <span className="ml-1 rounded-full bg-cyan-500/20 px-1.5 font-mono text-[10px] text-cyan-300">
-                      {state.decisions.length}
-                    </span>
-                  ) : null}
+                  <ListTree /> <span className="hidden sm:inline">Log</span>
                 </TabsTrigger>
               </TabsList>
             </div>
