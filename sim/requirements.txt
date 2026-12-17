@@ -1,0 +1,9 @@
+fastapi==0.168.2
+uvicorn[standard]==0.58.0
+numpy==2.5.5
+eclipse-sumo==1.29.0
+sumolib==1.29.0
+traci==1.29.0
+libsumo==1.29.0
+pytest==9.2.0
+httpx==0.29.0

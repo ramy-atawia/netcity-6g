@@ -1,0 +1,9 @@
+[project]
+name = "sixg-twin"
+version = "0.1.0"
+description = "6G network digital twin simulation engine (SUMO mobility, 3GPP 38.901 RAN, O-RAN SMO agents)"
+requires-python = ">=3.10"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
