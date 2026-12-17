@@ -56,7 +56,8 @@ class SumoVehicles:
             "--collision.action", "none",
         ])
         self.edges = [e for e in self.traci.edge.getIDList() if not e.startswith(":")]
-        self.version = self.traci.getVersion()[1] if hasattr(self.traci, "getVersion") else "SUMO"
+        raw = str(self.traci.getVersion()[1]) if hasattr(self.traci, "getVersion") else ""
+        self.version = raw.replace("SUMO", "").strip()
 
     def _spawn(self, n: int, hotspot: tuple[float, float] | None) -> None:
         for _ in range(n):
@@ -111,8 +112,8 @@ class SumoVehicles:
 class GridVehicles:
     """Fallback: vehicles drive the grid with random turns at intersections."""
 
-    engine_name = "built-in grid mobility"
-    version = "1.0"
+    engine_name = "Built-in grid"
+    version = ""
 
     def __init__(self, world: World, seed: int = 7):
         self.rng = np.random.default_rng(seed)

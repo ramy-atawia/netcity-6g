@@ -1,0 +1,437 @@
+"use client";
+
+import { useCallback, useEffect, useState } from "react";
+import {
+  Antenna,
+  CalendarClock,
+  Car,
+  Hammer,
+  Moon,
+  MousePointer2,
+  Pause,
+  Play,
+  PowerOff,
+  RadioTower,
+  RotateCcw,
+  Sun,
+  Sunrise,
+  Users,
+  Wifi,
+  Zap,
+} from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { Badge } from "@/components/ui/badge";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { ScrollArea } from "@/components/ui/scroll-area";
+import { CityCanvas, type Selection } from "@/components/city/city-canvas";
+import { CELL_COLORS, nightFactor } from "@/components/city/iso";
+import { useTwin } from "@/hooks/use-twin";
+import { api } from "@/lib/api";
+import { money } from "@/lib/format";
+import type { Cell, CellTypeKey, Overlay, Tool } from "@/lib/types";
+import { KpiPanel } from "./kpi-panel";
+import { AgentsPanel, DecisionFeed } from "./agents-panel";
+import { CellInspector, UeInspector } from "./inspector";
+
+const SPEEDS = [1, 2, 5, 10];
+
+const TOOLS: { key: Tool; label: string; icon: React.ElementType; hint: string; shortcut: string }[] = [
+  { key: "select", label: "Inspect", icon: MousePointer2, hint: "Click a site or device; drag to pan", shortcut: "1" },
+  { key: "macro", label: "Macro gNB", icon: RadioTower, hint: "3.5 GHz coverage layer", shortcut: "2" },
+  { key: "small", label: "mmWave cell", icon: Antenna, hint: "28 GHz capacity cell", shortcut: "3" },
+  { key: "subthz", label: "Sub-THz AP", icon: Wifi, hint: "140 GHz 6G hotspot, line-of-sight only", shortcut: "4" },
+  { key: "bulldoze", label: "Bulldoze", icon: Hammer, hint: "Remove a site", shortcut: "5" },
+];
+
+const SCENARIO_UI: { key: string; label: string; icon: React.ElementType }[] = [
+  { key: "stadium", label: "Arena concert", icon: Users },
+  { key: "rush_hour", label: "Rush hour", icon: Car },
+  { key: "outage", label: "Cell outage", icon: PowerOff },
+  { key: "night", label: "Jump to night", icon: Moon },
+  { key: "morning", label: "Jump to morning", icon: Sunrise },
+];
+
+export function TwinApp() {
+  const { world, state, heatmap, history, error, reloadWorld } = useTwin();
+  const [tool, setTool] = useState<Tool>("select");
+  const [overlay, setOverlay] = useState<Overlay>("sinr");
+  const [selection, setSelection] = useState<Selection>(null);
+  const [showLinks, setShowLinks] = useState(false);
+  const [tab, setTab] = useState("network");
+  const [toast, setToast] = useState<{ text: string; tone: "info" | "error"; id: number } | null>(null);
+
+  const notify = useCallback((text: string, tone: "info" | "error" = "info") => {
+    setToast({ text, tone, id: Date.now() });
+  }, []);
+  useEffect(() => {
+    if (!toast) return;
+    const t = setTimeout(() => setToast(null), 3500);
+    return () => clearTimeout(t);
+  }, [toast]);
+
+  const run = useCallback(
+    async (fn: () => Promise<unknown>, ok?: string) => {
+      try {
+        await fn();
+        if (ok) notify(ok);
+      } catch (e) {
+        notify((e as Error).message, "error");
+      }
+    },
+    [notify],
+  );
+
+  const control = useCallback((body: Record<string, unknown>) => run(() => api.post("/api/control", body)), [run]);
+
+  const onPlace = useCallback(
+    (type: CellTypeKey, x: number, y: number) =>
+      run(async () => {
+        const cell = await api.post<Cell>("/api/cells", { type, x, y });
+        setSelection({ kind: "cell", id: cell.id });
+        notify(`Deployed ${cell.name} (${money(world?.cellTypes[type].capex ?? 0)})`);
+      }),
+    [run, notify, world],
+  );
+
+  const onBulldoze = useCallback(
+    (cell: Cell) => run(() => api.del(`/api/cells/${cell.id}`), `Decommissioned ${cell.name}`),
+    [run],
+  );
+
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if (e.target instanceof HTMLInputElement || e.target instanceof HTMLTextAreaElement) return;
+      const t = TOOLS.find((x) => x.shortcut === e.key);
+      if (t) setTool(t.key);
+      if (e.key === "Escape") {
+        setTool("select");
+        setSelection(null);
+      }
+      if (e.key === " " && state) {
+        e.preventDefault();
+        control({ paused: !state.paused });
+      }
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [state, control]);
+
+  if (!world) {
+    return (
+      <div className="dark flex h-dvh items-center justify-center bg-slate-950 p-6 text-slate-100">
+        <div className="max-w-md space-y-3 text-center">
+          <RadioTower className="mx-auto size-10 animate-pulse text-cyan-400" />
+          <h1 className="text-xl font-semibold">Connecting to the simulation engine…</h1>
+          {error ? (
+            <p className="text-sm text-slate-400">
+              The twin engine isn&apos;t answering yet ({error}). Start it with <code className="rounded bg-white/10 px-1">./dev.sh</code>{" "}
+              from the project root; this page retries automatically.
+            </p>
+          ) : (
+            <p className="text-sm text-slate-400">Generating the city road network and seeding the RAN.</p>
+          )}
+        </div>
+      </div>
+    );
+  }
+
+  const selectedCell = selection?.kind === "cell" ? state?.cells.find((c) => c.id === selection.id) : undefined;
+  const night = state ? nightFactor(state.hour) > 0.5 : false;
+  const k = state?.kpis;
+
+  return (
+    <div className="dark flex h-dvh flex-col bg-slate-950 text-foreground">
+      <header className="flex flex-wrap items-center gap-x-4 gap-y-2 border-b border-white/10 bg-slate-900/80 px-4 py-2">
+        <div className="flex items-center gap-2">
+          <div className="flex size-8 items-center justify-center rounded-lg bg-gradient-to-br from-cyan-400 to-fuchsia-500">
+            <RadioTower className="size-4 text-slate-950" />
+          </div>
+          <div className="leading-tight">
+            <div className="text-sm font-semibold">NetCity 6G</div>
+            <div className="text-[11px] text-muted-foreground">Network digital twin</div>
+          </div>
+        </div>
+
+        <div className="flex items-center gap-2 rounded-lg bg-white/5 px-3 py-1">
+          {night ? <Moon className="size-4 text-indigo-300" /> : <Sun className="size-4 text-amber-300" />}
+          <span className="font-mono text-lg tabular-nums" data-testid="clock">{state?.clock ?? "--:--"}</span>
+          {k ? <span className="text-[11px] text-muted-foreground">traffic {Math.round(k.trafficLevel * 100)}%</span> : null}
+        </div>
+
+        <div className="flex items-center gap-1">
+          <Button
+            size="icon-sm"
+            variant="secondary"
+            onClick={() => state && control({ paused: !state.paused })}
+            aria-label={state?.paused ? "Resume" : "Pause"}
+          >
+            {state?.paused ? <Play /> : <Pause />}
+          </Button>
+          {SPEEDS.map((s) => (
+            <Button
+              key={s}
+              size="sm"
+              variant={state?.speed === s ? "default" : "ghost"}
+              onClick={() => control({ speed: s, paused: false })}
+              className="font-mono"
+            >
+              {s}×
+            </Button>
+          ))}
+        </div>
+
+        <div className="hidden items-center gap-1.5 text-[11px] xl:flex">
+          <Badge variant="outline" className="gap-1"><Car className="size-3" /> {state?.mobilityEngine ?? world.world.mobilityEngine} traffic</Badge>
+          <Badge variant="outline">3GPP TR 38.901 channel</Badge>
+          <Badge variant="outline">O-RAN SMO · RIC</Badge>
+        </div>
+
+        <div className="ml-auto flex items-center gap-3">
+          {k ? (
+            <div className="hidden text-right text-[11px] leading-tight text-muted-foreground sm:block">
+              <div>Network build-out</div>
+              <div className="font-mono text-sm text-foreground">{money(k.capex)}</div>
+            </div>
+          ) : null}
+          <Button
+            size="sm"
+            variant="ghost"
+            onClick={() =>
+              run(async () => {
+                await api.post("/api/reset");
+                setSelection(null);
+                reloadWorld();
+              }, "City reset")
+            }
+          >
+            <RotateCcw /> Reset
+          </Button>
+        </div>
+      </header>
+
+      {error && state ? (
+        <div className="bg-red-500/15 px-4 py-1 text-xs text-red-300">Lost contact with the engine: {error}. Retrying…</div>
+      ) : null}
+
+      <div className="flex min-h-0 flex-1 flex-col overflow-y-auto lg:flex-row lg:overflow-hidden">
+        <main className="relative h-[62dvh] shrink-0 overflow-hidden lg:h-auto lg:min-h-0 lg:flex-1 lg:shrink bg-[radial-gradient(ellipse_at_center,#1e293b_0%,#020617_75%)]">
+          <CityCanvas
+            world={world}
+            state={state}
+            heatmap={heatmap}
+            overlay={overlay}
+            tool={tool}
+            selection={selection}
+            showLinks={showLinks}
+            onSelect={setSelection}
+            onPlace={onPlace}
+            onBulldoze={onBulldoze}
+          />
+
+          {/* tool palette */}
+          <div className="absolute top-1/2 left-3 flex -translate-y-1/2 flex-col gap-1 rounded-xl border border-white/10 bg-slate-950/80 p-1.5 shadow-xl backdrop-blur">
+            {TOOLS.map((t) => {
+              const Icon = t.icon;
+              const active = tool === t.key;
+              const color = t.key in CELL_COLORS ? CELL_COLORS[t.key] : undefined;
+              const capex = t.key in CELL_COLORS ? world.cellTypes[t.key as CellTypeKey].capex : null;
+              return (
+                <button
+                  key={t.key}
+                  onClick={() => setTool(t.key)}
+                  title={`${t.label} (${t.shortcut}) — ${t.hint}`}
+                  className={`group relative flex size-11 flex-col items-center justify-center rounded-lg transition ${
+                    active ? "bg-white/15 ring-1 ring-white/30" : "hover:bg-white/10"
+                  }`}
+                >
+                  <Icon className="size-5" style={{ color: color ?? (t.key === "bulldoze" ? "#fca5a5" : undefined) }} />
+                  {capex ? <span className="text-[9px] text-muted-foreground">{money(capex)}</span> : null}
+                  <span className="pointer-events-none absolute left-full ml-2 hidden w-48 rounded-md bg-slate-900 px-2 py-1 text-left text-xs shadow-lg group-hover:block">
+                    <span className="font-medium">{t.label}</span>
+                    <span className="block text-[11px] text-muted-foreground">{t.hint}</span>
+                  </span>
+                </button>
+              );
+            })}
+          </div>
+
+          {/* events */}
+          <div className="absolute top-3 left-3 flex max-w-[calc(100%-1.5rem)] flex-wrap items-center gap-1.5">
+            <span className="flex items-center gap-1 rounded-md bg-slate-950/80 px-2 py-1 text-[11px] text-muted-foreground backdrop-blur">
+              <CalendarClock className="size-3" /> Events
+            </span>
+            {SCENARIO_UI.map((s) => {
+              const Icon = s.icon;
+              const activeScenario = state?.scenarios.find((x) => x.name === s.key);
+              return (
+                <Button
+                  key={s.key}
+                  size="xs"
+                  variant={activeScenario ? "default" : "secondary"}
+                  className={activeScenario ? "shadow-lg" : "bg-slate-950/80 backdrop-blur"}
+                  onClick={() =>
+                    run(async () => {
+                      const r = await api.post<{ message: string }>("/api/scenario", { name: s.key });
+                      notify(r.message);
+                    })
+                  }
+                >
+                  <Icon /> {s.label}
+                  {activeScenario ? <span className="font-mono opacity-70">{activeScenario.remaining}s</span> : null}
+                </Button>
+              );
+            })}
+          </div>
+
+          {/* inspector */}
+          <div className="absolute top-14 right-3">
+            {selectedCell ? (
+              <CellInspector
+                cell={selectedCell}
+                world={world}
+                onClose={() => setSelection(null)}
+                onPatch={(p) => run(() => api.patch(`/api/cells/${selectedCell.id}`, p))}
+                onRemove={() => {
+                  onBulldoze(selectedCell);
+                  setSelection(null);
+                }}
+              />
+            ) : selection?.kind === "ue" && state ? (
+              <UeInspector id={selection.id} state={state} onClose={() => setSelection(null)} />
+            ) : null}
+          </div>
+
+          {/* overlay + legend */}
+          <div className="absolute bottom-3 left-3 space-y-1.5 rounded-xl border border-white/10 bg-slate-950/80 p-2 text-[11px] shadow-xl backdrop-blur">
+            <div className="flex gap-1">
+              {(
+                [
+                  ["sinr", "SINR coverage"],
+                  ["band", "Serving band"],
+                  ["none", "Off"],
+                ] as [Overlay, string][]
+              ).map(([o, label]) => (
+                <button
+                  key={o}
+                  onClick={() => setOverlay(o)}
+                  className={`rounded-md px-2 py-1 ${overlay === o ? "bg-white/15" : "hover:bg-white/10"}`}
+                >
+                  {label}
+                </button>
+              ))}
+              <button
+                onClick={() => setShowLinks((v) => !v)}
+                className={`rounded-md px-2 py-1 ${showLinks ? "bg-white/15" : "hover:bg-white/10"}`}
+              >
+                Radio links
+              </button>
+            </div>
+            {overlay === "sinr" ? (
+              <div className="flex items-center gap-2">
+                <span className="text-muted-foreground">SINR</span>
+                <div className="h-2 w-40 rounded-full bg-[linear-gradient(90deg,#7f1d1d,#dc2626,#f97316,#facc15,#84cc16,#22c55e,#06b6d4)]" />
+                <span className="font-mono text-muted-foreground">-12 → 30 dB</span>
+              </div>
+            ) : overlay === "band" ? (
+              <div className="flex gap-3">
+                {(["macro", "small", "subthz"] as CellTypeKey[]).map((t) => (
+                  <span key={t} className="inline-flex items-center gap-1">
+                    <span className="size-2 rounded-sm" style={{ background: CELL_COLORS[t] }} />
+                    {world.cellTypes[t].band}
+                  </span>
+                ))}
+              </div>
+            ) : null}
+            <div className="flex flex-wrap gap-x-3 gap-y-0.5 text-muted-foreground">
+              <span className="inline-flex items-center gap-1"><span className="size-2 rounded-full bg-emerald-500" /> served</span>
+              <span className="inline-flex items-center gap-1"><span className="size-2 rounded-full bg-amber-500" /> degraded</span>
+              <span className="inline-flex items-center gap-1"><span className="size-2 rounded-full bg-red-500" /> starved</span>
+              <span className="inline-flex items-center gap-1"><span className="size-2 rounded-full bg-slate-100" /> idle</span>
+              <span className="inline-flex items-center gap-1"><span className="size-2 bg-violet-400" /> IoT</span>
+            </div>
+          </div>
+
+          {tool !== "select" && tool !== "bulldoze" ? (
+            <div className="pointer-events-none absolute top-14 left-1/2 hidden -translate-x-1/2 rounded-full bg-slate-950/85 px-3 py-1.5 text-xs shadow-lg md:block">
+              Click to deploy a {world.cellTypes[tool].label} · Esc to cancel
+            </div>
+          ) : null}
+
+          {toast ? (
+            <div
+              key={toast.id}
+              className={`absolute right-3 bottom-3 max-w-sm rounded-lg px-3 py-2 text-sm shadow-xl ${
+                toast.tone === "error" ? "bg-red-600 text-white" : "bg-slate-100 text-slate-900"
+              }`}
+              role="status"
+            >
+              {toast.text}
+            </div>
+          ) : null}
+        </main>
+
+        <aside className="flex min-h-[70dvh] w-full flex-col lg:min-h-0 border-t border-white/10 bg-slate-900/60 lg:w-[380px] lg:border-t-0 lg:border-l">
+          <Tabs value={tab} onValueChange={(v) => setTab(String(v))} className="flex min-h-0 flex-1 flex-col gap-0">
+            <div className="px-3 pt-3">
+              <TabsList className="w-full">
+                <TabsTrigger value="network">Network</TabsTrigger>
+                <TabsTrigger value="agents">SMO agents</TabsTrigger>
+                <TabsTrigger value="log">
+                  Decisions
+                  {state?.decisions.length ? (
+                    <span className="ml-1 rounded-full bg-cyan-500/20 px-1.5 font-mono text-[10px] text-cyan-300">
+                      {state.decisions.length}
+                    </span>
+                  ) : null}
+                </TabsTrigger>
+              </TabsList>
+            </div>
+            <ScrollArea className="min-h-0 flex-1">
+              <div className="p-3">
+                {!state || !k ? (
+                  <div className="space-y-2">
+                    {Array.from({ length: 6 }).map((_, i) => (
+                      <div key={i} className="h-14 animate-pulse rounded-lg bg-white/5" />
+                    ))}
+                  </div>
+                ) : (
+                  <>
+                    <TabsContent value="network">
+                      <KpiPanel kpis={k} history={history} />
+                    </TabsContent>
+                    <TabsContent value="agents">
+                      <AgentsPanel
+                        agents={state.agents}
+                        intent={state.intent}
+                        intents={state.intents}
+                        onToggle={(key, enabled) =>
+                          run(() => api.patch(`/api/agents/${key}`, { enabled }), `${enabled ? "Enabled" : "Disabled"} ${key}`)
+                        }
+                        onIntent={(intent) => control({ intent })}
+                      />
+                    </TabsContent>
+                    <TabsContent value="log">
+                      <DecisionFeed
+                        decisions={state.decisions}
+                        onFocus={(name) => {
+                          const c = state.cells.find((x) => x.name === name);
+                          if (c) setSelection({ kind: "cell", id: c.id });
+                        }}
+                      />
+                    </TabsContent>
+                  </>
+                )}
+              </div>
+            </ScrollArea>
+          </Tabs>
+          {k ? (
+            <div className="flex items-center gap-2 border-t border-white/10 px-3 py-2 text-[11px] text-muted-foreground">
+              <Zap className="size-3 text-amber-300" />
+              MRO: hysteresis {k.hysteresisDb.toFixed(1)} dB · TTT {k.tttS.toFixed(0)} s
+            </div>
+          ) : null}
+        </aside>
+      </div>
+    </div>
+  );
+}

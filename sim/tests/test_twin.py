@@ -70,6 +70,14 @@ def test_outage_is_detected_and_healed(twin):
     assert not twin.cell_by_id(failed[0].cid).failed
 
 
+def test_new_cell_is_not_slept_during_commissioning(twin):
+    cell = twin.add_cell("subthz", 20, 20)
+    for _ in range(40):
+        twin.tick()
+    assert not cell.sleeping
+    twin.remove_cell(cell.cid)
+
+
 def test_heatmap_shape(twin):
     h = twin.heatmap()
     assert len(h["sinr"]) == h["n"] ** 2

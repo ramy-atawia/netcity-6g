@@ -134,6 +134,7 @@ class Twin:
             n = sum(1 for c in self.cells if c.ctype.key == ctype_key) + 1
             cell = Cell(self._next_cid, ct, float(x), float(y), self._rooftop_height(ctype_key, x, y),
                         f"{prefix}{n}-{self._next_cid}")
+            cell.sleep_since = self.t
             self._next_cid += 1
             self.cells.append(cell)
             self.capex += ct.capex
