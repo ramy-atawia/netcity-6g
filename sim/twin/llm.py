@@ -88,13 +88,13 @@ class LocalLLM:
             self.last_error = f"no answer within {TIMEOUT_S:.0f} s" if timed_out else f"request failed ({type(exc).__name__})"
             return None
 
-    def submit(self, prompt: str, callback, wanted=None) -> None:
+    def submit(self, prompt: str, callback, wanted=None, max_tokens: int = 180) -> None:
         """Queue a background completion; callback(text) runs on the worker thread.
 
         `wanted()` is re-checked just before the job runs so stale work is skipped.
         """
         try:
-            self._jobs.put_nowait((prompt, callback, wanted))
+            self._jobs.put_nowait((prompt, callback, wanted, max_tokens))
         except queue.Full:
             pass
 
@@ -109,12 +109,12 @@ class LocalLLM:
 
     def _worker(self) -> None:
         while True:
-            prompt, cb, wanted = self._jobs.get()
+            prompt, cb, wanted, max_tokens = self._jobs.get()
             while self._busy.locked():
                 time.sleep(0.2)
             if wanted is not None and not wanted():
                 continue
-            text = self.complete(prompt)
+            text = self.complete(prompt, max_tokens=max_tokens)
             if text:
                 try:
                     cb(text)

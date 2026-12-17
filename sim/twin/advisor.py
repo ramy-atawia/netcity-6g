@@ -383,7 +383,7 @@ class Advisor:
         prompt = (f"Explain to the operator why this recommendation matters and the trade-off, in 2 sentences.\n"
                   f"Recommendation: {r.title}\nFacts: {r.detail}\nPredicted impact: {r.impact}\nCost: ${r.cost}\n"
                   f"City clock {self.twin.clock_str()}, profile {self.twin.profile_key}.")
-        llm.submit(prompt, lambda text, r=r: setattr(r, "narrative", text),
+        llm.submit(prompt, lambda text, r=r: setattr(r, "narrative", text), max_tokens=90,
                    wanted=lambda r=r: r.status == "open" and self.recs.get(r.key) is r)
 
     def context(self) -> str:
@@ -399,11 +399,12 @@ class Advisor:
         for z in tw.insights.zone_kpis:
             lines.append(f"Zone {z['label']}: {z['active']} active users, {z['satisfaction']:.0%} served, "
                          f"URLLC SLA {z['urllcSla']:.0%}, happiness {z['happiness']:.0f}.")
-        for a in tw.insights.alerts_json()[:5]:
+        for a in tw.insights.alerts_json()[:3]:
             lines.append(f"Alert ({a['severity']}): {a['title']} - {a['detail']}.")
-        for r in sorted((r for r in self.recs.values() if r.status == "open"), key=lambda r: -r.priority)[:4]:
-            lines.append(f"Open recommendation: {r.title}. {r.detail}")
-        for d in list(tw.decisions)[:5]:
+        for r in sorted((r for r in self.recs.values() if r.status == "open"), key=lambda r: -r.priority)[:3]:
+            gain = f" Predicted {r.impact['servedMbps']:+.0f} Mbps served." if r.impact.get("servedMbps") else ""
+            lines.append(f"Open recommendation: {r.title}.{gain}")
+        for d in list(tw.decisions)[:3]:
             lines.append(f"Agent {d.agent} at {d.clock}: {d.action} on {d.target} ({d.reason}).")
         return "\n".join(lines)
 
