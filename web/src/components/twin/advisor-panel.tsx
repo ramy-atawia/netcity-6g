@@ -230,7 +230,7 @@ export function AdvisorPanel({
         {asking ? (
           <p className="mt-3 flex items-center gap-1.5 text-[11px] text-muted-foreground">
             <Loader2 className="size-3 animate-spin" />
-            {llm?.available ? "Thinking on the local model (this can take 10–30 s on CPU)…" : "Looking at the live network…"}
+            {llm?.available ? "Thinking on the local model (this can take 10–60 s on a CPU)…" : "Looking at the live network…"}
           </p>
         ) : answer ? (
           <div className="mt-3 space-y-1" data-testid="advisor-answer">

@@ -19,7 +19,7 @@ import urllib.request
 BASE_URL = os.environ.get("LLM_BASE_URL", "http://127.0.0.1:11434/v1").rstrip("/")
 MODEL = os.environ.get("LLM_MODEL", "qwen3:4b-instruct-2507-q4_K_M")
 ENABLED = os.environ.get("LLM_DISABLED") != "1"
-TIMEOUT_S = float(os.environ.get("LLM_TIMEOUT_S", "120"))
+TIMEOUT_S = float(os.environ.get("LLM_TIMEOUT_S", "170"))
 
 SYSTEM = (
     "You are the Network Advisor of a 6G network digital twin (O-RAN, 3GPP). "

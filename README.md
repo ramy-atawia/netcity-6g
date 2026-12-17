@@ -56,7 +56,7 @@ laptop CPU an answer takes roughly 10–40 s.
 | --- | --- | --- |
 | `LLM_BASE_URL` | `http://127.0.0.1:11434/v1` | Any OpenAI-compatible endpoint (Ollama, llama.cpp, vLLM, LM Studio) |
 | `LLM_MODEL` | `qwen3:4b-instruct-2507-q4_K_M` | Model name on that endpoint |
-| `LLM_TIMEOUT_S` | `120` | Give up and fall back to the built-in answer after this long |
+| `LLM_TIMEOUT_S` | `170` | Give up and fall back to the built-in answer after this long |
 | `LLM_DISABLED` | unset | Set to `1` to never call an LLM |
 
 ## How to play
