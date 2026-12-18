@@ -18,6 +18,7 @@ from .advisor import Advisor
 from .insights import Insights
 from .llm import LocalLLM
 from .economy import BUILD_TIME_S, Economy
+from .economy import growth_at
 from .traffic import APP_LABELS, APP_NAMES, PERSONAS, PROFILES, VEHICLE_TYPES, Session, TrafficModel, diurnal
 from .world import World, build_world
 
@@ -69,8 +70,6 @@ class Twin:
     def _build(self) -> None:
         seed = self.seed
         self.economy = None
-        self.demand_scale = 1.0
-        self.demand_track: dict[int, float] = {}
         self.world: World = build_world(seed, self.use_sumo)
         self.rng = np.random.default_rng(seed)
         self.radio = RadioNetwork(self.world.width, self.world.building_boxes)
@@ -160,7 +159,7 @@ class Twin:
                     raise ValueError("too close to an existing site")
             ct = CELL_TYPES[ctype_key]
             if self.economy is not None:
-                self.economy.spend("build", ct.capex, f"{ct.label}")
+                self.economy.spend(ct.capex, ct.label)
             prefix = {"macro": "M", "small": "S", "subthz": "T"}[ctype_key]
             n = sum(1 for c in self.cells if c.ctype.key == ctype_key) + 1
             cell = Cell(self._next_cid, ct, float(x), float(y), self._rooftop_height(ctype_key, x, y),
@@ -171,8 +170,6 @@ class Twin:
                 cell.build_left = BUILD_TIME_S[ctype_key]
                 cell.sleep_since = self.t + cell.build_left
             self.cells.append(cell)
-            if self.economy is not None:
-                self.economy.on_build(cell, ct.capex)
             self.capex += ct.capex
             self.topology_version += 1
             return cell
@@ -184,8 +181,6 @@ class Twin:
             if len(self.cells) == before:
                 raise KeyError(cid)
             self.repairs.pop(cid, None)
-            if self.economy is not None:
-                self.economy.on_remove(cid)
             self.topology_version += 1
 
     def cell_by_id(self, cid: int) -> Cell | None:
@@ -282,10 +277,10 @@ class Twin:
 
     def _tick(self) -> None:
         self.t += DT
-        self.demand_scale = self.demand_track.get(int(self.t), self.demand_scale)
         self.clock += DT * CLOCK_SCALE
         prof = self.profile
         load = diurnal(self.hour, prof["diurnal"])
+        growth = growth_at(self.t)
         extra_veh, hotspot = self._scenario_effects()
 
         for cid, when in list(self.repairs.items()):
@@ -308,11 +303,11 @@ class Twin:
 
         # mobility -------------------------------------------------------
         self.vehicles.mix = prof["vehicleMix"]
-        self.vehicles.target = int((50 + 170 * load) * prof["vehicleDensity"] * self.demand_scale + extra_veh)
+        self.vehicles.target = int((50 + 170 * load) * prof["vehicleDensity"] * growth + extra_veh)
         veh = self.vehicles.step(self.hour, hotspot)
         stadium_extra = 220 if hotspot else 0
         self.pedestrians.mix = prof["personaMix"]
-        self.pedestrians.resize(int((90 + 230 * load) * prof["pedDensity"] * self.demand_scale + stadium_extra))
+        self.pedestrians.resize(int((90 + 230 * load) * prof["pedDensity"] * growth + stadium_extra))
         self.pedestrians.step(DT, self.hour, speedup=1.5)
         self.traffic.xr_adoption = prof["xrAdoption"]
         n_iot = min(len(self.iot_xy), int(80 * prof["iotDensity"]))

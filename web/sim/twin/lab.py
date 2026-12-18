@@ -198,7 +198,6 @@ class Candidate:
     seen: float = 0.0
     fail_reason: str | None = None
     falsify: dict | None = None
-    roi: dict | None = None
 
     @property
     def horizon(self) -> tuple[int, int]:
@@ -246,7 +245,6 @@ class Candidate:
             "confidence": self.confidence, "note": self.note,
             "levels": {k: _result_json(v) for k, v in self.results.items()},
             "falsify": self.falsify,
-            "roi": self.roi,
         }
 
 
@@ -880,7 +878,6 @@ class Lab:
         rec["status"] = "running"
         replay = snap["fork"].fork()
         alt = snap["fork"].fork()
-        replay.demand_track = alt.demand_track = tw.demand_track
         if action is not None:
             try:
                 apply_action(alt, action)
@@ -991,12 +988,7 @@ class Lab:
         if c.status == "applied":
             raise ValueError("already applied")
         self.check_boundary(c.action, override)
-        eco = self.twin.economy
-        if eco is not None:
-            c.roi = eco.project_candidate(c)
-        made = apply_action(self.twin, c.action)
-        if eco is not None and c.roi is not None and c.action["type"] == "add_cell" and made.cid in eco.assets:
-            eco.assets[made.cid]["projected"] = {k: c.roi[k] for k in ("netPerDay", "paybackDays", "capex")}
+        apply_action(self.twin, c.action)
         self.record_applied(c.action, c.label, override)
         rec = next((r for r in self.twin.advisor.recs.values() if r.status == "open" and action_key(r.action) == c.key), None)
         if rec is not None:
@@ -1112,8 +1104,6 @@ class Lab:
             order = {"testing": 0, "cleared": 1, "queued": 2, "inconclusive": 3, "applied": 4, "rejected": 5}
             cands = sorted(self.candidates.values(), key=lambda c: (order.get(c.status, 9), -c.objective()[0]))
             ms_tick = self.stats["msPerTick"]
-            for c in cands[:16]:
-                c.roi = tw.economy.project_candidate(c) if tw.economy is not None else None
             ladder = []
             for lvl in LEVELS:
                 pairs = LEVEL_INFO[lvl]["pairs"]

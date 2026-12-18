@@ -252,7 +252,6 @@ export interface Candidate {
   note: string | null;
   levels: Partial<Record<LabLevel, LevelResult>>;
   falsify: FalsifyState | null;
-  roi: Projection | null;
 }
 
 export interface FalsifyScenario {
@@ -505,72 +504,17 @@ export type HistoryPoint = Pick<
 export type Tool = "select" | "bulldoze" | CellTypeKey;
 export type Overlay = "sinr" | "band" | "none";
 
-export interface Projection {
-  capex: number;
-  gainPerDay: number;
-  opexPerDay: number;
-  netPerDay: number;
-  netLow: number;
-  netHigh: number;
-  paybackDays: number | null;
-  paybackBestDays: number | null;
-  paybackWorstDays: number | null;
-  roi30: number | null;
-  satGainPts: number;
-  affordable?: boolean;
-  deltaServedMbps?: number;
-}
-
-export interface EconomyAsset {
-  id: number;
-  name: string;
-  type: CellTypeKey;
-  capex: number;
-  sunk: boolean;
-  revenue: number;
-  opex: number;
-  net: number;
-  paidBackPct: number | null;
-  projected: { netPerDay: number; paybackDays: number | null; capex: number } | null;
-  ageDays: number;
-  sellValue: number;
-}
-
 export interface EconomyState {
   cash: number;
-  subs: number;
-  subsBase: number;
-  subsCeiling: number;
   day: number;
-  dayLengthS: number;
-  revenuePerDay: number;
-  opexPerDay: number;
+  traffic: number;
+  incomePerDay: number;
+  upkeepPerDay: number;
   netPerDay: number;
   runwayDays: number | null;
-  bankrupt: boolean;
-  quality: number;
-  demandScale: number;
-  mix: Record<string, number>;
-  bySlice: Record<string, number>;
-  totals: {
-    revenue: Record<string, number>;
-    penalty: number;
-    opex: { sites: number; energy: number; licences: number };
-    capex: { build: number; upgrade: number; licence: number; repair: number };
-    refund: number;
-  };
-  zones: { key: string; label: string; revenuePerDay: number }[];
-  assets: EconomyAsset[];
-  history: { t: number; cash: number; revenue: number; opex: number; subs: number; q: number }[];
+  totals: { income: number; upkeep: number; built: number; refund: number };
+  districts: { key: string; label: string; incomePerDay: number; served: number }[];
+  history: { t: number; cash: number; income: number; upkeep: number }[];
   log: { t: number; clock: string; text: string }[];
-  prices: {
-    upgrade: Record<string, number>;
-    upgradeDb: number;
-    agentEnable: number;
-    agentDaily: number;
-    repair: number;
-    sellRefund: number;
-    siteOpexDay: Record<string, number>;
-    buildTimeS: Record<string, number>;
-  };
+  prices: { sellRefund: number; upkeepDay: Record<string, number>; buildTimeS: Record<string, number>; dayLengthS: number };
 }

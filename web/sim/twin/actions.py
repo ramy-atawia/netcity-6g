@@ -77,16 +77,11 @@ def apply_action(tw: "Twin", a: dict):
     if t in ("sleep_cell", "wake_cell"):
         return tw.set_cell(int(a["cellId"]), sleeping=(t == "sleep_cell"))
     if t == "repair":
-        cell = tw.cell_by_id(int(a["cellId"]))
-        if cell is not None and cell.failed and tw.economy is not None:
-            tw.economy.repair_fee(cell)
         return tw.set_cell(int(a["cellId"]), failed=False)
     if t in ("enable_agent", "disable_agent"):
         agent = next((x for x in tw.agents if x.key == a["agent"]), None)
         if agent is None:
             raise KeyError(a["agent"])
-        if t == "enable_agent" and tw.economy is not None:
-            tw.economy.license_agent(agent)
         agent.enabled = t == "enable_agent"
         return agent
     if t == "set_intent":

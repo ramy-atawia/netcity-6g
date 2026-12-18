@@ -123,21 +123,9 @@ def _route(method: str, parts: list[str], body: dict):
                 sleeping, failed = body.get("sleeping"), body.get("failed")
                 if any(v is not None and not isinstance(v, bool) for v in (sleeping, failed)):
                     raise HttpError(422, "sleeping and failed must be booleans")
-                with tw.lock:
-                    cell = tw.cell_by_id(cid)
-                    if cell is not None and failed is False and cell.failed and tw.economy is not None:
-                        tw.economy.repair_fee(cell)
-                    return tw.set_cell(cid, sleeping, failed).to_json()
+                return tw.set_cell(cid, sleeping, failed).to_json()
             if method == "DELETE":
                 return {"ok": True, "refund": tw.economy.sell(cid)}
-        except KeyError as exc:
-            raise HttpError(404, "no such cell") from exc
-        except ValueError as exc:
-            raise HttpError(409, str(exc)) from exc
-    if method == "POST" and parts[:1] == ["cells"] and len(parts) == 3 and parts[2] == "upgrade":
-        try:
-            with tw.lock:
-                return tw.economy.upgrade(_int(parts[1]))
         except KeyError as exc:
             raise HttpError(404, "no such cell") from exc
         except ValueError as exc:
@@ -150,13 +138,7 @@ def _route(method: str, parts: list[str], body: dict):
             raise HttpError(404, "no such agent")
         if not isinstance(body.get("enabled"), bool):
             raise HttpError(422, "enabled must be a boolean")
-        try:
-            with tw.lock:
-                if body["enabled"] and tw.economy is not None:
-                    tw.economy.license_agent(agent)
-                agent.enabled = body["enabled"]
-        except ValueError as exc:
-            raise HttpError(409, str(exc)) from exc
+        agent.enabled = body["enabled"]
         return agent.status()
     if route == ("POST", "scenario"):
         name = _choice(body, "name", SCENARIOS)
@@ -223,16 +205,6 @@ def _economy(method: str, parts: list[str], body: dict):
     if method == "GET" and not parts:
         with tw.lock:
             return eco.to_json()
-    if method == "POST" and parts == ["preview"]:
-        x, y, cid = body.get("x"), body.get("y"), body.get("cellId")
-        try:
-            with tw.lock:
-                return eco.preview(str(body.get("kind", "build")), body.get("type"), x if isinstance(x, (int, float)) else None,
-                                   y if isinstance(y, (int, float)) else None, cid if isinstance(cid, int) else None)
-        except KeyError as exc:
-            raise HttpError(404, "no such cell") from exc
-        except ValueError as exc:
-            raise HttpError(422, str(exc)) from exc
     raise HttpError(404, "not found")
 
 

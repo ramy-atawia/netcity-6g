@@ -146,22 +146,18 @@ kept and can be downloaded as JSON Lines.
 current work on telecom world models, multi-fidelity optimisation, causal
 twins and verified deployment, and lists five experiments it could support.
 
-## Running the network as a business
+## Running the network on a budget
 
-Every build costs money and every satisfied user pays you. The top bar shows cash and net income per day (one operating day is 180
-simulated seconds, so returns arrive within a session). Revenue comes from subscribers weighted by how well each district, the URLLC
-enterprise contracts and the IoT fleet are served. Subscribers grow when service is good, churn when it is poor, and more subscribers
-mean more traffic, so the network has to keep growing.
+A SimCity-style loop with three numbers. You start with limited cash. Each district pays taxes in proportion to how well it is served,
+and every site costs a flat upkeep per day (sleeping sites cost less). The top bar shows cash and net per day; one operating day is 180
+simulated seconds. The city also grows busier by 5% a day, so doing nothing slowly loses income.
 
-- **Build** from the tool palette (prices on the buttons). Hover the map first: the preview shows the expected satisfaction change and
-  payback for that exact spot. Sites take time to build, cost running money (site, backhaul, electricity) and can be upgraded with massive
-  MIMO or sold back for half of what you paid.
-- **AI agents** cost a licence fee to turn on and a daily fee while they run, so they have to earn their keep.
-- **Finance tab:** cash, revenue and cost over time, revenue by slice and district, cost breakdown, and for every site its realized return
-  against what the Lab projected.
-- **Lab:** every tested candidate shows a projected net per day and payback range, derived from the simulated satisfaction change.
-- All prices and revenues are game assumptions, tuned so that good placements pay back in about 5 to 12 days and bad ones never do.
-  They live in `web/sim/twin/economy.py`.
+- **Build** from the tool palette (prices on the buttons). Sites take 12 to 40 seconds to build. **Sell** refunds half of the price.
+- **Budget tab:** cash and income-vs-upkeep charts, taxes and the share served by district, and the price list. The red districts are
+  where to build next; the coverage heatmap shows why.
+- All figures are game assumptions and live in `web/sim/twin/economy.py`. In scripted 8-day runs, building the advisor's best
+  sites roughly doubled net income while doing nothing let it decay, and building at random spots lost money.
+- A fuller model (subscribers, ROI projections, MIMO upgrades, agent licences) is kept under the git tag `backup-full-economy-2026-12-18`.
 
 ## Benchmarks
 

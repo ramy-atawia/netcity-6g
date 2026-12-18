@@ -39,9 +39,9 @@ import { CELL_COLORS, nightFactor } from "@/components/city/iso";
 import { useTwin } from "@/hooks/use-twin";
 import { api } from "@/lib/api";
 import { money } from "@/lib/format";
-import type { Alert, Cell, CellTypeKey, Overlay, Projection, Recommendation, Tool } from "@/lib/types";
+import type { Alert, Cell, CellTypeKey, Overlay, Recommendation, Tool } from "@/lib/types";
 import { KpiPanel } from "./kpi-panel";
-import { EconomyBar, FinancePanel } from "./economy";
+import { BudgetPanel, EconomyBar } from "./economy";
 import { AgentsPanel, DecisionFeed } from "./agents-panel";
 import { CellInspector, UeInspector, type UeTrace } from "./inspector";
 import { TrafficPanel } from "./traffic-panel";
@@ -89,8 +89,6 @@ export function TwinApp() {
   const [tool, setTool] = useState<Tool>("select");
   const [overlay, setOverlay] = useState<Overlay>("sinr");
   const [selection, setSelection] = useState<Selection>(null);
-  const [hoverPt, setHoverPt] = useState<{ x: number; y: number } | null>(null);
-  const [previewRaw, setPreviewRaw] = useState<(Projection & { key: string }) | null>(null);
   const [showLinks, setShowLinks] = useState(false);
   const [tab, setTab] = useState("live");
   const [follow, setFollow] = useState<string | null>(null);
@@ -126,26 +124,6 @@ export function TwinApp() {
     });
   }
   const eco = state?.economy ?? null;
-  const placing = tool === "macro" || tool === "small" || tool === "subthz";
-  const previewKey = placing && hoverPt ? `${tool}:${Math.round(hoverPt.x)}:${Math.round(hoverPt.y)}` : null;
-  useEffect(() => {
-    if (!previewKey || !hoverPt) return;
-    let dead = false;
-    const id = setTimeout(async () => {
-      try {
-        const r = await api.post<Projection>("/api/economy/preview", { kind: "build", type: tool, x: hoverPt.x, y: hoverPt.y });
-        if (!dead) setPreviewRaw({ ...r, key: previewKey });
-      } catch {
-        if (!dead) setPreviewRaw(null);
-      }
-    }, 250);
-    return () => {
-      dead = true;
-      clearTimeout(id);
-    };
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [previewKey]);
-  const preview = previewRaw && previewRaw.key === previewKey ? previewRaw : null;
   const [toast, setToast] = useState<{ text: string; tone: "info" | "error"; id: number } | null>(null);
 
   const notify = useCallback((text: string, tone: "info" | "error" = "info") => {
@@ -176,7 +154,7 @@ export function TwinApp() {
       run(async () => {
         const cell = await api.post<Cell>("/api/cells", { type, x, y });
         setSelection({ kind: "cell", id: cell.id });
-        notify(`Ordered ${cell.name} for ${money(world?.cellTypes[type].capex ?? 0)}: live in ${eco?.prices.buildTimeS[type] ?? 0} s`);
+        notify(`Ordered ${cell.name} for ${money(world?.cellTypes[type].capex ?? 0)}: ready in ${eco?.prices.buildTimeS[type] ?? 0} s`);
       }),
     [run, notify, world, eco],
   );
@@ -455,7 +433,6 @@ export function TwinApp() {
             }}
             onPlace={onPlace}
             onBulldoze={onBulldoze}
-            onHover={setHoverPt}
             onAlertClick={onAlertClick}
             onRecClick={onRecClick}
             ref={controls}
@@ -550,7 +527,6 @@ export function TwinApp() {
                   onBulldoze(selectedCell);
                   setSelection(null);
                 }}
-                onUpgrade={() => run(() => api.post(`/api/cells/${selectedCell.id}/upgrade`), `Upgraded ${selectedCell.name}`)}
                 eco={eco}
               />
             ) : selection?.kind === "ue" && state ? (
@@ -621,19 +597,7 @@ export function TwinApp() {
 
           {tool !== "select" && tool !== "bulldoze" ? (
             <div className="pointer-events-none absolute top-14 left-1/2 hidden -translate-x-1/2 rounded-xl bg-slate-950/85 px-3 py-1.5 text-center text-xs shadow-lg md:block">
-              <div>
-                Click to build a {world.cellTypes[tool].label} for {money(world.cellTypes[tool].capex)} · Esc to cancel
-              </div>
-              {preview ? (
-                <div className={`mt-0.5 ${preview.netPerDay > 0 ? "text-emerald-300" : "text-amber-300"}`} data-testid="placement-preview">
-                  {preview.satGainPts >= 0 ? "+" : ""}
-                  {preview.satGainPts.toFixed(1)} pts satisfaction ·{" "}
-                  {preview.paybackDays !== null
-                    ? `${preview.netPerDay > 0 ? "+" : ""}${money(preview.netPerDay)}/day, pays back in ~${preview.paybackDays} days`
-                    : "would not pay back here"}
-                  {preview.affordable === false ? " · not enough cash" : ""}
-                </div>
-              ) : null}
+              Click to build a {world.cellTypes[tool].label} for {money(world.cellTypes[tool].capex)} · Esc to cancel
             </div>
           ) : null}
 
@@ -680,8 +644,8 @@ export function TwinApp() {
                     </span>
                   ) : null}
                 </TabsTrigger>
-                <TabsTrigger value="finance" title="Finance and return on investment">
-                  <Landmark /> <span className="hidden sm:inline">Finance</span>
+                <TabsTrigger value="finance" title="Budget">
+                  <Landmark /> <span className="hidden sm:inline">Budget</span>
                 </TabsTrigger>
                 <TabsTrigger value="lab" title="Experiment Lab">
                   <FlaskConical /> <span className="hidden sm:inline">Lab</span>
@@ -738,13 +702,7 @@ export function TwinApp() {
                       />
                     </TabsContent>
                     <TabsContent value="finance">
-                      <FinancePanel eco={eco} onLocate={(id) => {
-                        const c = state.cells.find((x) => x.id === id);
-                        if (c) {
-                          camera((cam) => cam.focus(c.x, c.y, 2.6));
-                          setSelection({ kind: "cell", id });
-                        }
-                      }} />
+                      <BudgetPanel eco={eco} />
                     </TabsContent>
                     <TabsContent value="lab">
                       <LabPanel notify={notify} onLocate={(x, y) => camera((c) => c.focus(x, y, 2.4))} />

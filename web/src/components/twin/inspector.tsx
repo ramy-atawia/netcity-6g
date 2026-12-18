@@ -32,7 +32,6 @@ export function CellInspector({
   onClose,
   onPatch,
   onRemove,
-  onUpgrade,
   eco,
 }: {
   cell: Cell;
@@ -40,15 +39,13 @@ export function CellInspector({
   onClose: () => void;
   onPatch: (patch: { sleeping?: boolean; failed?: boolean }) => void;
   onRemove: () => void;
-  onUpgrade: () => void;
   eco: EconomyState | null;
 }) {
   const ct = world.cellTypes[cell.type];
   const building = cell.buildLeft > 0;
   const status = building ? `Building ${Math.ceil(cell.buildLeft)} s` : cell.failed ? "Down" : cell.sleeping ? "Sleeping" : "On air";
-  const asset = eco?.assets.find((a) => a.id === cell.id);
-  const upgradeCost = eco?.prices.upgrade[cell.type] ?? 0;
-  const maxed = cell.txBoost >= 5.9;
+  const upkeep = eco ? Math.round(eco.prices.upkeepDay[cell.type] * (cell.sleeping ? 0.45 : 1)) : 0;
+  const sellValue = Math.round(ct.capex * (eco?.prices.sellRefund ?? 0.5));
   return (
     <div className="w-72 rounded-xl border border-white/10 bg-slate-950/85 p-3 shadow-2xl backdrop-blur">
       <div className="flex items-start justify-between">
@@ -93,24 +90,20 @@ export function CellInspector({
           ))}
         </div>
       </div>
-      {asset ? (
+      {eco ? (
         <div className="mt-3 rounded-lg bg-white/5 p-2 text-[11px]">
-          <Row k="Earned / running cost" v={`${money(asset.revenue)} / ${money(asset.opex)}`} />
-          <Row k="Net so far" v={<span className={asset.net >= 0 ? "text-emerald-300" : "text-red-300"}>{asset.net >= 0 ? "+" : "-"}{money(Math.abs(asset.net))}</span>} />
+          <Row k="Upkeep" v={`${money(upkeep)} / day`} />
         </div>
       ) : null}
-      <div className="mt-3 grid grid-cols-2 gap-1.5">
+      <div className="mt-3 grid grid-cols-3 gap-1.5">
         <Button size="sm" variant="secondary" disabled={cell.failed || building} onClick={() => onPatch({ sleeping: !cell.sleeping })}>
           {cell.sleeping ? "Wake" : "Sleep (saves power)"}
         </Button>
-        <Button size="sm" variant="secondary" onClick={() => onPatch({ failed: !cell.failed })} title={cell.failed ? `Repair crew ${money(eco?.prices.repair ?? 0)}` : "Simulate a failure"}>
-          {cell.failed ? `Repair ${money(eco?.prices.repair ?? 0)}` : "Fail"}
-        </Button>
-        <Button size="sm" variant="secondary" disabled={building || maxed || (eco ? eco.cash < upgradeCost : false)} onClick={onUpgrade} data-testid="upgrade-mimo" title="Massive MIMO: +3 dB gain, higher running cost">
-          {maxed ? "MIMO maxed" : `Upgrade MIMO ${money(upgradeCost)}`}
+        <Button size="sm" variant="secondary" onClick={() => onPatch({ failed: !cell.failed })}>
+          {cell.failed ? "Repair" : "Fail"}
         </Button>
         <Button size="sm" variant="destructive" onClick={onRemove} data-testid="sell-site">
-          Sell {asset ? `+${money(asset.sellValue)}` : ""}
+          Sell +{money(sellValue)}
         </Button>
       </div>
     </div>

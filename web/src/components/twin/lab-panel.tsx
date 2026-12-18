@@ -22,7 +22,6 @@ import { api } from "@/lib/api";
 import { money } from "@/lib/format";
 import { BROWSER_MODEL_LABEL, BROWSER_MODEL_SIZE, loadBrowserLlm, useBrowserLlm } from "@/lib/browser-llm";
 import { type Plan, planWithBrowserLlm } from "@/lib/planner";
-import { RoiLine } from "./economy";
 import type { Branch, Candidate, Confidence, HypothesisView, LabLevel, LabState } from "@/lib/types";
 
 const POLL_MS = 1500;
@@ -146,7 +145,6 @@ function CandidateCard({
         <ConfidenceMeter conf={c.confidence} />
       </div>
       <p className="mt-1 text-[10px] leading-snug text-muted-foreground">{c.verdict}</p>
-      <RoiLine roi={c.roi} compact />
       {c.note ? (
         <p className="mt-1 rounded bg-violet-500/10 px-1.5 py-1 text-[10px] leading-snug text-violet-100">
           <Sparkles className="mr-1 inline size-3 text-violet-300" />

@@ -175,17 +175,10 @@ def add_cell(body: CellIn):
 
 @app.patch("/api/cells/{cid}")
 def patch_cell(cid: int, body: CellPatch):
-    tw = get_twin()
     try:
-        with tw.lock:
-            c = tw.cell_by_id(cid)
-            if c is not None and body.failed is False and c.failed and tw.economy is not None:
-                tw.economy.repair_fee(c)
-            cell = tw.set_cell(cid, body.sleeping, body.failed)
+        cell = get_twin().set_cell(cid, body.sleeping, body.failed)
     except KeyError as exc:
         raise HTTPException(404, "no such cell") from exc
-    except ValueError as exc:
-        raise HTTPException(409, str(exc)) from exc
     return cell.to_json()
 
 
@@ -204,13 +197,7 @@ def patch_agent(key: str, body: AgentPatch):
     agent = next((a for a in tw.agents if a.key == key), None)
     if agent is None:
         raise HTTPException(404, "no such agent")
-    try:
-        with tw.lock:
-            if body.enabled and tw.economy is not None:
-                tw.economy.license_agent(agent)
-            agent.enabled = body.enabled
-    except ValueError as exc:
-        raise HTTPException(409, str(exc)) from exc
+    agent.enabled = body.enabled
     return agent.status()
 
 
@@ -266,7 +253,7 @@ async def _bridged(request: Request) -> JSONResponse:
 
 
 # Lab, missions and planner context share one dispatcher with the in-browser engine (bridge.py).
-for _path in ("/api/economy", "/api/economy/{rest:path}", "/api/cells/{cid}/upgrade", "/api/lab", "/api/lab/{rest:path}", "/api/missions", "/api/missions/{rest:path}", "/api/advisor/context"):
+for _path in ("/api/economy", "/api/economy/{rest:path}", "/api/lab", "/api/lab/{rest:path}", "/api/missions", "/api/missions/{rest:path}", "/api/advisor/context"):
     app.add_api_route(_path, _bridged, methods=["GET", "POST"])
 
 
