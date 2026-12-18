@@ -1,15 +1,19 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { Button } from "@/components/ui/button";
+import { params } from "./params";
 import {
   COLS,
-  MILESTONES,
   ROWS,
-  SELL_REFUND,
   SITES,
   STEP_HOURS,
   advance,
+  outlook,
+  rivalQuality,
+  service,
+  serviceCost,
+  type Outlook,
   build,
   clockStr,
   evaluate,
@@ -20,9 +24,9 @@ import {
   type SiteType,
 } from "./engine";
 
-type Tool = SiteType | "sell" | "inspect";
+type Tool = SiteType | "sell" | "service" | "inspect";
 
-const STORAGE_KEY = "netcity-live-v2";
+const STORAGE_KEY = "netcity-world-v3";
 const TICK_MS = 250;
 const ZONE_STYLE: Record<string, string> = {
   home: "bg-sky-900/60",
@@ -62,6 +66,21 @@ export function GameApp() {
   }, [g, ready]);
 
   const ev = useMemo(() => evaluate(g), [g]);
+  const latest = useRef(g);
+  useEffect(() => {
+    latest.current = g;
+  }, [g]);
+  const [look, setLook] = useState<Outlook | null>(null);
+  useEffect(() => {
+    if (!ready) return;
+    const run = () => setLook(latest.current.status === "playing" ? outlook(latest.current) : null);
+    const first = setTimeout(run, 300);
+    const id = setInterval(run, 2500);
+    return () => {
+      clearTimeout(first);
+      clearInterval(id);
+    };
+  }, [ready]);
   const playing = g.status === "playing";
 
   const act = (r: ReturnType<typeof build>) => {
@@ -74,7 +93,10 @@ export function GameApp() {
   const click = (x: number, y: number) => {
     if (!playing) return;
     const site = g.sites.find((s) => s.x === x && s.y === y);
-    if (tool === "sell") {
+    if (tool === "service") {
+      if (site) act(service(g, site.id));
+      else setMessage("Click one of your sites to service it.");
+    } else if (tool === "sell") {
       if (site) act(sell(g, site.id));
       else setMessage("Click one of your sites to sell it.");
     } else if (tool !== "inspect") act(build(g, tool, x, y));
@@ -101,6 +123,7 @@ export function GameApp() {
       else if (e.key === "2") setTool("small");
       else if (e.key === "3") setTool("subthz");
       else if (e.key === "4") setTool("sell");
+      else if (e.key === "5") setTool("service");
       else if (e.key === "Escape") setTool("inspect");
     };
     window.addEventListener("keydown", onKey);
@@ -108,7 +131,7 @@ export function GameApp() {
   }, []);
 
   const preview = useMemo(() => {
-    if (!hover || tool === "sell" || tool === "inspect") return null;
+    if (!hover || tool === "sell" || tool === "service" || tool === "inspect") return null;
     const r = SITES[tool].radius;
     const set = new Set<number>();
     for (let y = 0; y < ROWS; y++) for (let x = 0; x < COLS; x++) if (Math.hypot(x - hover.x, y - hover.y) <= r) set.add(idx(x, y));
@@ -118,12 +141,12 @@ export function GameApp() {
   const hoverTile = hover ? g.tiles[idx(hover.x, hover.y)] : null;
   const hoverEval = hover ? ev.tiles[idx(hover.x, hover.y)] : null;
   const hoverSite = hover ? g.sites.find((s) => s.x === hover.x && s.y === hover.y) : undefined;
-  const hapPct = Math.round(ev.happiness * 100);
   const inc24 = g.recent.reduce((a, r) => a + r.income, 0) * (24 / Math.max(1, g.recent.length));
   const cost24 = g.recent.reduce((a, r) => a + r.cost, 0) * (24 / Math.max(1, g.recent.length));
   const net24 = inc24 - cost24;
   const runway = g.recent.length >= 6 && net24 < 0 && g.cash > 0 ? Math.floor(g.cash / -net24) : null;
-  const nextMilestone = MILESTONES[g.milestone];
+  const rival = rivalQuality(g.t);
+  const sharePct = Math.round(ev.share * 100);
   const phase = (() => {
     const h = g.t % 24;
     if (h >= 6 && h < 10) return "Morning rush";
@@ -150,12 +173,8 @@ export function GameApp() {
       </header>
 
       <section className="grid gap-2 rounded-xl border bg-card p-3 text-sm sm:grid-cols-2" aria-label="Town">
-        <Progress
-          label={`People connected: ${ev.population.toLocaleString("en-US")}${nextMilestone ? ` (next milestone ${nextMilestone.toLocaleString("en-US")})` : ""}`}
-          pct={nextMilestone ? Math.min(100, Math.round((ev.population / nextMilestone) * 100)) : 100}
-          testid="goal-pop"
-        />
-        <Progress label={`Happiness: ${hapPct}% of traffic served right now`} pct={hapPct} testid="goal-happy" />
+        <Progress label={`Your share of the town's market: ${sharePct}% (${Math.round(ev.population).toLocaleString("en-US")} people)`} pct={sharePct} testid="goal-pop" />
+        <Progress label={`Quality: yours ${Math.round(ev.satisfaction * 100)}% vs rival ${Math.round(rival * 100)}%`} pct={Math.round(ev.satisfaction * 100)} marker={Math.round(rival * 100)} testid="goal-happy" />
       </section>
 
       {g.status !== "playing" && (
@@ -184,9 +203,8 @@ export function GameApp() {
               const x = i % COLS;
               const y = Math.floor(i / COLS);
               const site = g.sites.find((s) => s.x === x && s.y === y);
-              const te = ev.tiles[i];
               const inPreview = preview?.has(i);
-              const settled = t.zone !== "water" && t.pop > 0;
+              const settled = t.zone !== "water" && t.pop >= 8;
               return (
                 <button
                   key={i}
@@ -197,7 +215,7 @@ export function GameApp() {
                   onFocus={() => setHover({ x, y })}
                   onClick={() => click(x, y)}
                   className={`relative flex aspect-square min-w-0 items-center justify-center rounded-md text-[10px] font-medium outline-none transition focus-visible:ring-2 focus-visible:ring-white ${ZONE_STYLE[t.zone]} ${
-                    settled ? `ring-2 ring-inset ${servedColor(te.served)}` : t.zone === "water" ? "" : "opacity-60"
+                    settled ? `ring-2 ring-inset ${servedColor(t.sat)}` : t.zone === "water" ? "" : "opacity-60"
                   } ${inPreview ? "brightness-150 outline outline-2 outline-sky-300" : ""}`}
                 >
                   {site ? (
@@ -205,7 +223,7 @@ export function GameApp() {
                       {SITE_LETTER[site.type]}
                     </span>
                   ) : settled ? (
-                    <span className="text-white/80">{t.pop}</span>
+                    <span className="text-white/80">{Math.round(t.pop)}</span>
                   ) : null}
                 </button>
               );
@@ -224,7 +242,7 @@ export function GameApp() {
               hoverSite ? (
                 <span>
                   {SITES[hoverSite.type].label}{ev.sites.get(hoverSite.id)?.down ? " (down)" : ""}: {Math.round((ev.sites.get(hoverSite.id)?.load ?? 0) * 100)}% loaded, reaches{" "}
-                  {ev.sites.get(hoverSite.id)?.covered ?? 0} populated blocks, costs {usd(SITES[hoverSite.type].upkeep)} a day.
+                  {ev.sites.get(hoverSite.id)?.covered ?? 0} populated blocks, costs {usd(SITES[hoverSite.type].upkeep)} a day, {Math.round(hoverSite.wear * 100)}% worn.
                   {(ev.sites.get(hoverSite.id)?.load ?? 0) > 1 && " Overloaded: add capacity nearby."}
                 </span>
               ) : hoverTile.zone === "water" ? (
@@ -276,7 +294,17 @@ export function GameApp() {
                 className={`rounded-lg border p-2 text-left text-sm transition ${tool === "sell" ? "border-red-400 bg-red-400/10" : "hover:bg-muted"}`}
               >
                 <span className="font-medium">4. Sell a site</span>
-                <div className="text-xs text-muted-foreground">Get back {Math.round(SELL_REFUND * 100)}% of what you paid.</div>
+                <div className="text-xs text-muted-foreground">Get back {Math.round(params.sellRefund * 100)}% of the price, less for worn sites.</div>
+              </button>
+              <button
+                type="button"
+                data-testid="tool-service"
+                onClick={() => setTool("service")}
+                aria-pressed={tool === "service"}
+                className={`rounded-lg border p-2 text-left text-sm transition ${tool === "service" ? "border-amber-400 bg-amber-400/10" : "hover:bg-muted"}`}
+              >
+                <span className="font-medium">5. Service a site</span>
+                <div className="text-xs text-muted-foreground">Resets wear, so it costs less to run and breaks down less. {usd(serviceCost("small"))} to {usd(serviceCost("macro"))}.</div>
               </button>
             </div>
           </section>
@@ -289,6 +317,17 @@ export function GameApp() {
             <p className="mt-1 text-xs text-muted-foreground">
               The city runs by itself: about {Math.round((TICK_MS / 1000) * (24 / STEP_HOURS))} seconds a day. Traffic rises and falls, taxes arrive and costs go out all the time.
             </p>
+            <div className="mt-2 rounded-lg border p-2 text-sm" data-testid="outlook">
+              <div className="text-[10px] uppercase tracking-wide text-muted-foreground">Outlook if you build nothing more (next 20 days)</div>
+              <div className={`font-medium ${look?.verdict === "insolvent" || look?.verdict === "declining" ? "text-red-400" : look?.verdict === "thriving" ? "text-emerald-400" : "text-amber-300"}`} data-testid="verdict">
+                {look ? look.label : "Calculating..."}
+              </div>
+              {look && (
+                <div className="text-xs text-muted-foreground">
+                  Company value {usd(look.valueNow)} now, about {usd(look.valueLater)} then. Market share {Math.round(look.shareNow * 100)}% now, {Math.round(look.shareLater * 100)}% then.
+                </div>
+              )}
+            </div>
             <Chart title="Traffic served" series={g.history.map((h) => h.traffic)} color="#38bdf8" testid="chart-traffic" />
             <Chart title="Taxes per hour" series={g.history.map((h) => h.income)} color="#34d399" testid="chart-income" />
             <Chart title="Costs per hour" series={g.history.map((h) => h.cost)} color="#f87171" testid="chart-cost" />
@@ -343,14 +382,15 @@ function Stat({ label, value, testid, tone }: { label: string; value: string; te
   );
 }
 
-function Progress({ label, pct, testid }: { label: string; pct: number; testid: string }) {
+function Progress({ label, pct, testid, marker }: { label: string; pct: number; testid: string; marker?: number }) {
   return (
     <div>
       <div className="mb-1 flex justify-between text-xs text-muted-foreground">
         <span data-testid={testid}>{label}</span>
       </div>
-      <div className="h-2 overflow-hidden rounded-full bg-muted" role="progressbar" aria-valuenow={pct} aria-valuemin={0} aria-valuemax={100}>
-        <div className="h-full rounded-full bg-sky-400 transition-all" style={{ width: `${pct}%` }} />
+      <div className="relative h-2 overflow-hidden rounded-full bg-muted" role="progressbar" aria-valuenow={pct} aria-valuemin={0} aria-valuemax={100}>
+        <div className="h-full rounded-full bg-sky-400 transition-all" style={{ width: `${Math.min(100, pct)}%` }} />
+        {marker !== undefined && <div className="absolute top-0 h-full w-0.5 bg-red-400" style={{ left: `${Math.min(100, marker)}%` }} />}
       </div>
     </div>
   );

@@ -1,5 +1,10 @@
+import { params } from "./params.ts";
+
 export const COLS = 14;
 export const ROWS = 9;
+export const STEP_HOURS = 0.25;
+export const NOMINAL_PEOPLE = 25;
+export const EVENT_HOURS = 3;
 
 export type SiteType = "macro" | "small" | "subthz";
 export type Zone = "home" | "shops" | "industry" | "water";
@@ -18,13 +23,6 @@ export const SITES: Record<SiteType, SiteSpec> = {
   small: { label: "Small cell", cost: 15_000, upkeep: 800, radius: 1.6, capacity: 450, blurb: "Cheap, covers a few blocks" },
   subthz: { label: "Sub-THz hotspot", cost: 35_000, upkeep: 550, radius: 1.2, capacity: 1_000, blurb: "Tiny reach, huge capacity" },
 };
-
-export const SELL_REFUND = 0.5;
-export const START_CASH = 150_000;
-export const STEP_HOURS = 0.25;
-export const MILESTONES = [1_000, 2_000, 4_000, 8_000];
-export const WEAR_FACTOR = 0.3;
-export const EVENT_CHANCE_PER_HOUR = 0.035;
 
 const gauss = (h: number, mu: number, sd: number) => {
   const d = Math.min(Math.abs(h - mu), 24 - Math.abs(h - mu));
@@ -50,11 +48,12 @@ export function activity(zone: Zone, hour: number): number {
 
 const TAX_PER_PERSON: Record<Exclude<Zone, "water">, number> = { home: 6, shops: 13, industry: 8 };
 const DEMAND_PER_PERSON: Record<Exclude<Zone, "water">, number> = { home: 1, shops: 1.5, industry: 1 };
-const MAX_POP: Record<Exclude<Zone, "water">, number> = { home: 520, shops: 380, industry: 260 };
+export const MAX_POP: Record<Exclude<Zone, "water">, number> = { home: 520, shops: 380, industry: 260 };
 
 export interface Tile {
   zone: Zone;
   pop: number;
+  sat: number;
 }
 
 export interface Site {
@@ -62,6 +61,7 @@ export interface Site {
   type: SiteType;
   x: number;
   y: number;
+  wear: number;
 }
 
 export interface LogEntry {
@@ -70,7 +70,7 @@ export interface LogEntry {
 }
 
 export interface GameEvent {
-  kind: "stadium" | "outage";
+  kind: "crowd" | "outage";
   until: number;
   x: number;
   y: number;
@@ -82,16 +82,14 @@ export interface GameState {
   t: number;
   day: number;
   cash: number;
+  rep: number;
   tiles: Tile[];
   sites: Site[];
   nextId: number;
   seed: number;
   log: LogEntry[];
-  history: { t: number; income: number; cost: number; traffic: number }[];
+  history: { t: number; income: number; cost: number; traffic: number; share: number; mine: number; rival: number }[];
   events: GameEvent[];
-  acc: number[];
-  accN: number;
-  milestone: number;
   recent: { income: number; cost: number }[];
   status: "playing" | "lost";
 }
@@ -109,17 +107,26 @@ export interface SiteEval {
 }
 
 export interface Evaluation {
-  traffic: number;
   tiles: TileEval[];
   sites: Map<number, SiteEval>;
+  traffic: number;
   income: number;
   upkeep: number;
+  parts: { overhead: number; upkeep: number; energy: number; maintenance: number };
   net: number;
   population: number;
   happiness: number;
+  satisfaction: number;
+  share: number;
 }
 
 export const idx = (x: number, y: number) => y * COLS + x;
+const isLand = (z: Zone): z is Exclude<Zone, "water"> => z !== "water";
+const MARKET = (tiles: Tile[]) => tiles.reduce((a, t) => a + (isLand(t.zone) ? MAX_POP[t.zone] : 0), 0);
+
+export const rivalQuality = (t: number) => params.rivalStart + (params.rivalMax - params.rivalStart) * (1 - Math.exp(-t / 24 / params.rivalTauDays));
+export const demandScale = (t: number) => 1 + params.demandGrowthPerDay * (t / 24);
+const choice = (sat: number, rival: number) => 1 / (1 + Math.exp(-(sat - rival) / params.choiceWidth));
 
 function rng(seed: number): [number, number] {
   let t = (seed + 0x6d2b79f5) | 0;
@@ -144,7 +151,7 @@ function layout(): Tile[] {
       else if (d > 3.9) zone = r < 0.55 ? "industry" : "home";
       else if (r < 0.18) zone = "shops";
       if ((x === 2 && y >= 5 && y <= 7) || (x === 11 && y <= 2) || (x === 3 && y === 7)) zone = "water";
-      tiles.push({ zone, pop: 0 });
+      tiles.push({ zone, pop: 0, sat: 0.6 });
     }
   }
   return tiles;
@@ -167,20 +174,18 @@ export function newGame(): GameState {
   return {
     t: 6,
     day: 1,
-    cash: START_CASH,
+    cash: params.startCash,
+    rep: 0.6,
     tiles,
     sites: [
-      { id: 1, type: "macro", x: cx, y: cy },
-      { id: 2, type: "small", x: cx, y: cy + 2 },
+      { id: 1, type: "macro", x: cx, y: cy, wear: 0 },
+      { id: 2, type: "small", x: cx, y: cy + 2, wear: 0 },
     ],
     nextId: 3,
     seed: 20261218,
-    log: [{ day: 1, text: "Your village needs a network. The city runs live: build where blocks are unserved and watch the taxes." }],
+    log: [{ day: 1, text: "06:00 A rival operator is also courting your town. Serve people better than the rival or they will switch." }],
     history: [],
     events: [],
-    acc: tiles.map(() => 0),
-    accN: 0,
-    milestone: 0,
     recent: [],
     status: "playing",
   };
@@ -188,19 +193,20 @@ export function newGame(): GameState {
 
 export function evaluate(g: GameState): Evaluation {
   const hour = g.t % 24;
+  const dscale = demandScale(g.t);
   const siteEval = new Map<number, SiteEval>();
   const covering: Site[][] = g.tiles.map(() => []);
-  const stadiums = g.events.filter((e) => e.kind === "stadium");
+  const crowds = g.events.filter((e) => e.kind === "crowd");
   const downIds = new Set(g.events.filter((e) => e.kind === "outage").map((e) => e.siteId));
   const mult = g.tiles.map((t, i) => {
-    if (t.zone === "water" || t.pop === 0) return 0;
+    if (!isLand(t.zone)) return 0;
     const x = i % COLS;
     const y = Math.floor(i / COLS);
-    const boost = stadiums.some((e) => Math.hypot(x - e.x, y - e.y) <= 1.6) ? 2.2 : 1;
-    return activity(t.zone, hour) * boost;
+    const boost = crowds.some((e) => Math.hypot(x - e.x, y - e.y) <= 1.6) ? 2.2 : 1;
+    return activity(t.zone, hour) * boost * dscale;
   });
-  const demandAt = g.tiles.map((t, i) => (t.zone === "water" ? 0 : t.pop * DEMAND_PER_PERSON[t.zone] * mult[i]));
-  let upkeep = 0;
+  const demandAt = g.tiles.map((t, i) => (isLand(t.zone) ? Math.max(t.pop, NOMINAL_PEOPLE) * DEMAND_PER_PERSON[t.zone] * mult[i] : 0));
+  const parts = { overhead: params.overheadPerDay / 24, upkeep: 0, energy: 0, maintenance: 0 };
   for (const s of g.sites) {
     const spec = SITES[s.type];
     const down = downIds.has(s.id);
@@ -211,39 +217,47 @@ export function evaluate(g: GameState): Evaluation {
         if (Math.hypot(x - s.x, y - s.y) <= spec.radius) {
           if (!down) covering[idx(x, y)].push(s);
           load += demandAt[idx(x, y)];
-          if (g.tiles[idx(x, y)].pop > 0) covered++;
+          if (g.tiles[idx(x, y)].pop >= 1) covered++;
         }
       }
     }
     const ratio = load / spec.capacity;
     siteEval.set(s.id, { load: down ? 0 : ratio, covered, down });
-    upkeep += (spec.upkeep + (down ? 0 : spec.upkeep * WEAR_FACTOR * Math.max(0, ratio - 0.8))) / 24;
+    parts.upkeep += spec.upkeep / 24;
+    parts.energy += (spec.upkeep * params.energyFactor * (down ? 0 : Math.min(1.5, ratio))) / 24;
+    parts.maintenance += (spec.upkeep * params.maintenanceFactor * s.wear) / 24;
   }
   let income = 0;
   let population = 0;
   let servedPeople = 0;
+  let satPeople = 0;
   let traffic = 0;
   const tiles: TileEval[] = g.tiles.map((t, i) => {
-    if (t.zone === "water" || t.pop === 0) return { served: 0, demand: 0, income: 0 };
+    if (!isLand(t.zone)) return { served: 0, demand: 0, income: 0 };
     let unserved = 1;
     for (const s of covering[i]) unserved *= 1 - Math.min(1, 1 / Math.max(1, siteEval.get(s.id)!.load));
     const served = covering[i].length ? 1 - unserved : 0;
-    const inc = ((t.pop * TAX_PER_PERSON[t.zone]) / 24) * mult[i] * served * served;
+    const inc = ((t.pop * TAX_PER_PERSON[t.zone] * params.taxScale) / 24) * mult[i] * served * served;
     income += inc;
     population += t.pop;
     servedPeople += t.pop * served;
-    traffic += demandAt[i] * served;
+    satPeople += t.pop * t.sat;
+    traffic += (t.pop * DEMAND_PER_PERSON[t.zone] * mult[i]) * served;
     return { served, demand: demandAt[i], income: inc };
   });
+  const cost = parts.overhead + parts.upkeep + parts.energy + parts.maintenance;
   return {
     tiles,
     sites: siteEval,
     traffic: Math.round(traffic),
     income,
-    upkeep,
-    net: income - upkeep,
+    upkeep: cost,
+    parts,
+    net: income - cost,
     population,
     happiness: population ? servedPeople / population : 0,
+    satisfaction: population ? satPeople / population : 0,
+    share: population / MARKET(g.tiles),
   };
 }
 
@@ -253,114 +267,187 @@ function note(g: GameState, text: string): GameState {
 
 export type Result = { ok: true; state: GameState } | { ok: false; error: string };
 
+const money = (n: number) => `$${Math.round(n).toLocaleString("en-US")}`;
+
 export function build(g: GameState, type: SiteType, x: number, y: number): Result {
   if (g.status !== "playing") return { ok: false, error: "The game is over. Start a new one." };
   const tile = g.tiles[idx(x, y)];
-  if (!tile || tile.zone === "water") return { ok: false, error: "You can't build on water." };
+  if (!tile || !isLand(tile.zone)) return { ok: false, error: "You can't build on water." };
   if (g.sites.some((s) => s.x === x && s.y === y)) return { ok: false, error: "There is already a site here." };
   const spec = SITES[type];
-  if (spec.cost > g.cash) return { ok: false, error: `You need $${spec.cost.toLocaleString("en-US")} for a ${spec.label.toLowerCase()}.` };
-  const next = { ...g, cash: g.cash - spec.cost, sites: [...g.sites, { id: g.nextId, type, x, y }], nextId: g.nextId + 1 };
-  return { ok: true, state: note(next, `Built a ${spec.label.toLowerCase()} for $${spec.cost.toLocaleString("en-US")}.`) };
+  if (spec.cost > g.cash) return { ok: false, error: `You need ${money(spec.cost)} for a ${spec.label.toLowerCase()}.` };
+  const next = { ...g, cash: g.cash - spec.cost, sites: [...g.sites, { id: g.nextId, type, x, y, wear: 0 }], nextId: g.nextId + 1 };
+  return { ok: true, state: note(next, `Built a ${spec.label.toLowerCase()} for ${money(spec.cost)}.`) };
 }
 
 export function sell(g: GameState, id: number): Result {
   if (g.status !== "playing") return { ok: false, error: "The game is over. Start a new one." };
   const s = g.sites.find((q) => q.id === id);
   if (!s) return { ok: false, error: "No site there." };
-  const refund = SITES[s.type].cost * SELL_REFUND;
+  const refund = SITES[s.type].cost * params.sellRefund * (1 - 0.5 * s.wear);
   const next = { ...g, cash: g.cash + refund, sites: g.sites.filter((q) => q.id !== id), events: g.events.filter((e) => e.siteId !== id) };
-  return { ok: true, state: note(next, `Sold a ${SITES[s.type].label.toLowerCase()} for $${refund.toLocaleString("en-US")}.`) };
+  return { ok: true, state: note(next, `Sold a ${SITES[s.type].label.toLowerCase()} for ${money(refund)}.`) };
 }
 
-function neighbours(i: number) {
+export const serviceCost = (type: SiteType) => SITES[type].cost * params.serviceCostFraction;
+
+export function service(g: GameState, id: number): Result {
+  if (g.status !== "playing") return { ok: false, error: "The game is over. Start a new one." };
+  const s = g.sites.find((q) => q.id === id);
+  if (!s) return { ok: false, error: "Click one of your sites to service it." };
+  const cost = serviceCost(s.type);
+  if (cost > g.cash) return { ok: false, error: `Servicing costs ${money(cost)}.` };
+  if (s.wear < 0.02) return { ok: false, error: "This site is already in good shape." };
+  const next = { ...g, cash: g.cash - cost, sites: g.sites.map((q) => (q.id === id ? { ...q, wear: 0 } : q)) };
+  return { ok: true, state: note(next, `Serviced a ${SITES[s.type].label.toLowerCase()} for ${money(cost)}.`) };
+}
+
+function neighbourPop(g: GameState, i: number) {
   const x = i % COLS;
   const y = Math.floor(i / COLS);
-  return [[x + 1, y], [x - 1, y], [x, y + 1], [x, y - 1]].filter(([a, b]) => a >= 0 && b >= 0 && a < COLS && b < ROWS).map(([a, b]) => idx(a, b));
-}
-
-function grow(g: GameState): GameState {
-  let seed = g.seed;
-  const avg = g.acc.map((v) => (g.accN ? v / g.accN : 0));
-  const tiles = g.tiles.map((t) => ({ ...t }));
-  let settled = 0;
-  tiles.forEach((t, i) => {
-    if (t.zone === "water") return;
-    if (t.pop > 0) {
-      const served = avg[i];
-      if (served >= 0.7) t.pop = Math.min(MAX_POP[t.zone], Math.round(t.pop * 1.1 + 4));
-      else if (served < 0.4) t.pop = Math.max(0, Math.round(t.pop * 0.93 - 2));
-    } else {
-      const strong = neighbours(i).some((n) => g.tiles[n].pop > 0 && avg[n] >= 0.75);
-      const [r, ns] = rng(seed);
-      seed = ns;
-      if (strong && r < 0.4) {
-        t.pop = 40;
-        settled++;
-      }
-    }
-  });
-  let next: GameState = { ...g, tiles, seed, acc: tiles.map(() => 0), accN: 0 };
-  if (settled) next = note(next, `${settled} new block${settled > 1 ? "s" : ""} settled.`);
-  const pop = tiles.reduce((a, t) => a + t.pop, 0);
-  while (next.milestone < MILESTONES.length && pop >= MILESTONES[next.milestone]) {
-    next = note({ ...next, milestone: next.milestone + 1 }, `Milestone: ${MILESTONES[next.milestone].toLocaleString("en-US")} people connected.`);
+  let sum = 0;
+  for (const [a, b] of [[x + 1, y], [x - 1, y], [x, y + 1], [x, y - 1]]) {
+    if (a >= 0 && b >= 0 && a < COLS && b < ROWS) sum += g.tiles[idx(a, b)].pop;
   }
-  return next;
+  return sum;
 }
 
-function maybeEvent(g: GameState): GameState {
-  let seed = g.seed;
-  const [r, s1] = rng(seed);
-  seed = s1;
-  if (r >= EVENT_CHANCE_PER_HOUR * STEP_HOURS || g.events.length >= 2) return { ...g, seed };
-  const [kindR, s2] = rng(seed);
-  const [pickR, s3] = rng(s2);
-  seed = s3;
-  let next: GameState = { ...g, seed };
-  if (kindR < 0.6) {
-    const pool = g.tiles.map((t, i) => ({ t, i })).filter(({ t }) => t.pop > 0 && t.zone !== "industry");
-    if (!pool.length) return next;
-    const { i } = pool[Math.floor(pickR * pool.length)];
-    const x = i % COLS;
-    const y = Math.floor(i / COLS);
-    next = { ...next, events: [...next.events, { kind: "stadium", until: g.t + 3, x, y, label: "Big crowd" }] };
-    return note(next, `A crowd gathers near (${x},${y}): traffic doubles there for 3 hours.`);
-  }
-  if (!g.sites.length) return next;
-  const site = g.sites[Math.floor(pickR * g.sites.length)];
-  if (g.events.some((e) => e.siteId === site.id)) return next;
-  next = { ...next, events: [...next.events, { kind: "outage", until: g.t + 3, x: site.x, y: site.y, siteId: site.id, label: "Outage" }] };
-  return note(next, `${SITES[site.type].label} at (${site.x},${site.y}) is down for 3 hours. Neighbouring sites can cover for it.`);
+export interface AdvanceOptions {
+  step?: number;
+  events?: boolean;
 }
 
-export function advance(g: GameState, hours: number): GameState {
+export function advance(g: GameState, hours: number, opts: AdvanceOptions = {}): GameState {
+  const dt = opts.step ?? STEP_HOURS;
+  const useEvents = opts.events ?? true;
   let cur = g;
-  const steps = Math.round(hours / STEP_HOURS);
+  const steps = Math.round(hours / dt);
   for (let k = 0; k < steps && cur.status === "playing"; k++) {
     const ev = evaluate(cur);
+    const rival = rivalQuality(cur.t);
     const hourBoundary = Math.abs(cur.t - Math.round(cur.t)) < 1e-9;
-    const acc = cur.acc.map((v, i) => v + ev.tiles[i].served);
-    const recent = hourBoundary ? [...cur.recent, { income: ev.income, cost: ev.upkeep }].slice(-24) : cur.recent;
-    const history = hourBoundary ? [...cur.history, { t: cur.t, income: ev.income, cost: ev.upkeep, traffic: ev.traffic }].slice(-72) : cur.history;
-    const prevDay = Math.floor(cur.t / 24);
-    const t = cur.t + STEP_HOURS;
-    let next: GameState = {
-      ...cur,
-      t,
-      day: Math.floor(t / 24) + 1,
-      cash: cur.cash + (ev.income - ev.upkeep) * STEP_HOURS,
-      acc,
-      accN: cur.accN + 1,
-      recent,
-      history,
-      events: cur.events.filter((e) => e.until > t),
+    let seed = cur.seed;
+    const next: GameState = { ...cur, cash: cur.cash + (ev.income - ev.upkeep) * dt, t: cur.t + dt };
+    next.day = Math.floor(next.t / 24) + 1;
+
+    const aware = cur.tiles.map((t, i) => Math.min(1, (t.pop + 0.5 * neighbourPop(cur, i)) / params.awarenessPeople));
+    next.tiles = cur.tiles.map((t, i) => {
+      if (!isLand(t.zone)) return t;
+      const qoe = ev.tiles[i].served;
+      const tau = qoe < t.sat ? params.satTauDownHours : params.satTauUpHours;
+      const sat = t.sat + ((qoe - t.sat) * dt) / tau;
+      const target = MAX_POP[t.zone] * choice(sat, rival);
+      const gap = target - t.pop;
+      let pop = t.pop;
+      if (gap > 0) pop += (gap * params.joinRatePerDay * aware[i] * (0.5 + cur.rep) * dt) / 24;
+      else pop += (gap * params.leaveRatePerDay * dt) / 24;
+      if (pop < 0.5 && gap < 0) pop = 0;
+      return { ...t, sat, pop };
+    });
+    next.rep = cur.rep + ((ev.happiness - cur.rep) * dt) / (params.reputationTauDays * 24);
+
+    const outageIds = new Set(cur.events.filter((e) => e.kind === "outage").map((e) => e.siteId));
+    let events = cur.events.filter((e) => e.until > next.t);
+    let log = cur.log;
+    const logNote = (text: string) => {
+      log = [{ day: next.day, text: `${clockStr(next.t)} ${text}` }, ...log].slice(0, 14);
     };
-    if (cur.events.length > next.events.length) next = note(next, "An event has ended.");
-    if (Math.floor(t / 24) > prevDay) next = grow(next);
-    next = maybeEvent(next);
-    if (next.cash < 0) next = note({ ...next, cash: 0, status: "lost" }, "You ran out of cash.");
-    cur = next;
+    if (events.length < cur.events.length) logNote("An event has ended.");
+    next.sites = cur.sites.map((s) => {
+      const load = Math.min(1.5, ev.sites.get(s.id)?.load ?? 0);
+      const wear = Math.min(1, s.wear + (dt / (params.wearDaysIdle * 24)) * (1 + params.wearLoadFactor * load));
+      const [r, ns] = rng(seed);
+      seed = ns;
+      if (r < params.outageChancePerHour * wear * wear * dt && !outageIds.has(s.id) && events.length < 3) {
+        events = [...events, { kind: "outage", until: next.t + EVENT_HOURS, x: s.x, y: s.y, siteId: s.id, label: "Outage" }];
+        logNote(`${SITES[s.type].label} at (${s.x},${s.y}) broke down (${Math.round(wear * 100)}% worn). Servicing prevents this.`);
+      }
+      return { ...s, wear };
+    });
+    if (useEvents && events.length < 3) {
+      const [r, s1] = rng(seed);
+      const [pick, s2] = rng(s1);
+      seed = s2;
+      if (r < params.crowdChancePerHour * dt) {
+        const pool = next.tiles.map((t, i) => ({ t, i })).filter(({ t }) => t.pop >= 1 && t.zone !== "industry");
+        if (pool.length) {
+          const { i } = pool[Math.floor(pick * pool.length)];
+          events = [...events, { kind: "crowd", until: next.t + EVENT_HOURS, x: i % COLS, y: Math.floor(i / COLS), label: "Big crowd" }];
+          logNote(`A crowd gathers near (${i % COLS},${Math.floor(i / COLS)}): traffic doubles there for ${EVENT_HOURS} hours.`);
+        }
+      }
+    }
+    next.events = events;
+    next.log = log;
+    next.seed = seed;
+    if (hourBoundary) {
+      next.recent = [...cur.recent, { income: ev.income, cost: ev.upkeep }].slice(-24);
+      next.history = [...cur.history, { t: cur.t, income: ev.income, cost: ev.upkeep, traffic: ev.traffic, share: ev.share, mine: ev.satisfaction, rival }].slice(-72);
+    }
+    const popNow = next.tiles.reduce((a, t) => a + t.pop, 0);
+    if (next.cash < 0) cur = note({ ...next, cash: 0, status: "lost" }, "You ran out of cash.");
+    else if (popNow < 1) cur = note({ ...next, status: "lost" }, "Everyone switched to the rival.");
+    else cur = next;
   }
   return cur;
 }
+
+export type Verdict = "thriving" | "stable" | "profitable-shrinking" | "growing-burning" | "declining" | "insolvent";
+
+export interface Outlook {
+  verdict: Verdict;
+  label: string;
+  insolventInDays: number | null;
+  valueNow: number;
+  valueLater: number;
+  shareNow: number;
+  shareLater: number;
+  horizonDays: number;
+}
+
+export const OUTLOOK_DAYS = 20;
+const companyValue = (g: GameState) => g.cash + g.sites.reduce((a, s) => a + SITES[s.type].cost * params.sellRefund * (1 - 0.5 * s.wear), 0);
+
+/** Runs the world model forward with no further actions and describes where the company is heading. */
+export function outlook(g: GameState): Outlook {
+  const horizon = OUTLOOK_DAYS;
+  const now = evaluate(g);
+  const valueNow = companyValue(g);
+  let cur = g;
+  let insolvent: number | null = null;
+  for (let d = 0; d < horizon && cur.status === "playing"; d++) {
+    cur = advance(cur, 24, { step: 1, events: false });
+    if (cur.status === "lost") insolvent = d + 1;
+  }
+  const later = evaluate(cur);
+  const valueLater = cur.status === "lost" ? 0 : companyValue(cur);
+  const tol = (x: number) => Math.abs(x) * 0.005;
+  const vTrend = valueLater - valueNow;
+  const sTrend = later.population - now.population;
+  const up = (d: number, base: number) => d > tol(base);
+  const down = (d: number, base: number) => d < -tol(base);
+  let verdict: Verdict;
+  let label: string;
+  if (insolvent !== null) {
+    verdict = "insolvent";
+    label = `Heading for insolvency in about ${insolvent} ${insolvent === 1 ? "day" : "days"}`;
+  } else if (up(vTrend, valueNow) && up(sTrend, now.population)) {
+    verdict = "thriving";
+    label = "Thriving: richer and bigger";
+  } else if (up(vTrend, valueNow) && down(sTrend, now.population)) {
+    verdict = "profitable-shrinking";
+    label = "Profitable but losing customers";
+  } else if (down(vTrend, valueNow) && up(sTrend, now.population)) {
+    verdict = "growing-burning";
+    label = "Growing, but burning cash";
+  } else if (down(vTrend, valueNow) || down(sTrend, now.population)) {
+    verdict = "declining";
+    label = "Declining";
+  } else {
+    verdict = "stable";
+    label = "Stable";
+  }
+  return { verdict, label, insolventInDays: insolvent, valueNow, valueLater, shareNow: now.share, shareLater: later.share, horizonDays: horizon };
+}
+
+export { companyValue };

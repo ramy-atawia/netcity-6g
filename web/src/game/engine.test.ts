@@ -1,6 +1,8 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { SITES, activity, advance, build, evaluate, idx, newGame, sell } from "./engine.ts";
+import { SITES, activity, advance, build, demandScale, evaluate, idx, newGame, outlook, rivalQuality, sell, service } from "./engine.ts";
+import { DEFAULT_PARAMS, params, setParams } from "./params.ts";
+import { play } from "./bots.ts";
 
 test("starts as a small village with two sites", () => {
   const g = newGame();
@@ -8,7 +10,7 @@ test("starts as a small village with two sites", () => {
   assert.ok(evaluate(g).population < 1_500);
 });
 
-test("building costs money and sell refunds half", () => {
+test("building costs money and sell refunds part of the price", () => {
   const g = newGame();
   const r = build(g, "small", 3, 1);
   assert.ok(r.ok);
@@ -16,7 +18,7 @@ test("building costs money and sell refunds half", () => {
   assert.equal(r.state.cash, g.cash - SITES.small.cost);
   const s = sell(r.state, r.state.nextId - 1);
   assert.ok(s.ok);
-  if (s.ok) assert.equal(s.state.cash, g.cash - SITES.small.cost / 2);
+  if (s.ok) assert.equal(s.state.cash, g.cash - SITES.small.cost * (1 - params.sellRefund));
 });
 
 test("cannot build on water, on an occupied tile, or without cash", () => {
@@ -34,22 +36,19 @@ test("daily activity averages 1 and peaks at different hours per zone", () => {
     assert.ok(Math.abs(sum / 96 - 1) < 0.01, z);
   }
   assert.ok(activity("home", 20) > activity("home", 3) * 2);
-  assert.ok(activity("shops", 13) > activity("shops", 22) * 2);
+});
+
+test("the outside world moves on: demand per person and rival quality rise", () => {
+  assert.ok(demandScale(24 * 10) > demandScale(0));
+  assert.ok(rivalQuality(24 * 10) > rivalQuality(0));
+  assert.ok(rivalQuality(24 * 1000) <= params.rivalMax + 1e-9);
 });
 
 test("cash follows revenue minus costs as the clock runs", () => {
   const g = { ...newGame(), events: [] };
   const ev = evaluate(g);
-  const n = advance(g, 0.25);
-  assert.equal(n.t, g.t + 0.25);
+  const n = advance(g, 0.25, { events: false });
   assert.ok(Math.abs(n.cash - (g.cash + ev.net * 0.25)) < 1e-6);
-});
-
-test("an uncovered town earns nothing and costs nothing", () => {
-  const g = { ...newGame(), sites: [] };
-  const ev = evaluate(g);
-  assert.equal(ev.income, 0);
-  assert.equal(ev.upkeep, 0);
 });
 
 test("an outage removes coverage and a crowd raises traffic", () => {
@@ -58,25 +57,49 @@ test("an outage removes coverage and a crowd raises traffic", () => {
   const out = evaluate({ ...g, events: [{ kind: "outage", until: 99, x: 7, y: 4, siteId: 1, label: "Outage" }] });
   assert.ok(out.income < base.income);
   assert.equal(out.sites.get(1)?.down, true);
-  const crowd = evaluate({ ...g, events: [{ kind: "stadium", until: 99, x: 7, y: 4, label: "Big crowd" }] });
+  const crowd = evaluate({ ...g, events: [{ kind: "crowd", until: 99, x: 7, y: 4, label: "Big crowd" }] });
   assert.ok(crowd.traffic > base.traffic);
 });
 
-test("growth happens at midnight and the world is deterministic", () => {
-  let a = newGame();
-  let b = newGame();
-  const pop0 = evaluate(a).population;
-  a = advance(a, 24 * 3);
-  b = advance(b, 24 * 3);
-  assert.deepEqual(a, b);
-  assert.equal(a.day, 4);
-  assert.notEqual(evaluate(a).population, pop0);
+test("wear builds up, costs money, and servicing resets it", () => {
+  let g = newGame();
+  g = advance(g, 24 * 10, { events: false });
+  assert.ok(g.sites[0].wear > 0.2);
+  const worn = evaluate(g).parts.maintenance;
+  const r = service(g, g.sites[0].id);
+  assert.ok(r.ok);
+  if (!r.ok) return;
+  assert.equal(r.state.sites[0].wear, 0);
+  assert.ok(evaluate(r.state).parts.maintenance < worn);
 });
 
-test("going broke ends the game and building is then refused", () => {
-  const base = newGame();
-  let g = { ...base, cash: 50, tiles: base.tiles.map((t) => ({ ...t, pop: 0 })) };
-  g = advance(g, 24 * 6);
-  assert.equal(g.status, "lost");
-  assert.equal(build(g, "small", 3, 1).ok, false);
+test("poorly served people leave for the rival and well served people stay", () => {
+  const good = advance(newGame(), 24 * 3, { events: false });
+  const bare = newGame();
+  const bad = advance({ ...bare, sites: [] }, 24 * 3, { events: false });
+  assert.ok(evaluate(bad).population < evaluate(good).population);
+});
+
+test("the world is deterministic", () => {
+  assert.deepEqual(advance(newGame(), 24 * 3), advance(newGame(), 24 * 3));
+});
+
+test("outlook is a projection and does not change the game", () => {
+  const g = newGame();
+  const before = JSON.stringify(g);
+  const o = outlook(g);
+  assert.equal(JSON.stringify(g), before);
+  assert.ok(["thriving", "stable", "profitable-shrinking", "growing-burning", "declining", "insolvent"].includes(o.verdict));
+});
+
+test("design targets: idle loses, careless loses fast, a sensible operator survives", () => {
+  setParams(DEFAULT_PARAMS);
+  const idle = play("idle", 60);
+  const careless = play("careless", 60);
+  const sensible = play("sensible", 60);
+  assert.equal(idle.status, "lost");
+  assert.ok(idle.day >= 15 && idle.day <= 40, `idle lost on day ${idle.day}`);
+  assert.equal(careless.status, "lost");
+  assert.ok(careless.day <= 15, `careless lost on day ${careless.day}`);
+  assert.equal(sensible.status, "playing", `sensible ended ${sensible.status} on day ${sensible.day}`);
 });
