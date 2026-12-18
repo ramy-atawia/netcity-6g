@@ -1,7 +1,7 @@
 web/sim/.venv/
 sim/.venv/
+.venv-feasibility/
 __pycache__/
 .pytest_cache/
 *.pyc
 web/tsconfig.tsbuildinfo
-

@@ -34,6 +34,10 @@ Exogenous drivers you cannot change: rival operator quality rises over time, dem
 
 Run `cd web && node --experimental-strip-types scripts/calibrate.ts 400 11` and copy the best parameter set into `DEFAULT_PARAMS`. Tests: `npm run test:game`.
 
+## Feasibility
+
+The stocks/flows model is written as a math program in `docs/feasibility.md`. Solver checks (`npm run feasibility:solver`) ask whether a cash-positive fleet and a multi-day build plan exist; `npm run feasibility` re-runs the real engine (idle fails, sensible survives) as the certificate that matters for the shipped game.
+
 ## Model correctness
 
 Checked and fixed:

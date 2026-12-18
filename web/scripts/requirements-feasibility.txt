@@ -1,0 +1,5 @@
+# Local venv for docs/feasibility.md checks (not used by the Next.js app).
+pulp==2.9.0
+highspy>=1.7.0
+numpy>=1.26
+scipy>=1.11

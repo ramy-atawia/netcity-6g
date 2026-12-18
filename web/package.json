@@ -9,6 +9,8 @@
     "lint": "eslint",
     "test:game": "node --experimental-strip-types --test src/game/engine.test.ts src/game/recorder.test.ts src/game/invariants.test.ts",
     "analyze-log": "node --experimental-strip-types scripts/analyze-log.ts",
+    "feasibility": "node --experimental-strip-types scripts/feasibility-cert.ts",
+    "feasibility:solver": "../.venv-feasibility/bin/python scripts/feasibility.py",
     "twin:pack": "node scripts/pack-twin.mjs",
     "predev": "npm run twin:pack && npm run twin:pyodide",
     "prebuild": "npm run twin:pack && npm run twin:pyodide",
