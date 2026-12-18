@@ -318,7 +318,7 @@ export function GameApp() {
               The city runs by itself: about {Math.round((TICK_MS / 1000) * (24 / STEP_HOURS))} seconds a day. Traffic rises and falls, taxes arrive and costs go out all the time.
             </p>
             <div className="mt-2 rounded-lg border p-2 text-sm" data-testid="outlook">
-              <div className="text-[10px] uppercase tracking-wide text-muted-foreground">Outlook if you build nothing more (next 20 days)</div>
+              <div className="text-[10px] uppercase tracking-wide text-muted-foreground">Outlook if you take no further actions (next 20 days)</div>
               <div className={`font-medium ${look?.verdict === "insolvent" || look?.verdict === "declining" ? "text-red-400" : look?.verdict === "thriving" ? "text-emerald-400" : "text-amber-300"}`} data-testid="verdict">
                 {look ? look.label : "Calculating..."}
               </div>

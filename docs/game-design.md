@@ -34,6 +34,17 @@ Exogenous drivers you cannot change: rival operator quality rises over time, dem
 
 Run `cd web && node --experimental-strip-types scripts/calibrate.ts 400 11` and copy the best parameter set into `DEFAULT_PARAMS`. Tests: `npm run test:game`.
 
+## Model correctness
+
+Checked and fixed:
+
+1. **Phantom demand.** Empty tiles used to load sites with a nominal population of 25. An empty town could show 50%+ site load. Demand now uses only real people.
+2. **Double-counted overlap.** Two sites covering the same tile used to each count its full demand. Demand is now split evenly among covering sites, so adding capacity lowers load instead of leaving it unchanged.
+3. **Outlook step size.** The 20-day outlook used 1-hour steps while the live clock uses 0.25-hour steps. It now uses the same step, so the projection matches the live model (still with random events turned off).
+4. **Outlook copy.** The panel says "if you take no further actions", which includes not servicing sites.
+
+Automated checks: empty-town load is zero; overlapping loads sum to the single-site load; idle / sensible / careless bots meet the design targets (`npm run test:game`).
+
 ## Known limits
 
-The sensible bot only reaches about a third of the market and its outlook still reads "insolvent" when it stops investing, which is the intended pressure but means "thriving" needs a stronger player than the bot. Parameters are game-scale assumptions, anchored loosely to telecom figures (contract churn of about 1% a month, quality of experience driving churn) and not fitted to real data.
+The sensible bot is capped at 24 sites and typically holds about 15% of the market with a "profitable but losing customers" outlook once it stops investing: a human who keeps expanding and servicing can do better. Parameters are game-scale assumptions, anchored loosely to telecom figures (contract churn of about 1% a month, quality of experience driving churn) and not fitted to real data. Idle failure lands around day 18 with the current set (about 7 minutes at 24 seconds a day).

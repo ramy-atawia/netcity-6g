@@ -3,7 +3,6 @@ import { params } from "./params.ts";
 export const COLS = 14;
 export const ROWS = 9;
 export const STEP_HOURS = 0.25;
-export const NOMINAL_PEOPLE = 25;
 export const EVENT_HOURS = 3;
 
 export type SiteType = "macro" | "small" | "subthz";
@@ -205,24 +204,42 @@ export function evaluate(g: GameState): Evaluation {
     const boost = crowds.some((e) => Math.hypot(x - e.x, y - e.y) <= 1.6) ? 2.2 : 1;
     return activity(t.zone, hour) * boost * dscale;
   });
-  const demandAt = g.tiles.map((t, i) => (isLand(t.zone) ? Math.max(t.pop, NOMINAL_PEOPLE) * DEMAND_PER_PERSON[t.zone] * mult[i] : 0));
+  const demandAt = g.tiles.map((t, i) => (isLand(t.zone) ? t.pop * DEMAND_PER_PERSON[t.zone] * mult[i] : 0));
+  // First pass: which live sites cover each tile.
+  for (const s of g.sites) {
+    if (downIds.has(s.id)) continue;
+    const r = SITES[s.type].radius;
+    for (let y = 0; y < ROWS; y++) {
+      for (let x = 0; x < COLS; x++) {
+        if (Math.hypot(x - s.x, y - s.y) <= r) covering[idx(x, y)].push(s);
+      }
+    }
+  }
+  // Split each tile's demand evenly among the sites that cover it, so overlapping sites share the load.
+  const assigned = new Map<number, number>();
+  for (const s of g.sites) assigned.set(s.id, 0);
+  for (let i = 0; i < g.tiles.length; i++) {
+    const n = covering[i].length;
+    if (!n || demandAt[i] <= 0) continue;
+    const share = demandAt[i] / n;
+    for (const s of covering[i]) assigned.set(s.id, (assigned.get(s.id) ?? 0) + share);
+  }
   const parts = { overhead: params.overheadPerDay / 24, upkeep: 0, energy: 0, maintenance: 0 };
+  const serveFrac = new Map<number, number>();
   for (const s of g.sites) {
     const spec = SITES[s.type];
     const down = downIds.has(s.id);
-    let load = 0;
+    const load = assigned.get(s.id) ?? 0;
+    const ratio = load / spec.capacity;
     let covered = 0;
     for (let y = 0; y < ROWS; y++) {
       for (let x = 0; x < COLS; x++) {
-        if (Math.hypot(x - s.x, y - s.y) <= spec.radius) {
-          if (!down) covering[idx(x, y)].push(s);
-          load += demandAt[idx(x, y)];
-          if (g.tiles[idx(x, y)].pop >= 1) covered++;
-        }
+        if (Math.hypot(x - s.x, y - s.y) <= spec.radius && g.tiles[idx(x, y)].pop >= 1) covered++;
       }
     }
-    const ratio = load / spec.capacity;
     siteEval.set(s.id, { load: down ? 0 : ratio, covered, down });
+    // A site with no assigned demand is idle and fully available; otherwise it serves capacity/load of its share.
+    serveFrac.set(s.id, down ? 0 : ratio <= 0 ? 1 : Math.min(1, 1 / ratio));
     parts.upkeep += spec.upkeep / 24;
     parts.energy += (spec.upkeep * params.energyFactor * (down ? 0 : Math.min(1.5, ratio))) / 24;
     parts.maintenance += (spec.upkeep * params.maintenanceFactor * s.wear) / 24;
@@ -235,7 +252,7 @@ export function evaluate(g: GameState): Evaluation {
   const tiles: TileEval[] = g.tiles.map((t, i) => {
     if (!isLand(t.zone)) return { served: 0, demand: 0, income: 0 };
     let unserved = 1;
-    for (const s of covering[i]) unserved *= 1 - Math.min(1, 1 / Math.max(1, siteEval.get(s.id)!.load));
+    for (const s of covering[i]) unserved *= 1 - (serveFrac.get(s.id) ?? 0);
     const served = covering[i].length ? 1 - unserved : 0;
     const inc = ((t.pop * TAX_PER_PERSON[t.zone] * params.taxScale) / 24) * mult[i] * served * served;
     income += inc;
@@ -325,7 +342,7 @@ export function advance(g: GameState, hours: number, opts: AdvanceOptions = {}):
   for (let k = 0; k < steps && cur.status === "playing"; k++) {
     const ev = evaluate(cur);
     const rival = rivalQuality(cur.t);
-    const hourBoundary = Math.abs(cur.t - Math.round(cur.t)) < 1e-9;
+    const hourBoundary = Math.abs(cur.t % 1) < 1e-6 || Math.abs(cur.t % 1 - 1) < 1e-6;
     let seed = cur.seed;
     const next: GameState = { ...cur, cash: cur.cash + (ev.income - ev.upkeep) * dt, t: cur.t + dt };
     next.day = Math.floor(next.t / 24) + 1;
@@ -416,7 +433,7 @@ export function outlook(g: GameState): Outlook {
   let cur = g;
   let insolvent: number | null = null;
   for (let d = 0; d < horizon && cur.status === "playing"; d++) {
-    cur = advance(cur, 24, { step: 1, events: false });
+    cur = advance(cur, 24, { events: false });
     if (cur.status === "lost") insolvent = d + 1;
   }
   const later = evaluate(cur);

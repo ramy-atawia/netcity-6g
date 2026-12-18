@@ -103,3 +103,25 @@ test("design targets: idle loses, careless loses fast, a sensible operator survi
   assert.ok(careless.day <= 15, `careless lost on day ${careless.day}`);
   assert.equal(sensible.status, "playing", `sensible ended ${sensible.status} on day ${sensible.day}`);
 });
+
+test("empty tiles do not create phantom demand on sites", () => {
+  const g = newGame();
+  g.tiles = g.tiles.map((t) => ({ ...t, pop: 0 }));
+  for (const [, s] of evaluate(g).sites) assert.equal(s.load, 0);
+});
+
+test("overlapping sites share a tile's demand instead of double-counting it", () => {
+  const g = newGame();
+  const one = evaluate({ ...g, sites: [{ id: 1, type: "macro", x: 7, y: 4, wear: 0 }] });
+  const two = evaluate({
+    ...g,
+    sites: [
+      { id: 1, type: "macro", x: 7, y: 4, wear: 0 },
+      { id: 2, type: "macro", x: 7, y: 5, wear: 0 },
+    ],
+  });
+  const a = one.sites.get(1)!.load;
+  const b = two.sites.get(1)!.load + two.sites.get(2)!.load;
+  assert.ok(Math.abs(a - b) < 1e-6, `one=${a} sum=${b}`);
+  assert.ok(two.sites.get(1)!.load < a * 0.75);
+});
