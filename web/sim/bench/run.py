@@ -13,6 +13,22 @@ DOC = Path(__file__).resolve().parents[3] / "docs" / "benchmarks.md"
 MODELS = ["qwen3:4b-instruct-2507-q4_K_M", "qwen3:1.7b", "gemma3:1b", "llama3.2:3b"]
 
 
+NOTES = [
+    "## How to read this", "",
+    "- **E1.** Cost is the number of paired rollouts. `adaptive-z2.0` (spend the next rollout on the candidate most likely to overturn the "
+    "current choice) reaches regret close to `always-high` at about a quarter of its cost, and beats random subsets and the fixed funnel at "
+    "comparable cost. The surrogate alone is not good enough to act on (regret 9.3), which is why the trust boundary exists.",
+    "- **E2.** The world model is weak: its RMSE is only modestly below predicting zero, and the three acquisition rules are within noise of "
+    "each other after 8 or more labels. The claim that disagreement-driven acquisition teaches the model faster is **not supported** by this data.",
+    "- **E3.** At the same simulation budget, guided multi-fidelity search reports a violation that holds up on held-out seeds far more "
+    "often than hand-picked or random scenarios. Low-fidelity-only search raises false alarms. Absence of a finding is not a proof.",
+    "- **Planners.** No tested open model beats random shortlisting or the built-in surrogate ranking beyond noise (SE about 2 against "
+    "regret about 6 to 8). The oracle shows the headroom. The built-in selection already gets its quality from the simulator, not the language model.",
+    "- **Limits.** 8 outcome tables (4 scenarios, 2 city seeds), grid traffic (no SUMO), one machine. Treat differences smaller than about 2 SE as ties.",
+    "",
+]
+
+
 def _load(name):
     p = RES / f"{name}.json"
     return json.loads(p.read_text()) if p.exists() else None
@@ -61,6 +77,7 @@ def report() -> str:
             se = "-" if s["regretSE"] is None else f"{s['regretSE']:.3f}"
             L.append(f"| {n} | {s['regret']:.3f} | {se} | {s['hitBest']:.0%} | {s['goodPicks']:.2f} | {s['invalidPlans']:.0%} | {s['secondsPerPlan']:.1f} |")
         L.append("")
+    L += NOTES
     text = "\n".join(L)
     DOC.parent.mkdir(exist_ok=True)
     DOC.write_text(text)

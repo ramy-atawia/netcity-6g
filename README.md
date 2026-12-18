@@ -146,6 +146,14 @@ kept and can be downloaded as JSON Lines.
 current work on telecom world models, multi-fidelity optimisation, causal
 twins and verified deployment, and lists five experiments it could support.
 
+## Benchmarks
+
+`cd web/sim && python -m bench.run all` builds paired outcome tables, then runs E1 (adaptive fidelity vs baselines), E2 (label
+acquisition for the world model), E3 (falsification search) and a planner comparison against open models served by Ollama, and writes
+[`docs/benchmarks.md`](docs/benchmarks.md). Subcommands: `tables`, `e1`, `e2`, `e3`, `planners`, `report`. The committed tables make E1, E2
+and the report reproducible in seconds. In the Lab, expand a candidate and press **Search** to hunt for scenarios that break the
+service level (cheap scan, then high-fidelity confirmation).
+
 ## Missions
 
 Each mission resets the city to a set time and situation and runs for 4–5

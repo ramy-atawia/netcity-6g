@@ -1,0 +1,410 @@
+{
+ "summary": {
+  "hand-picked": {
+   "cost": 300,
+   "truthMargin": 0.019925749999999954,
+   "truthMarginSE": 0.014620553480032836,
+   "realViolationRate": 0.5,
+   "claimedViolationRate": 0.75,
+   "n": 12
+  },
+  "random-high": {
+   "cost": 375,
+   "truthMargin": -0.009411083333333336,
+   "truthMarginSE": 0.011007309525574037,
+   "realViolationRate": 0.6666666666666666,
+   "claimedViolationRate": 0.75,
+   "n": 12
+  },
+  "low-only": {
+   "cost": 416,
+   "truthMargin": -0.014926166666666704,
+   "truthMarginSE": 0.010180532968748634,
+   "realViolationRate": 0.6666666666666666,
+   "claimedViolationRate": 1.0,
+   "n": 12
+  },
+  "guided multi-fidelity": {
+   "cost": 417,
+   "truthMargin": -0.0455441666666667,
+   "truthMarginSE": 0.010546456663929435,
+   "realViolationRate": 0.9166666666666666,
+   "claimedViolationRate": 0.9166666666666666,
+   "n": 12
+  }
+ },
+ "raw": [
+  {
+   "city": 7,
+   "action": "do nothing",
+   "rep": 0,
+   "methods": {
+    "hand-picked": {
+     "pick": "handover storm",
+     "cost": 300,
+     "claimed": -0.012728333333333341,
+     "truth": 0.050044999999999965
+    },
+    "random-high": {
+     "pick": "+51% traffic, busiest macro #2 fails, arena crowd, handover storm",
+     "cost": 375,
+     "claimed": -0.04591000000000004,
+     "truth": -0.04097999999999995
+    },
+    "low-only": {
+     "pick": "+71% traffic, busiest macro #1 fails, handover storm",
+     "cost": 416,
+     "claimed": -0.27232,
+     "truth": -0.03922200000000005
+    },
+    "guided multi-fidelity": {
+     "pick": "+71% traffic, busiest macro #2 fails, arena crowd, handover storm",
+     "cost": 417,
+     "claimed": -0.09,
+     "truth": -0.05947099999999998
+    }
+   }
+  },
+  {
+   "city": 7,
+   "action": "do nothing",
+   "rep": 1,
+   "methods": {
+    "hand-picked": {
+     "pick": "handover storm",
+     "cost": 300,
+     "claimed": -0.012728333333333341,
+     "truth": 0.050044999999999965
+    },
+    "random-high": {
+     "pick": "+41% traffic, busiest macro #3 fails, arena crowd",
+     "cost": 375,
+     "claimed": -0.004908333333333366,
+     "truth": 0.03185299999999998
+    },
+    "low-only": {
+     "pick": "+58% traffic, busiest macro #1 fails, arena crowd, handover storm",
+     "cost": 416,
+     "claimed": -0.28506,
+     "truth": -0.028363000000000048
+    },
+    "guided multi-fidelity": {
+     "pick": "+58% traffic, busiest macro #3 fails, handover storm",
+     "cost": 417,
+     "claimed": -0.076,
+     "truth": -0.030934000000000017
+    }
+   }
+  },
+  {
+   "city": 7,
+   "action": "do nothing",
+   "rep": 2,
+   "methods": {
+    "hand-picked": {
+     "pick": "handover storm",
+     "cost": 300,
+     "claimed": -0.012728333333333341,
+     "truth": 0.050044999999999965
+    },
+    "random-high": {
+     "pick": "+48% traffic, busiest macro #1 fails, handover storm",
+     "cost": 375,
+     "claimed": -0.06827500000000002,
+     "truth": -0.004394999999999927
+    },
+    "low-only": {
+     "pick": "+48% traffic, busiest macro #1 fails, handover storm",
+     "cost": 416,
+     "claimed": -0.20992,
+     "truth": -0.004394999999999927
+    },
+    "guided multi-fidelity": {
+     "pick": "+48% traffic, busiest macro #1 fails, handover storm",
+     "cost": 417,
+     "claimed": -0.068,
+     "truth": -0.004394999999999927
+    }
+   }
+  },
+  {
+   "city": 7,
+   "action": "green intent",
+   "rep": 0,
+   "methods": {
+    "hand-picked": {
+     "pick": "handover storm",
+     "cost": 300,
+     "claimed": 0.05512833333333337,
+     "truth": 0.083803
+    },
+    "random-high": {
+     "pick": "+51% traffic, busiest macro #2 fails, arena crowd, handover storm",
+     "cost": 375,
+     "claimed": -0.04575333333333335,
+     "truth": -0.026216000000000017
+    },
+    "low-only": {
+     "pick": "+71% traffic, busiest macro #1 fails, handover storm",
+     "cost": 416,
+     "claimed": -0.09539999999999982,
+     "truth": 0.014526999999999912
+    },
+    "guided multi-fidelity": {
+     "pick": "+71% traffic, busiest macro #2 fails, handover storm",
+     "cost": 417,
+     "claimed": -0.032,
+     "truth": 0.008203999999999989
+    }
+   }
+  },
+  {
+   "city": 7,
+   "action": "green intent",
+   "rep": 1,
+   "methods": {
+    "hand-picked": {
+     "pick": "handover storm",
+     "cost": 300,
+     "claimed": 0.05512833333333337,
+     "truth": 0.083803
+    },
+    "random-high": {
+     "pick": "+41% traffic, busiest macro #3 fails, arena crowd",
+     "cost": 375,
+     "claimed": -0.004023333333333341,
+     "truth": 0.040312999999999974
+    },
+    "low-only": {
+     "pick": "+64% traffic, busiest macro #2 fails, arena crowd, handover storm",
+     "cost": 416,
+     "claimed": -0.12341999999999997,
+     "truth": -0.04953300000000001
+    },
+    "guided multi-fidelity": {
+     "pick": "+62% traffic, busiest macro #3 fails, arena crowd, handover storm",
+     "cost": 417,
+     "claimed": -0.071,
+     "truth": -0.06229700000000005
+    }
+   }
+  },
+  {
+   "city": 7,
+   "action": "green intent",
+   "rep": 2,
+   "methods": {
+    "hand-picked": {
+     "pick": "handover storm",
+     "cost": 300,
+     "claimed": 0.05512833333333337,
+     "truth": 0.083803
+    },
+    "random-high": {
+     "pick": "+21% traffic, handover storm",
+     "cost": 375,
+     "claimed": 0.01614833333333336,
+     "truth": 0.05375600000000005
+    },
+    "low-only": {
+     "pick": "+42% traffic, busiest macro #1 fails, arena crowd, handover storm",
+     "cost": 416,
+     "claimed": -0.08999999999999997,
+     "truth": 0.0019349999999999535
+    },
+    "guided multi-fidelity": {
+     "pick": "+63% traffic, busiest macro #3 fails, arena crowd, handover storm",
+     "cost": 417,
+     "claimed": -0.061,
+     "truth": -0.07192000000000003
+    }
+   }
+  },
+  {
+   "city": 8,
+   "action": "do nothing",
+   "rep": 0,
+   "methods": {
+    "hand-picked": {
+     "pick": "arena crowd",
+     "cost": 300,
+     "claimed": -0.016980000000000033,
+     "truth": -0.02747400000000009
+    },
+    "random-high": {
+     "pick": "+51% traffic, busiest macro #2 fails, arena crowd, handover storm",
+     "cost": 375,
+     "claimed": -0.028465000000000074,
+     "truth": -0.05495700000000001
+    },
+    "low-only": {
+     "pick": "+77% traffic, arena crowd",
+     "cost": 416,
+     "claimed": -0.10253999999999996,
+     "truth": -0.03051800000000009
+    },
+    "guided multi-fidelity": {
+     "pick": "+80% traffic, busiest macro #2 fails",
+     "cost": 417,
+     "claimed": -0.014,
+     "truth": -0.02063200000000003
+    }
+   }
+  },
+  {
+   "city": 8,
+   "action": "do nothing",
+   "rep": 1,
+   "methods": {
+    "hand-picked": {
+     "pick": "arena crowd",
+     "cost": 300,
+     "claimed": -0.016980000000000033,
+     "truth": -0.02747400000000009
+    },
+    "random-high": {
+     "pick": "+43% traffic, busiest macro #2 fails, arena crowd",
+     "cost": 375,
+     "claimed": -0.008281666666666595,
+     "truth": -0.04117200000000003
+    },
+    "low-only": {
+     "pick": "+73% traffic, busiest macro #3 fails",
+     "cost": 416,
+     "claimed": -0.0860200000000001,
+     "truth": -0.023353000000000002
+    },
+    "guided multi-fidelity": {
+     "pick": "+77% traffic, busiest macro #1 fails, arena crowd",
+     "cost": 417,
+     "claimed": -0.09,
+     "truth": -0.12238000000000007
+    }
+   }
+  },
+  {
+   "city": 8,
+   "action": "do nothing",
+   "rep": 2,
+   "methods": {
+    "hand-picked": {
+     "pick": "arena crowd",
+     "cost": 300,
+     "claimed": -0.016980000000000033,
+     "truth": -0.02747400000000009
+    },
+    "random-high": {
+     "pick": "+48% traffic, busiest macro #1 fails, handover storm",
+     "cost": 375,
+     "claimed": -0.02210333333333329,
+     "truth": -0.054995999999999975
+    },
+    "low-only": {
+     "pick": "+78% traffic, busiest macro #3 fails, arena crowd",
+     "cost": 416,
+     "claimed": -0.07819999999999994,
+     "truth": -0.034083000000000016
+    },
+    "guided multi-fidelity": {
+     "pick": "+75% traffic, busiest macro #2 fails, arena crowd",
+     "cost": 417,
+     "claimed": -0.007,
+     "truth": -0.04359700000000004
+    }
+   }
+  },
+  {
+   "city": 8,
+   "action": "green intent",
+   "rep": 0,
+   "methods": {
+    "hand-picked": {
+     "pick": "arena crowd",
+     "cost": 300,
+     "claimed": -0.0031650000000000103,
+     "truth": -0.026671000000000045
+    },
+    "random-high": {
+     "pick": "+51% traffic, busiest macro #2 fails, arena crowd, handover storm",
+     "cost": 375,
+     "claimed": -0.023768333333333353,
+     "truth": -0.02142300000000006
+    },
+    "low-only": {
+     "pick": "+40% traffic, busiest macro #3 fails",
+     "cost": 416,
+     "claimed": -0.038799999999999946,
+     "truth": 0.048655000000000004
+    },
+    "guided multi-fidelity": {
+     "pick": "+68% traffic, busiest macro #3 fails, arena crowd",
+     "cost": 417,
+     "claimed": -0.016,
+     "truth": -0.00885100000000003
+    }
+   }
+  },
+  {
+   "city": 8,
+   "action": "green intent",
+   "rep": 1,
+   "methods": {
+    "hand-picked": {
+     "pick": "arena crowd",
+     "cost": 300,
+     "claimed": -0.0031650000000000103,
+     "truth": -0.026671000000000045
+    },
+    "random-high": {
+     "pick": "+43% traffic, busiest macro #2 fails, arena crowd",
+     "cost": 375,
+     "claimed": 0.011816666666666623,
+     "truth": -0.018896000000000024
+    },
+    "low-only": {
+     "pick": "+69% traffic, busiest macro #2 fails",
+     "cost": 416,
+     "claimed": -0.02414000000000005,
+     "truth": 0.03606899999999993
+    },
+    "guided multi-fidelity": {
+     "pick": "+80% traffic, busiest macro #1 fails, arena crowd",
+     "cost": 417,
+     "claimed": -0.085,
+     "truth": -0.07123400000000006
+    }
+   }
+  },
+  {
+   "city": 8,
+   "action": "green intent",
+   "rep": 2,
+   "methods": {
+    "hand-picked": {
+     "pick": "arena crowd",
+     "cost": 300,
+     "claimed": -0.0031650000000000103,
+     "truth": -0.026671000000000045
+    },
+    "random-high": {
+     "pick": "+12% traffic, busiest macro #1 fails",
+     "cost": 375,
+     "claimed": 0.0234766666666667,
+     "truth": 0.02417999999999998
+    },
+    "low-only": {
+     "pick": "+77% traffic, busiest macro #1 fails, arena crowd",
+     "cost": 416,
+     "claimed": -0.05010000000000003,
+     "truth": -0.07083300000000012
+    },
+    "guided multi-fidelity": {
+     "pick": "+40% traffic, arena crowd",
+     "cost": 417,
+     "claimed": 0.002,
+     "truth": -0.05902300000000005
+    }
+   }
+  }
+ ]
+}

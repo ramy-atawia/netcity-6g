@@ -1,0 +1,1210 @@
+{
+ "summary": {
+  "random-3": {
+   "regret": 7.872860374358078,
+   "regretSE": 2.0600438665147993,
+   "hitBest": 0.3125,
+   "goodPicks": 1.4375,
+   "validPicks": 3.0,
+   "invalidPlans": 0.0,
+   "secondsPerPlan": 0.0,
+   "plans": 16
+  },
+  "surrogate-top-3": {
+   "regret": 6.643872957516339,
+   "regretSE": 1.8833956705586288,
+   "hitBest": 0.25,
+   "goodPicks": 2.625,
+   "validPicks": 3.0,
+   "invalidPlans": 0.0,
+   "secondsPerPlan": 0.0,
+   "plans": 16
+  },
+  "oracle-top-3": {
+   "regret": 0.11255841503267994,
+   "regretSE": 0.07689203580895454,
+   "hitBest": 1.0,
+   "goodPicks": 3.0,
+   "validPicks": 3.0,
+   "invalidPlans": 0.0,
+   "secondsPerPlan": 0.0,
+   "plans": 16
+  },
+  "qwen3:4b-instruct-2507-q4_K_M": {
+   "regret": 6.826235089869281,
+   "regretSE": 2.0256207887135425,
+   "hitBest": 0.3125,
+   "goodPicks": 1.4375,
+   "validPicks": 3.0,
+   "invalidPlans": 0.0,
+   "secondsPerPlan": 48.52750100195408,
+   "plans": 16
+  },
+  "qwen3:1.7b": {
+   "regret": 5.831524101307192,
+   "regretSE": 1.554499401770158,
+   "hitBest": 0.125,
+   "goodPicks": 2.125,
+   "validPicks": 3.0,
+   "invalidPlans": 0.0,
+   "secondsPerPlan": 16.219547480344772,
+   "plans": 16
+  },
+  "gemma3:1b": {
+   "regret": 6.575477919292719,
+   "regretSE": 2.040389802287921,
+   "hitBest": 0.25,
+   "goodPicks": 1.375,
+   "validPicks": 2.5625,
+   "invalidPlans": 0.125,
+   "secondsPerPlan": 12.067603513598442,
+   "plans": 16
+  },
+  "llama3.2:3b": {
+   "regret": 5.787783700980394,
+   "regretSE": 1.7211105329860186,
+   "hitBest": 0.3125,
+   "goodPicks": 2.5625,
+   "validPicks": 2.9375,
+   "invalidPlans": 0.0,
+   "secondsPerPlan": 21.584227234125137,
+   "plans": 16
+  }
+ },
+ "raw": {
+  "random-3": [
+   {
+    "table": 0,
+    "regret": 4.343744281045754,
+    "valid": 3,
+    "hitBest": false,
+    "goodPicks": 2,
+    "cost": 12,
+    "seconds": 0.0,
+    "error": ""
+   },
+   {
+    "table": 0,
+    "regret": 0.0,
+    "valid": 3,
+    "hitBest": true,
+    "goodPicks": 2,
+    "cost": 12,
+    "seconds": 0.0,
+    "error": ""
+   },
+   {
+    "table": 1,
+    "regret": 17.73122875816995,
+    "valid": 3,
+    "hitBest": false,
+    "goodPicks": 0,
+    "cost": 12,
+    "seconds": 0.0,
+    "error": ""
+   },
+   {
+    "table": 1,
+    "regret": 15.383158963585444,
+    "valid": 3,
+    "hitBest": false,
+    "goodPicks": 1,
+    "cost": 12,
+    "seconds": 0.0,
+    "error": ""
+   },
+   {
+    "table": 2,
+    "regret": 3.872568627450974,
+    "valid": 3,
+    "hitBest": false,
+    "goodPicks": 2,
+    "cost": 12,
+    "seconds": 0.0,
+    "error": ""
+   },
+   {
+    "table": 2,
+    "regret": 3.872568627450974,
+    "valid": 3,
+    "hitBest": false,
+    "goodPicks": 2,
+    "cost": 12,
+    "seconds": 0.0,
+    "error": ""
+   },
+   {
+    "table": 3,
+    "regret": 22.709369281045753,
+    "valid": 3,
+    "hitBest": false,
+    "goodPicks": 1,
+    "cost": 12,
+    "seconds": 0.0,
+    "error": ""
+   },
+   {
+    "table": 3,
+    "regret": 16.34677124183007,
+    "valid": 3,
+    "hitBest": false,
+    "goodPicks": 1,
+    "cost": 12,
+    "seconds": 0.0,
+    "error": ""
+   },
+   {
+    "table": 4,
+    "regret": 9.118983660130713,
+    "valid": 3,
+    "hitBest": false,
+    "goodPicks": 1,
+    "cost": 12,
+    "seconds": 0.0,
+    "error": ""
+   },
+   {
+    "table": 4,
+    "regret": 0.0,
+    "valid": 3,
+    "hitBest": true,
+    "goodPicks": 2,
+    "cost": 12,
+    "seconds": 0.0,
+    "error": ""
+   },
+   {
+    "table": 5,
+    "regret": 10.054330065359473,
+    "valid": 3,
+    "hitBest": false,
+    "goodPicks": 0,
+    "cost": 12,
+    "seconds": 0.0,
+    "error": ""
+   },
+   {
+    "table": 5,
+    "regret": 1.5384248366013065,
+    "valid": 3,
+    "hitBest": false,
+    "goodPicks": 1,
+    "cost": 12,
+    "seconds": 0.0,
+    "error": ""
+   },
+   {
+    "table": 6,
+    "regret": 0.0,
+    "valid": 3,
+    "hitBest": true,
+    "goodPicks": 3,
+    "cost": 12,
+    "seconds": 0.0,
+    "error": ""
+   },
+   {
+    "table": 6,
+    "regret": 0.0,
+    "valid": 3,
+    "hitBest": true,
+    "goodPicks": 2,
+    "cost": 12,
+    "seconds": 0.0,
+    "error": ""
+   },
+   {
+    "table": 7,
+    "regret": 0.0,
+    "valid": 3,
+    "hitBest": true,
+    "goodPicks": 2,
+    "cost": 12,
+    "seconds": 0.0,
+    "error": ""
+   },
+   {
+    "table": 7,
+    "regret": 20.994617647058828,
+    "valid": 3,
+    "hitBest": false,
+    "goodPicks": 1,
+    "cost": 12,
+    "seconds": 0.0,
+    "error": ""
+   }
+  ],
+  "surrogate-top-3": [
+   {
+    "table": 0,
+    "regret": 5.79289869281045,
+    "valid": 3,
+    "hitBest": false,
+    "goodPicks": 3,
+    "cost": 12,
+    "seconds": 0.0,
+    "error": ""
+   },
+   {
+    "table": 0,
+    "regret": 5.79289869281045,
+    "valid": 3,
+    "hitBest": false,
+    "goodPicks": 3,
+    "cost": 12,
+    "seconds": 0.0,
+    "error": ""
+   },
+   {
+    "table": 1,
+    "regret": 0.0,
+    "valid": 3,
+    "hitBest": true,
+    "goodPicks": 3,
+    "cost": 12,
+    "seconds": 0.0,
+    "error": ""
+   },
+   {
+    "table": 1,
+    "regret": 0.0,
+    "valid": 3,
+    "hitBest": true,
+    "goodPicks": 3,
+    "cost": 12,
+    "seconds": 0.0,
+    "error": ""
+   },
+   {
+    "table": 2,
+    "regret": 3.872568627450974,
+    "valid": 3,
+    "hitBest": false,
+    "goodPicks": 3,
+    "cost": 12,
+    "seconds": 0.0,
+    "error": ""
+   },
+   {
+    "table": 2,
+    "regret": 3.872568627450974,
+    "valid": 3,
+    "hitBest": false,
+    "goodPicks": 3,
+    "cost": 12,
+    "seconds": 0.0,
+    "error": ""
+   },
+   {
+    "table": 3,
+    "regret": 16.34677124183007,
+    "valid": 3,
+    "hitBest": false,
+    "goodPicks": 2,
+    "cost": 12,
+    "seconds": 0.0,
+    "error": ""
+   },
+   {
+    "table": 3,
+    "regret": 16.34677124183007,
+    "valid": 3,
+    "hitBest": false,
+    "goodPicks": 2,
+    "cost": 12,
+    "seconds": 0.0,
+    "error": ""
+   },
+   {
+    "table": 4,
+    "regret": 4.370019607843139,
+    "valid": 3,
+    "hitBest": false,
+    "goodPicks": 3,
+    "cost": 12,
+    "seconds": 0.0,
+    "error": ""
+   },
+   {
+    "table": 4,
+    "regret": 4.370019607843139,
+    "valid": 3,
+    "hitBest": false,
+    "goodPicks": 3,
+    "cost": 12,
+    "seconds": 0.0,
+    "error": ""
+   },
+   {
+    "table": 5,
+    "regret": 1.7741078431372497,
+    "valid": 3,
+    "hitBest": false,
+    "goodPicks": 3,
+    "cost": 12,
+    "seconds": 0.0,
+    "error": ""
+   },
+   {
+    "table": 5,
+    "regret": 1.7741078431372497,
+    "valid": 3,
+    "hitBest": false,
+    "goodPicks": 3,
+    "cost": 12,
+    "seconds": 0.0,
+    "error": ""
+   },
+   {
+    "table": 6,
+    "regret": 0.0,
+    "valid": 3,
+    "hitBest": true,
+    "goodPicks": 3,
+    "cost": 12,
+    "seconds": 0.0,
+    "error": ""
+   },
+   {
+    "table": 6,
+    "regret": 0.0,
+    "valid": 3,
+    "hitBest": true,
+    "goodPicks": 3,
+    "cost": 12,
+    "seconds": 0.0,
+    "error": ""
+   },
+   {
+    "table": 7,
+    "regret": 20.994617647058828,
+    "valid": 3,
+    "hitBest": false,
+    "goodPicks": 1,
+    "cost": 12,
+    "seconds": 0.0,
+    "error": ""
+   },
+   {
+    "table": 7,
+    "regret": 20.994617647058828,
+    "valid": 3,
+    "hitBest": false,
+    "goodPicks": 1,
+    "cost": 12,
+    "seconds": 0.0,
+    "error": ""
+   }
+  ],
+  "oracle-top-3": [
+   {
+    "table": 0,
+    "regret": 0.0,
+    "valid": 3,
+    "hitBest": true,
+    "goodPicks": 3,
+    "cost": 12,
+    "seconds": 0.0,
+    "error": ""
+   },
+   {
+    "table": 0,
+    "regret": 0.0,
+    "valid": 3,
+    "hitBest": true,
+    "goodPicks": 3,
+    "cost": 12,
+    "seconds": 0.0,
+    "error": ""
+   },
+   {
+    "table": 1,
+    "regret": 0.0,
+    "valid": 3,
+    "hitBest": true,
+    "goodPicks": 3,
+    "cost": 12,
+    "seconds": 0.0,
+    "error": ""
+   },
+   {
+    "table": 1,
+    "regret": 0.0,
+    "valid": 3,
+    "hitBest": true,
+    "goodPicks": 3,
+    "cost": 12,
+    "seconds": 0.0,
+    "error": ""
+   },
+   {
+    "table": 2,
+    "regret": 0.0,
+    "valid": 3,
+    "hitBest": true,
+    "goodPicks": 3,
+    "cost": 12,
+    "seconds": 0.0,
+    "error": ""
+   },
+   {
+    "table": 2,
+    "regret": 0.0,
+    "valid": 3,
+    "hitBest": true,
+    "goodPicks": 3,
+    "cost": 12,
+    "seconds": 0.0,
+    "error": ""
+   },
+   {
+    "table": 3,
+    "regret": 0.0,
+    "valid": 3,
+    "hitBest": true,
+    "goodPicks": 3,
+    "cost": 12,
+    "seconds": 0.0,
+    "error": ""
+   },
+   {
+    "table": 3,
+    "regret": 0.0,
+    "valid": 3,
+    "hitBest": true,
+    "goodPicks": 3,
+    "cost": 12,
+    "seconds": 0.0,
+    "error": ""
+   },
+   {
+    "table": 4,
+    "regret": 0.0,
+    "valid": 3,
+    "hitBest": true,
+    "goodPicks": 3,
+    "cost": 12,
+    "seconds": 0.0,
+    "error": ""
+   },
+   {
+    "table": 4,
+    "regret": 0.0,
+    "valid": 3,
+    "hitBest": true,
+    "goodPicks": 3,
+    "cost": 12,
+    "seconds": 0.0,
+    "error": ""
+   },
+   {
+    "table": 5,
+    "regret": 0.9004673202614395,
+    "valid": 3,
+    "hitBest": true,
+    "goodPicks": 3,
+    "cost": 12,
+    "seconds": 0.0,
+    "error": ""
+   },
+   {
+    "table": 5,
+    "regret": 0.9004673202614395,
+    "valid": 3,
+    "hitBest": true,
+    "goodPicks": 3,
+    "cost": 12,
+    "seconds": 0.0,
+    "error": ""
+   },
+   {
+    "table": 6,
+    "regret": 0.0,
+    "valid": 3,
+    "hitBest": true,
+    "goodPicks": 3,
+    "cost": 12,
+    "seconds": 0.0,
+    "error": ""
+   },
+   {
+    "table": 6,
+    "regret": 0.0,
+    "valid": 3,
+    "hitBest": true,
+    "goodPicks": 3,
+    "cost": 12,
+    "seconds": 0.0,
+    "error": ""
+   },
+   {
+    "table": 7,
+    "regret": 0.0,
+    "valid": 3,
+    "hitBest": true,
+    "goodPicks": 3,
+    "cost": 12,
+    "seconds": 0.0,
+    "error": ""
+   },
+   {
+    "table": 7,
+    "regret": 0.0,
+    "valid": 3,
+    "hitBest": true,
+    "goodPicks": 3,
+    "cost": 12,
+    "seconds": 0.0,
+    "error": ""
+   }
+  ],
+  "qwen3:4b-instruct-2507-q4_K_M": [
+   {
+    "table": 0,
+    "regret": 0.0,
+    "valid": 3,
+    "hitBest": true,
+    "goodPicks": 2,
+    "cost": 12,
+    "seconds": 65.85430455207825,
+    "error": ""
+   },
+   {
+    "table": 0,
+    "regret": 5.79289869281045,
+    "valid": 3,
+    "hitBest": false,
+    "goodPicks": 2,
+    "cost": 12,
+    "seconds": 56.03653025627136,
+    "error": ""
+   },
+   {
+    "table": 1,
+    "regret": 5.0095065359477235,
+    "valid": 3,
+    "hitBest": false,
+    "goodPicks": 2,
+    "cost": 12,
+    "seconds": 47.53523397445679,
+    "error": ""
+   },
+   {
+    "table": 1,
+    "regret": 5.0095065359477235,
+    "valid": 3,
+    "hitBest": false,
+    "goodPicks": 3,
+    "cost": 12,
+    "seconds": 55.781564474105835,
+    "error": ""
+   },
+   {
+    "table": 2,
+    "regret": 6.6145718954248265,
+    "valid": 3,
+    "hitBest": false,
+    "goodPicks": 2,
+    "cost": 12,
+    "seconds": 44.74454379081726,
+    "error": ""
+   },
+   {
+    "table": 2,
+    "regret": 3.872568627450974,
+    "valid": 3,
+    "hitBest": false,
+    "goodPicks": 2,
+    "cost": 12,
+    "seconds": 47.92219519615173,
+    "error": ""
+   },
+   {
+    "table": 3,
+    "regret": 29.816728758169933,
+    "valid": 3,
+    "hitBest": false,
+    "goodPicks": 0,
+    "cost": 12,
+    "seconds": 52.070561170578,
+    "error": ""
+   },
+   {
+    "table": 3,
+    "regret": 17.772924836601312,
+    "valid": 3,
+    "hitBest": false,
+    "goodPicks": 1,
+    "cost": 12,
+    "seconds": 52.93870520591736,
+    "error": ""
+   },
+   {
+    "table": 4,
+    "regret": 0.0,
+    "valid": 3,
+    "hitBest": true,
+    "goodPicks": 2,
+    "cost": 12,
+    "seconds": 42.17338562011719,
+    "error": ""
+   },
+   {
+    "table": 4,
+    "regret": 0.0,
+    "valid": 3,
+    "hitBest": true,
+    "goodPicks": 1,
+    "cost": 12,
+    "seconds": 47.15088891983032,
+    "error": ""
+   },
+   {
+    "table": 5,
+    "regret": 10.054330065359473,
+    "valid": 3,
+    "hitBest": false,
+    "goodPicks": 0,
+    "cost": 12,
+    "seconds": 52.5919508934021,
+    "error": ""
+   },
+   {
+    "table": 5,
+    "regret": 10.054330065359473,
+    "valid": 3,
+    "hitBest": false,
+    "goodPicks": 0,
+    "cost": 12,
+    "seconds": 50.32980751991272,
+    "error": ""
+   },
+   {
+    "table": 6,
+    "regret": 13.30601960784314,
+    "valid": 3,
+    "hitBest": false,
+    "goodPicks": 1,
+    "cost": 12,
+    "seconds": 37.77192497253418,
+    "error": ""
+   },
+   {
+    "table": 6,
+    "regret": 0.0,
+    "valid": 3,
+    "hitBest": true,
+    "goodPicks": 2,
+    "cost": 12,
+    "seconds": 39.36289358139038,
+    "error": ""
+   },
+   {
+    "table": 7,
+    "regret": 0.0,
+    "valid": 3,
+    "hitBest": true,
+    "goodPicks": 1,
+    "cost": 12,
+    "seconds": 42.9640839099884,
+    "error": ""
+   },
+   {
+    "table": 7,
+    "regret": 1.9163758169934688,
+    "valid": 3,
+    "hitBest": false,
+    "goodPicks": 2,
+    "cost": 12,
+    "seconds": 41.21144199371338,
+    "error": ""
+   }
+  ],
+  "qwen3:1.7b": [
+   {
+    "table": 0,
+    "regret": 5.79289869281045,
+    "valid": 3,
+    "hitBest": false,
+    "goodPicks": 3,
+    "cost": 12,
+    "seconds": 17.490211248397827,
+    "error": ""
+   },
+   {
+    "table": 0,
+    "regret": 0.0,
+    "valid": 3,
+    "hitBest": true,
+    "goodPicks": 3,
+    "cost": 12,
+    "seconds": 11.04134202003479,
+    "error": ""
+   },
+   {
+    "table": 1,
+    "regret": 10.639558823529427,
+    "valid": 3,
+    "hitBest": false,
+    "goodPicks": 1,
+    "cost": 12,
+    "seconds": 16.712071418762207,
+    "error": ""
+   },
+   {
+    "table": 1,
+    "regret": 5.0095065359477235,
+    "valid": 3,
+    "hitBest": false,
+    "goodPicks": 3,
+    "cost": 12,
+    "seconds": 18.715241193771362,
+    "error": ""
+   },
+   {
+    "table": 2,
+    "regret": 3.872568627450974,
+    "valid": 3,
+    "hitBest": false,
+    "goodPicks": 2,
+    "cost": 12,
+    "seconds": 17.868265390396118,
+    "error": ""
+   },
+   {
+    "table": 2,
+    "regret": 3.872568627450974,
+    "valid": 3,
+    "hitBest": false,
+    "goodPicks": 3,
+    "cost": 12,
+    "seconds": 16.27669620513916,
+    "error": ""
+   },
+   {
+    "table": 3,
+    "regret": 6.214313725490204,
+    "valid": 3,
+    "hitBest": false,
+    "goodPicks": 2,
+    "cost": 12,
+    "seconds": 18.141301155090332,
+    "error": ""
+   },
+   {
+    "table": 3,
+    "regret": 5.114382352941181,
+    "valid": 3,
+    "hitBest": false,
+    "goodPicks": 3,
+    "cost": 12,
+    "seconds": 18.28486442565918,
+    "error": ""
+   },
+   {
+    "table": 4,
+    "regret": 3.56019607843138,
+    "valid": 3,
+    "hitBest": false,
+    "goodPicks": 2,
+    "cost": 12,
+    "seconds": 16.744219064712524,
+    "error": ""
+   },
+   {
+    "table": 4,
+    "regret": 3.4829705882352986,
+    "valid": 3,
+    "hitBest": false,
+    "goodPicks": 3,
+    "cost": 12,
+    "seconds": 16.797084093093872,
+    "error": ""
+   },
+   {
+    "table": 5,
+    "regret": 1.7741078431372497,
+    "valid": 3,
+    "hitBest": false,
+    "goodPicks": 1,
+    "cost": 12,
+    "seconds": 19.540127277374268,
+    "error": ""
+   },
+   {
+    "table": 5,
+    "regret": 1.5384248366013065,
+    "valid": 3,
+    "hitBest": false,
+    "goodPicks": 2,
+    "cost": 12,
+    "seconds": 17.974547624588013,
+    "error": ""
+   },
+   {
+    "table": 6,
+    "regret": 19.106895424836615,
+    "valid": 3,
+    "hitBest": false,
+    "goodPicks": 2,
+    "cost": 12,
+    "seconds": 12.692335367202759,
+    "error": ""
+   },
+   {
+    "table": 6,
+    "regret": 0.0,
+    "valid": 3,
+    "hitBest": true,
+    "goodPicks": 2,
+    "cost": 12,
+    "seconds": 12.490287780761719,
+    "error": ""
+   },
+   {
+    "table": 7,
+    "regret": 21.40961764705882,
+    "valid": 3,
+    "hitBest": false,
+    "goodPicks": 0,
+    "cost": 12,
+    "seconds": 14.19629430770874,
+    "error": ""
+   },
+   {
+    "table": 7,
+    "regret": 1.9163758169934688,
+    "valid": 3,
+    "hitBest": false,
+    "goodPicks": 2,
+    "cost": 12,
+    "seconds": 14.547871112823486,
+    "error": ""
+   }
+  ],
+  "gemma3:1b": [
+   {
+    "table": 0,
+    "regret": 5.79289869281045,
+    "valid": 3,
+    "hitBest": false,
+    "goodPicks": 2,
+    "cost": 12,
+    "seconds": 17.44172191619873,
+    "error": ""
+   },
+   {
+    "table": 0,
+    "regret": 5.473859477124183,
+    "valid": 3,
+    "hitBest": false,
+    "goodPicks": 2,
+    "cost": 12,
+    "seconds": 14.641236305236816,
+    "error": ""
+   },
+   {
+    "table": 1,
+    "regret": 5.0095065359477235,
+    "valid": 3,
+    "hitBest": false,
+    "goodPicks": 1,
+    "cost": 12,
+    "seconds": 11.81484079360962,
+    "error": ""
+   },
+   {
+    "table": 1,
+    "regret": 5.231898692810471,
+    "valid": 3,
+    "hitBest": false,
+    "goodPicks": 1,
+    "cost": 12,
+    "seconds": 14.176328182220459,
+    "error": ""
+   },
+   {
+    "table": 2,
+    "regret": 0.0,
+    "valid": 3,
+    "hitBest": true,
+    "goodPicks": 3,
+    "cost": 12,
+    "seconds": 12.770298957824707,
+    "error": ""
+   },
+   {
+    "table": 2,
+    "regret": 3.872568627450974,
+    "valid": 2,
+    "hitBest": false,
+    "goodPicks": 2,
+    "cost": 8,
+    "seconds": 10.746659994125366,
+    "error": ""
+   },
+   {
+    "table": 3,
+    "regret": 6.214313725490204,
+    "valid": 3,
+    "hitBest": false,
+    "goodPicks": 1,
+    "cost": 12,
+    "seconds": 17.307186126708984,
+    "error": ""
+   },
+   {
+    "table": 3,
+    "regret": 0.0,
+    "valid": 3,
+    "hitBest": true,
+    "goodPicks": 2,
+    "cost": 12,
+    "seconds": 10.722145557403564,
+    "error": ""
+   },
+   {
+    "table": 4,
+    "regret": 0.0,
+    "valid": 3,
+    "hitBest": true,
+    "goodPicks": 2,
+    "cost": 12,
+    "seconds": 13.09304666519165,
+    "error": ""
+   },
+   {
+    "table": 4,
+    "regret": 2.670643790849681,
+    "valid": 3,
+    "hitBest": false,
+    "goodPicks": 1,
+    "cost": 12,
+    "seconds": 12.63562273979187,
+    "error": ""
+   },
+   {
+    "table": 5,
+    "regret": 7.58496697012138,
+    "valid": 3,
+    "hitBest": false,
+    "goodPicks": 1,
+    "cost": 12,
+    "seconds": 14.850968360900879,
+    "error": ""
+   },
+   {
+    "table": 5,
+    "regret": 10.054330065359473,
+    "valid": 3,
+    "hitBest": false,
+    "goodPicks": 0,
+    "cost": 12,
+    "seconds": 10.809719562530518,
+    "error": ""
+   },
+   {
+    "table": 6,
+    "regret": 29.67132352941177,
+    "valid": 0,
+    "hitBest": false,
+    "goodPicks": 0,
+    "cost": 0,
+    "seconds": 6.4781577587127686,
+    "error": ""
+   },
+   {
+    "table": 6,
+    "regret": 0.0,
+    "valid": 3,
+    "hitBest": true,
+    "goodPicks": 2,
+    "cost": 12,
+    "seconds": 10.549743413925171,
+    "error": ""
+   },
+   {
+    "table": 7,
+    "regret": 1.9163758169934688,
+    "valid": 3,
+    "hitBest": false,
+    "goodPicks": 2,
+    "cost": 12,
+    "seconds": 8.900119066238403,
+    "error": ""
+   },
+   {
+    "table": 7,
+    "regret": 21.71496078431372,
+    "valid": 0,
+    "hitBest": false,
+    "goodPicks": 0,
+    "cost": 0,
+    "seconds": 6.143860816955566,
+    "error": ""
+   }
+  ],
+  "llama3.2:3b": [
+   {
+    "table": 0,
+    "regret": 5.473859477124183,
+    "valid": 3,
+    "hitBest": false,
+    "goodPicks": 3,
+    "cost": 12,
+    "seconds": 23.946065187454224,
+    "error": ""
+   },
+   {
+    "table": 0,
+    "regret": 5.79289869281045,
+    "valid": 3,
+    "hitBest": false,
+    "goodPicks": 3,
+    "cost": 12,
+    "seconds": 21.200753927230835,
+    "error": ""
+   },
+   {
+    "table": 1,
+    "regret": 0.0,
+    "valid": 3,
+    "hitBest": true,
+    "goodPicks": 3,
+    "cost": 12,
+    "seconds": 21.392414569854736,
+    "error": ""
+   },
+   {
+    "table": 1,
+    "regret": 5.0095065359477235,
+    "valid": 2,
+    "hitBest": false,
+    "goodPicks": 2,
+    "cost": 8,
+    "seconds": 18.39205503463745,
+    "error": ""
+   },
+   {
+    "table": 2,
+    "regret": 0.0,
+    "valid": 3,
+    "hitBest": true,
+    "goodPicks": 3,
+    "cost": 12,
+    "seconds": 24.30097460746765,
+    "error": ""
+   },
+   {
+    "table": 2,
+    "regret": 0.0,
+    "valid": 3,
+    "hitBest": true,
+    "goodPicks": 3,
+    "cost": 12,
+    "seconds": 22.792142629623413,
+    "error": ""
+   },
+   {
+    "table": 3,
+    "regret": 6.214313725490204,
+    "valid": 3,
+    "hitBest": false,
+    "goodPicks": 3,
+    "cost": 12,
+    "seconds": 24.142840147018433,
+    "error": ""
+   },
+   {
+    "table": 3,
+    "regret": 5.114382352941181,
+    "valid": 3,
+    "hitBest": false,
+    "goodPicks": 2,
+    "cost": 12,
+    "seconds": 23.131646633148193,
+    "error": ""
+   },
+   {
+    "table": 4,
+    "regret": 3.56019607843138,
+    "valid": 3,
+    "hitBest": false,
+    "goodPicks": 3,
+    "cost": 12,
+    "seconds": 23.802694082260132,
+    "error": ""
+   },
+   {
+    "table": 4,
+    "regret": 4.370019607843139,
+    "valid": 3,
+    "hitBest": false,
+    "goodPicks": 3,
+    "cost": 12,
+    "seconds": 22.37931537628174,
+    "error": ""
+   },
+   {
+    "table": 5,
+    "regret": 1.7741078431372497,
+    "valid": 3,
+    "hitBest": false,
+    "goodPicks": 3,
+    "cost": 12,
+    "seconds": 23.64993667602539,
+    "error": ""
+   },
+   {
+    "table": 5,
+    "regret": 0.0,
+    "valid": 3,
+    "hitBest": true,
+    "goodPicks": 3,
+    "cost": 12,
+    "seconds": 22.178985357284546,
+    "error": ""
+   },
+   {
+    "table": 6,
+    "regret": 0.0,
+    "valid": 3,
+    "hitBest": true,
+    "goodPicks": 3,
+    "cost": 12,
+    "seconds": 17.900949716567993,
+    "error": ""
+   },
+   {
+    "table": 6,
+    "regret": 13.30601960784314,
+    "valid": 3,
+    "hitBest": false,
+    "goodPicks": 2,
+    "cost": 12,
+    "seconds": 17.51668691635132,
+    "error": ""
+   },
+   {
+    "table": 7,
+    "regret": 20.994617647058828,
+    "valid": 3,
+    "hitBest": false,
+    "goodPicks": 1,
+    "cost": 12,
+    "seconds": 19.826332569122314,
+    "error": ""
+   },
+   {
+    "table": 7,
+    "regret": 20.994617647058828,
+    "valid": 3,
+    "hitBest": false,
+    "goodPicks": 1,
+    "cost": 12,
+    "seconds": 18.793842315673828,
+    "error": ""
+   }
+  ]
+ }
+}
