@@ -1,6 +1,6 @@
 # NetCity
 
-A small SimCity-style game about growing a 6G network. You start with a two-site village and $150k. Build macro towers, small cells and sub-THz hotspots, then end the day: covered blocks pay taxes, every site costs upkeep, and well-served blocks grow while neglected ones shrink. Reach 6,000 connected people at 75% happiness within 40 days, and do not run out of cash. Nothing happens on its own; every change is your action.
+A small SimCity-style game about growing a 6G network. You start with a two-site village and $150k. Build macro towers, small cells and sub-THz hotspots; the city then runs live. A traffic engine follows the day (morning and evening rush, office hours, random crowds and outages), a revenue engine collects taxes from the traffic that is actually served, and a cost engine charges upkeep plus extra wear on overloaded sites. Well-served blocks grow overnight and spread to neighbours; neglected ones shrink. There is no pause and no end goal: grow as big as you can, and the game ends only if you run out of cash.
 
 Run it: `cd web && npm install && npm run dev`, then open the printed address. Tests for the game rules: `npm run test:game`. Game code lives in `web/src/game/`.
 

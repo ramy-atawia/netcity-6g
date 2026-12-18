@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { SITES, build, endDay, evaluate, idx, newGame, sell, GOAL_DAYS } from "./engine.ts";
+import { SITES, activity, advance, build, evaluate, idx, newGame, sell } from "./engine.ts";
 
 test("starts as a small village with two sites", () => {
   const g = newGame();
@@ -27,34 +27,56 @@ test("cannot build on water, on an occupied tile, or without cash", () => {
   assert.equal(build({ ...g, cash: 100 }, "small", 3, 1).ok, false);
 });
 
-test("nothing happens until the day ends, and then cash follows net income", () => {
-  const g = newGame();
+test("daily activity averages 1 and peaks at different hours per zone", () => {
+  for (const z of ["home", "shops", "industry"] as const) {
+    let sum = 0;
+    for (let i = 0; i < 96; i++) sum += activity(z, i / 4);
+    assert.ok(Math.abs(sum / 96 - 1) < 0.01, z);
+  }
+  assert.ok(activity("home", 20) > activity("home", 3) * 2);
+  assert.ok(activity("shops", 13) > activity("shops", 22) * 2);
+});
+
+test("cash follows revenue minus costs as the clock runs", () => {
+  const g = { ...newGame(), events: [] };
   const ev = evaluate(g);
-  const n = endDay(g);
-  assert.equal(n.day, 2);
-  assert.equal(n.cash, g.cash + ev.net);
+  const n = advance(g, 0.25);
+  assert.equal(n.t, g.t + 0.25);
+  assert.ok(Math.abs(n.cash - (g.cash + ev.net * 0.25)) < 1e-6);
 });
 
-test("a covered district pays more than an uncovered one", () => {
+test("an uncovered town earns nothing and costs nothing", () => {
+  const g = { ...newGame(), sites: [] };
+  const ev = evaluate(g);
+  assert.equal(ev.income, 0);
+  assert.equal(ev.upkeep, 0);
+});
+
+test("an outage removes coverage and a crowd raises traffic", () => {
   const g = newGame();
-  const bare = { ...g, sites: [] };
-  assert.equal(evaluate(bare).income, 0);
-  assert.ok(evaluate(g).income > 0);
+  const base = evaluate(g);
+  const out = evaluate({ ...g, events: [{ kind: "outage", until: 99, x: 7, y: 4, siteId: 1, label: "Outage" }] });
+  assert.ok(out.income < base.income);
+  assert.equal(out.sites.get(1)?.down, true);
+  const crowd = evaluate({ ...g, events: [{ kind: "stadium", until: 99, x: 7, y: 4, label: "Big crowd" }] });
+  assert.ok(crowd.traffic > base.traffic);
 });
 
-test("doing nothing eventually fails the goal", () => {
-  let g = newGame();
-  while (g.status === "playing") g = endDay(g);
-  assert.equal(g.status, "lost");
-  assert.ok(g.day > GOAL_DAYS || g.cash < 0);
-});
-
-test("the game is deterministic", () => {
+test("growth happens at midnight and the world is deterministic", () => {
   let a = newGame();
   let b = newGame();
-  for (let i = 0; i < 10; i++) {
-    a = endDay(a);
-    b = endDay(b);
-  }
+  const pop0 = evaluate(a).population;
+  a = advance(a, 24 * 3);
+  b = advance(b, 24 * 3);
   assert.deepEqual(a, b);
+  assert.equal(a.day, 4);
+  assert.notEqual(evaluate(a).population, pop0);
+});
+
+test("going broke ends the game and building is then refused", () => {
+  const base = newGame();
+  let g = { ...base, cash: 50, tiles: base.tiles.map((t) => ({ ...t, pop: 0 })) };
+  g = advance(g, 24 * 6);
+  assert.equal(g.status, "lost");
+  assert.equal(build(g, "small", 3, 1).ok, false);
 });

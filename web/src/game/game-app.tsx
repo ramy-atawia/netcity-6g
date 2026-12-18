@@ -4,14 +4,14 @@ import { useEffect, useMemo, useState } from "react";
 import { Button } from "@/components/ui/button";
 import {
   COLS,
-  GOAL_DAYS,
-  GOAL_HAPPINESS,
-  GOAL_POPULATION,
+  MILESTONES,
   ROWS,
   SELL_REFUND,
   SITES,
+  STEP_HOURS,
+  advance,
   build,
-  endDay,
+  clockStr,
   evaluate,
   idx,
   newGame,
@@ -22,7 +22,8 @@ import {
 
 type Tool = SiteType | "sell" | "inspect";
 
-const STORAGE_KEY = "netcity-simple-v1";
+const STORAGE_KEY = "netcity-live-v2";
+const TICK_MS = 250;
 const ZONE_STYLE: Record<string, string> = {
   home: "bg-sky-900/60",
   shops: "bg-amber-800/60",
@@ -79,10 +80,13 @@ export function GameApp() {
     } else if (tool !== "inspect") act(build(g, tool, x, y));
   };
 
-  const finishDay = () => {
-    setG((s) => endDay(s));
-    setMessage(null);
-  };
+  useEffect(() => {
+    if (!ready || !playing) return;
+    const id = setInterval(() => {
+      if (!document.hidden) setG((s) => advance(s, STEP_HOURS));
+    }, TICK_MS);
+    return () => clearInterval(id);
+  }, [ready, playing]);
 
   const restart = () => {
     setG(newGame());
@@ -98,7 +102,6 @@ export function GameApp() {
       else if (e.key === "3") setTool("subthz");
       else if (e.key === "4") setTool("sell");
       else if (e.key === "Escape") setTool("inspect");
-      else if (e.key === "Enter") setG((s) => endDay(s));
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
@@ -115,9 +118,20 @@ export function GameApp() {
   const hoverTile = hover ? g.tiles[idx(hover.x, hover.y)] : null;
   const hoverEval = hover ? ev.tiles[idx(hover.x, hover.y)] : null;
   const hoverSite = hover ? g.sites.find((s) => s.x === hover.x && s.y === hover.y) : undefined;
-  const popPct = Math.min(100, Math.round((ev.population / GOAL_POPULATION) * 100));
   const hapPct = Math.round(ev.happiness * 100);
-  const runway = ev.net < 0 && g.cash > 0 ? Math.floor(g.cash / -ev.net) : null;
+  const inc24 = g.recent.reduce((a, r) => a + r.income, 0) * (24 / Math.max(1, g.recent.length));
+  const cost24 = g.recent.reduce((a, r) => a + r.cost, 0) * (24 / Math.max(1, g.recent.length));
+  const net24 = inc24 - cost24;
+  const runway = g.recent.length >= 6 && net24 < 0 && g.cash > 0 ? Math.floor(g.cash / -net24) : null;
+  const nextMilestone = MILESTONES[g.milestone];
+  const phase = (() => {
+    const h = g.t % 24;
+    if (h >= 6 && h < 10) return "Morning rush";
+    if (h >= 10 && h < 16) return "Daytime";
+    if (h >= 16 && h < 19) return "Afternoon";
+    if (h >= 19 && h < 23) return "Evening peak";
+    return "Night";
+  })();
 
   return (
     <main className="mx-auto flex w-full max-w-6xl flex-1 flex-col gap-4 p-3 sm:p-6">
@@ -127,26 +141,30 @@ export function GameApp() {
           <p className="text-sm text-muted-foreground">Connect a growing town with 6G sites without going broke.</p>
         </div>
         <div className="flex flex-wrap gap-2 text-sm" data-testid="stats">
-          <Stat label="Day" value={`${Math.min(g.day, GOAL_DAYS)} / ${GOAL_DAYS}`} testid="day" />
+          <Stat label="Time" value={`Day ${g.day}, ${clockStr(g.t)}`} testid="clock" />
           <Stat label="Cash" value={usd(g.cash)} testid="cash" tone={g.cash < 20_000 ? "bad" : undefined} />
-          <Stat label="Taxes / day" value={usd(ev.income)} testid="income" />
-          <Stat label="Upkeep / day" value={usd(ev.upkeep)} testid="upkeep" />
-          <Stat label="Net / day" value={`${ev.net >= 0 ? "+" : ""}${usd(ev.net)}`} testid="net" tone={ev.net < 0 ? "bad" : "good"} />
+          <Stat label="Taxes / day" value={usd(inc24)} testid="income" />
+          <Stat label="Costs / day" value={usd(cost24)} testid="upkeep" />
+          <Stat label="Net / day" value={`${net24 >= 0 ? "+" : ""}${usd(net24)}`} testid="net" tone={net24 < 0 ? "bad" : "good"} />
         </div>
       </header>
 
-      <section className="grid gap-2 rounded-xl border bg-card p-3 text-sm sm:grid-cols-2" aria-label="Goal">
-        <Progress label={`People connected: ${ev.population.toLocaleString("en-US")} of ${GOAL_POPULATION.toLocaleString("en-US")}`} pct={popPct} testid="goal-pop" />
-        <Progress label={`Happiness: ${hapPct}% (needs ${Math.round(GOAL_HAPPINESS * 100)}%)`} pct={Math.min(100, Math.round((hapPct / (GOAL_HAPPINESS * 100)) * 100))} testid="goal-happy" />
+      <section className="grid gap-2 rounded-xl border bg-card p-3 text-sm sm:grid-cols-2" aria-label="Town">
+        <Progress
+          label={`People connected: ${ev.population.toLocaleString("en-US")}${nextMilestone ? ` (next milestone ${nextMilestone.toLocaleString("en-US")})` : ""}`}
+          pct={nextMilestone ? Math.min(100, Math.round((ev.population / nextMilestone) * 100)) : 100}
+          testid="goal-pop"
+        />
+        <Progress label={`Happiness: ${hapPct}% of traffic served right now`} pct={hapPct} testid="goal-happy" />
       </section>
 
       {g.status !== "playing" && (
         <div
           role="status"
           data-testid="game-over"
-          className={`rounded-xl border p-4 ${g.status === "won" ? "border-emerald-500/60 bg-emerald-500/10" : "border-red-500/60 bg-red-500/10"}`}
+          className="rounded-xl border border-red-500/60 bg-red-500/10 p-4"
         >
-          <p className="text-lg font-semibold">{g.status === "won" ? `You win on day ${g.day - 1}.` : "Game over."}</p>
+          <p className="text-lg font-semibold">Game over: you went broke on day {g.day} with {ev.population.toLocaleString("en-US")} people connected.</p>
           <p className="text-sm text-muted-foreground">{g.log[0]?.text}</p>
           <Button className="mt-3" onClick={restart} data-testid="new-game">
             Start a new town
@@ -205,7 +223,7 @@ export function GameApp() {
             ) : hoverTile && hoverEval ? (
               hoverSite ? (
                 <span>
-                  {SITES[hoverSite.type].label}: {Math.round((ev.sites.get(hoverSite.id)?.load ?? 0) * 100)}% loaded, reaches{" "}
+                  {SITES[hoverSite.type].label}{ev.sites.get(hoverSite.id)?.down ? " (down)" : ""}: {Math.round((ev.sites.get(hoverSite.id)?.load ?? 0) * 100)}% loaded, reaches{" "}
                   {ev.sites.get(hoverSite.id)?.covered ?? 0} populated blocks, costs {usd(SITES[hoverSite.type].upkeep)} a day.
                   {(ev.sites.get(hoverSite.id)?.load ?? 0) > 1 && " Overloaded: add capacity nearby."}
                 </span>
@@ -213,7 +231,7 @@ export function GameApp() {
                 <span>Water: nothing can be built here.</span>
               ) : hoverTile.pop > 0 ? (
                 <span>
-                  {ZONE_NAME[hoverTile.zone]}: {hoverTile.pop} people, {Math.round(hoverEval.served * 100)}% served, pays {usd(hoverEval.income)} a day.
+                  {ZONE_NAME[hoverTile.zone]}: {hoverTile.pop} people, {Math.round(hoverEval.served * 100)}% served, pays {usd(hoverEval.income)} an hour now.
                 </span>
               ) : (
                 <span>{ZONE_NAME[hoverTile.zone]}: empty land. It fills up when a neighbouring block is well served.</span>
@@ -263,13 +281,26 @@ export function GameApp() {
             </div>
           </section>
 
-          <section aria-label="Turn" className="rounded-xl border bg-card p-3">
-            <Button size="lg" className="h-10 w-full text-base" onClick={finishDay} disabled={!playing} data-testid="end-day">
-              End day {g.day}
-            </Button>
-            <p className="mt-2 text-xs text-muted-foreground">
-              Nothing changes until you end the day. Then taxes come in, upkeep goes out and blocks grow or shrink. Press Enter to end the day.
+          <section aria-label="Live city" className="rounded-xl border bg-card p-3">
+            <div className="flex items-baseline justify-between">
+              <h2 className="text-sm font-semibold">Live city</h2>
+              <span className="text-xs text-muted-foreground" data-testid="phase">{phase}</span>
+            </div>
+            <p className="mt-1 text-xs text-muted-foreground">
+              The city runs by itself: about {Math.round((TICK_MS / 1000) * (24 / STEP_HOURS))} seconds a day. Traffic rises and falls, taxes arrive and costs go out all the time.
             </p>
+            <Chart title="Traffic served" series={g.history.map((h) => h.traffic)} color="#38bdf8" testid="chart-traffic" />
+            <Chart title="Taxes per hour" series={g.history.map((h) => h.income)} color="#34d399" testid="chart-income" />
+            <Chart title="Costs per hour" series={g.history.map((h) => h.cost)} color="#f87171" testid="chart-cost" />
+            {g.events.length > 0 && (
+              <ul className="mt-2 space-y-1" data-testid="events">
+                {g.events.map((e, i) => (
+                  <li key={i} className={`rounded px-2 py-1 text-xs ${e.kind === "outage" ? "bg-red-500/15 text-red-300" : "bg-sky-500/15 text-sky-300"}`}>
+                    {e.label} at ({e.x},{e.y}) until {clockStr(e.until)}
+                  </li>
+                ))}
+              </ul>
+            )}
             {runway !== null && playing && (
               <p className="mt-2 text-xs text-amber-400" data-testid="runway">
                 Losing money: cash lasts about {runway} more {runway === 1 ? "day" : "days"}.
@@ -321,6 +352,24 @@ function Progress({ label, pct, testid }: { label: string; pct: number; testid: 
       <div className="h-2 overflow-hidden rounded-full bg-muted" role="progressbar" aria-valuenow={pct} aria-valuemin={0} aria-valuemax={100}>
         <div className="h-full rounded-full bg-sky-400 transition-all" style={{ width: `${pct}%` }} />
       </div>
+    </div>
+  );
+}
+
+function Chart({ title, series, color, testid }: { title: string; series: number[]; color: string; testid: string }) {
+  const w = 240;
+  const h = 36;
+  const max = Math.max(1, ...series);
+  const pts = series.map((v, i) => `${(i / Math.max(1, series.length - 1)) * w},${h - (v / max) * (h - 4) - 2}`).join(" ");
+  return (
+    <div className="mt-2" data-testid={testid}>
+      <div className="flex justify-between text-[10px] uppercase tracking-wide text-muted-foreground">
+        <span>{title}</span>
+        <span className="font-mono normal-case">{series.length ? Math.round(series[series.length - 1]).toLocaleString("en-US") : "-"}</span>
+      </div>
+      <svg viewBox={`0 0 ${w} ${h}`} className="h-9 w-full" role="img" aria-label={`${title}, last 3 days`}>
+        {series.length > 1 && <polyline points={pts} fill="none" stroke={color} strokeWidth="1.5" strokeLinejoin="round" />}
+      </svg>
     </div>
   );
 }
