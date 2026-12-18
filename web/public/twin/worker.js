@@ -11,6 +11,8 @@ const MAX_TICKS_PER_SECOND = 20;
 const STATE_PUSH_MS = 200;
 const IDLE_PUSH_MS = 2000;
 const LAB_BUDGET_MS = 70;
+// One lab step costs more than a small slice, so at high sim speeds the lab is capped to a share of wall time.
+const labShare = (speed) => (speed <= 2 ? 1 : 1.2 / speed);
 
 let bridge = null;
 const pending = [];
@@ -37,6 +39,7 @@ function runLoop() {
   let last = performance.now();
   let lastPush = 0;
   let lastT = null;
+  let labCredit = 0;
   const loop = () => {
     const now = performance.now();
     const elapsed = (now - last) / 1000;
@@ -52,7 +55,12 @@ function runLoop() {
           bridge.tick();
         }
       }
-      bridge.work(LAB_BUDGET_MS);
+      labCredit = Math.min(labCredit + elapsed * 1000 * (clock.paused ? 1 : labShare(clock.speed)), 400);
+      if (labCredit > 0) {
+        const w0 = performance.now();
+        bridge.work(LAB_BUDGET_MS);
+        labCredit -= performance.now() - w0;
+      }
       const t = JSON.parse(bridge.clock()).t;
       const since = performance.now() - lastPush;
       if ((t !== lastT && since >= STATE_PUSH_MS) || since >= IDLE_PUSH_MS) {

@@ -11,6 +11,7 @@ from __future__ import annotations
 import numpy as np
 
 C = 3e8
+LOS_CHUNK = 32
 
 
 def los_mask(ue_xy: np.ndarray, ue_h: float, cell_xy: np.ndarray, cell_h: np.ndarray, boxes: np.ndarray) -> np.ndarray:
@@ -23,24 +24,27 @@ def los_mask(ue_xy: np.ndarray, ue_h: float, cell_xy: np.ndarray, cell_h: np.nda
     n, m = len(ue_xy), len(cell_xy)
     if n == 0 or m == 0 or len(boxes) == 0:
         return np.ones((n, m), dtype=bool)
-    ox = ue_xy[:, 0][:, None, None].astype(np.float32)
-    oy = ue_xy[:, 1][:, None, None].astype(np.float32)
-    dx = (cell_xy[:, 0][None, :] - ue_xy[:, 0][:, None])[:, :, None].astype(np.float32)
-    dy = (cell_xy[:, 1][None, :] - ue_xy[:, 1][:, None])[:, :, None].astype(np.float32)
-    dx = np.where(np.abs(dx) < 1e-6, 1e-6, dx)
-    dy = np.where(np.abs(dy) < 1e-6, 1e-6, dy)
-    bx0, by0, bx1, by1, bh = (boxes[:, i][None, None, :] for i in range(5))
-    tx0 = (bx0 - ox) / dx
-    tx1 = (bx1 - ox) / dx
-    ty0 = (by0 - oy) / dy
-    ty1 = (by1 - oy) / dy
-    t_enter = np.maximum(np.minimum(tx0, tx1), np.minimum(ty0, ty1))
-    t_exit = np.minimum(np.maximum(tx0, tx1), np.maximum(ty0, ty1))
-    hit = (t_enter < t_exit) & (t_exit > 0) & (t_enter < 1)
-    t_e = np.clip(t_enter, 0, 1)
-    ray_h = ue_h + (cell_h[None, :, None] - ue_h) * t_e
-    blocked = hit & (bh > ray_h)
-    return ~blocked.any(axis=2)
+    # Buildings lower than the handset can't block anything; processing UEs in chunks keeps the
+    # (UE, cell, building) temporaries in cache, which is about twice as fast as one big broadcast.
+    boxes = boxes[boxes[:, 4] > ue_h]
+    bx0, by0, bx1, by1, bh = (boxes[:, i].astype(np.float32)[None, None, :] for i in range(5))
+    out = np.empty((n, m), dtype=bool)
+    for s in range(0, n, LOS_CHUNK):
+        u = ue_xy[s:s + LOS_CHUNK].astype(np.float32)
+        ox, oy = u[:, 0][:, None, None], u[:, 1][:, None, None]
+        dx = (cell_xy[:, 0][None, :] - u[:, 0][:, None])[:, :, None].astype(np.float32)
+        dy = (cell_xy[:, 1][None, :] - u[:, 1][:, None])[:, :, None].astype(np.float32)
+        ix = 1 / np.where(np.abs(dx) < 1e-6, 1e-6, dx)
+        iy = 1 / np.where(np.abs(dy) < 1e-6, 1e-6, dy)
+        tx0, tx1 = (bx0 - ox) * ix, (bx1 - ox) * ix
+        ty0, ty1 = (by0 - oy) * iy, (by1 - oy) * iy
+        t_enter = np.maximum(np.minimum(tx0, tx1), np.minimum(ty0, ty1))
+        t_exit = np.minimum(np.maximum(tx0, tx1), np.maximum(ty0, ty1))
+        hit = (t_enter < t_exit) & (t_exit > 0) & (t_enter < 1)
+        np.clip(t_enter, 0, 1, out=t_enter)
+        ray_h = ue_h + (cell_h[None, :, None] - ue_h) * t_enter
+        out[s:s + LOS_CHUNK] = ~(hit & (bh > ray_h)).any(axis=2)
+    return out
 
 
 def pathloss_db(d2d: np.ndarray, fc_ghz: np.ndarray, h_bs: np.ndarray, h_ut: float,
