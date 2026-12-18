@@ -3,13 +3,13 @@ import type { NextConfig } from "next";
 const nextConfig: NextConfig = {
   cacheComponents: true,
   devIndicators: false,
-  experimental: {
-    // advisor questions run on a local CPU LLM and can take well over the 30 s default
-    proxyTimeout: 180_000,
-  },
+  // Local ./dev.sh still starts uvicorn on SIM_URL; production uses the App Router
+  // proxy in src/app/api/[...path] which also boots the twin via instrumentation.
   async rewrites() {
-    const sim = process.env.SIM_URL ?? "http://127.0.0.1:8765";
-    return [{ source: "/api/:path*", destination: `${sim}/api/:path*` }];
+    if (process.env.SIM_PROXY === "0") return [];
+    // Prefer the Route Handler (auth + twin start). Rewrites are disabled so
+    // every /api call goes through requireIdentity.
+    return [];
   },
   partialPrefetching: true,
   turbopack: {

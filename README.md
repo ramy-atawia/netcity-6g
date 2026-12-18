@@ -22,18 +22,18 @@ Requirements: Python 3.10+ (with `venv`), Node.js 20+.
 ./dev.sh
 ```
 
-Then open http://127.0.0.1:3417. The first run creates `sim/.venv` and installs
+Then open http://127.0.0.1:3417. The first run creates `web/sim/.venv` and installs
 SUMO from PyPI (`eclipse-sumo`), so you don't need a system-wide SUMO install.
 Ports can be changed with `SIM_PORT` and `WEB_PORT`.
 
 Run the two parts separately:
 
 ```bash
-cd sim && .venv/bin/uvicorn twin.api:app --host 127.0.0.1 --port 8765
+cd web/sim && .venv/bin/uvicorn twin.api:app --host 127.0.0.1 --port 8765
 cd web && SIM_URL=http://127.0.0.1:8765 npx next dev -H 127.0.0.1 -p 3417
 ```
 
-Tests: `cd sim && .venv/bin/python -m pytest`
+Tests: `cd web/sim && .venv/bin/python -m pytest`
 
 ### Local LLM for the AI advisor (optional)
 
@@ -84,7 +84,7 @@ either. The ticker under the header is the city's news feed.
 ## What runs under the hood
 
 ```
-sim/twin/
+web/sim/twin/
   world.py              City: SUMO netgenerate road grid + zoned buildings, parks, arena
   mobility/vehicles.py  SUMO via libsumo/TraCI: vehicle types, time-of-day trip flows, traffic
                         lights (falls back to a grid model if SUMO is missing)
@@ -104,7 +104,7 @@ sim/twin/
   engine.py             Tick loop, A3 handover with hysteresis/TTT, RLF, KPIs, scenarios
   smo/agents.py         O-RAN SMO automation (below)
   api.py                FastAPI service consumed by the UI
-web/                    Next.js + Tailwind + shadcn/ui, canvas isometric renderer
+web/                    Next.js (hosts the UI and, when published, boots the twin) + Tailwind + shadcn/ui, canvas isometric renderer
 ```
 
 **SMO / RIC agents**

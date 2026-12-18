@@ -6,7 +6,9 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "twin:deps": "node scripts/ensure-twin-deps.mjs",
+    "prebuild": "npm run twin:deps"
   },
   "dependencies": {
     "@base-ui/react": "^1.9.0",
