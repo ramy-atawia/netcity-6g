@@ -7,6 +7,7 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
+    "test:game": "node --experimental-strip-types --test src/game/engine.test.ts",
     "twin:pack": "node scripts/pack-twin.mjs",
     "predev": "npm run twin:pack && npm run twin:pyodide",
     "prebuild": "npm run twin:pack && npm run twin:pyodide",

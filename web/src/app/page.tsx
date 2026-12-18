@@ -1,5 +1,5 @@
-import { TwinApp } from "@/components/twin/twin-app";
+import { GameApp } from "@/game/game-app";
 
 export default function Home() {
-  return <TwinApp />;
+  return <GameApp />;
 }

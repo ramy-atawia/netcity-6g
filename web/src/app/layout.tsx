@@ -13,8 +13,8 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "NetCity 6G — Network Digital Twin",
-  description: "SimCity-style digital twin of a 6G network: SUMO traffic, 3GPP radio models and O-RAN SMO agents.",
+  title: "NetCity: grow a 6G network",
+  description: "A small SimCity-style game: build 6G sites, collect taxes and grow your city within a budget.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

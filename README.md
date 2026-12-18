@@ -1,3 +1,11 @@
+# NetCity
+
+A small SimCity-style game about growing a 6G network. You start with a two-site village and $150k. Build macro towers, small cells and sub-THz hotspots, then end the day: covered blocks pay taxes, every site costs upkeep, and well-served blocks grow while neglected ones shrink. Reach 6,000 connected people at 75% happiness within 40 days, and do not run out of cash. Nothing happens on its own; every change is your action.
+
+Run it: `cd web && npm install && npm run dev`, then open the printed address. Tests for the game rules: `npm run test:game`. Game code lives in `web/src/game/`.
+
+The earlier network digital twin (radio simulation, Lab, agents, missions) is kept at `/twin` and described below.
+
 # NetCity 6G: a SimCity-style 6G network digital twin
 
 An isometric city you run locally. Cars, buses, trucks, ambulances and robotaxis
