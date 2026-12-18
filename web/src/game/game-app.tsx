@@ -422,6 +422,8 @@ export function GameApp() {
             )}
           </section>
 
+          <DiagnosticsPanel recorder={recorderRef.current} recordCount={flightCount} sessionId={sessionId} />
+
           <section aria-label="Log" className="rounded-xl border bg-card p-3">
             <h2 className="mb-2 text-sm font-semibold">What happened</h2>
             <ul className="space-y-1 text-xs text-muted-foreground" data-testid="log">
@@ -432,8 +434,6 @@ export function GameApp() {
               ))}
             </ul>
           </section>
-
-          <DiagnosticsPanel recorder={recorderRef.current} recordCount={flightCount} sessionId={sessionId} />
 
           <div className="flex items-center justify-between gap-2 text-xs text-muted-foreground">
             <button type="button" className="underline-offset-2 hover:underline" onClick={restart} data-testid="restart">

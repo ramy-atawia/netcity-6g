@@ -112,27 +112,26 @@ export function DiagnosticsPanel({ recorder, recordCount, sessionId }: Props) {
   };
 
   return (
-    <section aria-label="Diagnostics" className="rounded-xl border bg-card p-3" data-testid="diagnostics">
-      <div className="flex items-center justify-between gap-2">
-        <button
-          type="button"
-          className="text-sm font-semibold underline-offset-2 hover:underline"
-          aria-expanded={open}
-          data-testid="diagnostics-toggle"
-          onClick={() => setOpen((v) => !v)}
-        >
-          Diagnostics {open ? "▾" : "▸"}
-        </button>
-        <span className="text-xs text-muted-foreground" data-testid="flight-count">
-          Flight log: {recordCount} records
+    <section aria-label="Flight log" className="rounded-xl border border-sky-500/40 bg-card p-3" data-testid="diagnostics">
+      <button
+        type="button"
+        className="flex w-full items-center justify-between gap-2 rounded-lg border border-sky-400/50 bg-sky-400/10 px-3 py-2 text-left transition hover:bg-sky-400/20"
+        aria-expanded={open}
+        data-testid="diagnostics-toggle"
+        onClick={() => setOpen((v) => !v)}
+      >
+        <span className="text-sm font-semibold text-sky-100">
+          {open ? "Hide flight log" : "Open flight log"}
         </span>
-      </div>
+        <span className="text-xs text-muted-foreground" data-testid="flight-count">
+          {recordCount} records {open ? "▾" : "▸"}
+        </span>
+      </button>
 
       {open && summary && (
         <div className="mt-3 space-y-3 text-xs" data-testid="diagnostics-body">
           <p className="text-muted-foreground">
-            This session auto-saves to your NetCity account every ~20s. To have the agent analyze it, use{" "}
-            <strong className="font-medium text-foreground">Copy for agent</strong> and paste in chat.
+            Auto-saves every ~20s. Press <strong className="font-medium text-foreground">Copy for agent</strong>, then paste in chat so I can review what you did.
           </p>
           <div className="grid grid-cols-2 gap-2 sm:grid-cols-4" data-testid="diagnostics-stats">
             <MiniStat label="Ticks" value={String(summary.ticks)} />
