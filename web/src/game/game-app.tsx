@@ -231,6 +231,36 @@ export function GameApp() {
     return "Night";
   })();
 
+  const WEAR_WARN = 0.4;
+  const WEAR_CRITICAL = 0.7;
+  const downSites = g.sites.filter((s) => ev.sites.get(s.id)?.down);
+  const wornSites = [...g.sites].filter((s) => s.wear >= WEAR_WARN).sort((a, b) => b.wear - a.wear);
+  const worstWorn = wornSites[0];
+  const alerts: { tone: "bad" | "warn"; title: string; body: string; siteId?: number }[] = [];
+  for (const s of downSites) {
+    alerts.push({
+      tone: "bad",
+      title: `${SITES[s.type].label} is DOWN`,
+      body: `At (${s.x},${s.y}), ${Math.round(s.wear * 100)}% worn. Service it now or cash will keep bleeding.`,
+      siteId: s.id,
+    });
+  }
+  for (const s of wornSites) {
+    if (downSites.some((d) => d.id === s.id)) continue;
+    const critical = s.wear >= WEAR_CRITICAL;
+    alerts.push({
+      tone: critical ? "bad" : "warn",
+      title: critical ? `${SITES[s.type].label} about to break` : `${SITES[s.type].label} needs service`,
+      body: `At (${s.x},${s.y}): ${Math.round(s.wear * 100)}% worn. Press Service, then click that site (costs ${usd(serviceCost(s.type))}).`,
+      siteId: s.id,
+    });
+  }
+
+  const serviceSite = (siteId: number) => {
+    setTool("service");
+    act(service(g, siteId), { action: "service", detail: { siteId, type: g.sites.find((s) => s.id === siteId)?.type }, cashBefore: g.cash });
+  };
+
   return (
     <main className="mx-auto flex w-full max-w-6xl flex-1 flex-col gap-4 p-3 sm:p-6">
       <header className="flex flex-wrap items-end justify-between gap-3">
@@ -251,6 +281,38 @@ export function GameApp() {
         <Progress label={`Your share of the town's market: ${sharePct}% (${Math.round(ev.population).toLocaleString("en-US")} people)`} pct={sharePct} testid="goal-pop" />
         <Progress label={`Quality: yours ${Math.round(ev.satisfaction * 100)}% vs rival ${Math.round(rival * 100)}%`} pct={Math.round(ev.satisfaction * 100)} marker={Math.round(rival * 100)} testid="goal-happy" />
       </section>
+
+      {playing && alerts.length > 0 && (
+        <div className="space-y-2" data-testid="wear-alerts" role="status" aria-live="polite">
+          {alerts.slice(0, 3).map((a) => (
+            <div
+              key={`${a.title}-${a.siteId}`}
+              className={`flex flex-wrap items-center justify-between gap-3 rounded-xl border px-3 py-2 text-sm ${
+                a.tone === "bad" ? "border-red-500/60 bg-red-500/15" : "border-amber-400/50 bg-amber-400/10"
+              }`}
+            >
+              <div className="min-w-0">
+                <div className={`font-semibold ${a.tone === "bad" ? "text-red-300" : "text-amber-200"}`}>{a.title}</div>
+                <div className="text-xs text-muted-foreground">{a.body}</div>
+              </div>
+              {a.siteId !== undefined && (
+                <Button
+                  type="button"
+                  size="sm"
+                  className={a.tone === "bad" ? "bg-red-500 text-white hover:bg-red-400" : ""}
+                  data-testid={`fix-site-${a.siteId}`}
+                  onClick={() => serviceSite(a.siteId!)}
+                >
+                  Service now
+                </Button>
+              )}
+            </div>
+          ))}
+          {worstWorn && alerts.length > 3 && (
+            <p className="text-xs text-muted-foreground">+{alerts.length - 3} more worn sites — Service tool (5), then click the amber/red markers on the map.</p>
+          )}
+        </div>
+      )}
 
       {g.status !== "playing" && (
         <div
@@ -280,12 +342,20 @@ export function GameApp() {
               const site = g.sites.find((s) => s.x === x && s.y === y);
               const inPreview = preview?.has(i);
               const settled = t.zone !== "water" && t.pop >= 8;
+              const siteDown = site ? !!ev.sites.get(site.id)?.down : false;
+              const wearLevel = site ? (siteDown || site.wear >= WEAR_CRITICAL ? "critical" : site.wear >= WEAR_WARN ? "warn" : "ok") : "ok";
+              const siteBadge =
+                wearLevel === "critical"
+                  ? "bg-red-500 text-white ring-2 ring-red-200"
+                  : wearLevel === "warn"
+                    ? "bg-amber-400 text-slate-900 ring-2 ring-amber-200"
+                    : "bg-white text-slate-900";
               return (
                 <button
                   key={i}
                   type="button"
                   data-testid={`tile-${x}-${y}`}
-                  aria-label={`${ZONE_NAME[t.zone]} at ${x},${y}${site ? `, ${SITES[site.type].label}` : ""}`}
+                  aria-label={`${ZONE_NAME[t.zone]} at ${x},${y}${site ? `, ${SITES[site.type].label}${siteDown ? " down" : ""}, ${Math.round(site.wear * 100)}% worn` : ""}`}
                   onMouseEnter={() => setHover({ x, y })}
                   onFocus={() => setHover({ x, y })}
                   onClick={() => click(x, y)}
@@ -294,8 +364,11 @@ export function GameApp() {
                   } ${inPreview ? "brightness-150 outline outline-2 outline-sky-300" : ""}`}
                 >
                   {site ? (
-                    <span className="flex size-6 items-center justify-center rounded-full bg-white text-xs font-bold text-slate-900 sm:size-8 sm:text-sm">
-                      {SITE_LETTER[site.type]}
+                    <span className={`flex size-6 items-center justify-center rounded-full text-xs font-bold sm:size-8 sm:text-sm ${siteBadge}`}>
+                      {siteDown ? "!" : SITE_LETTER[site.type]}
+                      {wearLevel !== "ok" && !siteDown && (
+                        <span className="absolute -right-0.5 -top-0.5 size-2 rounded-full bg-amber-300 sm:size-2.5" aria-hidden />
+                      )}
                     </span>
                   ) : settled ? (
                     <span className="text-white/80">{Math.round(t.pop)}</span>
@@ -308,6 +381,8 @@ export function GameApp() {
             <span><span className="mr-1 inline-block size-2 rounded-full bg-emerald-400" />Well served</span>
             <span><span className="mr-1 inline-block size-2 rounded-full bg-amber-400" />Struggling</span>
             <span><span className="mr-1 inline-block size-2 rounded-full bg-red-500" />Unserved</span>
+            <span><span className="mr-1 inline-block size-2 rounded-full bg-amber-400 ring-1 ring-amber-200" />Worn site</span>
+            <span><span className="mr-1 inline-block size-2 rounded-full bg-red-500" />Down / about to break</span>
             <span>Numbers are people living in a block. Dim blocks are empty land.</span>
           </div>
           <div className="mt-2 min-h-10 rounded-lg border bg-card px-3 py-2 text-sm" data-testid="tile-info" aria-live="polite">
@@ -316,8 +391,20 @@ export function GameApp() {
             ) : hoverTile && hoverEval ? (
               hoverSite ? (
                 <span>
-                  {SITES[hoverSite.type].label}{ev.sites.get(hoverSite.id)?.down ? " (down)" : ""}: {Math.round((ev.sites.get(hoverSite.id)?.load ?? 0) * 100)}% loaded, reaches{" "}
-                  {ev.sites.get(hoverSite.id)?.covered ?? 0} populated blocks, costs {usd(SITES[hoverSite.type].upkeep)} a day, {Math.round(hoverSite.wear * 100)}% worn.
+                  {SITES[hoverSite.type].label}
+                  {ev.sites.get(hoverSite.id)?.down ? " — DOWN" : ""}: {Math.round((ev.sites.get(hoverSite.id)?.load ?? 0) * 100)}% loaded, reaches{" "}
+                  {ev.sites.get(hoverSite.id)?.covered ?? 0} populated blocks, {usd(SITES[hoverSite.type].upkeep)}/day,{" "}
+                  <span className={hoverSite.wear >= WEAR_WARN ? (hoverSite.wear >= WEAR_CRITICAL ? "font-semibold text-red-300" : "font-semibold text-amber-300") : ""}>
+                    {Math.round(hoverSite.wear * 100)}% worn
+                  </span>
+                  .
+                  {ev.sites.get(hoverSite.id)?.down
+                    ? " Recommendation: Service now (button above, or tool 5 then click this tile)."
+                    : hoverSite.wear >= WEAR_CRITICAL
+                      ? " Recommendation: Service soon — this site is likely to break."
+                      : hoverSite.wear >= WEAR_WARN
+                        ? " Recommendation: Service when you can afford it."
+                        : ""}
                   {(ev.sites.get(hoverSite.id)?.load ?? 0) > 1 && " Overloaded: add capacity nearby."}
                 </span>
               ) : hoverTile.zone === "water" ? (
@@ -376,10 +463,19 @@ export function GameApp() {
                 data-testid="tool-service"
                 onClick={() => setTool("service")}
                 aria-pressed={tool === "service"}
-                className={`rounded-lg border p-2 text-left text-sm transition ${tool === "service" ? "border-amber-400 bg-amber-400/10" : "hover:bg-muted"}`}
+                className={`rounded-lg border p-2 text-left text-sm transition ${
+                  tool === "service"
+                    ? "border-amber-400 bg-amber-400/10"
+                    : alerts.length > 0
+                      ? "border-amber-400/70 bg-amber-400/10 animate-pulse"
+                      : "hover:bg-muted"
+                }`}
               >
-                <span className="font-medium">5. Service a site</span>
-                <div className="text-xs text-muted-foreground">Resets wear, so it costs less to run and breaks down less. {usd(serviceCost("small"))} to {usd(serviceCost("macro"))}.</div>
+                <span className="font-medium">5. Service a site{alerts.length > 0 ? " — needed" : ""}</span>
+                <div className="text-xs text-muted-foreground">
+                  Resets wear so sites cost less and break less. {usd(serviceCost("small"))} to {usd(serviceCost("macro"))}.
+                  {alerts.length > 0 ? " Or tap Service now on the alert above." : ""}
+                </div>
               </button>
             </div>
           </section>
@@ -422,6 +518,8 @@ export function GameApp() {
             )}
           </section>
 
+          <DiagnosticsPanel recorder={recorderRef.current} recordCount={flightCount} sessionId={sessionId} />
+
           <section aria-label="Log" className="rounded-xl border bg-card p-3">
             <h2 className="mb-2 text-sm font-semibold">What happened</h2>
             <ul className="space-y-1 text-xs text-muted-foreground" data-testid="log">
@@ -432,8 +530,6 @@ export function GameApp() {
               ))}
             </ul>
           </section>
-
-          <DiagnosticsPanel recorder={recorderRef.current} recordCount={flightCount} sessionId={sessionId} />
 
           <div className="flex items-center justify-between gap-2 text-xs text-muted-foreground">
             <button type="button" className="underline-offset-2 hover:underline" onClick={restart} data-testid="restart">
