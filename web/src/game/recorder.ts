@@ -107,10 +107,16 @@ export function createFlightRecorder(meta: FlightRecorderMeta = { seed: 0 }): Fl
   let stage = meta.stage ?? 4;
   let mode: FlightMode = meta.mode ?? "standard";
   let paramsHash = hashParams(meta.params ?? DEFAULT_PARAMS);
-  let startedAt = new Date().toISOString();
+  // Do not call new Date() at construction — Next.js prerender forbids wall-clock reads in Client Components.
+  let startedAt = "";
   const faults: Extract<FlightRecord, { kind: "fault" }>[] = [];
 
+  const stampStart = () => {
+    if (!startedAt) startedAt = new Date().toISOString();
+  };
+
   const push = (rec: FlightRecord) => {
+    stampStart();
     if (count < capacity) {
       ring[(start + count) % capacity] = rec;
       count++;
@@ -120,7 +126,6 @@ export function createFlightRecorder(meta: FlightRecorderMeta = { seed: 0 }): Fl
     }
     writtenCount++;
   };
-
   const snapshot = (): FlightRecord[] => {
     const out: FlightRecord[] = [];
     for (let i = 0; i < count; i++) out.push(ring[(start + i) % capacity]!);
@@ -135,7 +140,7 @@ export function createFlightRecorder(meta: FlightRecorderMeta = { seed: 0 }): Fl
       stage = next.stage ?? 4;
       mode = next.mode ?? "standard";
       paramsHash = hashParams(next.params ?? DEFAULT_PARAMS);
-      startedAt = new Date().toISOString();
+      startedAt = "";
       start = 0;
       count = 0;
       writtenCount = 0;
@@ -157,6 +162,7 @@ export function createFlightRecorder(meta: FlightRecorderMeta = { seed: 0 }): Fl
       faults.push(fault);
     },
     exportLog() {
+      stampStart();
       const records = snapshot();
       return {
         version: FLIGHT_LOG_VERSION,
