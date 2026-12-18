@@ -3,11 +3,12 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { api } from "@/lib/api";
 import type { Heatmap, HistoryPoint, TwinState, WorldInfo } from "@/lib/types";
+import { type BootStatus, type TwinMode, getBrowserTwin, twinMode } from "@/lib/twin-runtime";
 
 const POLL_MS = 250;
 const HISTORY_POLL_MS = 2000;
 
-export type Transport = "stream" | "polling" | "connecting";
+export type Transport = "stream" | "polling" | "connecting" | "browser";
 
 export function useTwin() {
   const [world, setWorld] = useState<WorldInfo | null>(null);
@@ -17,7 +18,27 @@ export function useTwin() {
   const [error, setError] = useState<string | null>(null);
   const [transport, setTransport] = useState<Transport>("connecting");
   const [worldVersion, setWorldVersion] = useState(0);
+  const [mode, setMode] = useState<TwinMode | null>(null);
+  const [boot, setBoot] = useState<BootStatus | null>(null);
   const heatVersion = useRef(-1);
+
+  useEffect(() => {
+    let cancelled = false;
+    let off: (() => void) | undefined;
+    twinMode().then((m) => {
+      if (cancelled) return;
+      setMode(m);
+      if (m === "browser")
+        off = getBrowserTwin().onStatus((b) => {
+          setBoot(b);
+          if (b.phase === "error") setError(b.detail);
+        });
+    });
+    return () => {
+      cancelled = true;
+      off?.();
+    };
+  }, []);
 
   useEffect(() => {
     let cancelled = false;
@@ -44,7 +65,7 @@ export function useTwin() {
   }, [worldVersion]);
 
   useEffect(() => {
-    if (!world) return;
+    if (!world || !mode) return;
     let cancelled = false;
     let pollTimer: ReturnType<typeof setTimeout> | undefined;
     let source: EventSource | null = null;
@@ -76,6 +97,14 @@ export function useTwin() {
       poll();
     };
 
+    if (mode === "browser") {
+      const off = getBrowserTwin().onState(accept);
+      return () => {
+        cancelled = true;
+        off();
+      };
+    }
+
     if (typeof EventSource !== "undefined") {
       source = new EventSource("/api/stream");
       source.onmessage = (ev) => {
@@ -98,7 +127,7 @@ export function useTwin() {
       source?.close();
       clearTimeout(pollTimer);
     };
-  }, [world]);
+  }, [world, mode]);
 
   useEffect(() => {
     if (!world) return;
@@ -123,5 +152,5 @@ export function useTwin() {
     setWorldVersion((v) => v + 1);
   }, []);
 
-  return { world, state, heatmap, history, error, transport, reloadWorld };
+  return { world, state, heatmap, history, error, transport: mode === "browser" ? "browser" : transport, mode, boot, reloadWorld };
 }

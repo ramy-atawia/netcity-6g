@@ -79,7 +79,7 @@ function MapButton({ label, onClick, children }: { label: string; onClick: () =>
 }
 
 export function TwinApp() {
-  const { world, state, heatmap, history, error, transport, reloadWorld } = useTwin();
+  const { world, state, heatmap, history, error, transport, mode, boot, reloadWorld } = useTwin();
   const [tool, setTool] = useState<Tool>("select");
   const [overlay, setOverlay] = useState<Overlay>("sinr");
   const [selection, setSelection] = useState<Selection>(null);
@@ -206,8 +206,20 @@ export function TwinApp() {
       <div className="dark flex h-dvh items-center justify-center bg-slate-950 p-6 text-slate-100">
         <div className="max-w-md space-y-3 text-center">
           <RadioTower className="mx-auto size-10 animate-pulse text-cyan-400" />
-          <h1 className="text-xl font-semibold">Connecting to the simulation engine…</h1>
-          {error ? (
+          <h1 className="text-xl font-semibold">
+            {mode === "browser" ? "Starting the twin in your browser…" : "Connecting to the simulation engine…"}
+          </h1>
+          {mode === "browser" ? (
+            boot?.phase === "error" ? (
+              <p className="text-sm text-red-300">
+                The in-browser engine couldn&apos;t start ({boot.detail}). Check your connection and reload the page.
+              </p>
+            ) : (
+              <p className="text-sm text-slate-400" data-testid="boot-status">
+                {boot?.detail ?? "Preparing the engine"}. The first visit downloads the Python runtime (about 10 MB).
+              </p>
+            )
+          ) : error ? (
             <p className="text-sm text-slate-400">
               The twin engine isn&apos;t answering yet ({error}). Start it with <code className="rounded bg-white/10 px-1">./dev.sh</code>{" "}
               from the project root; this page retries automatically.
@@ -317,10 +329,18 @@ export function TwinApp() {
         <div className="ml-auto flex items-center gap-3">
           <span
             className="hidden items-center gap-1 text-[10px] uppercase tracking-wide text-muted-foreground md:flex"
-            title={transport === "stream" ? "Live server-sent event stream" : "Polling the engine"}
+            title={
+              transport === "browser"
+                ? "The Python twin runs in this tab (Pyodide), with built-in grid traffic"
+                : transport === "stream"
+                  ? "Live server-sent event stream"
+                  : "Polling the engine"
+            }
           >
-            <span className={`size-1.5 rounded-full ${transport === "stream" ? "animate-pulse bg-emerald-400" : "bg-amber-400"}`} />
-            {transport === "stream" ? "live" : transport}
+            <span
+              className={`size-1.5 rounded-full ${transport === "stream" || transport === "browser" ? "animate-pulse bg-emerald-400" : "bg-amber-400"}`}
+            />
+            {transport === "stream" ? "live" : transport === "browser" ? "in-browser" : transport}
           </span>
           {k ? (
             <div className="hidden text-right text-[11px] leading-tight text-muted-foreground sm:block">

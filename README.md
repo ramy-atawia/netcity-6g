@@ -35,6 +35,18 @@ cd web && SIM_URL=http://127.0.0.1:8765 npx next dev -H 127.0.0.1 -p 3417
 
 Tests: `cd web/sim && .venv/bin/python -m pytest`
 
+### Without Python (in-browser engine)
+
+When nothing answers on `/api` (plain `cd web && npm run dev`, or the published
+app), the UI runs the same `web/sim/twin` package inside the tab with
+[Pyodide](https://pyodide.org) in a Web Worker (`web/public/twin/worker.js`,
+dispatching through `twin/bridge.py`). `npm run dev` and `npm run build` pack
+the Python sources into `web/public/twin/twin-py.json` first. In this mode
+traffic uses the built-in grid model instead of SUMO, the advisor answers with
+its built-in analyst instead of the local LLM, and each browser tab has its
+own city. The first visit downloads about 10 MB (Python and numpy) from the
+jsDelivr CDN.
+
 ### Local LLM for the AI advisor (optional)
 
 The advisor works without an LLM: every recommendation is found and tested by the
@@ -103,8 +115,9 @@ web/sim/twin/
                         control), latency model
   engine.py             Tick loop, A3 handover with hysteresis/TTT, RLF, KPIs, scenarios
   smo/agents.py         O-RAN SMO automation (below)
-  api.py                FastAPI service consumed by the UI
-web/                    Next.js (hosts the UI and, when published, boots the twin) + Tailwind + shadcn/ui, canvas isometric renderer
+  api.py                FastAPI service consumed by the UI (./dev.sh)
+  bridge.py             Same routes as plain calls, for the in-browser Pyodide engine
+web/                    Next.js + Tailwind + shadcn/ui, canvas isometric renderer
 ```
 
 **SMO / RIC agents**

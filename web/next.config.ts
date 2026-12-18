@@ -1,15 +1,18 @@
 import type { NextConfig } from "next";
 
+// With SIM_URL set (./dev.sh), /api goes to the native Python engine. Without it
+// there is no /api and the UI runs the same engine in a Pyodide Web Worker.
+const simUrl = process.env.SIM_URL?.replace(/\/$/, "");
+
 const nextConfig: NextConfig = {
   cacheComponents: true,
   devIndicators: false,
-  // Local ./dev.sh still starts uvicorn on SIM_URL; production uses the App Router
-  // proxy in src/app/api/[...path] which also boots the twin via instrumentation.
+  experimental: {
+    // advisor questions run on a local CPU LLM and can take well over the 30 s default
+    proxyTimeout: 180_000,
+  },
   async rewrites() {
-    if (process.env.SIM_PROXY === "0") return [];
-    // Prefer the Route Handler (auth + twin start). Rewrites are disabled so
-    // every /api call goes through requireIdentity.
-    return [];
+    return simUrl ? [{ source: "/api/:path*", destination: `${simUrl}/api/:path*` }] : [];
   },
   partialPrefetching: true,
   turbopack: {

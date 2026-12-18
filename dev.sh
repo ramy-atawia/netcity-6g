@@ -26,6 +26,6 @@ echo "==> Simulation engine on http://$HOST:$SIM_PORT"
 (cd web/sim && .venv/bin/uvicorn twin.api:app --host "$HOST" --port "$SIM_PORT" --log-level warning) &
 
 echo "==> Web UI on http://$HOST:$WEB_PORT"
-(cd web && TWIN_AUTOSTART=0 SIM_URL="http://$HOST:$SIM_PORT" npx next dev -H "$HOST" -p "$WEB_PORT") &
+(cd web && SIM_URL="http://$HOST:$SIM_PORT" npx next dev -H "$HOST" -p "$WEB_PORT") &
 
 wait

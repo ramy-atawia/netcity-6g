@@ -25,6 +25,7 @@ DT = 1.0
 KIND_CODE = {"vehicle": 0, "pedestrian": 1, "iot": 2}
 ENERGY_PRICE_PER_KWH = 0.20
 HEATMAP_RES = 24.0
+MAX_CELLS = 60
 
 SCENARIOS = {
     "stadium": "Arena concert: crowd surge with XR streaming",
@@ -139,6 +140,8 @@ class Twin:
         if not (0 <= x <= self.world.width and 0 <= y <= self.world.height):
             raise ValueError("outside the city")
         with self.lock:
+            if len(self.cells) >= MAX_CELLS:
+                raise ValueError(f"the city already has the maximum of {MAX_CELLS} sites")
             for c in self.cells:
                 if np.hypot(c.x - x, c.y - y) < 12:
                     raise ValueError("too close to an existing site")
