@@ -1,30 +1,40 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { Button } from "@/components/ui/button";
 import {
   downloadFlightLog,
   formatFlightSummary,
   summarizeFlightLog,
+  type FlightLog,
   type FlightRecorder,
 } from "./recorder";
+import {
+  agentPasteText,
+  fetchCloudSession,
+  listCloudSessions,
+  type CloudSessionMeta,
+  uploadFlightLog,
+} from "./flight-upload";
 
 type Props = {
   recorder: FlightRecorder | null;
-  /** Bump when records change so the panel re-reads the ring. */
   recordCount: number;
+  sessionId: string;
 };
 
-export function DiagnosticsPanel({ recorder, recordCount }: Props) {
+export function DiagnosticsPanel({ recorder, recordCount, sessionId }: Props) {
   const [open, setOpen] = useState(false);
-  const [copied, setCopied] = useState(false);
+  const [copied, setCopied] = useState<"summary" | "agent" | null>(null);
+  const [uploadStatus, setUploadStatus] = useState<string>("");
+  const [cloud, setCloud] = useState<CloudSessionMeta[]>([]);
+  const [loadingCloud, setLoadingCloud] = useState(false);
 
-  // Only read the ring when the panel is open — exportLog stamps Date and must not run during prerender.
+  // Only read the ring when the panel is open — exportLog must not run during prerender.
   const snapshot = useMemo(() => {
     if (!open || !recorder) return null;
     return recorder.exportLog();
-    // recordCount forces refresh when the ring grows
-    // eslint-disable-next-line react-hooks/exhaustive-deps -- intentional
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- recordCount refreshes the ring
   }, [recorder, recordCount, open]);
 
   const summary = useMemo(() => (snapshot ? summarizeFlightLog(snapshot) : null), [snapshot]);
@@ -43,6 +53,19 @@ export function DiagnosticsPanel({ recorder, recordCount }: Props) {
     return values.map((v) => bars[Math.min(7, Math.floor(((v - min) / span) * 7))]!).join("");
   }, [snapshot]);
 
+  const refreshCloud = async () => {
+    setLoadingCloud(true);
+    try {
+      setCloud(await listCloudSessions());
+    } finally {
+      setLoadingCloud(false);
+    }
+  };
+
+  useEffect(() => {
+    if (open) void refreshCloud();
+  }, [open]);
+
   const download = () => {
     if (!recorder) return;
     downloadFlightLog(recorder.exportLog());
@@ -50,14 +73,42 @@ export function DiagnosticsPanel({ recorder, recordCount }: Props) {
 
   const copySummary = async () => {
     if (!recorder) return;
-    const text = formatFlightSummary(recorder.exportLog());
     try {
-      await navigator.clipboard.writeText(text);
-      setCopied(true);
-      setTimeout(() => setCopied(false), 2000);
+      await navigator.clipboard.writeText(formatFlightSummary(recorder.exportLog()));
+      setCopied("summary");
+      setTimeout(() => setCopied(null), 2000);
     } catch {
-      setCopied(false);
+      setCopied(null);
     }
+  };
+
+  const copyForAgent = async (log?: FlightLog) => {
+    if (!recorder && !log) return;
+    const payload = log ?? recorder!.exportLog();
+    try {
+      await navigator.clipboard.writeText(agentPasteText(payload));
+      setCopied("agent");
+      setTimeout(() => setCopied(null), 2500);
+    } catch {
+      setCopied(null);
+    }
+  };
+
+  const uploadNow = async () => {
+    if (!recorder) return;
+    setUploadStatus("Uploading…");
+    const r = await uploadFlightLog(recorder, sessionId);
+    setUploadStatus(r.ok ? "Saved to your account" : `Upload failed: ${r.error}`);
+    if (r.ok) void refreshCloud();
+  };
+
+  const loadCloudForAgent = async (id: string) => {
+    const row = await fetchCloudSession(id);
+    if (!row) {
+      setUploadStatus("Could not load that session");
+      return;
+    }
+    await copyForAgent(row.log);
   };
 
   return (
@@ -80,7 +131,8 @@ export function DiagnosticsPanel({ recorder, recordCount }: Props) {
       {open && summary && (
         <div className="mt-3 space-y-3 text-xs" data-testid="diagnostics-body">
           <p className="text-muted-foreground">
-            Session log for this browser tab. Download the JSON and share it if you want the log reviewed. Nothing is uploaded automatically.
+            This session auto-saves to your NetCity account every ~20s. To have the agent analyze it, use{" "}
+            <strong className="font-medium text-foreground">Copy for agent</strong> and paste in chat.
           </p>
           <div className="grid grid-cols-2 gap-2 sm:grid-cols-4" data-testid="diagnostics-stats">
             <MiniStat label="Ticks" value={String(summary.ticks)} />
@@ -109,12 +161,56 @@ export function DiagnosticsPanel({ recorder, recordCount }: Props) {
             </ul>
           </div>
           <div className="flex flex-wrap gap-2">
-            <Button type="button" size="sm" onClick={download} data-testid="download-flight">
+            <Button type="button" size="sm" onClick={() => void copyForAgent()} data-testid="copy-for-agent">
+              {copied === "agent" ? "Copied — paste in chat" : "Copy for agent"}
+            </Button>
+            <Button type="button" size="sm" variant="outline" onClick={download} data-testid="download-flight">
               Download JSON
             </Button>
-            <Button type="button" size="sm" variant="outline" onClick={copySummary} data-testid="copy-flight-summary">
-              {copied ? "Copied" : "Copy summary"}
+            <Button type="button" size="sm" variant="outline" onClick={() => void copySummary()} data-testid="copy-flight-summary">
+              {copied === "summary" ? "Copied" : "Copy summary"}
             </Button>
+            <Button type="button" size="sm" variant="outline" onClick={() => void uploadNow()} data-testid="upload-flight">
+              Save now
+            </Button>
+          </div>
+          {uploadStatus && (
+            <p className="text-muted-foreground" data-testid="upload-status">
+              {uploadStatus}
+            </p>
+          )}
+
+          <div>
+            <div className="mb-1 flex items-center justify-between gap-2">
+              <span className="text-[10px] uppercase tracking-wide text-muted-foreground">Saved sessions</span>
+              <button type="button" className="underline-offset-2 hover:underline" onClick={() => void refreshCloud()} disabled={loadingCloud}>
+                {loadingCloud ? "Loading…" : "Refresh"}
+              </button>
+            </div>
+            <ul className="max-h-28 space-y-1 overflow-y-auto" data-testid="cloud-sessions">
+              {cloud.length === 0 ? (
+                <li className="text-muted-foreground">(none yet — keep playing; uploads run automatically)</li>
+              ) : (
+                cloud.map((s) => {
+                  const builds = typeof s.summary === "object" && s.summary && "builds" in s.summary ? Number(s.summary.builds) : 0;
+                  const actions = typeof s.summary === "object" && s.summary && "actions" in s.summary ? Number(s.summary.actions) : 0;
+                  return (
+                    <li key={s.id} className="flex items-center justify-between gap-2 rounded border px-2 py-1">
+                      <span className="truncate font-mono text-[11px] text-foreground/80">
+                        {new Date(s.updatedAt).toLocaleString()} · {actions} actions · {builds} builds
+                      </span>
+                      <button
+                        type="button"
+                        className="shrink-0 underline-offset-2 hover:underline"
+                        onClick={() => void loadCloudForAgent(s.id)}
+                      >
+                        Copy
+                      </button>
+                    </li>
+                  );
+                })
+              )}
+            </ul>
           </div>
         </div>
       )}

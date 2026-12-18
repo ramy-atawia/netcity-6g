@@ -4,7 +4,7 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
-    "build": "next build",
+    "build": "next build && node scripts/migrate.mjs",
     "start": "next start",
     "lint": "eslint",
     "test:game": "node --experimental-strip-types --test src/game/engine.test.ts src/game/recorder.test.ts",
@@ -15,11 +15,13 @@
   },
   "dependencies": {
     "@base-ui/react": "^1.9.0",
+    "@electric-sql/pglite": "^0.6.3",
     "@mlc-ai/web-llm": "^0.2.89",
     "class-variance-authority": "^0.7.1",
     "cn": "^0.5.2",
     "lucide-react": "^1.94.0",
     "next": "16.5.3",
+    "pg": "^8.23.1",
     "pyodide": "314.0.8",
     "react": "19.3.1",
     "react-dom": "19.3.1",
@@ -29,6 +31,7 @@
   "devDependencies": {
     "@tailwindcss/turbopack": "4.3.3",
     "@types/node": "^20",
+    "@types/pg": "^8.23.1",
     "@types/react": "^19",
     "@types/react-dom": "^19",
     "eslint": "^10",

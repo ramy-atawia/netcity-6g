@@ -4,6 +4,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { params } from "./params";
 import { DiagnosticsPanel } from "./diagnostics-panel";
+import { getOrCreateSessionId, resetSessionId, uploadFlightLog } from "./flight-upload";
 import { createFlightRecorder, type FlightRecorder } from "./recorder";
 import {
   COLS,
@@ -54,8 +55,16 @@ export function GameApp() {
   const [message, setMessage] = useState<string | null>(null);
   const [ready, setReady] = useState(false);
   const [flightCount, setFlightCount] = useState(0);
+  const [sessionId, setSessionId] = useState("pending");
   const recorderRef = useRef<FlightRecorder | null>(null);
+  const sessionIdRef = useRef("pending");
   if (!recorderRef.current) recorderRef.current = createFlightRecorder({ seed: g.seed, mode: "standard", stage: 4 });
+
+  useEffect(() => {
+    const id = getOrCreateSessionId();
+    sessionIdRef.current = id;
+    setSessionId(id);
+  }, []);
 
   useEffect(() => {
     try {
@@ -137,10 +146,46 @@ export function GameApp() {
     return () => clearInterval(id);
   }, [ready, playing]);
 
+  // Auto-upload flight log every ~20s and when the tab hides.
+  useEffect(() => {
+    if (!ready) return;
+    const push = () => {
+      const rec = recorderRef.current;
+      const sid = sessionIdRef.current;
+      if (!rec || rec.size() === 0 || sid === "pending") return;
+      void uploadFlightLog(rec, sid);
+    };
+    const interval = setInterval(push, 20_000);
+    const onHide = () => {
+      if (document.visibilityState === "hidden") push();
+    };
+    document.addEventListener("visibilitychange", onHide);
+    window.addEventListener("pagehide", push);
+    return () => {
+      clearInterval(interval);
+      document.removeEventListener("visibilitychange", onHide);
+      window.removeEventListener("pagehide", push);
+    };
+  }, [ready]);
+
+  // Upload once more when the game ends.
+  useEffect(() => {
+    if (!ready || g.status === "playing") return;
+    const rec = recorderRef.current;
+    const sid = sessionIdRef.current;
+    if (rec && sid !== "pending") void uploadFlightLog(rec, sid);
+  }, [g.status, ready]);
+
   const restart = () => {
+    const rec = recorderRef.current;
+    const sid = sessionIdRef.current;
+    if (rec && sid !== "pending" && rec.size() > 0) void uploadFlightLog(rec, sid);
     const next = newGame();
     recorderRef.current?.recordAction({ t: g.t, action: "restart", detail: {}, cashBefore: g.cash, cashAfter: next.cash });
     recorderRef.current?.reset({ seed: next.seed, mode: "standard", stage: 4 });
+    const newId = resetSessionId();
+    sessionIdRef.current = newId;
+    setSessionId(newId);
     setFlightCount(0);
     setG(next);
     setTool("small");
@@ -388,7 +433,7 @@ export function GameApp() {
             </ul>
           </section>
 
-          <DiagnosticsPanel recorder={recorderRef.current} recordCount={flightCount} />
+          <DiagnosticsPanel recorder={recorderRef.current} recordCount={flightCount} sessionId={sessionId} />
 
           <div className="flex items-center justify-between gap-2 text-xs text-muted-foreground">
             <button type="button" className="underline-offset-2 hover:underline" onClick={restart} data-testid="restart">
