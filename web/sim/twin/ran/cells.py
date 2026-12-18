@@ -63,17 +63,18 @@ class Cell:
     failed_for: float = 0.0
     sleep_since: float = 0.0
     history_util: list[float] = field(default_factory=list)
+    build_left: float = 0.0
 
     @property
     def active(self) -> bool:
-        return not self.sleeping and not self.failed
+        return not self.sleeping and not self.failed and self.build_left <= 0
 
     def capacity_mbps(self, se: float = 4.0) -> float:
         return self.ctype.bw_mhz * se
 
     def compute_power(self) -> float:
         t = self.ctype
-        if self.failed:
+        if self.failed or self.build_left > 0:
             self.power_w = 0.0
         elif self.sleeping:
             self.power_w = t.psleep_w
@@ -93,6 +94,7 @@ class Cell:
             "height": round(self.height, 1),
             "sleeping": self.sleeping,
             "failed": self.failed,
+            "buildLeft": round(self.build_left, 1),
             "cio": round(self.cio_db, 1),
             "txBoost": round(self.tx_boost_db, 1),
             "sliceShare": {k: round(v, 3) for k, v in self.slice_share.items()},

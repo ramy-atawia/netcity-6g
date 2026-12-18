@@ -2,8 +2,8 @@ import { X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { CELL_COLORS } from "@/components/city/iso";
-import { mbps, pct } from "@/lib/format";
-import type { Cell, TwinState, WorldInfo } from "@/lib/types";
+import { mbps, money, pct } from "@/lib/format";
+import type { Cell, EconomyState, TwinState, WorldInfo } from "@/lib/types";
 import { Sparkline } from "./sparkline";
 
 const SLICE_COLORS: Record<string, string> = { eMBB: "#60a5fa", URLLC: "#facc15", mMTC: "#a78bfa" };
@@ -32,15 +32,23 @@ export function CellInspector({
   onClose,
   onPatch,
   onRemove,
+  onUpgrade,
+  eco,
 }: {
   cell: Cell;
   world: WorldInfo;
   onClose: () => void;
   onPatch: (patch: { sleeping?: boolean; failed?: boolean }) => void;
   onRemove: () => void;
+  onUpgrade: () => void;
+  eco: EconomyState | null;
 }) {
   const ct = world.cellTypes[cell.type];
-  const status = cell.failed ? "Down" : cell.sleeping ? "Sleeping" : "On air";
+  const building = cell.buildLeft > 0;
+  const status = building ? `Building ${Math.ceil(cell.buildLeft)} s` : cell.failed ? "Down" : cell.sleeping ? "Sleeping" : "On air";
+  const asset = eco?.assets.find((a) => a.id === cell.id);
+  const upgradeCost = eco?.prices.upgrade[cell.type] ?? 0;
+  const maxed = cell.txBoost >= 5.9;
   return (
     <div className="w-72 rounded-xl border border-white/10 bg-slate-950/85 p-3 shadow-2xl backdrop-blur">
       <div className="flex items-start justify-between">
@@ -85,15 +93,24 @@ export function CellInspector({
           ))}
         </div>
       </div>
-      <div className="mt-3 grid grid-cols-3 gap-1.5">
-        <Button size="sm" variant="secondary" disabled={cell.failed} onClick={() => onPatch({ sleeping: !cell.sleeping })}>
-          {cell.sleeping ? "Wake" : "Sleep"}
+      {asset ? (
+        <div className="mt-3 rounded-lg bg-white/5 p-2 text-[11px]">
+          <Row k="Earned / running cost" v={`${money(asset.revenue)} / ${money(asset.opex)}`} />
+          <Row k="Net so far" v={<span className={asset.net >= 0 ? "text-emerald-300" : "text-red-300"}>{asset.net >= 0 ? "+" : "-"}{money(Math.abs(asset.net))}</span>} />
+        </div>
+      ) : null}
+      <div className="mt-3 grid grid-cols-2 gap-1.5">
+        <Button size="sm" variant="secondary" disabled={cell.failed || building} onClick={() => onPatch({ sleeping: !cell.sleeping })}>
+          {cell.sleeping ? "Wake" : "Sleep (saves power)"}
         </Button>
-        <Button size="sm" variant="secondary" onClick={() => onPatch({ failed: !cell.failed })}>
-          {cell.failed ? "Repair" : "Fail"}
+        <Button size="sm" variant="secondary" onClick={() => onPatch({ failed: !cell.failed })} title={cell.failed ? `Repair crew ${money(eco?.prices.repair ?? 0)}` : "Simulate a failure"}>
+          {cell.failed ? `Repair ${money(eco?.prices.repair ?? 0)}` : "Fail"}
         </Button>
-        <Button size="sm" variant="destructive" onClick={onRemove}>
-          Remove
+        <Button size="sm" variant="secondary" disabled={building || maxed || (eco ? eco.cash < upgradeCost : false)} onClick={onUpgrade} data-testid="upgrade-mimo" title="Massive MIMO: +3 dB gain, higher running cost">
+          {maxed ? "MIMO maxed" : `Upgrade MIMO ${money(upgradeCost)}`}
+        </Button>
+        <Button size="sm" variant="destructive" onClick={onRemove} data-testid="sell-site">
+          Sell {asset ? `+${money(asset.sellValue)}` : ""}
         </Button>
       </div>
     </div>

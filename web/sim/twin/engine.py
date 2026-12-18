@@ -17,6 +17,7 @@ from .smo.agents import INTENTS, Decision, make_agents
 from .advisor import Advisor
 from .insights import Insights
 from .llm import LocalLLM
+from .economy import BUILD_TIME_S, Economy
 from .traffic import APP_LABELS, APP_NAMES, PERSONAS, PROFILES, VEHICLE_TYPES, Session, TrafficModel, diurnal
 from .world import World, build_world
 
@@ -57,6 +58,7 @@ class Twin:
         self.light = False
         self.lab = None
         self.missions = None
+        self.economy = None
         self._build()
         from .lab import Lab
         from .missions import Missions
@@ -66,6 +68,8 @@ class Twin:
     # ------------------------------------------------------------------ setup
     def _build(self) -> None:
         seed = self.seed
+        self.economy = None
+        self.demand_scale = 1.0
         self.world: World = build_world(seed, self.use_sumo)
         self.rng = np.random.default_rng(seed)
         self.radio = RadioNetwork(self.world.width, self.world.building_boxes)
@@ -106,6 +110,7 @@ class Twin:
         self.advisor = Advisor(self)
         self._seed_network()
         self.capex = 0
+        self.economy = Economy(self)
         self.insights.post("Good morning! The city wakes up on a weekday profile.", "info")
 
     def _place_iot(self, n: int) -> np.ndarray:
@@ -141,7 +146,7 @@ class Twin:
                 return max(h, b.h + 3.0)
         return h
 
-    def add_cell(self, ctype_key: str, x: float, y: float) -> Cell:
+    def add_cell(self, ctype_key: str, x: float, y: float, construct: bool = False) -> Cell:
         if ctype_key not in CELL_TYPES:
             raise ValueError("unknown cell type")
         if not (0 <= x <= self.world.width and 0 <= y <= self.world.height):
@@ -153,13 +158,19 @@ class Twin:
                 if np.hypot(c.x - x, c.y - y) < 12:
                     raise ValueError("too close to an existing site")
             ct = CELL_TYPES[ctype_key]
+            if self.economy is not None:
+                self.economy.spend("build", ct.capex, f"{ct.label}")
             prefix = {"macro": "M", "small": "S", "subthz": "T"}[ctype_key]
             n = sum(1 for c in self.cells if c.ctype.key == ctype_key) + 1
             cell = Cell(self._next_cid, ct, float(x), float(y), self._rooftop_height(ctype_key, x, y),
                         f"{prefix}{n}-{self._next_cid}")
             cell.sleep_since = self.t
             self._next_cid += 1
+            if construct and self.economy is not None:
+                cell.build_left = BUILD_TIME_S[ctype_key]
             self.cells.append(cell)
+            if self.economy is not None:
+                self.economy.on_build(cell, ct.capex)
             self.capex += ct.capex
             self.topology_version += 1
             return cell
@@ -171,6 +182,8 @@ class Twin:
             if len(self.cells) == before:
                 raise KeyError(cid)
             self.repairs.pop(cid, None)
+            if self.economy is not None:
+                self.economy.on_remove(cid)
             self.topology_version += 1
 
     def cell_by_id(self, cid: int) -> Cell | None:
@@ -282,17 +295,21 @@ class Twin:
                 del self.repairs[cid]
                 self.topology_version += 1
         for c in self.cells:
+            if c.build_left > 0:
+                c.build_left = max(0.0, c.build_left - DT)
+                if c.build_left == 0:
+                    self.topology_version += 1
             c.failed_for = c.failed_for + DT if c.failed else 0.0
             if c.failed and c.failed_for > 240 and c.cid not in self.repairs:
                 self.schedule_repair(c.cid, 0)
 
         # mobility -------------------------------------------------------
         self.vehicles.mix = prof["vehicleMix"]
-        self.vehicles.target = int((50 + 170 * load) * prof["vehicleDensity"] + extra_veh)
+        self.vehicles.target = int((50 + 170 * load) * prof["vehicleDensity"] * self.demand_scale + extra_veh)
         veh = self.vehicles.step(self.hour, hotspot)
         stadium_extra = 220 if hotspot else 0
         self.pedestrians.mix = prof["personaMix"]
-        self.pedestrians.resize(int((90 + 230 * load) * prof["pedDensity"] + stadium_extra))
+        self.pedestrians.resize(int((90 + 230 * load) * prof["pedDensity"] * self.demand_scale + stadium_extra))
         self.pedestrians.step(DT, self.hour, speedup=1.5)
         self.traffic.xr_adoption = prof["xrAdoption"]
         n_iot = min(len(self.iot_xy), int(80 * prof["iotDensity"]))
@@ -358,6 +375,8 @@ class Twin:
             return
         self.advisor.step()
         self._snapshot = self._build_snapshot(ids, kinds, xy, headings, serving, sinr_serv, thr, demand, states, cells)
+        if self.economy is not None:
+            self.economy.step()
         if self.missions is not None:
             self.missions.update()
 
@@ -485,13 +504,14 @@ class Twin:
         SUMO cannot be copied; forks of a SUMO twin continue on the built-in grid model.
         """
         with self.lock:
-            memo = {id(self.lock): threading.RLock(), id(self.llm): self.llm, id(self.lab): None, id(self.missions): None}
+            memo = {id(self.lock): threading.RLock(), id(self.llm): self.llm, id(self.lab): None, id(self.missions): None, id(self.economy): None}
             if not isinstance(self.vehicles, GridVehicles):
                 memo[id(self.vehicles)] = GridVehicles(self.world, self.seed)
             f = copy.deepcopy(self, memo)
         f.light = True
         f.lab = None
         f.missions = None
+        f.economy = None
         if seed is not None:
             f.reseed(seed)
         return f
@@ -559,6 +579,7 @@ class Twin:
                 "alerts": self.insights.alerts_json(),
                 "news": list(self.insights.news)[:20],
                 "advisor": self.advisor.to_json(),
+                "economy": self.economy.to_json() if self.economy else None,
                 "lab": self.lab.summary() if self.lab else None,
                 "mission": self.missions.to_json() if self.missions else None,
                 **self._snapshot,

@@ -27,6 +27,7 @@ interface Props {
   onSelect: (s: Selection) => void;
   onPlace: (type: CellTypeKey, x: number, y: number) => void;
   onBulldoze: (cell: Cell) => void;
+  onHover?: (pt: { x: number; y: number } | null) => void;
   onAlertClick: (a: Alert) => void;
   onRecClick: (r: Recommendation) => void;
   ref?: Ref<CanvasControls>;
@@ -79,6 +80,7 @@ export function CityCanvas({ ref, ...props }: Props) {
   const camRef = useRef<Camera | null>(null);
   const sizeRef = useRef({ w: 1, h: 1 });
   const hoverRef = useRef<{ px: number; py: number } | null>(null);
+  const lastHoverSent = useRef(0);
   const motionRef = useRef<Map<string, Motion>>(new Map());
   const motionStart = useRef(0);
   const motionDur = useRef(500);
@@ -453,7 +455,7 @@ export function CityCanvas({ ref, ...props }: Props) {
       };
 
       const drawCell = (c: Cell, selected: boolean) => {
-        const color = c.failed ? "#ef4444" : c.sleeping ? "#64748b" : CELL_COLORS[c.type];
+        const color = c.buildLeft > 0 ? "#f59e0b" : c.failed ? "#ef4444" : c.sleeping ? "#64748b" : CELL_COLORS[c.type];
         const base = P(c.x, c.y);
         const top = P(c.x, c.y, c.height);
         if (selected) drawRadius(c.x, c.y, world.cellTypes[c.type].radius, color, `${CELL_COLORS[c.type]}1a`);
@@ -690,6 +692,15 @@ export function CityCanvas({ ref, ...props }: Props) {
     const move = (e: PointerEvent) => {
       const { px, py } = local(e);
       hoverRef.current = { px, py };
+      const pr = propsRef.current;
+      if (pr.onHover && (pr.tool === "macro" || pr.tool === "small" || pr.tool === "subthz")) {
+        const nowMs = performance.now();
+        if (nowMs - lastHoverSent.current > 150) {
+          lastHoverSent.current = nowMs;
+          const [wx, wy] = unproject(camRef.current!, pr.world.world.height, px, py);
+          pr.onHover({ x: wx, y: wy });
+        }
+      }
       if (pinch.has(e.pointerId)) pinch.set(e.pointerId, { x: px, y: py });
       if (pinch.size === 2) {
         const [a, b] = [...pinch.values()];
@@ -737,6 +748,7 @@ export function CityCanvas({ ref, ...props }: Props) {
     };
     const leave = () => {
       hoverRef.current = null;
+      propsRef.current.onHover?.(null);
     };
     const wheel = (e: WheelEvent) => {
       e.preventDefault();

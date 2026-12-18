@@ -40,6 +40,7 @@ def test_routes_match_the_http_api():
 
 def test_site_cap():
     tw = bridge.twin
+    tw.economy.cash = 10_000_000
     for i in range(80):
         call("POST", "/api/cells", {"type": "small", "x": 20 + (i % 9) * 100, "y": 20 + (i // 9) * 100})
     assert len(tw.cells) == 60

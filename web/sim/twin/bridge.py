@@ -113,7 +113,7 @@ def _route(method: str, parts: list[str], body: dict):
         if ctype is None or not isinstance(x, (int, float)) or not isinstance(y, (int, float)):
             raise HttpError(422, "type, x and y are required")
         try:
-            return tw.add_cell(ctype, float(x), float(y)).to_json()
+            return tw.add_cell(ctype, float(x), float(y), construct=True).to_json()
         except ValueError as exc:
             raise HttpError(400, str(exc)) from exc
     if parts[:1] == ["cells"] and len(parts) == 2:
@@ -123,19 +123,40 @@ def _route(method: str, parts: list[str], body: dict):
                 sleeping, failed = body.get("sleeping"), body.get("failed")
                 if any(v is not None and not isinstance(v, bool) for v in (sleeping, failed)):
                     raise HttpError(422, "sleeping and failed must be booleans")
-                return tw.set_cell(cid, sleeping, failed).to_json()
+                with tw.lock:
+                    cell = tw.cell_by_id(cid)
+                    if cell is not None and failed is False and cell.failed and tw.economy is not None:
+                        tw.economy.repair_fee(cell)
+                    return tw.set_cell(cid, sleeping, failed).to_json()
             if method == "DELETE":
-                tw.remove_cell(cid)
-                return {"ok": True}
+                return {"ok": True, "refund": tw.economy.sell(cid)}
         except KeyError as exc:
             raise HttpError(404, "no such cell") from exc
+        except ValueError as exc:
+            raise HttpError(409, str(exc)) from exc
+    if method == "POST" and parts[:1] == ["cells"] and len(parts) == 3 and parts[2] == "upgrade":
+        try:
+            with tw.lock:
+                return tw.economy.upgrade(_int(parts[1]))
+        except KeyError as exc:
+            raise HttpError(404, "no such cell") from exc
+        except ValueError as exc:
+            raise HttpError(409, str(exc)) from exc
+    if parts[:1] == ["economy"]:
+        return _economy(method, parts[1:], body)
     if method == "PATCH" and parts[:1] == ["agents"] and len(parts) == 2:
         agent = next((a for a in tw.agents if a.key == parts[1]), None)
         if agent is None:
             raise HttpError(404, "no such agent")
         if not isinstance(body.get("enabled"), bool):
             raise HttpError(422, "enabled must be a boolean")
-        agent.enabled = body["enabled"]
+        try:
+            with tw.lock:
+                if body["enabled"] and tw.economy is not None:
+                    tw.economy.license_agent(agent)
+                agent.enabled = body["enabled"]
+        except ValueError as exc:
+            raise HttpError(409, str(exc)) from exc
         return agent.status()
     if route == ("POST", "scenario"):
         name = _choice(body, "name", SCENARIOS)
@@ -193,6 +214,25 @@ def _route(method: str, parts: list[str], body: dict):
         tw.reset()
         tw.tick()
         return {"ok": True}
+    raise HttpError(404, "not found")
+
+
+def _economy(method: str, parts: list[str], body: dict):
+    tw = twin
+    eco = tw.economy
+    if method == "GET" and not parts:
+        with tw.lock:
+            return eco.to_json()
+    if method == "POST" and parts == ["preview"]:
+        x, y, cid = body.get("x"), body.get("y"), body.get("cellId")
+        try:
+            with tw.lock:
+                return eco.preview(str(body.get("kind", "build")), body.get("type"), x if isinstance(x, (int, float)) else None,
+                                   y if isinstance(y, (int, float)) else None, cid if isinstance(cid, int) else None)
+        except KeyError as exc:
+            raise HttpError(404, "no such cell") from exc
+        except ValueError as exc:
+            raise HttpError(422, str(exc)) from exc
     raise HttpError(404, "not found")
 
 

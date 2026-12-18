@@ -16,6 +16,7 @@ import {
   CalendarClock,
   Car,
   Hammer,
+  Landmark,
   Moon,
   MousePointer2,
   Pause,
@@ -38,8 +39,9 @@ import { CELL_COLORS, nightFactor } from "@/components/city/iso";
 import { useTwin } from "@/hooks/use-twin";
 import { api } from "@/lib/api";
 import { money } from "@/lib/format";
-import type { Alert, Cell, CellTypeKey, Overlay, Recommendation, Tool } from "@/lib/types";
+import type { Alert, Cell, CellTypeKey, Overlay, Projection, Recommendation, Tool } from "@/lib/types";
 import { KpiPanel } from "./kpi-panel";
+import { EconomyBar, FinancePanel } from "./economy";
 import { AgentsPanel, DecisionFeed } from "./agents-panel";
 import { CellInspector, UeInspector, type UeTrace } from "./inspector";
 import { TrafficPanel } from "./traffic-panel";
@@ -63,7 +65,7 @@ const TOOLS: { key: Tool; label: string; icon: React.ElementType; hint: string; 
   { key: "macro", label: "Macro gNB", icon: RadioTower, hint: "3.5 GHz coverage layer", shortcut: "2" },
   { key: "small", label: "mmWave cell", icon: Antenna, hint: "28 GHz capacity cell", shortcut: "3" },
   { key: "subthz", label: "Sub-THz AP", icon: Wifi, hint: "140 GHz 6G hotspot, line-of-sight only", shortcut: "4" },
-  { key: "bulldoze", label: "Bulldoze", icon: Hammer, hint: "Remove a site", shortcut: "5" },
+  { key: "bulldoze", label: "Sell site", icon: Hammer, hint: "Click a site to sell it for half of what you paid", shortcut: "5" },
 ];
 
 const SCENARIO_UI: { key: string; label: string; icon: React.ElementType }[] = [
@@ -87,6 +89,8 @@ export function TwinApp() {
   const [tool, setTool] = useState<Tool>("select");
   const [overlay, setOverlay] = useState<Overlay>("sinr");
   const [selection, setSelection] = useState<Selection>(null);
+  const [hoverPt, setHoverPt] = useState<{ x: number; y: number } | null>(null);
+  const [previewRaw, setPreviewRaw] = useState<(Projection & { key: string }) | null>(null);
   const [showLinks, setShowLinks] = useState(false);
   const [tab, setTab] = useState("live");
   const [follow, setFollow] = useState<string | null>(null);
@@ -121,6 +125,27 @@ export function TwinApp() {
       };
     });
   }
+  const eco = state?.economy ?? null;
+  const placing = tool === "macro" || tool === "small" || tool === "subthz";
+  const previewKey = placing && hoverPt ? `${tool}:${Math.round(hoverPt.x)}:${Math.round(hoverPt.y)}` : null;
+  useEffect(() => {
+    if (!previewKey || !hoverPt) return;
+    let dead = false;
+    const id = setTimeout(async () => {
+      try {
+        const r = await api.post<Projection>("/api/economy/preview", { kind: "build", type: tool, x: hoverPt.x, y: hoverPt.y });
+        if (!dead) setPreviewRaw({ ...r, key: previewKey });
+      } catch {
+        if (!dead) setPreviewRaw(null);
+      }
+    }, 250);
+    return () => {
+      dead = true;
+      clearTimeout(id);
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [previewKey]);
+  const preview = previewRaw && previewRaw.key === previewKey ? previewRaw : null;
   const [toast, setToast] = useState<{ text: string; tone: "info" | "error"; id: number } | null>(null);
 
   const notify = useCallback((text: string, tone: "info" | "error" = "info") => {
@@ -151,13 +176,13 @@ export function TwinApp() {
       run(async () => {
         const cell = await api.post<Cell>("/api/cells", { type, x, y });
         setSelection({ kind: "cell", id: cell.id });
-        notify(`Deployed ${cell.name} (${money(world?.cellTypes[type].capex ?? 0)})`);
+        notify(`Ordered ${cell.name} for ${money(world?.cellTypes[type].capex ?? 0)}: live in ${eco?.prices.buildTimeS[type] ?? 0} s`);
       }),
-    [run, notify, world],
+    [run, notify, world, eco],
   );
 
   const onBulldoze = useCallback(
-    (cell: Cell) => run(() => api.del(`/api/cells/${cell.id}`), `Decommissioned ${cell.name}`),
+    (cell: Cell) => run(() => api.del(`/api/cells/${cell.id}`), `Sold ${cell.name}`),
     [run],
   );
 
@@ -253,6 +278,8 @@ export function TwinApp() {
             <div className="text-[11px] text-muted-foreground">Network digital twin</div>
           </div>
         </div>
+
+        <EconomyBar eco={eco} />
 
         <div className="flex items-center gap-2 rounded-lg bg-white/5 px-3 py-1">
           {night ? <Moon className="size-4 text-indigo-300" /> : <Sun className="size-4 text-amber-300" />}
@@ -428,6 +455,7 @@ export function TwinApp() {
             }}
             onPlace={onPlace}
             onBulldoze={onBulldoze}
+            onHover={setHoverPt}
             onAlertClick={onAlertClick}
             onRecClick={onRecClick}
             ref={controls}
@@ -472,7 +500,7 @@ export function TwinApp() {
                   }`}
                 >
                   <Icon className="size-5" style={{ color: color ?? (t.key === "bulldoze" ? "#fca5a5" : undefined) }} />
-                  {capex ? <span className="text-[9px] text-muted-foreground">{money(capex)}</span> : null}
+                  {capex ? <span className={`text-[9px] ${eco && eco.cash < capex ? "text-red-300" : "text-muted-foreground"}`}>{money(capex)}</span> : null}
                   <span className="pointer-events-none absolute left-full ml-2 hidden w-48 rounded-md bg-slate-900 px-2 py-1 text-left text-xs shadow-lg group-hover:block">
                     <span className="font-medium">{t.label}</span>
                     <span className="block text-[11px] text-muted-foreground">{t.hint}</span>
@@ -522,6 +550,8 @@ export function TwinApp() {
                   onBulldoze(selectedCell);
                   setSelection(null);
                 }}
+                onUpgrade={() => run(() => api.post(`/api/cells/${selectedCell.id}/upgrade`), `Upgraded ${selectedCell.name}`)}
+                eco={eco}
               />
             ) : selection?.kind === "ue" && state ? (
               <UeInspector
@@ -590,8 +620,20 @@ export function TwinApp() {
           </div>
 
           {tool !== "select" && tool !== "bulldoze" ? (
-            <div className="pointer-events-none absolute top-14 left-1/2 hidden -translate-x-1/2 rounded-full bg-slate-950/85 px-3 py-1.5 text-xs shadow-lg md:block">
-              Click to deploy a {world.cellTypes[tool].label} · Esc to cancel
+            <div className="pointer-events-none absolute top-14 left-1/2 hidden -translate-x-1/2 rounded-xl bg-slate-950/85 px-3 py-1.5 text-center text-xs shadow-lg md:block">
+              <div>
+                Click to build a {world.cellTypes[tool].label} for {money(world.cellTypes[tool].capex)} · Esc to cancel
+              </div>
+              {preview ? (
+                <div className={`mt-0.5 ${preview.netPerDay > 0 ? "text-emerald-300" : "text-amber-300"}`} data-testid="placement-preview">
+                  {preview.satGainPts >= 0 ? "+" : ""}
+                  {preview.satGainPts.toFixed(1)} pts satisfaction ·{" "}
+                  {preview.paybackDays !== null
+                    ? `${preview.netPerDay > 0 ? "+" : ""}${money(preview.netPerDay)}/day, pays back in ~${preview.paybackDays} days`
+                    : "would not pay back here"}
+                  {preview.affordable === false ? " · not enough cash" : ""}
+                </div>
+              ) : null}
             </div>
           ) : null}
 
@@ -637,6 +679,9 @@ export function TwinApp() {
                       {state.advisor.open.filter((r) => r.status === "open").length}
                     </span>
                   ) : null}
+                </TabsTrigger>
+                <TabsTrigger value="finance" title="Finance and return on investment">
+                  <Landmark /> <span className="hidden sm:inline">Finance</span>
                 </TabsTrigger>
                 <TabsTrigger value="lab" title="Experiment Lab">
                   <FlaskConical /> <span className="hidden sm:inline">Lab</span>
@@ -691,6 +736,15 @@ export function TwinApp() {
                           if (x != null && y != null) camera((c) => c.focus(x, y, 2.4));
                         }}
                       />
+                    </TabsContent>
+                    <TabsContent value="finance">
+                      <FinancePanel eco={eco} onLocate={(id) => {
+                        const c = state.cells.find((x) => x.id === id);
+                        if (c) {
+                          camera((cam) => cam.focus(c.x, c.y, 2.6));
+                          setSelection({ kind: "cell", id });
+                        }
+                      }} />
                     </TabsContent>
                     <TabsContent value="lab">
                       <LabPanel notify={notify} onLocate={(x, y) => camera((c) => c.focus(x, y, 2.4))} />
