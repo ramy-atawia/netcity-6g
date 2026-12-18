@@ -16,7 +16,14 @@ export function rateLimitAsk(key: string): string | null {
 }
 
 export async function proxyTwin(request: Request, path: string[]): Promise<Response> {
-  await ensureTwin();
+  try {
+    await ensureTwin();
+  } catch (err) {
+    const msg = err instanceof Error ? err.message : "twin failed to start";
+    console.error("ensureTwin:", msg);
+    return Response.json({ detail: msg }, { status: 503 });
+  }
+
   const url = new URL(request.url);
   const dest = `${simUrl()}/api/${path.map(encodeURIComponent).join("/")}${url.search}`;
 
