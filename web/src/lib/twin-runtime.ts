@@ -12,18 +12,11 @@ export type BootStatus = { phase: "loading" | "ready" | "error"; detail: string 
 type Reply = { status: number; data: unknown };
 type Pending = { resolve: (v: unknown) => void; reject: (e: Error) => void };
 
-const PROBE_TIMEOUT_MS = 2500;
-
 let modePromise: Promise<TwinMode> | null = null;
 
+// next.config.ts sets this when ./dev.sh points /api at the native engine.
 export function twinMode(): Promise<TwinMode> {
-  modePromise ??= (async () => {
-    try {
-      const res = await fetch("/api/health", { cache: "no-store", signal: AbortSignal.timeout(PROBE_TIMEOUT_MS) });
-      if (res.ok && (await res.json())?.ok === true) return "server";
-    } catch {}
-    return "browser";
-  })();
+  modePromise ??= Promise.resolve(process.env.NEXT_PUBLIC_TWIN_SERVER === "1" ? "server" : "browser");
   return modePromise;
 }
 

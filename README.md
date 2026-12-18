@@ -12,6 +12,13 @@ per-neighbourhood service and citizen happiness respond in real time. Switch the
 day's traffic profile, trigger a concert, rush hour or a cell outage, follow a
 single car or person, and apply the advisor's recommendations with one click.
 
+Changes don't go live on a hunch. An **Experiment Lab** turns every problem into
+hypotheses, forks the city into parallel what-if worlds, and climbs a fidelity
+ladder (learned world model, frozen-crowd re-solve, rollouts, multi-seed
+ensemble, adversarial stress battery) until it has enough evidence to clear a
+change across the trust boundary. **Missions** score you on outcomes, budget
+and evidence discipline.
+
 ![screenshot](docs/screenshot.png)
 
 ## Run it
@@ -37,15 +44,16 @@ Tests: `cd web/sim && .venv/bin/python -m pytest`
 
 ### Without Python (in-browser engine)
 
-When nothing answers on `/api` (plain `cd web && npm run dev`, or the published
-app), the UI runs the same `web/sim/twin` package inside the tab with
+Without `SIM_URL` (plain `cd web && npm run dev`, or the published app), the UI runs the same `web/sim/twin` package inside the tab with
 [Pyodide](https://pyodide.org) in a Web Worker (`web/public/twin/worker.js`,
 dispatching through `twin/bridge.py`). `npm run dev` and `npm run build` pack
 the Python sources into `web/public/twin/twin-py.json` first. In this mode
 traffic uses the built-in grid model instead of SUMO, the advisor answers with
 its built-in analyst instead of the local LLM, and each browser tab has its
-own city. The first visit downloads about 10 MB (Python and numpy) from the
-jsDelivr CDN.
+own city. The Pyodide runtime and numpy are self-hosted: `npm run dev` and
+`npm run build` copy them from the pinned `pyodide` npm package into
+`web/public/pyodide/` (git-ignored, cached for a year by the browser). If that
+copy is missing the worker falls back to the jsDelivr CDN.
 
 ### Local LLM for the AI advisor (optional)
 
@@ -71,6 +79,16 @@ laptop CPU an answer takes roughly 10–40 s.
 | `LLM_TIMEOUT_S` | `170` | Give up and fall back to the built-in answer after this long |
 | `LLM_DISABLED` | unset | Set to `1` to never call an LLM |
 
+### Qwen in the browser (optional)
+
+In the Lab tab, **Load Qwen3 1.7B** downloads the model (about 1 GB, cached
+after the first time) and runs it on your GPU with
+[WebLLM](https://github.com/mlc-ai/web-llm). It needs a browser with WebGPU
+(recent Chrome or Edge). It then plans experiments and, when no server-side
+model is available, answers advisor questions. It is never the optimizer: it can
+only reorder the candidates the engine generated, and only simulator evidence
+clears a change. Without WebGPU the lab uses its built-in experiment selection.
+
 ## How to play
 
 | Control | What it does |
@@ -82,10 +100,59 @@ laptop CPU an answer takes roughly 10–40 s.
 | Overlays | SINR coverage map, serving band, all radio links |
 | Live tab | Neighbourhood cards (click to fly there) and city KPIs |
 | Traffic tab | Day profiles (weekday, weekend, festival, emergency), density and XR adoption sliders, live mix by vehicle type, persona and app |
-| Advisor tab | AI recommendations with predicted impact and cost: Apply, Locate, Dismiss; measured outcomes; ask a question |
+| Advisor tab | AI recommendations with predicted impact, cost and the lab's evidence: Apply (once cleared), Override, Locate, Dismiss; measured outcomes; ask a question |
+| Lab tab | Current investigation and hypothesis posteriors, candidate evidence cards, trade-off chart, world model vs simulator, time-travel branches, lab notebook and JSONL dataset export, the Qwen planner |
+| Missions (header) | Concert night, festival afternoon, morning blackout, rush hour: timed, scored challenges |
 | SMO tab | Toggle each rApp/xApp, set the operator intent (A1 policy) |
 | Log tab | Every agent action with its reason |
 | Space / Esc | Pause / cancel tool, stop following |
+
+## The Experiment Lab
+
+The lab runs in the background in small time slices, alongside the live city.
+
+1. **Investigate.** An alert opens an investigation with competing hypotheses
+   (capacity shortfall, slice misconfiguration, fault, load imbalance, mobility
+   settings, energy policy). Each hypothesis proposes candidate actions.
+2. **Pick the next experiment** by (expected gain + λ · information) / cost,
+   with a bonus for candidates close to a decision.
+3. **Climb the fidelity ladder** only as far as the decision needs:
+
+   | Rung | What it does | Fidelity |
+   | --- | --- | --- |
+   | World model | Bayesian linear model trained on every simulator result | 0.50 |
+   | Re-solve | Freezes the crowd and re-solves only the radio | 0.62 |
+   | Rollout | Forks the whole twin and runs it 20 s ahead, paired with an unchanged fork | 0.80 |
+   | Ensemble | Three paired rollouts with different random seeds | 0.90 |
+   | Stress | Same change under +40% traffic, a macro site failure, an arena crowd and a handover storm | 0.95 |
+
+4. **Decide with evidence.** Each candidate carries a confidence score built
+   from fidelity, result stability, data freshness, world-model agreement,
+   coverage and stress verification. Each action type has a required
+   confidence; risky ones (new sites, sleeping cells, disabling agents,
+   mobility changes) must also pass the stress battery. Only cleared candidates
+   can be applied, unless you override, which is logged and costs mission points.
+
+Where the world model and the simulator disagree, the model's trust drops and
+the lab simulates more there. Snapshots every 30 simulated seconds let you
+branch history ("what if I had done X at 09:04?") and check that a replay
+reproduces what happened. Every simulated (state, action, outcome) pair is
+kept and can be downloaded as JSON Lines.
+
+`twin/gym.py` exposes the same primitives to code (`observe`,
+`candidate_actions`, `simulate(action, level)`, `verify`, `act`, `fork`,
+`rollback`, `dataset`) for agents and experiments outside the UI.
+[docs/research-map.md](docs/research-map.md) places this design against
+current work on telecom world models, multi-fidelity optimisation, causal
+twins and verified deployment, and lists five experiments it could support.
+
+## Missions
+
+Each mission resets the city to a set time and situation and runs for 4–5
+simulated minutes. Score = 60% objectives held (each needs to hold 80% of the
+time after a 20 s grace period, judged on a 10 s rolling average) + 20% staying within budget + 20% evidence
+discipline (changes the lab cleared count fully, overrides only partly).
+Grades run from S down to D.
 
 A coloured halo under each device shows its service: green is served, amber is
 degraded, red is starved, no halo means idle. Moving dots along a radio link are
@@ -116,6 +183,11 @@ web/sim/twin/
   engine.py             Tick loop, A3 handover with hysteresis/TTT, RLF, KPIs, scenarios
   smo/agents.py         O-RAN SMO automation (below)
   api.py                FastAPI service consumed by the UI (./dev.sh)
+  actions.py            Action vocabulary, capex, required confidence per action type
+  lab.py                Experiment Lab: investigations, fidelity ladder, world model, confidence,
+                        trust boundary, time travel, Pareto front, dataset
+  missions.py           Scored missions
+  gym.py                TwinGym: programmatic observe / simulate / verify / act / fork / rollback
   bridge.py             Same routes as plain calls, for the in-browser Pyodide engine
 web/                    Next.js + Tailwind + shadcn/ui, canvas isometric renderer
 ```

@@ -3,7 +3,9 @@
 //   in:  { id, method, path, body }           -> out: { type: "reply", id, payload }
 //   out: { type: "status", phase, detail }     startup progress / fatal error
 //   out: { type: "state", payload }            pushed after ticks, like the SSE stream
-const PYODIDE_URL = "https://cdn.jsdelivr.net/pyodide/v314.0.8/full/";
+const PYODIDE_VERSION = "314.0.8";
+const PYODIDE_CDN = `https://cdn.jsdelivr.net/pyodide/v${PYODIDE_VERSION}/full/`;
+const PYODIDE_LOCAL = new URL(`/pyodide/v${PYODIDE_VERSION}/`, self.location.origin).href;
 const LOOP_MS = 50;
 const MAX_TICKS_PER_SECOND = 20;
 const STATE_PUSH_MS = 200;
@@ -66,17 +68,29 @@ function runLoop() {
   loop();
 }
 
+// Self-hosted copy first (scripts/copy-pyodide.mjs), jsDelivr if it is missing.
+async function loadRuntime() {
+  try {
+    const manifest = await fetch(`${PYODIDE_LOCAL}manifest.json`).then((r) => (r.ok ? r.json() : Promise.reject(new Error(String(r.status)))));
+    const { loadPyodide } = await import(`${PYODIDE_LOCAL}pyodide.mjs`);
+    return { loadPyodide, indexURL: PYODIDE_LOCAL, packageBaseUrl: manifest.packagesLocal ? PYODIDE_LOCAL : PYODIDE_CDN };
+  } catch {
+    const { loadPyodide } = await import(`${PYODIDE_CDN}pyodide.mjs`);
+    return { loadPyodide, indexURL: PYODIDE_CDN, packageBaseUrl: PYODIDE_CDN };
+  }
+}
+
 async function boot() {
   try {
     status("loading", "Downloading the Python runtime");
-    const [{ loadPyodide }, pkg] = await Promise.all([
-      import(`${PYODIDE_URL}pyodide.mjs`),
+    const [runtime, pkg] = await Promise.all([
+      loadRuntime(),
       fetch(new URL("./twin-py.json", import.meta.url), { cache: "no-cache" }).then((r) => {
         if (!r.ok) throw new Error(`twin package missing (${r.status})`);
         return r.json();
       }),
     ]);
-    const py = await loadPyodide({ indexURL: PYODIDE_URL, env: { LLM_DISABLED: "1", TWIN_NO_SUMO: "1", HOME: "/home/pyodide" } });
+    const py = await runtime.loadPyodide({ indexURL: runtime.indexURL, packageBaseUrl: runtime.packageBaseUrl, env: { LLM_DISABLED: "1", TWIN_NO_SUMO: "1", HOME: "/home/pyodide" } });
     status("loading", "Loading numpy");
     await py.loadPackage("numpy");
     status("loading", "Generating the city and seeding the RAN");

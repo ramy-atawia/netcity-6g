@@ -75,3 +75,33 @@ def test_gym_primitives():
             env.act(act)
     env.act(act, override=True)
     assert env.twin.intent == "performance"
+
+
+def test_energy_actions_are_judged_after_reattachment():
+    from twin.lab import HORIZON, SLOW_HORIZON
+
+    tw = Twin(seed=7, use_sumo=False)
+    tw.clock = (tw.clock // 86400) * 86400 + 3 * 3600
+    for _ in range(15):
+        tw.tick()
+    lab = tw.lab
+    lab._investigate()
+    energy = next(h for h in lab.investigation.hypotheses if h.key == "energy")
+    cands = [lab.candidates[k] for k in energy.candidates]
+    assert any(c.action["type"] == "sleep_cell" for c in cands)
+    for c in cands:
+        assert c.horizon[0] == SLOW_HORIZON
+    assert lab.propose({"type": "set_mobility", "hysteresisDb": 2.0, "tttS": 1.5}, "x", "operator").horizon[0] == HORIZON
+
+
+def test_missions_catalog_and_smoothing():
+    from twin.missions import MISSIONS, SMOOTH_TICKS
+
+    assert set(MISSIONS) == {"concert", "festival", "blackout", "rush"}
+    tw = Twin(seed=7, use_sumo=False)
+    tw.lab.enabled = False
+    tw.missions.start("rush")
+    for _ in range(SMOOTH_TICKS + 2):
+        tw.tick()
+    o = tw.missions.active["objectives"][0]
+    assert len(o["buf"]) == SMOOTH_TICKS and o["now"] == round(sum(o["buf"]) / SMOOTH_TICKS, 4)

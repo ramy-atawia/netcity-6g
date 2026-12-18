@@ -1,11 +1,13 @@
 """Missions: scored challenges that reward evidence-backed operation, not just outcomes.
 
+Objectives are judged on a 10 s rolling average.
 Score = 60 % objectives held + 20 % budget + 20 % evidence discipline
 (how many applied changes crossed the trust boundary with enough confidence).
 """
 
 from __future__ import annotations
 
+from collections import deque
 from typing import TYPE_CHECKING
 
 if TYPE_CHECKING:
@@ -13,6 +15,14 @@ if TYPE_CHECKING:
 
 HOLD_TARGET = 0.8
 GRACE_S = 20.0
+SMOOTH_TICKS = 10
+
+CONCERT_SAT = 0.66
+BLACKOUT_URLLC = 0.9
+RUSH_EMBB = 0.82
+RUSH_URLLC = 0.93
+FESTIVAL_SAT = 0.6
+FESTIVAL_EMBB = 0.72
 
 MISSIONS: dict[str, dict] = {
     "concert": {
@@ -21,38 +31,40 @@ MISSIONS: dict[str, dict] = {
                  "and the rest of the city served, without blowing the budget.",
         "clock": 19.5, "profile": "weekday", "triggers": ["stadium"], "duration": 300, "budget": 120_000,
         "objectives": [
-            {"metric": "zone:arena:urllcSla", "min": 0.95, "label": "Arena URLLC SLA ≥ 95%"},
-            {"metric": "satisfaction", "min": 0.85, "label": "City demand served ≥ 85%"},
+            {"metric": "zone:arena:urllcSla", "min": 0.92, "label": "Arena URLLC SLA ≥ 92%"},
+            {"metric": "satisfaction", "min": CONCERT_SAT, "label": f"City demand served ≥ {CONCERT_SAT:.0%}"},
         ],
         "constraints": [{"metric": "urllcSla", "min": 0.9}],
     },
-    "green_night": {
-        "title": "Green night shift",
-        "brief": "It is 01:00 and the city is quiet. Cut network power by a fifth without letting eMBB users notice. No capex.",
-        "clock": 1.0, "profile": "weekday", "triggers": [], "duration": 300, "budget": 0,
+    "festival": {
+        "title": "Festival afternoon",
+        "brief": "A weekend music festival fills the parks at 15:00 with video streamers and XR headsets. "
+                 "Keep the city served and video smooth with a modest budget.",
+        "clock": 15.0, "profile": "festival", "triggers": [], "duration": 300, "budget": 100_000,
         "objectives": [
-            {"metric": "powerKw", "maxRelative": 0.8, "label": "Power ≤ 80% of the starting level"},
-            {"metric": "embbSla", "min": 0.9, "label": "eMBB SLA ≥ 90%"},
+            {"metric": "satisfaction", "min": FESTIVAL_SAT, "label": f"City demand served ≥ {FESTIVAL_SAT:.0%}"},
+            {"metric": "embbSla", "min": FESTIVAL_EMBB, "label": f"eMBB SLA ≥ {FESTIVAL_EMBB:.0%}"},
         ],
-        "constraints": [{"metric": "embbSla", "min": 0.9}],
+        "constraints": [{"metric": "urllcSla", "min": 0.9}],
     },
     "blackout": {
         "title": "Morning blackout",
-        "brief": "A macro site loses power at 08:00 as the commute starts. Restore service quickly and keep radio-link failures down.",
+        "brief": "A macro site loses power at 08:00 as the commute starts. Restore service quickly without "
+                 "letting critical links suffer.",
         "clock": 8.0, "profile": "weekday", "triggers": ["outage"], "duration": 240, "budget": 60_000,
         "objectives": [
-            {"metric": "satisfaction", "min": 0.85, "label": "City demand served ≥ 85%"},
-            {"metric": "rlfPerMin", "max": 6, "label": "Radio-link failures ≤ 6 per minute"},
+            {"metric": "satisfaction", "min": 0.86, "label": "City demand served ≥ 86%"},
+            {"metric": "urllcSla", "min": BLACKOUT_URLLC, "label": f"URLLC SLA ≥ {BLACKOUT_URLLC:.0%}"},
         ],
-        "constraints": [{"metric": "satisfaction", "min": 0.8}],
+        "constraints": [{"metric": "satisfaction", "min": 0.8}, {"metric": "urllcSla", "min": 0.85}],
     },
     "rush": {
         "title": "Rush hour",
         "brief": "150 extra vehicles flood the grid at 08:00. Keep video streams and critical links healthy.",
         "clock": 8.0, "profile": "weekday", "triggers": ["rush_hour"], "duration": 300, "budget": 80_000,
         "objectives": [
-            {"metric": "embbSla", "min": 0.85, "label": "eMBB SLA ≥ 85%"},
-            {"metric": "urllcSla", "min": 0.95, "label": "URLLC SLA ≥ 95%"},
+            {"metric": "embbSla", "min": RUSH_EMBB, "label": f"eMBB SLA ≥ {RUSH_EMBB:.0%}"},
+            {"metric": "urllcSla", "min": RUSH_URLLC, "label": f"URLLC SLA ≥ {RUSH_URLLC:.0%}"},
         ],
         "constraints": [{"metric": "urllcSla", "min": 0.9}],
     },
@@ -92,7 +104,8 @@ class Missions:
             self.active = {
                 "key": key, "title": m["title"], "started": tw.t, "duration": m["duration"], "budget": m["budget"],
                 "capex0": tw.capex, "power0": tw.kpis.get("powerKw", 0.0),
-                "objectives": [{**o, "ok": 0, "total": 0, "now": None, "met": None} for o in m["objectives"]],
+                "objectives": [{**o, "ok": 0, "total": 0, "now": None, "met": None, "buf": deque(maxlen=SMOOTH_TICKS)}
+                               for o in m["objectives"]],
                 "done": False, "result": None,
             }
             tw.insights.post(f"Mission started: {m['title']}. {m['brief']}", "warn")
@@ -120,9 +133,11 @@ class Missions:
         tw = self.twin
         elapsed = tw.t - a["started"]
         for o in a["objectives"]:
-            v = self._value(o["metric"])
-            if v is None:
+            raw = self._value(o["metric"])
+            if raw is None:
                 continue
+            o["buf"].append(raw)
+            v = sum(o["buf"]) / len(o["buf"])
             o["now"] = round(v, 4)
             if "min" in o:
                 met = v >= o["min"]
@@ -149,7 +164,7 @@ class Missions:
             evidence = sum(1.0 if x["cleared"] and not x["override"] else min(1.0, x["confidence"] / max(x["required"], 1e-6)) * 0.4
                            for x in applied) / len(applied)
         else:
-            evidence = 1.0 if all(h >= HOLD_TARGET for h in holds) else 0.6
+            evidence = 1.0 if all(h >= HOLD_TARGET for h in holds) else 0.5
         obj_score = sum(min(1.0, h / HOLD_TARGET) for h in holds) / len(holds)
         score = round(60 * obj_score + 20 * budget_score + 20 * evidence, 1)
         result = {

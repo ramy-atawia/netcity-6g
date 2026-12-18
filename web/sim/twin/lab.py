@@ -40,6 +40,9 @@ if TYPE_CHECKING:
 
 HORIZON = 20          # ticks per forked rollout
 WARMUP = 3            # ticks ignored at the start of a rollout (handover settling)
+# Sleeping cells or changing intent forces a burst of re-attachments; judge them on the state after it.
+SLOW_TYPES = {"sleep_cell", "set_intent"}
+SLOW_HORIZON, SLOW_WARMUP = 40, 12
 SEEDS = 3             # rollouts in an ensemble
 NEARBY = 160.0
 SNAPSHOT_EVERY = 30.0
@@ -193,6 +196,11 @@ class Candidate:
     note: str | None = None
     seen: float = 0.0
     fail_reason: str | None = None
+
+    @property
+    def horizon(self) -> tuple[int, int]:
+        acts = self.action["actions"] if self.action["type"] == "combo" else [self.action]
+        return (SLOW_HORIZON, SLOW_WARMUP) if any(a["type"] in SLOW_TYPES for a in acts) else (HORIZON, WARMUP)
 
     @property
     def ftype(self) -> str:
@@ -505,10 +513,24 @@ class Lab:
                 for c in self.candidates.values():
                     if c.action["type"] == "sleep_cell" or c.action == {"type": "set_intent", "intent": "green"}:
                         found.append(c)
+                if tw.intent != "green":
+                    found.append(self.propose({"type": "set_intent", "intent": "green"}, "Switch intent to Energy first", "hypothesis", "energy"))
+                idle = sorted((c for c in tw.cells if c.ctype.key != "macro" and c.active and not c.sleeping and not c.failed),
+                              key=lambda c: c.prb_util)
+                for c in idle[:3]:
+                    found.append(self.propose({"type": "sleep_cell", "cellId": c.cid}, f"Put {c.name} to sleep", "hypothesis", "energy", c.x, c.y))
+                # one small cell saves a few % of network power, inside rollout noise; a whole night mode does not
+                quiet = [c for c in idle if c.prb_util < 0.2]
+                if len(quiet) >= 2:
+                    acts = ([{"type": "set_intent", "intent": "green"}] if tw.intent != "green" else []) + \
+                           [{"type": "sleep_cell", "cellId": c.cid} for c in quiet]
+                    found.insert(0, self.propose({"type": "combo", "actions": acts},
+                                                 f"Night mode: Energy-first intent and sleep {len(quiet)} lightly loaded cells",
+                                                 "hypothesis", "energy"))
             found = [c for c in found if c is not None]
-            if h.key == "capacity" and len(found) > 4:
+            if h.key in ("capacity", "energy") and len(found) > 4:
                 found = sorted(found, key=lambda c: -c.objective()[0])[:4]
-            keys = [c.key for c in found]
+            keys = [c.key for c in found if c.key in self.candidates]
             for k in keys:
                 if self.candidates[k].hypothesis is None:
                     self.candidates[k].hypothesis = h.key
@@ -626,6 +648,8 @@ class Lab:
             nxt = self._next_level(c)
             if overall >= c.required and obj > 0:
                 c.verdict = f"Confidence {overall:.0%} meets {c.required:.0%}, but this action must pass the stress battery first"
+            elif overall >= c.required:
+                c.verdict = f"No gain shown yet ({obj:+.1f}); next: {LEVEL_INFO[nxt]['label'].lower()}"
             else:
                 c.verdict = f"Needs more evidence ({overall:.0%} < {c.required:.0%}); next: {LEVEL_INFO[nxt]['label'].lower()}"
 
@@ -643,7 +667,7 @@ class Lab:
 
     def _score(self, c: Candidate, lvl: str) -> float:
         obj, unc, _ = c.objective()
-        cost = 0.3 if lvl == "snapshot" else LEVEL_INFO[lvl]["pairs"] * 2 * HORIZON / 10
+        cost = 0.3 if lvl == "snapshot" else LEVEL_INFO[lvl]["pairs"] * 2 * c.horizon[0] / 10
         bonus = 1.0
         inv = self.investigation
         if inv is not None and c.hypothesis and any(h.key == c.hypothesis and c.key in h.candidates for h in inv.hypotheses):
@@ -729,17 +753,18 @@ class Lab:
                 c.status, c.verdict = "rejected", f"Cannot be applied: {exc}"
                 return
             mb, ma = [], []
-            for i in range(HORIZON):
+            horizon, warmup = c.horizon
+            for i in range(horizon):
                 ts = time.perf_counter()
                 base.tick()
                 alt.tick()
                 self.stats["msPerTick"] = 0.9 * self.stats["msPerTick"] + 0.1 * (time.perf_counter() - ts) * 500
                 self.stats["ticks"] += 2
-                if i >= WARMUP:
+                if i >= warmup:
                     mb.append(self._metrics(base, focus))
                     ma.append(self._metrics(alt, focus))
                 if self.job is not None:
-                    self.job["progress"] = (len(runs) + (i + 1) / HORIZON) / len(self._runs_for(lvl))
+                    self.job["progress"] = (len(runs) + (i + 1) / horizon) / len(self._runs_for(lvl))
                 yield
             b = {k: float(np.mean([m[k] for m in mb])) for k in mb[0]}
             a = {k: float(np.mean([m[k] for m in ma])) for k in ma[0]}
@@ -800,7 +825,7 @@ class Lab:
             "action": c.action, "state": {k: round(float(v), 4) for k, v in zip(FEATURE_NAMES[:7], c.phi[:7])},
             "baseline": _round(b), "outcome": _round(a), "delta": _round(delta), "objective": round(obj, 3),
             "prediction": {"mean": c.prediction["mean"], "std": c.prediction["std"]}, "worldModel": self.world_model.version,
-            "intent": tw.intent, "mobility": tw.vehicles.engine_name, "horizon": HORIZON,
+            "intent": tw.intent, "mobility": tw.vehicles.engine_name, "horizon": c.horizon[0],
         })
 
     def _run_candidate(self, c: Candidate, lvl: str) -> Iterator[None]:

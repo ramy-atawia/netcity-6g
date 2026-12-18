@@ -40,3 +40,4 @@ yarn-error.log*
 *.tsbuildinfo
 next-env.d.ts
 /public/twin/twin-py.json
+/public/pyodide/
