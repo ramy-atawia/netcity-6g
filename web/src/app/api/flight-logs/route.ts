@@ -57,6 +57,11 @@ export async function POST(request: Request) {
   const identity = await requireIdentity(request);
   if (identity instanceof Response) return identity;
 
+  const MAX_BODY_BYTES = 400_000;
+  const MAX_RECORDS = 2_500;
+  const declared = Number(request.headers.get("content-length") ?? 0);
+  if (declared > MAX_BODY_BYTES) return json({ error: "too_large" }, 413);
+
   let body: {
     id?: string;
     seed?: number;
@@ -67,7 +72,9 @@ export async function POST(request: Request) {
     log?: unknown;
   };
   try {
-    body = (await request.json()) as typeof body;
+    const raw = await request.text();
+    if (raw.length > MAX_BODY_BYTES) return json({ error: "too_large" }, 413);
+    body = JSON.parse(raw) as typeof body;
   } catch {
     return json({ error: "invalid_json" }, 400);
   }
@@ -76,6 +83,8 @@ export async function POST(request: Request) {
   if (!id) return json({ error: "missing_id" }, 400);
   if (!body.log || typeof body.log !== "object") return json({ error: "missing_log" }, 400);
   if (!body.summary || typeof body.summary !== "object") return json({ error: "missing_summary" }, 400);
+  const records = (body.log as { records?: unknown }).records;
+  if (Array.isArray(records) && records.length > MAX_RECORDS) return json({ error: "too_many_records" }, 413);
 
   const stage = "simulated" in identity && identity.simulated ? "local" : identity.stage;
   const seed = Number(body.seed ?? 0);

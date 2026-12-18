@@ -1,4 +1,5 @@
 import { params } from "./params.ts";
+import { checkStepInvariants } from "./invariants.ts";
 import type { FlightRecorder } from "./recorder.ts";
 
 export const COLS = 14;
@@ -430,6 +431,9 @@ export function advance(g: GameState, hours: number, opts: AdvanceOptions = {}):
         stage,
       });
       for (const fe of newFlightEvents) recorder.recordEvent({ t: next.t, event: fe.event, detail: fe.detail });
+      for (const fault of checkStepInvariants({ before: cur, after: next, ev, dt })) {
+        recorder.recordFault({ t: next.t, invariantId: fault.id, message: fault.message, data: fault.data });
+      }
     }
     const popNow = next.tiles.reduce((a, t) => a + t.pop, 0);
     if (next.cash < 0) cur = note({ ...next, cash: 0, status: "lost" }, "You ran out of cash.");
