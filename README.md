@@ -148,9 +148,10 @@ twins and verified deployment, and lists five experiments it could support.
 
 ## Running the network on a budget
 
-A SimCity-style loop with three numbers. You start with limited cash. Each district pays taxes in proportion to how well it is served,
+A SimCity-style loop with three numbers. You start small: two sites, $150k and a quiet village that grows busier every day, so you
+add sites where the red districts are and the network grows with the city. You start with limited cash. Each district pays taxes in proportion to how well it is served,
 and every site costs a flat upkeep per day (sleeping sites cost less). The top bar shows cash and net per day; one operating day is 180
-simulated seconds. The city also grows busier by 5% a day, so doing nothing slowly loses income.
+simulated seconds. Traffic and the tax base grow 10% of the full city per day, so doing nothing stalls and then loses income.
 
 - **Build** from the tool palette (prices on the buttons). Sites take 12 to 40 seconds to build. **Sell** refunds half of the price.
 - **Budget tab:** cash and income-vs-upkeep charts, taxes and the share served by district, and the price list. The red districts are

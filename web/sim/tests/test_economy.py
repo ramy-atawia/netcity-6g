@@ -3,7 +3,7 @@ import json
 import pytest
 
 from twin import bridge
-from twin.economy import ECON_DAY_S, SELL_REFUND, growth_at
+from twin.economy import ECON_DAY_S, GROWTH_FLOOR, SELL_REFUND
 from twin.engine import Twin
 from twin.ran.cells import CELL_TYPES
 
@@ -67,8 +67,22 @@ def test_cannot_spend_more_than_cash(tw):
     assert len(tw.cells) == n and tw.economy.cash == 1_000
 
 
-def test_city_growth_is_a_function_of_time_so_replays_match(tw):
-    assert growth_at(0) == 1.0 and growth_at(ECON_DAY_S) > 1.0
+def test_city_grows_when_served_and_shrinks_when_neglected():
+    good = Twin(seed=7, use_sumo=False)
+    good.lab.enabled = False
+    bad = Twin(seed=7, use_sumo=False)
+    bad.lab.enabled = False
+    good.growth = bad.growth = 1.0
+    for c in list(bad.cells):
+        bad.cells.remove(c)
+    for _ in range(40):
+        good.tick()
+        bad.tick()
+    assert good.growth > 1.0
+    assert bad.growth < 1.0 and bad.growth >= GROWTH_FLOOR
+
+
+def test_forks_share_growth_and_have_no_economy(tw):
     f = tw.fork(seed=1)
     assert f.economy is None
     before = tw.economy.cash

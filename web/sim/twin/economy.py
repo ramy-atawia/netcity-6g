@@ -15,24 +15,43 @@ if TYPE_CHECKING:
 
 ECON_DAY_S = 180.0
 START_CASH = 220_000
+SMALL_START_CASH = 150_000
 CITY_INCOME_DAY = 150_000      # what the whole city would pay per day if every district were fully served
 SERVED_EXPONENT = 3.0          # poor service is punished harder than a small shortfall
 UPKEEP_DAY = {"macro": 2_800, "small": 800, "subthz": 550}
 SLEEP_UPKEEP_FACTOR = 0.45
 BUILD_TIME_S = {"macro": 40.0, "small": 20.0, "subthz": 12.0}
 SELL_REFUND = 0.5
-CITY_GROWTH_PER_DAY = 0.05     # the city keeps growing: traffic rises on a fixed schedule
+SMALL_BASE, GROWTH_CAP, GROWTH_FLOOR = 0.35, 2.0, 0.15
+GROW_PER_DAY = 0.30            # best case: a fully served city gains this much per day
+SHRINK_PER_DAY = 0.20          # worst case: a neglected city loses this much per day
+GROW_ABOVE = 0.55              # average service needed before people move in
 HISTORY_EVERY_S = 6.0
 
 
-def growth_at(t: float) -> float:
-    return 1.0 + CITY_GROWTH_PER_DAY * t / ECON_DAY_S
+def start_growth(small: bool) -> float:
+    return SMALL_BASE if small else 1.0
+
+
+def update_growth(tw: "Twin") -> None:
+    zones = tw.insights.zone_kpis
+    if not zones:
+        return
+    weights = [max(z["demandMbps"], 1.0) for z in zones]
+    total_w = sum(weights)
+    served = sum(min(1.0, z["satisfaction"]) * w for z, w in zip(zones, weights)) / total_w
+    if served >= GROW_ABOVE:
+        rate = GROW_PER_DAY * (served - GROW_ABOVE) / (1 - GROW_ABOVE)
+    else:
+        rate = -SHRINK_PER_DAY * (GROW_ABOVE - served) / GROW_ABOVE
+    tw.growth = min(GROWTH_CAP, max(GROWTH_FLOOR, tw.growth + rate / ECON_DAY_S))
+    tw.growth_rate = rate
 
 
 class Economy:
     def __init__(self, tw: "Twin") -> None:
         self.tw = tw
-        self.cash = float(START_CASH)
+        self.cash = float(SMALL_START_CASH if tw.small_start else START_CASH)
         self.t0 = tw.t
         self.income_day = 0.0
         self.upkeep_day = 0.0
@@ -80,7 +99,8 @@ class Economy:
             return
         weights = [max(z["demandMbps"], 1.0) for z in zones]
         total_w = sum(weights)
-        self.zone_income = {z["key"]: CITY_INCOME_DAY * w / total_w * min(1.0, z["satisfaction"]) ** SERVED_EXPONENT
+        scale = tw.growth
+        self.zone_income = {z["key"]: CITY_INCOME_DAY * scale * w / total_w * min(1.0, z["satisfaction"]) ** SERVED_EXPONENT
                             for z, w in zip(zones, weights)}
         self.income_day = sum(self.zone_income.values())
         self.upkeep_day = sum(self.site_upkeep_day(c) for c in tw.cells)
@@ -99,7 +119,8 @@ class Economy:
         return {
             "cash": round(self.cash),
             "day": round((tw.t - self.t0) / ECON_DAY_S + 1, 2),
-            "traffic": round(growth_at(tw.t), 2),
+            "traffic": round(tw.growth, 2),
+            "trendPerDay": round(tw.growth_rate, 3),
             "incomePerDay": round(self.income_day),
             "upkeepPerDay": round(self.upkeep_day),
             "netPerDay": round(net),

@@ -508,6 +508,7 @@ export interface EconomyState {
   cash: number;
   day: number;
   traffic: number;
+  trendPerDay: number;
   incomePerDay: number;
   upkeepPerDay: number;
   netPerDay: number;

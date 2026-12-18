@@ -18,7 +18,7 @@ from .advisor import Advisor
 from .insights import Insights
 from .llm import LocalLLM
 from .economy import BUILD_TIME_S, Economy
-from .economy import growth_at
+from .economy import start_growth
 from .traffic import APP_LABELS, APP_NAMES, PERSONAS, PROFILES, VEHICLE_TYPES, Session, TrafficModel, diurnal
 from .world import World, build_world
 
@@ -51,11 +51,12 @@ class UEState:
 
 
 class Twin:
-    def __init__(self, seed: int = 7, use_sumo: bool = True):
+    def __init__(self, seed: int = 7, use_sumo: bool = True, small_start: bool = False):
         self.lock = threading.RLock()
         self.llm = LocalLLM()
         self.seed = seed
         self.use_sumo = use_sumo
+        self.small_start = small_start
         self.light = False
         self.lab = None
         self.missions = None
@@ -110,6 +111,8 @@ class Twin:
         self.advisor = Advisor(self)
         self._seed_network()
         self.capex = 0
+        self.growth = start_growth(self.small_start)
+        self.growth_rate = 0.0
         self.economy = Economy(self)
         self.insights.post("Good morning! The city wakes up on a weekday profile.", "info")
 
@@ -131,6 +134,10 @@ class Twin:
         return np.array(pts)
 
     def _seed_network(self) -> None:
+        if self.small_start:
+            self.add_cell("macro", 480, 480)
+            self.add_cell("small", 480, 400)
+            return
         for x, y in [(250, 250), (710, 250), (250, 710), (710, 710)]:
             self.add_cell("macro", x, y)
         for x, y in [(480, 400), (480, 565), (400, 480), (565, 480), (330, 640)]:
@@ -280,7 +287,7 @@ class Twin:
         self.clock += DT * CLOCK_SCALE
         prof = self.profile
         load = diurnal(self.hour, prof["diurnal"])
-        growth = growth_at(self.t)
+        growth = self.growth
         extra_veh, hotspot = self._scenario_effects()
 
         for cid, when in list(self.repairs.items()):
@@ -369,6 +376,7 @@ class Twin:
         self.insights.update(xy, active, demand, thr, lat, slice_idx, serving, self.intent_weights()["urllc_target_ms"])
         self.kpis["happiness"] = round(self.insights.happiness, 1)
         self.history[-1]["happiness"] = self.kpis["happiness"]
+        self._grow()
         if self.light:
             return
         self.advisor.step()
@@ -377,6 +385,10 @@ class Twin:
             self.economy.step()
         if self.missions is not None:
             self.missions.update()
+
+    def _grow(self) -> None:
+        from .economy import update_growth
+        update_growth(self)
 
     def _mobility_management(self, i: int, st: UEState, lr, cells: list[Cell], idx_of: dict, active: bool) -> int:
         best = int(lr.serving[i])

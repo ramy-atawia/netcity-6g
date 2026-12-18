@@ -75,7 +75,7 @@ export function BudgetPanel({ eco }: { eco: EconomyState | null }) {
         />
         <p className="mt-1 text-[10px] text-muted-foreground">
           Since the start: collected {money(eco.totals.income)}, paid upkeep {money(eco.totals.upkeep)}, built {money(eco.totals.built)}, sold{" "}
-          {money(eco.totals.refund)}. The city grows {Math.round((eco.traffic - 1) * 100)}% busier so far, so what covered it yesterday may not tomorrow.
+          {money(eco.totals.refund)}. The city is {eco.trendPerDay > 0.02 ? "growing" : eco.trendPerDay < -0.02 ? "shrinking" : "holding steady"} ({eco.trendPerDay >= 0 ? "+" : ""}{Math.round(eco.trendPerDay * 100)}% a day): serve people well and more move in, neglect them and they leave.
         </p>
       </section>
 

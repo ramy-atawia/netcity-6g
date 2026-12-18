@@ -49,7 +49,7 @@ async def run_loop() -> None:
 @asynccontextmanager
 async def lifespan(_: FastAPI):
     global twin
-    twin = Twin(seed=int(os.environ.get("TWIN_SEED", "7")), use_sumo=os.environ.get("TWIN_NO_SUMO") != "1")
+    twin = Twin(seed=int(os.environ.get("TWIN_SEED", "7")), use_sumo=os.environ.get("TWIN_NO_SUMO") != "1", small_start=True)
     bridge.twin = twin
     task = asyncio.create_task(run_loop())
     try:

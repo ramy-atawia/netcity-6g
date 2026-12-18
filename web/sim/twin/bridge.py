@@ -25,9 +25,9 @@ class HttpError(Exception):
         self.detail = detail
 
 
-def boot(seed: int = 7) -> None:
+def boot(seed: int = 7, small_start: bool = True) -> None:
     global twin
-    twin = Twin(seed=seed, use_sumo=False)
+    twin = Twin(seed=seed, use_sumo=False, small_start=small_start)
     # state() carries the UE snapshot only after the first tick; the UI expects it.
     twin.tick()
 

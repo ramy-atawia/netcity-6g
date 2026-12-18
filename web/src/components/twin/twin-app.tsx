@@ -595,6 +595,12 @@ export function TwinApp() {
             </div>
           </div>
 
+          {tool === "select" && eco && eco.day < 4 && state && state.cells.length <= 4 ? (
+            <div className="pointer-events-none absolute top-14 left-1/2 hidden w-80 -translate-x-1/2 rounded-xl bg-slate-950/85 px-3 py-2 text-center text-xs shadow-lg md:block" data-testid="start-hint">
+              Your network is small and the city is growing. Districts only pay taxes when they are served: pick a site from the palette and click the map to build.
+            </div>
+          ) : null}
+
           {tool !== "select" && tool !== "bulldoze" ? (
             <div className="pointer-events-none absolute top-14 left-1/2 hidden -translate-x-1/2 rounded-xl bg-slate-950/85 px-3 py-1.5 text-center text-xs shadow-lg md:block">
               Click to build a {world.cellTypes[tool].label} for {money(world.cellTypes[tool].capex)} · Esc to cancel
