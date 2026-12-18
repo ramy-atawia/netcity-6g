@@ -6,6 +6,7 @@ const simUrl = process.env.SIM_URL?.replace(/\/$/, "");
 
 const nextConfig: NextConfig = {
   cacheComponents: true,
+  serverExternalPackages: ["@electric-sql/pglite", "pg"],
   env: { NEXT_PUBLIC_TWIN_SERVER: simUrl ? "1" : "0" },
   devIndicators: false,
   experimental: {
@@ -22,7 +23,10 @@ const nextConfig: NextConfig = {
     ];
   },
   async rewrites() {
-    return simUrl ? [{ source: "/api/:path*", destination: `${simUrl}/api/:path*` }] : [];
+    // Keep Next.js /api/flight-logs on this app; only proxy the twin's other /api routes.
+    return simUrl
+      ? [{ source: "/api/((?!flight-logs(?:/|$)).*)", destination: `${simUrl}/api/$1` }]
+      : [];
   },
   partialPrefetching: true,
   turbopack: {
