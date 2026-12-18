@@ -45,3 +45,37 @@ def test_site_cap():
     assert len(tw.cells) == 60
     status, data = call("POST", "/api/cells", {"type": "macro", "x": 955, "y": 955})
     assert status == 400 and "maximum" in data["detail"]
+
+
+def test_lab_routes_and_trust_boundary():
+    tw = bridge.twin
+    tw.reset()
+    tw.tick()
+    tw.trigger("stadium")
+    for _ in range(40):
+        tw.tick()
+    tw.lab.drain(max_steps=400)
+    status, lab = call("GET", "/api/lab")
+    assert status == 200 and lab["investigation"] is not None
+    assert lab["stats"]["experiments"] > 0 and lab["worldModel"]["samples"] > 0
+    cand = next(c for c in lab["candidates"] if c["status"] not in ("cleared", "applied"))
+    status, data = call("POST", f"/api/lab/candidates/{cand['id']}/apply")
+    assert status == 409
+    assert call("POST", f"/api/lab/candidates/{cand['id']}/apply", {"override": True})[0] == 200
+    assert tw.lab.applied[-1]["override"] is True
+    assert call("GET", "/api/lab/dataset")[1]["count"] > 0
+    assert "Candidate id=" in call("GET", "/api/advisor/context")[1]["lab"]
+
+
+def test_missions():
+    status, data = call("GET", "/api/missions")
+    assert status == 200 and len(data["catalog"]) == 4
+    status, m = call("POST", "/api/missions/start", {"key": "rush"})
+    assert status == 200 and m["title"] == "Rush hour"
+    tw = bridge.twin
+    for _ in range(int(m["duration"]) + 2):
+        tw.tick()
+    r = tw.missions.to_json()["result"]
+    assert r is not None and 0 <= r["score"] <= 100 and r["grade"] in "SABCD"
+    assert tw.paused
+    call("POST", "/api/missions/stop")

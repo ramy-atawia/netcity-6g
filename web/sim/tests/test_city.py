@@ -68,6 +68,8 @@ def test_outage_raises_alert_and_repair_recommendation(twin):
     assert "agent:healing" in recs
 
     rid = recs[f"repair:{failed.cid}"]["id"]
+    twin.lab.drain(max_steps=3000)
+    assert twin.lab.evidence_for({"type": "repair", "cellId": failed.cid})["status"] == "cleared"
     with twin.lock:
         twin.advisor.apply(rid)
     assert not twin.cell_by_id(failed.cid).failed

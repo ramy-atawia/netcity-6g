@@ -10,7 +10,7 @@ from dataclasses import dataclass
 import numpy as np
 
 from .mobility.pedestrians import Pedestrians
-from .mobility.vehicles import make_vehicles
+from .mobility.vehicles import GridVehicles, make_vehicles
 from .ran.cells import CELL_TYPES, SLICES, Cell
 from .ran.network import QOUT_SINR_DB, RadioNetwork, schedule
 from .smo.agents import INTENTS, Decision, make_agents
@@ -54,7 +54,14 @@ class Twin:
         self.llm = LocalLLM()
         self.seed = seed
         self.use_sumo = use_sumo
+        self.light = False
+        self.lab = None
+        self.missions = None
         self._build()
+        from .lab import Lab
+        from .missions import Missions
+        Lab(self)
+        self.missions = Missions(self)
 
     # ------------------------------------------------------------------ setup
     def _build(self) -> None:
@@ -347,8 +354,12 @@ class Twin:
         self.insights.update(xy, active, demand, thr, lat, slice_idx, serving, self.intent_weights()["urllc_target_ms"])
         self.kpis["happiness"] = round(self.insights.happiness, 1)
         self.history[-1]["happiness"] = self.kpis["happiness"]
+        if self.light:
+            return
         self.advisor.step()
         self._snapshot = self._build_snapshot(ids, kinds, xy, headings, serving, sinr_serv, thr, demand, states, cells)
+        if self.missions is not None:
+            self.missions.update()
 
     def _mobility_management(self, i: int, st: UEState, lr, cells: list[Cell], idx_of: dict, active: bool) -> int:
         best = int(lr.serving[i])
@@ -465,6 +476,37 @@ class Twin:
             "signals": self.vehicles.signal_states(),
         }
 
+    # ----------------------------------------------------------- forking
+    def fork(self, seed: int | None = None) -> "Twin":
+        """A headless copy of the whole world that can be run forward without touching this one.
+
+        Forks taken from the same state with the same seed evolve identically, so a pair of
+        forks that differ only by one action is a paired counterfactual (common random numbers).
+        SUMO cannot be copied; forks of a SUMO twin continue on the built-in grid model.
+        """
+        with self.lock:
+            memo = {id(self.lock): threading.RLock(), id(self.llm): self.llm, id(self.lab): None, id(self.missions): None}
+            if not isinstance(self.vehicles, GridVehicles):
+                memo[id(self.vehicles)] = GridVehicles(self.world, self.seed)
+            f = copy.deepcopy(self, memo)
+        f.light = True
+        f.lab = None
+        f.missions = None
+        if seed is not None:
+            f.reseed(seed)
+        return f
+
+    def reseed(self, seed: int) -> None:
+        ss = np.random.SeedSequence([self.seed, seed])
+        rngs = [np.random.default_rng(s) for s in ss.spawn(5)]
+        self.rng, self.traffic.rng, self.pedestrians.rng, self.vehicles.rng = rngs[:4]
+        for a in self.agents:
+            a.rng = rngs[4]
+
+    @property
+    def mobility_fidelity(self) -> float:
+        return 1.0 if not isinstance(self.vehicles, GridVehicles) else 0.9
+
     # ------------------------------------------------------------ outputs
     def heatmap(self) -> dict:
         with self.lock:
@@ -517,6 +559,8 @@ class Twin:
                 "alerts": self.insights.alerts_json(),
                 "news": list(self.insights.news)[:20],
                 "advisor": self.advisor.to_json(),
+                "lab": self.lab.summary() if self.lab else None,
+                "mission": self.missions.to_json() if self.missions else None,
                 **self._snapshot,
             }
 
@@ -607,6 +651,8 @@ class Twin:
         with self.lock:
             self.vehicles.close()
             self._build()
+            if self.lab is not None:
+                self.lab.reset()
 
     def close(self) -> None:
         self.vehicles.close()

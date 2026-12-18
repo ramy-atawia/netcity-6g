@@ -9,13 +9,13 @@ An optional local LLM rewrites the explanation in plain language.
 from __future__ import annotations
 
 import copy
-import itertools
 from collections import Counter, deque
 from dataclasses import asdict, dataclass, field
 from typing import TYPE_CHECKING
 
 import numpy as np
 
+from .actions import apply_action
 from .ran.cells import CELL_TYPES
 from .ran.network import schedule
 from .world import GRID_LEN, ROAD_HALF_WIDTH
@@ -69,7 +69,11 @@ class Advisor:
         self.suppressed: dict[str, float] = {}
         self.last_scan = -1e9
         self._seq = 0
-        self._tmp_ids = itertools.cycle(range(-1, -9, -1))
+        self._tmp_id = 0
+
+    def _next_tmp_id(self) -> int:
+        self._tmp_id = self._tmp_id - 1 if self._tmp_id > -8 else -1
+        return self._tmp_id
 
     # -------------------------------------------------------------- what-if
     def what_if(self, mutate=None, around: tuple[float, float] | None = None) -> dict:
@@ -199,7 +203,7 @@ class Advisor:
                 def add(cells, ctype=ctype):
                     from .ran.cells import Cell
                     ct = CELL_TYPES[ctype]
-                    cells.append(Cell(next(self._tmp_ids), ct, px, py, tw._rooftop_height(ctype, px, py), "candidate"))
+                    cells.append(Cell(self._next_tmp_id(), ct, px, py, tw._rooftop_height(ctype, px, py), "candidate"))
                 alt = self.what_if(add, around=(px, py))
                 delta = self._delta(base, alt)
                 value = delta["servedMbps"] / (CELL_TYPES[ctype].capex / 1000)
@@ -323,28 +327,23 @@ class Advisor:
             out["near"] = float(tw._thr[m].sum())
         return out
 
-    def apply(self, rec_id: int) -> Recommendation:
+    def apply(self, rec_id: int, override: bool = False) -> Recommendation:
         tw = self.twin
         rec = next((r for r in self.recs.values() if r.id == rec_id), None)
         if rec is None or rec.status != "open":
             raise KeyError(rec_id)
-        a = rec.action
+        if tw.lab is not None:
+            tw.lab.check_boundary(rec.action, override)
         rec.baseline = self._measure(rec.x, rec.y)
-        t = a["type"]
-        if t == "add_cell":
-            cell = tw.add_cell(a["cellType"], a["x"], a["y"])
-            rec.outcome = f"Deployed {cell.name}; measuring impact…"
-        elif t in ("sleep_cell", "wake_cell"):
-            tw.set_cell(a["cellId"], sleeping=(t == "sleep_cell"))
-        elif t == "repair":
-            tw.set_cell(a["cellId"], failed=False)
-        elif t == "enable_agent":
-            next(x for x in tw.agents if x.key == a["agent"]).enabled = True
-        elif t == "set_intent":
-            tw.intent = a["intent"]
+        result = apply_action(tw, rec.action)
+        if rec.action["type"] == "add_cell":
+            rec.outcome = f"Deployed {result.name}; measuring impact…"
         rec.status = "applied"
         rec.applied_at = tw.t
-        tw.insights.post(f"Advisor recommendation applied: {rec.title}", "good")
+        if tw.lab is not None:
+            tw.lab.record_applied(rec.action, rec.title, override)
+        tw.insights.post(f"Advisor recommendation applied: {rec.title}" + (" (override, below required evidence)" if override else ""),
+                         "warn" if override else "good")
         return rec
 
     def dismiss(self, rec_id: int) -> None:
@@ -420,4 +419,11 @@ class Advisor:
 
     def to_json(self) -> dict:
         open_recs = sorted((r for r in self.recs.values() if r.status in ("open", "applied")), key=lambda r: (r.status != "open", -r.priority))
-        return {"open": [r.to_json() for r in open_recs], "history": [r.to_json() for r in self.history]}
+        lab = self.twin.lab
+
+        def out(r: Recommendation) -> dict:
+            d = r.to_json()
+            d["evidence"] = lab.evidence_for(r.action) if lab is not None else None
+            return d
+
+        return {"open": [out(r) for r in open_recs], "history": [r.to_json() for r in self.history]}

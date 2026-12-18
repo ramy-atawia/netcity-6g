@@ -13,10 +13,12 @@ from fastapi import FastAPI, HTTPException, Request
 from fastapi.responses import JSONResponse, StreamingResponse
 from pydantic import BaseModel, Field
 
+from . import bridge
 from .engine import SCENARIOS, Twin
 from .smo.agents import INTENTS
 
 MAX_TICKS_PER_SECOND = 20
+LAB_BUDGET_S = 0.06
 
 twin: Twin | None = None
 
@@ -41,12 +43,14 @@ async def run_loop() -> None:
         while carry >= 1.0:
             carry -= 1.0
             await asyncio.to_thread(tw.tick)
+        await asyncio.to_thread(tw.lab.work, LAB_BUDGET_S)
 
 
 @asynccontextmanager
 async def lifespan(_: FastAPI):
     global twin
     twin = Twin(seed=int(os.environ.get("TWIN_SEED", "7")), use_sumo=os.environ.get("TWIN_NO_SUMO") != "1")
+    bridge.twin = twin
     task = asyncio.create_task(run_loop())
     try:
         yield
@@ -225,17 +229,32 @@ def profile(body: ProfileIn):
     return {"key": tw.profile_key, **{k: v for k, v in prof.items() if k != "diurnal"}}
 
 
+class ApplyIn(BaseModel):
+    override: bool = False
+
+
 @app.post("/api/recommendations/{rid}/apply")
-def apply_recommendation(rid: int):
+def apply_recommendation(rid: int, body: ApplyIn | None = None):
     tw = get_twin()
     try:
         with tw.lock:
-            rec = tw.advisor.apply(rid)
+            rec = tw.advisor.apply(rid, override=bool(body and body.override))
     except KeyError as exc:
         raise HTTPException(404, "recommendation no longer open") from exc
     except ValueError as exc:
-        raise HTTPException(400, str(exc)) from exc
+        raise HTTPException(409, str(exc)) from exc
     return rec.to_json()
+
+
+async def _bridged(request: Request) -> JSONResponse:
+    raw = (await request.body()).decode() if request.method != "GET" else None
+    out = json.loads(await asyncio.to_thread(bridge.handle, request.method, request.url.path, raw or None))
+    return JSONResponse(out["data"], status_code=out["status"])
+
+
+# Lab, missions and planner context share one dispatcher with the in-browser engine (bridge.py).
+for _path in ("/api/lab", "/api/lab/{rest:path}", "/api/missions", "/api/missions/{rest:path}", "/api/advisor/context"):
+    app.add_api_route(_path, _bridged, methods=["GET", "POST"])
 
 
 @app.post("/api/recommendations/{rid}/dismiss")

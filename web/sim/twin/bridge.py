@@ -9,6 +9,7 @@ from __future__ import annotations
 import json
 
 from .engine import SCENARIOS, Twin
+from .missions import MISSIONS
 from .smo.agents import INTENTS
 
 PROFILE_KEYS = ("weekday", "weekend", "festival", "emergency")
@@ -35,6 +36,11 @@ def tick() -> float:
     assert twin is not None
     twin.tick()
     return twin.t
+
+
+def work(budget_ms: float = 80.0) -> None:
+    assert twin is not None
+    twin.lab.work(budget_ms / 1000)
 
 
 def clock() -> str:
@@ -153,24 +159,94 @@ def _route(method: str, parts: list[str], body: dict):
         try:
             with tw.lock:
                 if parts[2] == "apply":
-                    return tw.advisor.apply(rid).to_json()
+                    return tw.advisor.apply(rid, override=body.get("override") is True).to_json()
                 if parts[2] == "dismiss":
                     tw.advisor.dismiss(rid)
                     return {"ok": True}
         except KeyError as exc:
             raise HttpError(404, "recommendation no longer open") from exc
         except ValueError as exc:
-            raise HttpError(400, str(exc)) from exc
+            raise HttpError(409, str(exc)) from exc
     if method == "POST" and parts == ["advisor", "ask"]:
         q = body.get("question")
         if not isinstance(q, str) or not 2 <= len(q.strip()) <= 400:
             raise HttpError(422, "question must be 2-400 characters")
         with tw.lock:
             return {"answer": tw.advisor.fallback_answer(), "source": "built-in"}
+    if parts[:1] == ["lab"]:
+        return _lab(method, parts[1:], body)
+    if route == ("GET", "missions"):
+        return {"catalog": tw.missions.catalog(), "active": tw.missions.to_json(), "results": tw.missions.results[-10:]}
+    if method == "POST" and parts[:1] == ["missions"] and len(parts) == 2:
+        if parts[1] == "start":
+            key = _choice(body, "key", MISSIONS)
+            if key is None:
+                raise HttpError(422, "key is required")
+            return tw.missions.start(key)
+        if parts[1] == "stop":
+            tw.missions.stop()
+            return {"ok": True}
+    if route == ("GET", "advisor") and parts[1:] == ["context"]:
+        with tw.lock:
+            return {"context": tw.advisor.context(), "lab": tw.lab.planner_context()}
     if route == ("POST", "reset"):
         tw.reset()
         tw.tick()
         return {"ok": True}
+    raise HttpError(404, "not found")
+
+
+def _lab(method: str, parts: list[str], body: dict):
+    tw = twin
+    lab = tw.lab
+    if method == "GET" and not parts:
+        return lab.to_json()
+    if method == "GET" and parts == ["dataset"]:
+        with tw.lock:
+            return {"jsonl": lab.dataset_jsonl(), "count": len(lab.records)}
+    if method == "POST" and parts == ["enabled"]:
+        if not isinstance(body.get("enabled"), bool):
+            raise HttpError(422, "enabled must be a boolean")
+        lab.enabled = body["enabled"]
+        return {"enabled": lab.enabled}
+    if method == "POST" and parts[:1] == ["candidates"] and len(parts) == 3:
+        cid = _int(parts[1])
+        try:
+            with tw.lock:
+                if parts[2] == "apply":
+                    return lab.apply_candidate(cid, override=body.get("override") is True)
+                if parts[2] == "escalate":
+                    return lab.escalate(cid)
+        except KeyError as exc:
+            raise HttpError(404, "no such candidate") from exc
+        except ValueError as exc:
+            raise HttpError(409, str(exc)) from exc
+    if method == "POST" and parts == ["branch"]:
+        index = body.get("index")
+        if not isinstance(index, int):
+            raise HttpError(422, "index is required")
+        cid = body.get("candidateId")
+        horizon = body.get("horizon", 40)
+        if not isinstance(horizon, int):
+            raise HttpError(422, "horizon must be an integer")
+        with tw.lock:
+            if cid is None:
+                action, label = None, "no change (replay)"
+            else:
+                c = next((c for c in lab.candidates.values() if c.id == cid), None)
+                if c is None:
+                    raise HttpError(404, "no such candidate")
+                action, label = c.action, c.label
+            try:
+                return {"id": lab.branch(index, action, label, horizon)}
+            except KeyError as exc:
+                raise HttpError(404, "no such snapshot") from exc
+    if method == "POST" and parts == ["plan"]:
+        exps = body.get("experiments")
+        if not isinstance(exps, list):
+            raise HttpError(422, "experiments must be a list")
+        with tw.lock:
+            return {"prioritised": lab.plan([e for e in exps if isinstance(e, dict)], str(body.get("source", "planner"))[:40])}
     raise HttpError(404, "not found")
 
 
