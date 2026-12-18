@@ -1,4 +1,5 @@
 import { params } from "./params.ts";
+import type { FlightRecorder } from "./recorder.ts";
 
 export const COLS = 14;
 export const ROWS = 9;
@@ -332,11 +333,17 @@ function neighbourPop(g: GameState, i: number) {
 export interface AdvanceOptions {
   step?: number;
   events?: boolean;
+  /** When set, each step appends a tick (and new crowd/outage events). Outlook must omit this. */
+  recorder?: FlightRecorder;
+  /** Learn-mode stage tag written on tick records (default 4 = full). */
+  stage?: number;
 }
 
 export function advance(g: GameState, hours: number, opts: AdvanceOptions = {}): GameState {
   const dt = opts.step ?? STEP_HOURS;
   const useEvents = opts.events ?? true;
+  const recorder = opts.recorder;
+  const stage = opts.stage ?? 4;
   let cur = g;
   const steps = Math.round(hours / dt);
   for (let k = 0; k < steps && cur.status === "playing"; k++) {
@@ -370,6 +377,7 @@ export function advance(g: GameState, hours: number, opts: AdvanceOptions = {}):
       log = [{ day: next.day, text: `${clockStr(next.t)} ${text}` }, ...log].slice(0, 14);
     };
     if (events.length < cur.events.length) logNote("An event has ended.");
+    const newFlightEvents: { event: "outage" | "crowd"; detail: Record<string, unknown> }[] = [];
     next.sites = cur.sites.map((s) => {
       const load = Math.min(1.5, ev.sites.get(s.id)?.load ?? 0);
       const wear = Math.min(1, s.wear + (dt / (params.wearDaysIdle * 24)) * (1 + params.wearLoadFactor * load));
@@ -378,6 +386,7 @@ export function advance(g: GameState, hours: number, opts: AdvanceOptions = {}):
       if (r < params.outageChancePerHour * wear * wear * dt && !outageIds.has(s.id) && events.length < 3) {
         events = [...events, { kind: "outage", until: next.t + EVENT_HOURS, x: s.x, y: s.y, siteId: s.id, label: "Outage" }];
         logNote(`${SITES[s.type].label} at (${s.x},${s.y}) broke down (${Math.round(wear * 100)}% worn). Servicing prevents this.`);
+        newFlightEvents.push({ event: "outage", detail: { siteId: s.id, x: s.x, y: s.y, wear } });
       }
       return { ...s, wear };
     });
@@ -391,6 +400,7 @@ export function advance(g: GameState, hours: number, opts: AdvanceOptions = {}):
           const { i } = pool[Math.floor(pick * pool.length)];
           events = [...events, { kind: "crowd", until: next.t + EVENT_HOURS, x: i % COLS, y: Math.floor(i / COLS), label: "Big crowd" }];
           logNote(`A crowd gathers near (${i % COLS},${Math.floor(i / COLS)}): traffic doubles there for ${EVENT_HOURS} hours.`);
+          newFlightEvents.push({ event: "crowd", detail: { x: i % COLS, y: Math.floor(i / COLS) } });
         }
       }
     }
@@ -400,6 +410,26 @@ export function advance(g: GameState, hours: number, opts: AdvanceOptions = {}):
     if (hourBoundary) {
       next.recent = [...cur.recent, { income: ev.income, cost: ev.upkeep }].slice(-24);
       next.history = [...cur.history, { t: cur.t, income: ev.income, cost: ev.upkeep, traffic: ev.traffic, share: ev.share, mine: ev.satisfaction, rival }].slice(-72);
+    }
+    if (recorder) {
+      recorder.recordTick({
+        t: cur.t,
+        cash: next.cash,
+        pop: next.tiles.reduce((a, t) => a + t.pop, 0),
+        share: ev.share,
+        sat: ev.satisfaction,
+        hap: ev.happiness,
+        rival,
+        demand: demandScale(cur.t),
+        income: ev.income,
+        cost: ev.upkeep,
+        net: ev.net,
+        parts: { ...ev.parts },
+        sites: cur.sites.length,
+        events: events.length,
+        stage,
+      });
+      for (const fe of newFlightEvents) recorder.recordEvent({ t: next.t, event: fe.event, detail: fe.detail });
     }
     const popNow = next.tiles.reduce((a, t) => a + t.pop, 0);
     if (next.cash < 0) cur = note({ ...next, cash: 0, status: "lost" }, "You ran out of cash.");

@@ -3,6 +3,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { params } from "./params";
+import { createFlightRecorder, type FlightRecorder } from "./recorder";
 import {
   COLS,
   ROWS,
@@ -51,12 +52,19 @@ export function GameApp() {
   const [hover, setHover] = useState<{ x: number; y: number } | null>(null);
   const [message, setMessage] = useState<string | null>(null);
   const [ready, setReady] = useState(false);
+  const [flightCount, setFlightCount] = useState(0);
+  const recorderRef = useRef<FlightRecorder | null>(null);
+  if (!recorderRef.current) recorderRef.current = createFlightRecorder({ seed: g.seed, mode: "standard", stage: 4 });
 
   useEffect(() => {
     try {
       const raw = localStorage.getItem(STORAGE_KEY);
       // eslint-disable-next-line react-hooks/set-state-in-effect -- saved games load after hydration to avoid a server mismatch
-      if (raw) setG(JSON.parse(raw) as GameState);
+      if (raw) {
+        const loaded = JSON.parse(raw) as GameState;
+        setG(loaded);
+        recorderRef.current?.reset({ seed: loaded.seed, mode: "standard", stage: 4 });
+      }
     } catch {}
     setReady(true);
   }, []);
@@ -73,6 +81,7 @@ export function GameApp() {
   const [look, setLook] = useState<Outlook | null>(null);
   useEffect(() => {
     if (!ready) return;
+    // outlook() must not receive the flight recorder — it runs many silent advance steps
     const run = () => setLook(latest.current.status === "playing" ? outlook(latest.current) : null);
     const first = setTimeout(run, 300);
     const id = setInterval(run, 2500);
@@ -83,8 +92,21 @@ export function GameApp() {
   }, [ready]);
   const playing = g.status === "playing";
 
-  const act = (r: ReturnType<typeof build>) => {
+  const act = (
+    r: ReturnType<typeof build>,
+    action?: { action: "build" | "sell" | "service"; detail: Record<string, unknown>; cashBefore: number },
+  ) => {
     if (r.ok) {
+      if (action && recorderRef.current) {
+        recorderRef.current.recordAction({
+          t: g.t,
+          action: action.action,
+          detail: action.detail,
+          cashBefore: action.cashBefore,
+          cashAfter: r.state.cash,
+        });
+        setFlightCount(recorderRef.current.size());
+      }
       setG(r.state);
       setMessage(null);
     } else setMessage(r.error);
@@ -94,28 +116,35 @@ export function GameApp() {
     if (!playing) return;
     const site = g.sites.find((s) => s.x === x && s.y === y);
     if (tool === "service") {
-      if (site) act(service(g, site.id));
+      if (site) act(service(g, site.id), { action: "service", detail: { siteId: site.id, type: site.type }, cashBefore: g.cash });
       else setMessage("Click one of your sites to service it.");
     } else if (tool === "sell") {
-      if (site) act(sell(g, site.id));
+      if (site) act(sell(g, site.id), { action: "sell", detail: { siteId: site.id, type: site.type }, cashBefore: g.cash });
       else setMessage("Click one of your sites to sell it.");
-    } else if (tool !== "inspect") act(build(g, tool, x, y));
+    } else if (tool !== "inspect") {
+      act(build(g, tool, x, y), { action: "build", detail: { type: tool, x, y }, cashBefore: g.cash });
+    }
   };
 
   useEffect(() => {
     if (!ready || !playing) return;
     const id = setInterval(() => {
-      if (!document.hidden) setG((s) => advance(s, STEP_HOURS));
+      if (document.hidden) return;
+      setG((s) => advance(s, STEP_HOURS, { recorder: recorderRef.current ?? undefined }));
+      setFlightCount(recorderRef.current?.size() ?? 0);
     }, TICK_MS);
     return () => clearInterval(id);
   }, [ready, playing]);
 
   const restart = () => {
-    setG(newGame());
+    const next = newGame();
+    recorderRef.current?.recordAction({ t: g.t, action: "restart", detail: {}, cashBefore: g.cash, cashAfter: next.cash });
+    recorderRef.current?.reset({ seed: next.seed, mode: "standard", stage: 4 });
+    setFlightCount(0);
+    setG(next);
     setTool("small");
     setMessage(null);
   };
-
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       if (e.metaKey || e.ctrlKey || e.altKey) return;
@@ -357,10 +386,13 @@ export function GameApp() {
               ))}
             </ul>
           </section>
-          <div className="flex items-center justify-between text-xs text-muted-foreground">
+          <div className="flex items-center justify-between gap-2 text-xs text-muted-foreground">
             <button type="button" className="underline-offset-2 hover:underline" onClick={restart} data-testid="restart">
               Restart
             </button>
+            <span data-testid="flight-count" title="Flight recorder (step 1): ticks and actions logged this session">
+              Flight log: {flightCount} records
+            </span>
             <a className="underline-offset-2 hover:underline" href="/twin">
               Advanced network twin
             </a>
