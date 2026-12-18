@@ -1,12 +1,15 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { Bot, Check, Cpu, Crosshair, Loader2, Send, Sparkles, X } from "lucide-react";
+import { Bot, Check, Cpu, Crosshair, FlaskConical, Loader2, Send, ShieldAlert, Sparkles, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { api } from "@/lib/api";
 import { money } from "@/lib/format";
 import type { Recommendation } from "@/lib/types";
+import { BROWSER_MODEL_LABEL, useBrowserLlm } from "@/lib/browser-llm";
+import { askBrowserLlm } from "@/lib/planner";
+import { ConfidenceMeter } from "./lab-panel";
 
 interface LlmStatus {
   enabled: boolean;
@@ -58,15 +61,19 @@ export function AdvisorPanel({
   onApply,
   onDismiss,
   onLocate,
+  onOpenLab,
 }: {
   open: Recommendation[];
   history: Recommendation[];
   focusId: number | null;
-  onApply: (r: Recommendation) => Promise<void>;
+  onApply: (r: Recommendation, override?: boolean) => Promise<void>;
   onDismiss: (r: Recommendation) => void;
   onLocate: (r: Recommendation) => void;
+  onOpenLab?: () => void;
 }) {
   const [llm, setLlm] = useState<LlmStatus | null>(null);
+  const browserLlm = useBrowserLlm();
+  const useBrowser = !llm?.available && browserLlm.phase === "ready";
   const [question, setQuestion] = useState("");
   const [asking, setAsking] = useState(false);
   const [answer, setAnswer] = useState<{ q: string; text: string; source: string; note?: string } | null>(null);
@@ -94,8 +101,13 @@ export function AdvisorPanel({
     setAsking(true);
     setAnswer(null);
     try {
-      const r = await api.post<{ answer: string; source: string; note?: string }>("/api/advisor/ask", { question: text });
-      setAnswer({ q: text, text: r.answer, source: r.source, note: r.note });
+      if (useBrowser) {
+        const reply = await askBrowserLlm(text);
+        setAnswer({ q: text, text: reply.trim(), source: `${BROWSER_MODEL_LABEL} in your browser` });
+      } else {
+        const r = await api.post<{ answer: string; source: string; note?: string }>("/api/advisor/ask", { question: text });
+        setAnswer({ q: text, text: r.answer, source: r.source, note: r.note });
+      }
       setQuestion("");
     } catch (e) {
       setAnswer({ q: text, text: (e as Error).message, source: "error" });
@@ -116,7 +128,7 @@ export function AdvisorPanel({
         </div>
         <Badge variant="outline" className="shrink-0 gap-1 text-[10px]" title={llm?.error ?? undefined} data-testid="llm-status">
           <Cpu className="size-3" />
-          {llm == null ? "…" : llm.available ? llm.model.split("-q")[0] : "built-in"}
+          {llm == null ? "…" : llm.available ? llm.model.split("-q")[0] : useBrowser ? BROWSER_MODEL_LABEL : "built-in"}
         </Badge>
       </div>
 
@@ -162,22 +174,55 @@ export function AdvisorPanel({
                     <Loader2 className="size-3 animate-spin" /> {r.outcome ?? "Applied; measuring impact…"}
                   </p>
                 ) : (
-                <div className="mt-2 flex gap-1.5">
-                  <Button
-                    size="xs"
-                    onClick={async () => {
+                <>
+                {r.evidence ? (
+                  <div className="mt-2 rounded-md bg-slate-950/40 p-2" data-testid="rec-evidence">
+                    <ConfidenceMeter conf={r.evidence.confidence} />
+                    <p className="mt-1 text-[10px] leading-snug text-muted-foreground">
+                      <FlaskConical className="mr-1 inline size-3 text-cyan-300" />
+                      {r.evidence.verdict}
+                    </p>
+                  </div>
+                ) : null}
+                <div className="mt-2 flex flex-wrap gap-1.5">
+                  {(() => {
+                    const cleared = !r.evidence || r.evidence.status === "cleared";
+                    const go = async (override: boolean) => {
                       setApplying(r.id);
                       try {
-                        await onApply(r);
+                        await onApply(r, override);
                       } finally {
                         setApplying(null);
                       }
-                    }}
-                    disabled={applying === r.id}
-                    data-testid="rec-apply"
-                  >
-                    {applying === r.id ? <Loader2 className="animate-spin" /> : <Check />} Apply
-                  </Button>
+                    };
+                    return cleared ? (
+                      <Button size="xs" onClick={() => go(false)} disabled={applying === r.id} data-testid="rec-apply">
+                        {applying === r.id ? <Loader2 className="animate-spin" /> : <Check />} Apply
+                      </Button>
+                    ) : (
+                      <>
+                        <Button size="xs" disabled title="The Experiment Lab has not cleared this change yet" data-testid="rec-apply">
+                          <Check /> Apply
+                        </Button>
+                        <Button
+                          size="xs"
+                          variant="ghost"
+                          className="text-amber-200"
+                          onClick={() => go(true)}
+                          disabled={applying === r.id}
+                          title="Cross the trust boundary without enough evidence (logged; costs mission points)"
+                          data-testid="rec-override"
+                        >
+                          <ShieldAlert /> Override
+                        </Button>
+                        {onOpenLab ? (
+                          <Button size="xs" variant="secondary" onClick={onOpenLab}>
+                            <FlaskConical /> Evidence
+                          </Button>
+                        ) : null}
+                      </>
+                    );
+                  })()}
                   {r.x != null ? (
                     <Button size="xs" variant="secondary" onClick={() => onLocate(r)}>
                       <Crosshair /> Locate
@@ -187,6 +232,7 @@ export function AdvisorPanel({
                     <X /> Dismiss
                   </Button>
                 </div>
+                </>
                 )}
               </div>
             ))}
@@ -230,7 +276,11 @@ export function AdvisorPanel({
         {asking ? (
           <p className="mt-3 flex items-center gap-1.5 text-[11px] text-muted-foreground">
             <Loader2 className="size-3 animate-spin" />
-            {llm?.available ? "Thinking on the local model (this can take 10–60 s on a CPU)…" : "Looking at the live network…"}
+            {llm?.available
+              ? "Thinking on the local model (this can take 10–60 s on a CPU)…"
+              : useBrowser
+                ? `Thinking with ${BROWSER_MODEL_LABEL} on your GPU…`
+                : "Looking at the live network…"}
           </p>
         ) : answer ? (
           <div className="mt-3 space-y-1" data-testid="advisor-answer">
@@ -241,7 +291,9 @@ export function AdvisorPanel({
                 ? `Built-in analyst${answer.note ? ` (local LLM: ${answer.note})` : " (local LLM unavailable)"}`
                 : answer.source === "error"
                   ? ""
-                  : `Answered by ${answer.source} on this machine`}
+                  : answer.source.includes("browser")
+                    ? `Answered by ${answer.source}`
+                    : `Answered by ${answer.source} on this machine`}
             </div>
           </div>
         ) : null}

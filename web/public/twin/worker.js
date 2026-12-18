@@ -8,6 +8,7 @@ const LOOP_MS = 50;
 const MAX_TICKS_PER_SECOND = 20;
 const STATE_PUSH_MS = 200;
 const IDLE_PUSH_MS = 2000;
+const LAB_BUDGET_MS = 70;
 
 let bridge = null;
 const pending = [];
@@ -49,6 +50,7 @@ function runLoop() {
           bridge.tick();
         }
       }
+      bridge.work(LAB_BUDGET_MS);
       const t = JSON.parse(bridge.clock()).t;
       const since = performance.now() - lastPush;
       if ((t !== lastT && since >= STATE_PUSH_MS) || since >= IDLE_PUSH_MS) {

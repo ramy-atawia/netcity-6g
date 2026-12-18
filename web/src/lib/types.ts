@@ -187,6 +187,210 @@ export interface Recommendation {
   narrative: string | null;
   outcome: string | null;
   applied_at: number | null;
+  evidence?: Evidence | null;
+}
+
+export interface Confidence {
+  overall: number;
+  required: number;
+  components: Record<string, number>;
+  extrapolation: "low" | "medium" | "high";
+  violationRisk: number;
+  level: LabLevel;
+}
+
+export interface Evidence {
+  candidate: number;
+  status: CandidateStatus;
+  verdict: string;
+  confidence: Confidence | Record<string, never>;
+  objective: number;
+  uncertainty: number;
+  levels: LabLevel[];
+  stress: number | null;
+}
+
+export type LabLevel = "surrogate" | "snapshot" | "rollout" | "ensemble" | "stress";
+export type CandidateStatus = "queued" | "testing" | "cleared" | "rejected" | "inconclusive" | "applied" | "invalid";
+
+export interface LevelResult {
+  level: LabLevel;
+  t: number;
+  n: number;
+  objective: number;
+  ci: number;
+  delta: Record<string, number>;
+  violations: number;
+  wallMs: number;
+  agreement?: number;
+  passRate?: number;
+  failures?: { key: string; label: string }[];
+  runs: { seed: number; stress: string | null; objective: number; violation: boolean; passed: boolean | null }[];
+}
+
+export interface Candidate {
+  id: number;
+  key: string;
+  label: string;
+  source: "advisor" | "hypothesis" | "planner" | "operator" | "agent";
+  hypothesis: string | null;
+  action: Record<string, unknown>;
+  actionLabel: string;
+  capex: number;
+  x: number | null;
+  y: number | null;
+  status: CandidateStatus;
+  verdict: string;
+  objective: number;
+  uncertainty: number;
+  estimateLevel: LabLevel;
+  prediction: { mean: number; std: number; novelty: number; model: string };
+  required: number;
+  needsStress: boolean;
+  confidence: Confidence | Record<string, never>;
+  note: string | null;
+  levels: Partial<Record<LabLevel, LevelResult>>;
+}
+
+export interface HypothesisView {
+  key: string;
+  label: string;
+  description: string;
+  status: "supported" | "weak" | "refuted" | "untested" | "untestable";
+  posterior: number;
+  focusGainPts: number | null;
+  candidates: number[];
+  tested: number;
+  untestable: string | null;
+}
+
+export interface InvestigationView {
+  id: number;
+  problem: string;
+  title: string;
+  detail: string;
+  focusZone: string | null;
+  focusMetric: string;
+  x: number | null;
+  y: number | null;
+  opened: number;
+  resolved: boolean;
+  closed: boolean;
+  conclusion: string | null;
+  hypotheses: HypothesisView[];
+}
+
+export interface Branch {
+  id: number;
+  from: number;
+  clock: string;
+  label: string;
+  horizon: number;
+  status: "queued" | "running" | "done" | "failed";
+  series: { t: number[]; actual: (number | null)[]; replay: number[]; branch: number[] } | null;
+  replayMatches?: boolean;
+  divergedAt?: number | null;
+  delta?: number;
+  error?: string;
+}
+
+export interface LabJob {
+  label: string;
+  level: LabLevel | "branch";
+  candidate: number | null;
+  progress: number;
+}
+
+export interface LabState {
+  enabled: boolean;
+  investigation: InvestigationView | null;
+  past: InvestigationView[];
+  candidates: Candidate[];
+  job: LabJob | null;
+  log: { t: number; clock: string; text: string; tone: "info" | "good" | "warn" | "bad"; candidate: number | null; level: string | null }[];
+  pareto: { id: number; label: string; status: CandidateStatus; satPts: number; powerW: number; capex: number; objective: number; level: LabLevel; frontier: boolean }[];
+  worldModel: {
+    version: string;
+    samples: number;
+    mae: number | null;
+    calibration: number | null;
+    trust: number;
+    byType: Record<string, { n: number; mae: number; trust: number }>;
+    topWeights: { feature: string; weight: number }[];
+    recent: { type: string; predicted: number; observed: number }[];
+  };
+  timeline: { index: number; t: number; clock: string; kpis: { satisfaction: number; urllcSla: number; powerKw: number } }[];
+  branches: Branch[];
+  applied: { t: number; clock: string; title: string; confidence: number; required: number; cleared: boolean; override: boolean }[];
+  stats: {
+    pairs: number;
+    ticks: number;
+    experiments: number;
+    records: number;
+    msPerTick: number;
+    wallMs: Record<LabLevel, number>;
+    decisions: { cleared: number; rejected: number; inconclusive: number; surrogateOnly: number };
+  };
+  ladder: { key: LabLevel; label: string; fidelity: number; estSeconds: number; wallMs: number }[];
+  confidenceLabels: Record<string, string>;
+  constraints: { metric: string; min?: number; max?: number }[];
+  horizon: number;
+}
+
+export interface LabSummary {
+  job: LabJob | null;
+  investigation: string | null;
+  counts: Partial<Record<CandidateStatus, number>>;
+  worldModel: string;
+  experiments: number;
+}
+
+export interface MissionObjective {
+  label: string;
+  now: number | null;
+  met: boolean | null;
+  held: number | null;
+  metric: string;
+  target: number;
+  kind: "min" | "max";
+}
+
+export interface MissionResult {
+  key: string;
+  title: string;
+  score: number;
+  grade: string;
+  objectives: { label: string; held: number; passed: boolean }[];
+  spent: number;
+  budget: number;
+  budgetScore: number;
+  evidenceScore: number;
+  actions: number;
+  overrides: number;
+  breakdown: { objectives: number; budget: number; evidence: number };
+}
+
+export interface MissionState {
+  key: string;
+  title: string;
+  elapsed: number;
+  duration: number;
+  budget: number;
+  spent: number;
+  grace: number;
+  objectives: MissionObjective[];
+  done: boolean;
+  result: MissionResult | null;
+}
+
+export interface MissionCatalogItem {
+  key: string;
+  title: string;
+  brief: string;
+  duration: number;
+  budget: number;
+  objectives: string[];
+  best: number | null;
 }
 
 export interface Profile {
@@ -239,6 +443,8 @@ export interface TwinState {
   alerts: Alert[];
   news: NewsItem[];
   advisor: { open: Recommendation[]; history: Recommendation[] };
+  lab: LabSummary | null;
+  mission: MissionState | null;
 }
 
 export interface Heatmap {

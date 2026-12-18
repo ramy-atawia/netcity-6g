@@ -54,3 +54,24 @@ def test_time_travel_replay_is_deterministic():
             break
         tw.lab.work(1.0)
     assert b["status"] == "done" and b["replayMatches"]
+
+
+def test_gym_primitives():
+    from twin.gym import TwinGym
+
+    env = TwinGym(seed=3)
+    env.step(45)
+    assert env.observe()["kpis"]
+    assert env.candidate_actions() is not None
+    act = {"type": "set_intent", "intent": "performance"}
+    res = env.simulate(act, level="rollout")
+    assert "rollout" in res["levels"]
+    assert len(env.dataset()) == 1
+    branch = env.rollback(0)
+    assert branch.twin.t < env.twin.t
+    import pytest
+    if res["status"] != "cleared":
+        with pytest.raises(ValueError):
+            env.act(act)
+    env.act(act, override=True)
+    assert env.twin.intent == "performance"

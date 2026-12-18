@@ -7,6 +7,8 @@ import {
   Bell,
   Bot,
   Brain,
+  Flag,
+  FlaskConical,
   Focus,
   ListTree,
   Minus,
@@ -43,6 +45,8 @@ import { CellInspector, UeInspector, type UeTrace } from "./inspector";
 import { TrafficPanel } from "./traffic-panel";
 import { AdvisorPanel } from "./advisor-panel";
 import { Mood, ZoneCards } from "./zone-cards";
+import { LabPanel } from "./lab-panel";
+import { MissionHud, MissionPicker } from "./missions";
 
 const TRACE_LEN = 60;
 const NEWS_TONE: Record<string, string> = {
@@ -88,6 +92,7 @@ export function TwinApp() {
   const [follow, setFollow] = useState<string | null>(null);
   const [recFocus, setRecFocus] = useState<number | null>(null);
   const [trace, setTrace] = useState<UeTrace | null>(null);
+  const [missionsOpen, setMissionsOpen] = useState(false);
   const controls = useRef<CanvasControls | null>(null);
   const camera = useCallback((fn: (c: CanvasControls) => void) => {
     if (controls.current) fn(controls.current);
@@ -173,10 +178,10 @@ export function TwinApp() {
   }, [camera]);
 
   const applyRec = useCallback(
-    async (r: Recommendation) => {
+    async (r: Recommendation, override = false) => {
       await run(async () => {
-        await api.post(`/api/recommendations/${r.id}/apply`);
-        notify(`Applied: ${r.title}`);
+        await api.post(`/api/recommendations/${r.id}/apply`, { override });
+        notify(`${override ? "Overrode the trust boundary" : "Applied"}: ${r.title}`);
       });
     },
     [run, notify],
@@ -325,6 +330,23 @@ export function TwinApp() {
             </button>
           </div>
         ) : null}
+
+        <div className="flex items-center gap-1.5">
+          <Button size="sm" variant="secondary" onClick={() => setMissionsOpen(true)} data-testid="missions-button">
+            <Flag className="text-amber-300" /> Missions
+          </Button>
+          {state?.lab ? (
+            <button
+              onClick={() => setTab("lab")}
+              className="hidden items-center gap-1.5 rounded-lg bg-cyan-500/10 px-2 py-1.5 text-xs text-cyan-100 md:flex"
+              title={state.lab.job ? `Testing: ${state.lab.job.label}` : "Experiment Lab"}
+              data-testid="lab-chip"
+            >
+              <FlaskConical className={`size-3.5 ${state.lab.job ? "animate-pulse" : ""}`} />
+              {state.lab.counts.cleared ?? 0} cleared · {state.lab.experiments} runs
+            </button>
+          ) : null}
+        </div>
 
         <div className="ml-auto flex items-center gap-3">
           <span
@@ -573,6 +595,18 @@ export function TwinApp() {
             </div>
           ) : null}
 
+          {state?.mission ? (
+            state.mission.done ? (
+              <div className="absolute inset-0 z-20 flex items-center justify-center bg-slate-950/40">
+                <MissionHud mission={state.mission} notify={notify} />
+              </div>
+            ) : (
+              <div className="absolute top-14 left-[76px] z-10">
+                <MissionHud mission={state.mission} notify={notify} />
+              </div>
+            )
+          ) : null}
+
           {toast ? (
             <div
               key={toast.id}
@@ -586,7 +620,7 @@ export function TwinApp() {
           ) : null}
         </main>
 
-        <aside className="flex min-h-[70dvh] w-full flex-col lg:min-h-0 border-t border-white/10 bg-slate-900/60 lg:w-[410px] lg:border-t-0 lg:border-l">
+        <aside className="flex min-h-[70dvh] w-full flex-col lg:min-h-0 border-t border-white/10 bg-slate-900/60 lg:w-[440px] lg:border-t-0 lg:border-l">
           <Tabs value={tab} onValueChange={(v) => setTab(String(v))} className="flex min-h-0 flex-1 flex-col gap-0">
             <div className="px-3 pt-3">
               <TabsList className="w-full">
@@ -603,6 +637,9 @@ export function TwinApp() {
                       {state.advisor.open.filter((r) => r.status === "open").length}
                     </span>
                   ) : null}
+                </TabsTrigger>
+                <TabsTrigger value="lab" title="Experiment Lab">
+                  <FlaskConical /> <span className="hidden sm:inline">Lab</span>
                 </TabsTrigger>
                 <TabsTrigger value="agents" title="SMO agents">
                   <Brain /> <span className="hidden sm:inline">SMO</span>
@@ -647,12 +684,16 @@ export function TwinApp() {
                         history={state.advisor.history}
                         focusId={recFocus}
                         onApply={applyRec}
+                        onOpenLab={() => setTab("lab")}
                         onDismiss={(r) => run(() => api.post(`/api/recommendations/${r.id}/dismiss`))}
                         onLocate={(r) => {
                           const { x, y } = r;
                           if (x != null && y != null) camera((c) => c.focus(x, y, 2.4));
                         }}
                       />
+                    </TabsContent>
+                    <TabsContent value="lab">
+                      <LabPanel notify={notify} onLocate={(x, y) => camera((c) => c.focus(x, y, 2.4))} />
                     </TabsContent>
                     <TabsContent value="agents">
                       <AgentsPanel
@@ -687,6 +728,7 @@ export function TwinApp() {
           ) : null}
         </aside>
       </div>
+      <MissionPicker open={missionsOpen} onOpenChange={setMissionsOpen} notify={notify} />
     </div>
   );
 }
