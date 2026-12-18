@@ -30,7 +30,9 @@ import {
 type Tool = SiteType | "sell" | "service" | "inspect";
 
 const STORAGE_KEY = "netcity-world-v3";
-const TICK_MS = 250;
+/** Real ms between 0.25 game-hour steps. Slow ≈ 72s/day so you can react. */
+type Speed = "slow" | "normal" | "fast";
+const SPEED_MS: Record<Speed, number> = { slow: 750, normal: 400, fast: 200 };
 const ZONE_STYLE: Record<string, string> = {
   home: "bg-sky-900/60",
   shops: "bg-amber-800/60",
@@ -56,6 +58,8 @@ export function GameApp() {
   const [ready, setReady] = useState(false);
   const [flightCount, setFlightCount] = useState(0);
   const [sessionId, setSessionId] = useState("pending");
+  const [speed, setSpeed] = useState<Speed>("slow");
+  const [modelFault, setModelFault] = useState<string | null>(null);
   const recorderRef = useRef<FlightRecorder | null>(null);
   const sessionIdRef = useRef("pending");
   if (!recorderRef.current) recorderRef.current = createFlightRecorder({ seed: g.seed, mode: "standard", stage: 4 });
@@ -138,13 +142,23 @@ export function GameApp() {
 
   useEffect(() => {
     if (!ready || !playing) return;
+    const tickMs = SPEED_MS[speed];
     const id = setInterval(() => {
       if (document.hidden) return;
       setG((s) => advance(s, STEP_HOURS, { recorder: recorderRef.current ?? undefined }));
-      setFlightCount(recorderRef.current?.size() ?? 0);
-    }, TICK_MS);
+      const rec = recorderRef.current;
+      setFlightCount(rec?.size() ?? 0);
+      const recent = rec?.recent(12) ?? [];
+      for (let i = recent.length - 1; i >= 0; i--) {
+        const r = recent[i];
+        if (r?.kind === "fault") {
+          setModelFault(`${r.invariantId}: ${r.message}`);
+          break;
+        }
+      }
+    }, tickMs);
     return () => clearInterval(id);
-  }, [ready, playing]);
+  }, [ready, playing, speed]);
 
   // Auto-upload flight log every ~20s and when the tab hides.
   useEffect(() => {
@@ -281,6 +295,22 @@ export function GameApp() {
         <Progress label={`Your share of the town's market: ${sharePct}% (${Math.round(ev.population).toLocaleString("en-US")} people)`} pct={sharePct} testid="goal-pop" />
         <Progress label={`Quality: yours ${Math.round(ev.satisfaction * 100)}% vs rival ${Math.round(rival * 100)}%`} pct={Math.round(ev.satisfaction * 100)} marker={Math.round(rival * 100)} testid="goal-happy" />
       </section>
+
+      {modelFault && (
+        <div
+          role="alert"
+          data-testid="model-fault"
+          className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-fuchsia-500/50 bg-fuchsia-500/10 px-3 py-2 text-sm"
+        >
+          <div>
+            <div className="font-semibold text-fuchsia-200">Model fault (engine bug, not your play)</div>
+            <div className="text-xs text-muted-foreground font-mono">{modelFault}</div>
+          </div>
+          <Button type="button" size="sm" variant="outline" onClick={() => setModelFault(null)}>
+            Dismiss
+          </Button>
+        </div>
+      )}
 
       {playing && alerts.length > 0 && (
         <div className="space-y-2" data-testid="wear-alerts" role="status" aria-live="polite">
@@ -486,8 +516,24 @@ export function GameApp() {
               <span className="text-xs text-muted-foreground" data-testid="phase">{phase}</span>
             </div>
             <p className="mt-1 text-xs text-muted-foreground">
-              The city runs by itself: about {Math.round((TICK_MS / 1000) * (24 / STEP_HOURS))} seconds a day. Traffic rises and falls, taxes arrive and costs go out all the time.
+              The city runs by itself: about {Math.round((SPEED_MS[speed] / 1000) * (24 / STEP_HOURS))} seconds a day at this speed. Traffic, taxes and costs move continuously.
             </p>
+            <div className="mt-2 flex flex-wrap gap-1" data-testid="speed-controls" role="group" aria-label="Game speed">
+              {(["slow", "normal", "fast"] as Speed[]).map((s) => (
+                <button
+                  key={s}
+                  type="button"
+                  data-testid={`speed-${s}`}
+                  aria-pressed={speed === s}
+                  onClick={() => setSpeed(s)}
+                  className={`rounded-md border px-2 py-1 text-xs capitalize transition ${
+                    speed === s ? "border-sky-400 bg-sky-400/15 font-medium" : "hover:bg-muted"
+                  }`}
+                >
+                  {s}
+                </button>
+              ))}
+            </div>
             <div className="mt-2 rounded-lg border p-2 text-sm" data-testid="outlook">
               <div className="text-[10px] uppercase tracking-wide text-muted-foreground">Outlook if you take no further actions (next 20 days)</div>
               <div className={`font-medium ${look?.verdict === "insolvent" || look?.verdict === "declining" ? "text-red-400" : look?.verdict === "thriving" ? "text-emerald-400" : "text-amber-300"}`} data-testid="verdict">

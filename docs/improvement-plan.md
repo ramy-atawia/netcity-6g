@@ -424,7 +424,8 @@ Each phase ends with: tests green, log downloadable, **your approval** before me
 | --- | --- | --- |
 | 2026-12-18 | Outcomes stay emergent (no hardcoded win tiers) | User direction + SimCity-style model |
 | 2026-12-18 | Progressive stages + flight recorder | Learn + verify |
-| | Phase A first | Observation before retune |
+| 2026-12-18 | Phase A first | Observation before retune |
+| 2026-12-18 | Default clock Slow (~72s/day) + speed control | Player can observe and act |
 
 ---
 
