@@ -4,6 +4,8 @@ A small SimCity-style game about growing a 6G network. You start with a two-site
 
 Run it: `cd web && npm install && npm run dev`, then open the printed address. Tests for the game rules: `npm run test:game`. Game code lives in `web/src/game/`.
 
+**Feasibility (math + solver):** `docs/feasibility.md`. Exact engine certificates: `cd web && npm run feasibility`. Fleet LP / horizon MIP: create `.venv-feasibility` once (`python3 -m venv .venv-feasibility && .venv-feasibility/bin/pip install -r web/scripts/requirements-feasibility.txt`), then `cd web && npm run feasibility:solver`.
+
 The earlier network digital twin (radio simulation, Lab, agents, missions) is kept at `/twin` and described below.
 
 # NetCity 6G: a SimCity-style 6G network digital twin

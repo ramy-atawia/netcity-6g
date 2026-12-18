@@ -426,6 +426,7 @@ Each phase ends with: tests green, log downloadable, **your approval** before me
 | 2026-12-18 | Progressive stages + flight recorder | Learn + verify |
 | 2026-12-18 | Phase A first | Observation before retune |
 | 2026-12-18 | Default clock Slow (~72s/day) + speed control | Player can observe and act |
+| 2026-12-18 | Math formulation + PuLP/HiGHS feasibility checks | Prove idle pressure + solvable survival (see `docs/feasibility.md`) |
 
 ---
 
