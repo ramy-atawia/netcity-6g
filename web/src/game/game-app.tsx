@@ -3,6 +3,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { params } from "./params";
+import { DiagnosticsPanel } from "./diagnostics-panel";
 import { createFlightRecorder, type FlightRecorder } from "./recorder";
 import {
   COLS,
@@ -386,13 +387,13 @@ export function GameApp() {
               ))}
             </ul>
           </section>
+
+          <DiagnosticsPanel recorder={recorderRef.current} recordCount={flightCount} />
+
           <div className="flex items-center justify-between gap-2 text-xs text-muted-foreground">
             <button type="button" className="underline-offset-2 hover:underline" onClick={restart} data-testid="restart">
               Restart
             </button>
-            <span data-testid="flight-count" title="Flight recorder (step 1): ticks and actions logged this session">
-              Flight log: {flightCount} records
-            </span>
             <a className="underline-offset-2 hover:underline" href="/twin">
               Advanced network twin
             </a>

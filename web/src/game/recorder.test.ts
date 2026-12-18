@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { advance, build, newGame, outlook } from "./engine.ts";
-import { createFlightRecorder } from "./recorder.ts";
+import { createFlightRecorder, formatFlightSummary, summarizeFlightLog } from "./recorder.ts";
 
 test("recorder ring buffer stores ticks from advance", () => {
   const g = newGame();
@@ -66,4 +66,27 @@ test("ring buffer drops oldest when full", () => {
   assert.equal(rec.written(), 5);
   const first = rec.exportLog().records[0];
   assert.ok(first && first.kind === "tick" && first.t === 2);
+});
+
+test("summarizeFlightLog counts actions and cash span", () => {
+  const g = newGame();
+  const rec = createFlightRecorder({ seed: g.seed });
+  advance(g, 0.5, { events: false, recorder: rec });
+  const built = build(g, "small", 3, 1);
+  assert.ok(built.ok);
+  if (!built.ok) return;
+  rec.recordAction({
+    t: g.t,
+    action: "build",
+    detail: { type: "small", x: 3, y: 1 },
+    cashBefore: g.cash,
+    cashAfter: built.state.cash,
+  });
+  const log = rec.exportLog();
+  const s = summarizeFlightLog(log);
+  assert.equal(s.builds, 1);
+  assert.equal(s.actions, 1);
+  assert.ok(s.ticks >= 1);
+  assert.ok(s.actionLines.some((l) => l.includes("build")));
+  assert.ok(formatFlightSummary(log).includes("builds=1"));
 });
