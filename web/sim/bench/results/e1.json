@@ -1,0 +1,133 @@
+{
+ "nCandidates": 15.75,
+ "reps": 20,
+ "summary": {
+  "surrogate-only": {
+   "cost": 0.0,
+   "regret": 9.282917483660132,
+   "regretSE": 2.6552827324113233,
+   "harmRate": 0.0,
+   "tables": 8
+  },
+  "always-high": {
+   "cost": 63.0,
+   "regret": 0.11255841503267994,
+   "regretSE": 0.11255841503267994,
+   "harmRate": 0.0,
+   "tables": 8
+  },
+  "funnel-0.15": {
+   "cost": 22.75,
+   "regret": 0.35528482434640574,
+   "regretSE": 0.17729579177347554,
+   "harmRate": 0.0,
+   "tables": 8
+  },
+  "funnel-0.3": {
+   "cost": 27.25,
+   "regret": 0.16681723856209182,
+   "regretSE": 0.1148517248459916,
+   "harmRate": 0.0,
+   "tables": 8
+  },
+  "funnel-0.5": {
+   "cost": 32.75,
+   "regret": 0.16681723856209182,
+   "regretSE": 0.1148517248459916,
+   "harmRate": 0.0,
+   "tables": 8
+  },
+  "sequential-halving": {
+   "cost": 28.5,
+   "regret": 0.18442250816993502,
+   "regretSE": 0.12459024032929651,
+   "harmRate": 0.0,
+   "tables": 8
+  },
+  "random-6": {
+   "cost": 6.0,
+   "regret": 5.199116058298321,
+   "regretSE": 1.1435543476184309,
+   "harmRate": 0.0125,
+   "tables": 8
+  },
+  "random-12": {
+   "cost": 12.0,
+   "regret": 2.543068571282681,
+   "regretSE": 0.5574984992630279,
+   "harmRate": 0.0,
+   "tables": 8
+  },
+  "random-20": {
+   "cost": 20.0,
+   "regret": 1.6395677389705892,
+   "regretSE": 0.42086243871653634,
+   "harmRate": 0.0,
+   "tables": 8
+  },
+  "random-30": {
+   "cost": 30.0,
+   "regret": 1.0644353145424845,
+   "regretSE": 0.3038478905567566,
+   "harmRate": 0.0,
+   "tables": 8
+  },
+  "adaptive-z0.5": {
+   "cost": 3.4375,
+   "regret": 6.087998243464055,
+   "regretSE": 2.683643135109402,
+   "harmRate": 0.0,
+   "tables": 8
+  },
+  "adaptive-z1.0": {
+   "cost": 6.525,
+   "regret": 4.412184701797387,
+   "regretSE": 2.3441686924900913,
+   "harmRate": 0.0,
+   "tables": 8
+  },
+  "adaptive-z1.5": {
+   "cost": 11.01875,
+   "regret": 1.5445511029411771,
+   "regretSE": 1.3793926239041951,
+   "harmRate": 0.0,
+   "tables": 8
+  },
+  "adaptive-z2.0": {
+   "cost": 16.074999999999996,
+   "regret": 0.22896074346405265,
+   "regretSE": 0.09054561344211959,
+   "harmRate": 0.0,
+   "tables": 8
+  },
+  "adaptive-z3.0": {
+   "cost": 24.525000000000002,
+   "regret": 0.31640214460784366,
+   "regretSE": 0.138070375044435,
+   "harmRate": 0.0,
+   "tables": 8
+  },
+  "adaptive-noprior-z1.0": {
+   "cost": 17.6375,
+   "regret": 0.42859113562091566,
+   "regretSE": 0.1584815650999857,
+   "harmRate": 0.0,
+   "tables": 8
+  },
+  "adaptive-noprior-z2.0": {
+   "cost": 20.918749999999996,
+   "regret": 0.3966262459150333,
+   "regretSE": 0.13555522195690292,
+   "harmRate": 0.0,
+   "tables": 8
+  },
+  "adaptive-noprior-z3.0": {
+   "cost": 26.625,
+   "regret": 0.3966262459150333,
+   "regretSE": 0.13555522195690292,
+   "harmRate": 0.0,
+   "tables": 8
+  }
+ },
+ "oracleRegret": 0.0
+}

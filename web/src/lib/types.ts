@@ -250,7 +250,36 @@ export interface Candidate {
   confidence: Confidence | Record<string, never>;
   note: string | null;
   levels: Partial<Record<LabLevel, LevelResult>>;
+  falsify: FalsifyState | null;
 }
+
+export interface FalsifyScenario {
+  surge: number;
+  fail_rank: number;
+  crowd: boolean;
+  storm: boolean;
+  label: string;
+}
+
+export interface FalsifyFinding {
+  scenario: FalsifyScenario;
+  low: number;
+  high: number;
+  confirmed: boolean;
+  lowFlagged: boolean;
+}
+
+export type FalsifyState =
+  | { status: "queued" | "running" }
+  | { status: "failed"; error: string }
+  | {
+      status: "done";
+      explored: number;
+      lowFlagged: number;
+      confirmed: FalsifyFinding[];
+      worst: FalsifyFinding | null;
+      property: string;
+    };
 
 export interface HypothesisView {
   key: string;

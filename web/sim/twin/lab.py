@@ -30,6 +30,7 @@ from typing import TYPE_CHECKING, Iterator
 
 import numpy as np
 
+from . import falsify as fz
 from .actions import (ACTION_TYPES, NEEDS_STRESS, REQUIRED_CONFIDENCE, action_key, apply_action, capex_of,
                       is_radio_only, mutate_cells)
 from .ran.cells import CELL_TYPES
@@ -196,6 +197,7 @@ class Candidate:
     note: str | None = None
     seen: float = 0.0
     fail_reason: str | None = None
+    falsify: dict | None = None
 
     @property
     def horizon(self) -> tuple[int, int]:
@@ -242,6 +244,7 @@ class Candidate:
             "prediction": self.prediction, "required": self.required, "needsStress": self.needs_stress,
             "confidence": self.confidence, "note": self.note,
             "levels": {k: _result_json(v) for k, v in self.results.items()},
+            "falsify": self.falsify,
         }
 
 
@@ -1004,6 +1007,38 @@ class Lab:
         if c.status != "testing":
             c.status = "queued"
         return c.to_json()
+
+    def falsify(self, cid: int) -> dict:
+        c = next((c for c in self.candidates.values() if c.id == cid), None)
+        if c is None:
+            raise KeyError(cid)
+        if c.falsify and c.falsify.get("status") in ("queued", "running"):
+            return c.to_json()
+        c.falsify = {"status": "queued"}
+        self.user_jobs.append((f"Stress-test: {c.label}", self._falsify_job(c)))
+        return c.to_json()
+
+    def _falsify_job(self, c: Candidate) -> Iterator[None]:
+        c.falsify = {"status": "running"}
+        anchor = self.twin.fork()
+        rng = np.random.default_rng(int(self.twin.t) + c.id)
+        res = None
+        try:
+            for step in fz.search(anchor, c.action, rng):
+                if self.job is not None:
+                    self.job["progress"] = step["progress"]
+                res = step.get("result", res)
+                yield
+        except (ValueError, KeyError) as exc:
+            c.falsify = {"status": "failed", "error": str(exc)}
+            return
+        c.falsify = {"status": "done", "t": self.twin.t, **res}
+        w = res["worst"]
+        if w and w["confirmed"]:
+            self._log(f"Stress-test of {c.label}: breaks the service level under \"{w['scenario']['label']}\" "
+                      f"(margin {w['high']:+.2f}, confirmed on 3 seeds)", "warn", c)
+        else:
+            self._log(f"Stress-test of {c.label}: no confirmed violation in {res['explored']} scenarios", "good", c)
 
     def plan(self, experiments: list[dict], source: str = "planner") -> list[int]:
         """Accept a plan from an LLM planner: it may only prioritise existing candidates, never act."""

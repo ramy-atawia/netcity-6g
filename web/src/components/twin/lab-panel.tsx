@@ -215,6 +215,44 @@ function CandidateCard({
               })}
             </tbody>
           </table>
+          <div data-testid="lab-falsify">
+            <div className="mb-1 flex items-center justify-between gap-2">
+              <span className="text-muted-foreground">Stress-test: search for scenarios that break the service level</span>
+              <Button
+                size="xs"
+                variant="secondary"
+                disabled={c.falsify?.status === "queued" || c.falsify?.status === "running"}
+                onClick={() => api.post(`/api/lab/candidates/${c.id}/falsify`).catch(() => {})}
+                data-testid="lab-falsify-run"
+              >
+                {c.falsify?.status === "queued" || c.falsify?.status === "running" ? <Loader2 className="animate-spin" /> : <FlaskConical />}{" "}
+                {c.falsify?.status === "done" ? "Search again" : "Search"}
+              </Button>
+            </div>
+            {c.falsify?.status === "failed" ? <p className="text-red-200">{c.falsify.error}</p> : null}
+            {c.falsify?.status === "done" ? (
+              <div className="space-y-1">
+                <p className="text-muted-foreground">
+                  {c.falsify.property}. Scanned {c.falsify.explored} scenarios cheaply ({c.falsify.lowFlagged} flagged), then re-ran the worst{" "}
+                  {c.falsify.confirmed.length} at high fidelity on 3 seeds.
+                </p>
+                {c.falsify.confirmed.map((f) => (
+                  <div
+                    key={f.scenario.label}
+                    className={`flex items-center justify-between gap-2 rounded px-1.5 py-0.5 ${f.confirmed ? "bg-red-500/10 text-red-200" : "bg-emerald-500/10 text-emerald-200"}`}
+                  >
+                    <span className="truncate">{f.scenario.label}</span>
+                    <span className="shrink-0 font-mono">
+                      {f.confirmed ? "breaks" : "holds"} {f.high >= 0 ? "+" : ""}
+                      {f.high.toFixed(2)}
+                      {f.lowFlagged && !f.confirmed ? " (false alarm)" : ""}
+                    </span>
+                  </div>
+                ))}
+                {!c.falsify.worst?.confirmed ? <p className="text-emerald-200">No confirmed violation found. Not a proof: only the scenarios searched.</p> : null}
+              </div>
+            ) : null}
+          </div>
           {stress ? (
             <div>
               <div className="mb-1 text-muted-foreground">Stress battery ({pct(stress.passRate)} passed)</div>

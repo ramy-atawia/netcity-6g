@@ -217,6 +217,8 @@ def _lab(method: str, parts: list[str], body: dict):
                     return lab.apply_candidate(cid, override=body.get("override") is True)
                 if parts[2] == "escalate":
                     return lab.escalate(cid)
+                if parts[2] == "falsify":
+                    return lab.falsify(cid)
         except KeyError as exc:
             raise HttpError(404, "no such candidate") from exc
         except ValueError as exc:
