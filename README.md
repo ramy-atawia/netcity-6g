@@ -146,6 +146,23 @@ kept and can be downloaded as JSON Lines.
 current work on telecom world models, multi-fidelity optimisation, causal
 twins and verified deployment, and lists five experiments it could support.
 
+## Running the network as a business
+
+Every build costs money and every satisfied user pays you. The top bar shows cash and net income per day (one operating day is 180
+simulated seconds, so returns arrive within a session). Revenue comes from subscribers weighted by how well each district, the URLLC
+enterprise contracts and the IoT fleet are served. Subscribers grow when service is good, churn when it is poor, and more subscribers
+mean more traffic, so the network has to keep growing.
+
+- **Build** from the tool palette (prices on the buttons). Hover the map first: the preview shows the expected satisfaction change and
+  payback for that exact spot. Sites take time to build, cost running money (site, backhaul, electricity) and can be upgraded with massive
+  MIMO or sold back for half of what you paid.
+- **AI agents** cost a licence fee to turn on and a daily fee while they run, so they have to earn their keep.
+- **Finance tab:** cash, revenue and cost over time, revenue by slice and district, cost breakdown, and for every site its realized return
+  against what the Lab projected.
+- **Lab:** every tested candidate shows a projected net per day and payback range, derived from the simulated satisfaction change.
+- All prices and revenues are game assumptions, tuned so that good placements pay back in about 5 to 12 days and bad ones never do.
+  They live in `web/sim/twin/economy.py`.
+
 ## Benchmarks
 
 `cd web/sim && python -m bench.run all` builds paired outcome tables, then runs E1 (adaptive fidelity vs baselines), E2 (label

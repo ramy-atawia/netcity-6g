@@ -70,6 +70,7 @@ class Twin:
         seed = self.seed
         self.economy = None
         self.demand_scale = 1.0
+        self.demand_track: dict[int, float] = {}
         self.world: World = build_world(seed, self.use_sumo)
         self.rng = np.random.default_rng(seed)
         self.radio = RadioNetwork(self.world.width, self.world.building_boxes)
@@ -168,6 +169,7 @@ class Twin:
             self._next_cid += 1
             if construct and self.economy is not None:
                 cell.build_left = BUILD_TIME_S[ctype_key]
+                cell.sleep_since = self.t + cell.build_left
             self.cells.append(cell)
             if self.economy is not None:
                 self.economy.on_build(cell, ct.capex)
@@ -280,6 +282,7 @@ class Twin:
 
     def _tick(self) -> None:
         self.t += DT
+        self.demand_scale = self.demand_track.get(int(self.t), self.demand_scale)
         self.clock += DT * CLOCK_SCALE
         prof = self.profile
         load = diurnal(self.hour, prof["diurnal"])

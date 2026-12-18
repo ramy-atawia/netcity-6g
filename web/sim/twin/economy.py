@@ -205,6 +205,9 @@ class Economy:
         headroom = max(0.0, 1 - self.subs / SUBS_CEILING) if growth > 0 else 1.0
         self.subs = max(5_000.0, self.subs * (1 + growth * headroom * dt))
         tw.demand_scale = max(0.8, min(2.2, 1 + (self.subs / BASE_SUBS - 1)))
+        # recorded so that a fork replaying earlier ticks sees the same traffic the live city did
+        tw.demand_track[int(tw.t) + 1] = tw.demand_scale
+        tw.demand_track.pop(int(tw.t) - 1500, None)
 
         if tw.t - self._last_hist >= HISTORY_EVERY_S:
             self._last_hist = tw.t

@@ -49,11 +49,11 @@ export function RoiLine({ roi, compact = false }: { roi: Projection | null; comp
   if (!roi) {
     return compact ? null : <p className="text-[10px] text-muted-foreground">Run an experiment to see the projected return.</p>;
   }
-  const good = roi.netPerDay > 0 && roi.paybackDays !== null;
+  const good = roi.netPerDay > 0 && (roi.paybackDays !== null || roi.capex <= 0);
   return (
     <p className={`text-[10px] leading-snug ${good ? "text-emerald-200" : "text-amber-200"}`} data-testid="roi-line">
       Projected {signed(roi.netPerDay)}/day net
-      {roi.paybackDays !== null ? `, pays back in ~${roi.paybackDays} days` : roi.capex > 0 ? ", does not pay back" : ""}
+      {roi.capex <= 0 ? ", no build cost" : roi.paybackDays !== null ? `, pays back in ~${roi.paybackDays} days` : ", does not pay back"}
       {roi.paybackBestDays !== null && roi.paybackWorstDays !== null && roi.paybackWorstDays !== roi.paybackBestDays
         ? ` (${roi.paybackBestDays}–${roi.paybackWorstDays})`
         : ""}

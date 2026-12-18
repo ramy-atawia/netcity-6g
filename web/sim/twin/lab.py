@@ -880,6 +880,7 @@ class Lab:
         rec["status"] = "running"
         replay = snap["fork"].fork()
         alt = snap["fork"].fork()
+        replay.demand_track = alt.demand_track = tw.demand_track
         if action is not None:
             try:
                 apply_action(alt, action)

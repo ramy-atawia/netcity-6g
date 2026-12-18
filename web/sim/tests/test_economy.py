@@ -126,3 +126,12 @@ def test_economy_routes():
     assert s == 200 and d["cash"] == 10
     assert t.state()["economy"]["cash"] == 10
     bridge.twin = None
+
+
+def test_lab_candidates_carry_a_projected_return():
+    t = Twin(seed=4, use_sumo=False)
+    for _ in range(45):
+        t.tick()
+    t.lab.drain(max_steps=1500)
+    tested = [c for c in t.lab.to_json()["candidates"] if c["levels"]]
+    assert tested and all(c["roi"] is not None and "paybackDays" in c["roi"] for c in tested)
