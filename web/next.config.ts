@@ -23,9 +23,9 @@ const nextConfig: NextConfig = {
     ];
   },
   async rewrites() {
-    // Keep Next.js /api/flight-logs on this app; only proxy the twin's other /api routes.
+    // Keep Next.js flight-logs + SemIf coach on this app; proxy other /api to the twin.
     return simUrl
-      ? [{ source: "/api/((?!flight-logs(?:/|$)).*)", destination: `${simUrl}/api/$1` }]
+      ? [{ source: "/api/((?!flight-logs(?:/|$)|coach(?:/|$)).*)", destination: `${simUrl}/api/$1` }]
       : [];
   },
   partialPrefetching: true,

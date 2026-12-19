@@ -65,6 +65,14 @@ own city. The Pyodide runtime and numpy are self-hosted: `npm run dev` and
 `web/public/pyodide/` (git-ignored, cached for a year by the browser). If that
 copy is missing the worker falls back to the jsDelivr CDN.
 
+### SemIf coach (live game recommendations)
+
+NetCity’s in-game coach is **SemIf-only** (typed option logits; no heuristic ranking). It highlights a grid cell and asks you to **Confirm** or **Deny**.
+
+1. Clone [SemIf](https://github.com/TheoLeeCJ/SemIf-OpenJev) and install a CPU torch + transformers venv (see `scripts/semif/README.md`).
+2. Start the server: `SEMIF_DIR=/tmp/SemIf python scripts/semif/semif_server.py --port 9876`
+3. Run the web app with `SEMIF_BASE_URL=http://127.0.0.1:9876` (default). Without the server, the coach strip shows offline — it will not invent recommendations.
+
 ### Local LLM for the AI advisor (optional)
 
 The advisor works without an LLM: every recommendation is found and tested by the

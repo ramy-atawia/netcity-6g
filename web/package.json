@@ -7,7 +7,7 @@
     "build": "next build && node scripts/migrate.mjs",
     "start": "next start",
     "lint": "eslint",
-    "test:game": "node --experimental-strip-types --test src/game/engine.test.ts src/game/recorder.test.ts src/game/invariants.test.ts",
+    "test:game": "node --experimental-strip-types --test src/game/engine.test.ts src/game/recorder.test.ts src/game/invariants.test.ts src/game/candidates.test.ts",
     "analyze-log": "node --experimental-strip-types scripts/analyze-log.ts",
     "feasibility": "node --experimental-strip-types scripts/feasibility-cert.ts",
     "feasibility:solver": "../.venv-feasibility/bin/python scripts/feasibility.py",
