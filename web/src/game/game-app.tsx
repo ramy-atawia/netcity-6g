@@ -2,14 +2,6 @@
 
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Button } from "@/components/ui/button";
-import {
-  Dialog,
-  DialogContent,
-  DialogDescription,
-  DialogFooter,
-  DialogHeader,
-  DialogTitle,
-} from "@/components/ui/dialog";
 import { params } from "./params";
 import { DiagnosticsPanel } from "./diagnostics-panel";
 import { getOrCreateSessionId, resetSessionId, uploadFlightLog } from "./flight-upload";
@@ -96,7 +88,6 @@ export function GameApp() {
   const lastCoachAtRef = useRef(-999);
   const denyUntilRef = useRef(0);
   const deniedIdsRef = useRef<Set<string>>(new Set());
-  const coachConfirmingRef = useRef(false);
   if (!recorderRef.current) recorderRef.current = createFlightRecorder({ seed: g.seed, mode: "standard", stage: 4 });
 
   useEffect(() => {
@@ -407,16 +398,30 @@ export function GameApp() {
   }, [ready, playing]);
 
   useEffect(() => {
-    if (!ready || !playing || coachOpenRef.current) return;
+    // Latch: never re-ask while a recommendation is on screen (refs stay true across renders).
+    if (!ready || !playing || coachOpenRef.current || coachOfferRef.current) return;
     void askSemIf(g);
     // eslint-disable-next-line react-hooks/exhaustive-deps -- poll on game time only
   }, [ready, playing, g.t]);
+
+  // Escape = Deny only; no outside-click / focus-out dismiss (those caused the open/close flicker).
+  useEffect(() => {
+    if (!coachOpen) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        e.preventDefault();
+        e.stopPropagation();
+        closeCoach("deny");
+      }
+    };
+    window.addEventListener("keydown", onKey, true);
+    return () => window.removeEventListener("keydown", onKey, true);
+  }, [coachOpen]);
 
   const confirmCoach = () => {
     const offer = coachOfferRef.current;
     if (!offer) return;
     const a = offer.option.action;
-    coachConfirmingRef.current = true;
     if (a.kind === "service") {
       act(service(g, a.siteId), { action: "service", detail: { siteId: a.siteId, type: a.type, source: "semif" }, cashBefore: g.cash });
     } else if (a.kind === "build") {
@@ -800,37 +805,29 @@ export function GameApp() {
         </aside>
       </div>
 
-      <Dialog
-        open={coachOpen}
-        disablePointerDismissal
-        onOpenChange={(open, details) => {
-          if (open) {
-            coachOpenRef.current = true;
-            setCoachOpen(true);
-            return;
-          }
-          // Ignore focus/outside dismissals from the live map re-rendering under the modal.
-          if (details.reason === "focus-out" || details.reason === "outside-press") {
-            details.cancel();
-            return;
-          }
-          if (coachConfirmingRef.current) {
-            coachConfirmingRef.current = false;
-            closeCoach("confirm");
-            return;
-          }
-          // escapeKey / closePress / explicit Deny
-          closeCoach("deny");
-        }}
-      >
-        <DialogContent className="sm:max-w-md" data-testid="semif-coach-dialog" showCloseButton={false}>
-          <DialogHeader>
-            <DialogTitle>{coachTitle}</DialogTitle>
-            <DialogDescription>
-              SemIf recommendation on the highlighted grid cell. Confirm to apply it, or deny to skip. Time is paused while this is open.
-            </DialogDescription>
-          </DialogHeader>
-          {coachOffer && (
+      {coachOpen && coachOffer && (
+        <div
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4"
+          data-testid="semif-coach-dialog"
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="semif-coach-title"
+          // Swallow outside presses — only Confirm / Deny / Escape close this.
+          onPointerDown={(e) => e.stopPropagation()}
+        >
+          <div
+            className="grid w-full max-w-md gap-4 rounded-xl bg-popover p-4 text-sm text-popover-foreground ring-1 ring-foreground/10 shadow-lg"
+            onPointerDown={(e) => e.stopPropagation()}
+          >
+            <div className="flex flex-col gap-2">
+              <h2 id="semif-coach-title" className="font-heading text-base leading-none font-medium">
+                {coachTitle}
+              </h2>
+              <p className="text-sm text-muted-foreground">
+                SemIf recommendation on the highlighted grid cell. Confirm to apply it, or deny to skip. Time is paused while this is
+                open.
+              </p>
+            </div>
             <div className="space-y-2 text-sm">
               <p>{coachOffer.option.description}</p>
               <p className="text-xs text-muted-foreground">
@@ -843,17 +840,17 @@ export function GameApp() {
                 </p>
               )}
             </div>
-          )}
-          <DialogFooter className="gap-2 sm:justify-end">
-            <Button type="button" variant="outline" data-testid="semif-deny" onClick={denyCoach}>
-              Deny
-            </Button>
-            <Button type="button" data-testid="semif-confirm" onClick={confirmCoach}>
-              Confirm
-            </Button>
-          </DialogFooter>
-        </DialogContent>
-      </Dialog>
+            <div className="-mx-4 -mb-4 flex flex-col-reverse gap-2 rounded-b-xl border-t bg-muted/50 p-4 sm:flex-row sm:justify-end">
+              <Button type="button" variant="outline" data-testid="semif-deny" onClick={denyCoach}>
+                Deny
+              </Button>
+              <Button type="button" data-testid="semif-confirm" onClick={confirmCoach}>
+                Confirm
+              </Button>
+            </div>
+          </div>
+        </div>
+      )}
     </main>
   );
 }
