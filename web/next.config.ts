@@ -16,6 +16,14 @@ const nextConfig: NextConfig = {
   async headers() {
     return [
       {
+        // Keep the document shell fresh for iOS Safari (hashed /_next assets stay cacheable).
+        source: "/",
+        headers: [
+          { key: "Cache-Control", value: "private, no-cache, no-store, must-revalidate" },
+          { key: "Pragma", value: "no-cache" },
+        ],
+      },
+      {
         // versioned path, so it can be cached for good
         source: "/pyodide/:path*",
         headers: [{ key: "Cache-Control", value: "public, max-age=31536000, immutable" }],
