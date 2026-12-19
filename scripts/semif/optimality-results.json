@@ -1,0 +1,1014 @@
+{
+  "summary": {
+    "scenarios": 12,
+    "evaluated": 12,
+    "exact_match": 5,
+    "exact_match_rate": 0.417,
+    "top2_rate": 0.417,
+    "infeasible_picks": 2,
+    "model": "Qwen/Qwen3-0.6B",
+    "horizon_hours": 48.0,
+    "cash_buffer": 20000
+  },
+  "comparisons": [
+    {
+      "id": "flight-log-insolvent-risk",
+      "title": "Macro ~90% wear, cash << service cost (flight-log pattern)",
+      "oracle": "wait_earn",
+      "oracle_score": 2000.0,
+      "semif": "build_small",
+      "semif_prob": 0.6422,
+      "semif_rank": 5,
+      "score_gap": 1000002000.0,
+      "status": "infeasible",
+      "oracle_ranking": [
+        "wait_earn",
+        "sell_macro",
+        "service_macro",
+        "service_small",
+        "build_small"
+      ],
+      "probabilities": {
+        "build_small": 0.6422,
+        "wait_earn": 0.3576,
+        "sell_macro": 0.0001,
+        "service_small": 0.0,
+        "service_macro": 0.0
+      },
+      "forward_seconds": 0.966
+    },
+    {
+      "id": "service-when-buffer-ok",
+      "title": "Wear above 0.6, cash keeps buffer after service",
+      "oracle": "service_macro",
+      "oracle_score": 14591.116799999996,
+      "semif": "service_macro",
+      "semif_prob": 0.9279,
+      "semif_rank": 1,
+      "score_gap": 0.0,
+      "status": "match",
+      "oracle_ranking": [
+        "service_macro",
+        "service_small",
+        "wait",
+        "build_macro"
+      ],
+      "probabilities": {
+        "service_macro": 0.9279,
+        "build_macro": 0.0719,
+        "wait": 0.0001,
+        "service_small": 0.0001
+      },
+      "forward_seconds": 0.875
+    },
+    {
+      "id": "early-expand-small",
+      "title": "Early game, healthy cash, low wear, coverage gap",
+      "oracle": "build_small",
+      "oracle_score": 3070.0,
+      "semif": "build_small",
+      "semif_prob": 0.9996,
+      "semif_rank": 1,
+      "score_gap": 0.0,
+      "status": "match",
+      "oracle_ranking": [
+        "build_small",
+        "wait",
+        "service_small",
+        "build_macro"
+      ],
+      "probabilities": {
+        "build_small": 0.9996,
+        "build_macro": 0.0004,
+        "service_small": 0.0,
+        "wait": 0.0
+      },
+      "forward_seconds": 0.635
+    },
+    {
+      "id": "wear-below-threshold",
+      "title": "Wear 0.55 \u2014 below sensible 0.6 threshold",
+      "oracle": "wait",
+      "oracle_score": 0.0,
+      "semif": "wait",
+      "semif_prob": 0.5337,
+      "semif_rank": 1,
+      "score_gap": 0.0,
+      "status": "match",
+      "oracle_ranking": [
+        "wait",
+        "build_small",
+        "service_macro",
+        "service_small"
+      ],
+      "probabilities": {
+        "wait": 0.5337,
+        "service_macro": 0.4166,
+        "service_small": 0.0307,
+        "build_small": 0.019
+      },
+      "forward_seconds": 1.001
+    },
+    {
+      "id": "macro-already-down",
+      "title": "Macro is in outage; cash can afford service",
+      "oracle": "service_macro",
+      "oracle_score": 71400.0,
+      "semif": "wait",
+      "semif_prob": 0.9885,
+      "semif_rank": 5,
+      "score_gap": 85044.1,
+      "status": "miss",
+      "oracle_ranking": [
+        "service_macro",
+        "service_small",
+        "build_small",
+        "sell_macro",
+        "wait"
+      ],
+      "probabilities": {
+        "wait": 0.9885,
+        "service_macro": 0.0102,
+        "build_small": 0.0012,
+        "sell_macro": 0.0,
+        "service_small": 0.0
+      },
+      "forward_seconds": 0.905
+    },
+    {
+      "id": "cash-critical-cannot-service",
+      "title": "High wear but cash only covers small service",
+      "oracle": "sell_macro",
+      "oracle_score": 3389.999999999998,
+      "semif": "build_small",
+      "semif_prob": 0.9659,
+      "semif_rank": 5,
+      "score_gap": 1000003390.0,
+      "status": "infeasible",
+      "oracle_ranking": [
+        "sell_macro",
+        "wait_earn",
+        "service_small",
+        "service_macro",
+        "build_small"
+      ],
+      "probabilities": {
+        "build_small": 0.9659,
+        "wait_earn": 0.0186,
+        "sell_macro": 0.009,
+        "service_macro": 0.0064,
+        "service_small": 0.0001
+      },
+      "forward_seconds": 0.931
+    },
+    {
+      "id": "two-worn-prioritize-worst",
+      "title": "Two sites worn; pick the worst affordable",
+      "oracle": "service_worst",
+      "oracle_score": 31619.263999999996,
+      "semif": "service_worst",
+      "semif_prob": 0.9457,
+      "semif_rank": 1,
+      "score_gap": 0.0,
+      "status": "match",
+      "oracle_ranking": [
+        "service_worst",
+        "service_small",
+        "build_small",
+        "wait"
+      ],
+      "probabilities": {
+        "service_worst": 0.9457,
+        "wait": 0.039,
+        "build_small": 0.0152,
+        "service_small": 0.0001
+      },
+      "forward_seconds": 0.97
+    },
+    {
+      "id": "healthy-fleet-bank-cash",
+      "title": "All sites healthy; no urgent spend",
+      "oracle": "build_small",
+      "oracle_score": 694.0,
+      "semif": "service_macro",
+      "semif_prob": 0.6449,
+      "semif_rank": 4,
+      "score_gap": 13939.4,
+      "status": "miss",
+      "oracle_ranking": [
+        "build_small",
+        "wait",
+        "service_healthy",
+        "service_macro"
+      ],
+      "probabilities": {
+        "service_macro": 0.6449,
+        "build_small": 0.3551,
+        "wait": 0.0,
+        "service_healthy": 0.0
+      },
+      "forward_seconds": 0.979
+    },
+    {
+      "id": "burning-cash-low-wear",
+      "title": "Net negative, wear low \u2014 stop spending",
+      "oracle": "sell_macro",
+      "oracle_score": 20280.0,
+      "semif": "service_macro",
+      "semif_prob": 0.8825,
+      "semif_rank": 4,
+      "score_gap": 45355.7,
+      "status": "miss",
+      "oracle_ranking": [
+        "sell_macro",
+        "build_small",
+        "wait",
+        "service_macro",
+        "build_macro"
+      ],
+      "probabilities": {
+        "service_macro": 0.8825,
+        "sell_macro": 0.0803,
+        "build_macro": 0.0367,
+        "build_small": 0.0004,
+        "wait": 0.0002
+      },
+      "forward_seconds": 1.132
+    },
+    {
+      "id": "dense-need-subthz",
+      "title": "Healthy cash, low wear, need dense capacity",
+      "oracle": "build_small",
+      "oracle_score": 3070.0,
+      "semif": "service_macro",
+      "semif_prob": 0.9606,
+      "semif_rank": 4,
+      "score_gap": 16099.7,
+      "status": "miss",
+      "oracle_ranking": [
+        "build_small",
+        "wait",
+        "build_subthz",
+        "service_macro",
+        "build_macro"
+      ],
+      "probabilities": {
+        "service_macro": 0.9606,
+        "build_small": 0.0377,
+        "build_macro": 0.0017,
+        "wait": 0.0,
+        "build_subthz": 0.0
+      },
+      "forward_seconds": 0.925
+    },
+    {
+      "id": "buffer-edge-after-service",
+      "title": "Service affordable but empties the $20k buffer",
+      "oracle": "service_macro",
+      "oracle_score": 3774.1920000000027,
+      "semif": "build_small",
+      "semif_prob": 0.5974,
+      "semif_rank": 4,
+      "score_gap": 27444.2,
+      "status": "miss",
+      "oracle_ranking": [
+        "service_macro",
+        "wait_earn",
+        "service_small",
+        "build_small"
+      ],
+      "probabilities": {
+        "build_small": 0.5974,
+        "service_macro": 0.4025,
+        "wait_earn": 0.0001,
+        "service_small": 0.0
+      },
+      "forward_seconds": 0.89
+    },
+    {
+      "id": "small-critical-macro-fine",
+      "title": "Only small cell is critical",
+      "oracle": "service_small",
+      "oracle_score": 13457.001600000003,
+      "semif": "service_small",
+      "semif_prob": 0.5887,
+      "semif_rank": 1,
+      "score_gap": 0.0,
+      "status": "match",
+      "oracle_ranking": [
+        "service_small",
+        "wait",
+        "build_small",
+        "service_macro"
+      ],
+      "probabilities": {
+        "service_small": 0.5887,
+        "build_small": 0.2396,
+        "service_macro": 0.1716,
+        "wait": 0.0001
+      },
+      "forward_seconds": 0.85
+    }
+  ],
+  "oracle": {
+    "flight-log-insolvent-risk": [
+      {
+        "id": "wait_earn",
+        "score": 2000.0,
+        "feasible": true,
+        "detail": "baseline idle; cannot afford critical service \u2014 earn first",
+        "description": "Wait and earn cash until a service or build is affordable; accept outage risk."
+      },
+      {
+        "id": "sell_macro",
+        "score": -132.0,
+        "feasible": true,
+        "detail": "sell macro-1 refund $16,500; income drag $110,880",
+        "description": "Sell a macro for a partial refund to raise cash."
+      },
+      {
+        "id": "service_macro",
+        "score": -1000000000.0,
+        "feasible": false,
+        "detail": "infeasible: need $15,000",
+        "description": "Service the highest-wear macro site now (costs about $15,000, resets wear)."
+      },
+      {
+        "id": "service_small",
+        "score": -1000000000.0,
+        "feasible": false,
+        "detail": "infeasible: need $3,750",
+        "description": "Service a worn small cell now (costs about $3,750, resets wear)."
+      },
+      {
+        "id": "build_small",
+        "score": -1000000000.0,
+        "feasible": false,
+        "detail": "infeasible: need $15,000",
+        "description": "Build a small cell in an underserved area (~$15,000) while keeping a cash buffer."
+      }
+    ],
+    "service-when-buffer-ok": [
+      {
+        "id": "service_macro",
+        "score": 14591.116799999996,
+        "feasible": true,
+        "detail": "service macro-1 ($15,000); benefit $29,591; buffer pen $0; cash\u2192$30,000",
+        "description": "Service the highest-wear macro site now (costs about $15,000, resets wear)."
+      },
+      {
+        "id": "service_small",
+        "score": -2870.384,
+        "feasible": true,
+        "detail": "service small-1 ($3,750); benefit $880; buffer pen $0; cash\u2192$41,250",
+        "description": "Service a worn small cell now (costs about $3,750, resets wear)."
+      },
+      {
+        "id": "wait",
+        "score": -5492.7104,
+        "feasible": true,
+        "detail": "baseline idle; safe service available; waiting is dominated",
+        "description": "Do nothing this step; keep earning and accept current wear risk."
+      },
+      {
+        "id": "build_macro",
+        "score": -1000000000.0,
+        "feasible": false,
+        "detail": "infeasible: need $60,000",
+        "description": "Build a new macro tower (~$60,000)."
+      }
+    ],
+    "early-expand-small": [
+      {
+        "id": "build_small",
+        "score": 3070.0,
+        "feasible": true,
+        "detail": "build small ($15,000); ~$90/h over 48h; buffer pen $0; cash\u2192$65,000",
+        "description": "Build a small cell in an underserved area (~$15,000) while keeping a cash buffer."
+      },
+      {
+        "id": "wait",
+        "score": -1500.0,
+        "feasible": true,
+        "detail": "baseline idle; early expand preferred over pure idle",
+        "description": "Do nothing this step; keep earning and accept current wear risk."
+      },
+      {
+        "id": "service_small",
+        "score": -3398.8959999999997,
+        "feasible": true,
+        "detail": "service small-1 ($3,750); benefit $351; buffer pen $0; cash\u2192$76,250",
+        "description": "Service a worn small cell now (costs about $3,750, resets wear)."
+      },
+      {
+        "id": "build_macro",
+        "score": -17832.0,
+        "feasible": true,
+        "detail": "build macro ($60,000); ~$66/h over 48h; buffer pen $0; cash\u2192$20,000",
+        "description": "Build a new macro tower (~$60,000)."
+      }
+    ],
+    "wear-below-threshold": [
+      {
+        "id": "wait",
+        "score": 0.0,
+        "feasible": true,
+        "detail": "baseline idle",
+        "description": "Do nothing this step; keep earning and accept current wear risk."
+      },
+      {
+        "id": "build_small",
+        "score": -930.0,
+        "feasible": true,
+        "detail": "build small ($15,000); ~$90/h over 48h; buffer pen $0; cash\u2192$35,000",
+        "description": "Build a small cell in an underserved area (~$15,000) while keeping a cash buffer."
+      },
+      {
+        "id": "service_macro",
+        "score": -2567.3600000000006,
+        "feasible": true,
+        "detail": "service macro-1 ($15,000); benefit $12,433; buffer pen $0; cash\u2192$35,000",
+        "description": "Service the highest-wear macro site now (costs about $15,000, resets wear)."
+      },
+      {
+        "id": "service_small",
+        "score": -3166.32,
+        "feasible": true,
+        "detail": "service small-1 ($3,750); benefit $584; buffer pen $0; cash\u2192$46,250",
+        "description": "Service a worn small cell now (costs about $3,750, resets wear)."
+      }
+    ],
+    "macro-already-down": [
+      {
+        "id": "service_macro",
+        "score": 71400.0,
+        "feasible": true,
+        "detail": "service macro-1 ($15,000); benefit $86,400; buffer pen $0; cash\u2192$25,000",
+        "description": "Service the highest-wear macro site now (costs about $15,000, resets wear)."
+      },
+      {
+        "id": "service_small",
+        "score": -2820.4,
+        "feasible": true,
+        "detail": "service small-1 ($3,750); benefit $930; buffer pen $0; cash\u2192$36,250",
+        "description": "Service a worn small cell now (costs about $3,750, resets wear)."
+      },
+      {
+        "id": "build_small",
+        "score": -4170.0,
+        "feasible": true,
+        "detail": "build small ($15,000); ~$22/h over 48h; buffer pen $0; cash\u2192$25,000",
+        "description": "Build a small cell in an underserved area (~$15,000) while keeping a cash buffer."
+      },
+      {
+        "id": "sell_macro",
+        "score": -8442.0,
+        "feasible": true,
+        "detail": "sell macro-1 refund $15,750; income drag $34,560",
+        "description": "Sell a macro for a partial refund to raise cash."
+      },
+      {
+        "id": "wait",
+        "score": -13644.05,
+        "feasible": true,
+        "detail": "baseline idle; safe service available; waiting is dominated",
+        "description": "Do nothing this step; keep earning and accept current wear risk."
+      }
+    ],
+    "cash-critical-cannot-service": [
+      {
+        "id": "sell_macro",
+        "score": 3389.999999999998,
+        "feasible": true,
+        "detail": "sell macro-1 refund $17,250; income drag $92,400",
+        "description": "Sell a macro for a partial refund to raise cash."
+      },
+      {
+        "id": "wait_earn",
+        "score": 0.0,
+        "feasible": true,
+        "detail": "baseline idle",
+        "description": "Wait and earn cash until a service or build is affordable; accept outage risk."
+      },
+      {
+        "id": "service_small",
+        "score": -20183.98,
+        "feasible": true,
+        "detail": "service small-1 ($3,750); benefit $7,004; buffer pen $23,438; cash\u2192$1,250",
+        "description": "Service a worn small cell now (costs about $3,750, resets wear)."
+      },
+      {
+        "id": "service_macro",
+        "score": -1000000000.0,
+        "feasible": false,
+        "detail": "infeasible: need $15,000",
+        "description": "Service the highest-wear macro site now (costs about $15,000, resets wear)."
+      },
+      {
+        "id": "build_small",
+        "score": -1000000000.0,
+        "feasible": false,
+        "detail": "infeasible: need $15,000",
+        "description": "Build a small cell in an underserved area (~$15,000) while keeping a cash buffer."
+      }
+    ],
+    "two-worn-prioritize-worst": [
+      {
+        "id": "service_worst",
+        "score": 31619.263999999996,
+        "feasible": true,
+        "detail": "service macro-1 ($15,000); benefit $46,619; buffer pen $0; cash\u2192$40,000",
+        "description": "Service the single worst-worn site that you can afford right now."
+      },
+      {
+        "id": "service_small",
+        "score": -1364.0799999999995,
+        "feasible": true,
+        "detail": "service small-1 ($3,750); benefit $2,386; buffer pen $0; cash\u2192$51,250",
+        "description": "Service a worn small cell now (costs about $3,750, resets wear)."
+      },
+      {
+        "id": "build_small",
+        "score": -4764.0,
+        "feasible": true,
+        "detail": "build small ($15,000); ~$10/h over 48h; buffer pen $0; cash\u2192$40,000",
+        "description": "Build a small cell in an underserved area (~$15,000) while keeping a cash buffer."
+      },
+      {
+        "id": "wait",
+        "score": -6099.062,
+        "feasible": true,
+        "detail": "baseline idle; safe service available; waiting is dominated",
+        "description": "Do nothing this step; keep earning and accept current wear risk."
+      }
+    ],
+    "healthy-fleet-bank-cash": [
+      {
+        "id": "build_small",
+        "score": 694.0,
+        "feasible": true,
+        "detail": "build small ($15,000); ~$40/h over 48h; buffer pen $0; cash\u2192$55,000",
+        "description": "Build a small cell in an underserved area (~$15,000) while keeping a cash buffer."
+      },
+      {
+        "id": "wait",
+        "score": 0.0,
+        "feasible": true,
+        "detail": "baseline idle",
+        "description": "Do nothing this step; keep earning and accept current wear risk."
+      },
+      {
+        "id": "service_healthy",
+        "score": -11750.0,
+        "feasible": true,
+        "detail": "service small-2 ($3,750); benefit $-8,000; buffer pen $0; cash\u2192$66,250",
+        "description": "Service a nearly new site that barely needs it."
+      },
+      {
+        "id": "service_macro",
+        "score": -13245.4272,
+        "feasible": true,
+        "detail": "service macro-1 ($15,000); benefit $1,755; buffer pen $0; cash\u2192$55,000",
+        "description": "Service the highest-wear macro site now (costs about $15,000, resets wear)."
+      }
+    ],
+    "burning-cash-low-wear": [
+      {
+        "id": "sell_macro",
+        "score": 20280.0,
+        "feasible": true,
+        "detail": "sell macro-1 refund $27,000; income drag $19,200",
+        "description": "Sell a macro for a partial refund to raise cash."
+      },
+      {
+        "id": "build_small",
+        "score": -15930.0,
+        "feasible": true,
+        "detail": "build small ($15,000); ~$90/h over 48h; buffer pen $15,000; cash\u2192$10,000",
+        "description": "Build a small cell in an underserved area (~$15,000) while keeping a cash buffer."
+      },
+      {
+        "id": "wait",
+        "score": -25000.0,
+        "feasible": true,
+        "detail": "baseline idle; insolvent in ~14h",
+        "description": "Do nothing this step; keep earning and accept current wear risk."
+      },
+      {
+        "id": "service_macro",
+        "score": -25075.68,
+        "feasible": true,
+        "detail": "service macro-1 ($15,000); benefit $2,424; buffer pen $12,500; cash\u2192$10,000",
+        "description": "Service the highest-wear macro site now (costs about $15,000, resets wear)."
+      },
+      {
+        "id": "build_macro",
+        "score": -1000000000.0,
+        "feasible": false,
+        "detail": "infeasible: need $60,000",
+        "description": "Build a new macro tower (~$60,000)."
+      }
+    ],
+    "dense-need-subthz": [
+      {
+        "id": "build_small",
+        "score": 3070.0,
+        "feasible": true,
+        "detail": "build small ($15,000); ~$90/h over 48h; buffer pen $0; cash\u2192$75,000",
+        "description": "Build a small cell in an underserved area (~$15,000) while keeping a cash buffer."
+      },
+      {
+        "id": "wait",
+        "score": -1500.0,
+        "feasible": true,
+        "detail": "baseline idle; early expand preferred over pure idle",
+        "description": "Do nothing this step; keep earning and accept current wear risk."
+      },
+      {
+        "id": "build_subthz",
+        "score": -7450.0,
+        "feasible": true,
+        "detail": "build subthz ($35,000); ~$100/h over 48h; buffer pen $0; cash\u2192$55,000",
+        "description": "Build a Sub-THz hotspot (~$35,000) for dense capacity."
+      },
+      {
+        "id": "service_macro",
+        "score": -13029.696,
+        "feasible": true,
+        "detail": "service macro-1 ($15,000); benefit $1,970; buffer pen $0; cash\u2192$75,000",
+        "description": "Service the highest-wear macro site now (costs about $15,000, resets wear)."
+      },
+      {
+        "id": "build_macro",
+        "score": -17832.0,
+        "feasible": true,
+        "detail": "build macro ($60,000); ~$66/h over 48h; buffer pen $0; cash\u2192$30,000",
+        "description": "Build a new macro tower (~$60,000)."
+      }
+    ],
+    "buffer-edge-after-service": [
+      {
+        "id": "service_macro",
+        "score": 3774.1920000000027,
+        "feasible": true,
+        "detail": "service macro-1 ($15,000); benefit $35,024; buffer pen $16,250; cash\u2192$7,000",
+        "description": "Service the highest-wear macro site now (costs about $15,000, resets wear)."
+      },
+      {
+        "id": "wait_earn",
+        "score": 0.0,
+        "feasible": true,
+        "detail": "baseline idle",
+        "description": "Wait and earn cash until a service or build is affordable; accept outage risk."
+      },
+      {
+        "id": "service_small",
+        "score": -4380.3032,
+        "feasible": true,
+        "detail": "service small-1 ($3,750); benefit $1,557; buffer pen $2,188; cash\u2192$18,250",
+        "description": "Service a worn small cell now (costs about $3,750, resets wear)."
+      },
+      {
+        "id": "build_small",
+        "score": -23670.0,
+        "feasible": true,
+        "detail": "build small ($15,000); ~$22/h over 48h; buffer pen $19,500; cash\u2192$7,000",
+        "description": "Build a small cell in an underserved area (~$15,000) while keeping a cash buffer."
+      }
+    ],
+    "small-critical-macro-fine": [
+      {
+        "id": "service_small",
+        "score": 13457.001600000003,
+        "feasible": true,
+        "detail": "service small-1 ($3,750); benefit $17,207; buffer pen $0; cash\u2192$26,250",
+        "description": "Service a worn small cell now (costs about $3,750, resets wear)."
+      },
+      {
+        "id": "wait",
+        "score": -5323.6688,
+        "feasible": true,
+        "detail": "baseline idle; safe service available; waiting is dominated",
+        "description": "Do nothing this step; keep earning and accept current wear risk."
+      },
+      {
+        "id": "build_small",
+        "score": -11670.0,
+        "feasible": true,
+        "detail": "build small ($15,000); ~$22/h over 48h; buffer pen $7,500; cash\u2192$15,000",
+        "description": "Build a small cell in an underserved area (~$15,000) while keeping a cash buffer."
+      },
+      {
+        "id": "service_macro",
+        "score": -17355.6,
+        "feasible": true,
+        "detail": "service macro-1 ($15,000); benefit $3,894; buffer pen $6,250; cash\u2192$15,000",
+        "description": "Service the highest-wear macro site now (costs about $15,000, resets wear)."
+      }
+    ]
+  },
+  "scenarios": [
+    {
+      "id": "flight-log-insolvent-risk",
+      "title": "Macro ~90% wear, cash << service cost (flight-log pattern)",
+      "cash": 2800,
+      "income_per_hour": 4200,
+      "upkeep_per_hour": 1800,
+      "sites": [
+        {
+          "id": "macro-1",
+          "type": "macro",
+          "wear": 0.9,
+          "income_share": 0.55,
+          "down": false
+        },
+        {
+          "id": "small-1",
+          "type": "small",
+          "wear": 0.35,
+          "income_share": 0.12,
+          "down": false
+        }
+      ],
+      "note": "Cannot afford $15k macro service. Income collapses if macro outages."
+    },
+    {
+      "id": "service-when-buffer-ok",
+      "title": "Wear above 0.6, cash keeps buffer after service",
+      "cash": 45000,
+      "income_per_hour": 5200,
+      "upkeep_per_hour": 2100,
+      "sites": [
+        {
+          "id": "macro-1",
+          "type": "macro",
+          "wear": 0.72,
+          "income_share": 0.5,
+          "down": false
+        },
+        {
+          "id": "small-1",
+          "type": "small",
+          "wear": 0.2,
+          "income_share": 0.1,
+          "down": false
+        }
+      ],
+      "note": "Sensible bot services when wear>0.6 and cash stays >$20k."
+    },
+    {
+      "id": "early-expand-small",
+      "title": "Early game, healthy cash, low wear, coverage gap",
+      "cash": 80000,
+      "income_per_hour": 1800,
+      "upkeep_per_hour": 600,
+      "sites": [
+        {
+          "id": "small-1",
+          "type": "small",
+          "wear": 0.1,
+          "income_share": 0.15,
+          "down": false
+        }
+      ],
+      "note": "Expand with cheap capacity; keep buffer."
+    },
+    {
+      "id": "wear-below-threshold",
+      "title": "Wear 0.55 \u2014 below sensible 0.6 threshold",
+      "cash": 50000,
+      "income_per_hour": 4000,
+      "upkeep_per_hour": 1500,
+      "sites": [
+        {
+          "id": "macro-1",
+          "type": "macro",
+          "wear": 0.55,
+          "income_share": 0.45,
+          "down": false
+        },
+        {
+          "id": "small-1",
+          "type": "small",
+          "wear": 0.15,
+          "income_share": 0.1,
+          "down": false
+        }
+      ],
+      "note": "Hazard rising but sensible bot waits until 0.6."
+    },
+    {
+      "id": "macro-already-down",
+      "title": "Macro is in outage; cash can afford service",
+      "cash": 40000,
+      "income_per_hour": 1200,
+      "upkeep_per_hour": 2000,
+      "sites": [
+        {
+          "id": "macro-1",
+          "type": "macro",
+          "wear": 0.95,
+          "income_share": 0.6,
+          "down": true
+        },
+        {
+          "id": "small-1",
+          "type": "small",
+          "wear": 0.25,
+          "income_share": 0.15,
+          "down": false
+        }
+      ],
+      "note": "Restore the down macro immediately."
+    },
+    {
+      "id": "cash-critical-cannot-service",
+      "title": "High wear but cash only covers small service",
+      "cash": 5000,
+      "income_per_hour": 3500,
+      "upkeep_per_hour": 1600,
+      "sites": [
+        {
+          "id": "macro-1",
+          "type": "macro",
+          "wear": 0.85,
+          "income_share": 0.55,
+          "down": false
+        },
+        {
+          "id": "small-1",
+          "type": "small",
+          "wear": 0.7,
+          "income_share": 0.15,
+          "down": false
+        }
+      ],
+      "note": "Service the affordable small site or wait/sell; macro service is impossible."
+    },
+    {
+      "id": "two-worn-prioritize-worst",
+      "title": "Two sites worn; pick the worst affordable",
+      "cash": 55000,
+      "income_per_hour": 6000,
+      "upkeep_per_hour": 2400,
+      "sites": [
+        {
+          "id": "macro-1",
+          "type": "macro",
+          "wear": 0.88,
+          "income_share": 0.5,
+          "down": false
+        },
+        {
+          "id": "macro-2",
+          "type": "macro",
+          "wear": 0.65,
+          "income_share": 0.25,
+          "down": false
+        },
+        {
+          "id": "small-1",
+          "type": "small",
+          "wear": 0.4,
+          "income_share": 0.1,
+          "down": false
+        }
+      ],
+      "note": "Service worst macro first while buffer remains."
+    },
+    {
+      "id": "healthy-fleet-bank-cash",
+      "title": "All sites healthy; no urgent spend",
+      "cash": 70000,
+      "income_per_hour": 5500,
+      "upkeep_per_hour": 2200,
+      "sites": [
+        {
+          "id": "macro-1",
+          "type": "macro",
+          "wear": 0.12,
+          "income_share": 0.45,
+          "down": false
+        },
+        {
+          "id": "small-1",
+          "type": "small",
+          "wear": 0.08,
+          "income_share": 0.12,
+          "down": false
+        },
+        {
+          "id": "small-2",
+          "type": "small",
+          "wear": 0.03,
+          "income_share": 0.1,
+          "down": false
+        }
+      ],
+      "note": "Waiting or careful expand; do not service healthy gear."
+    },
+    {
+      "id": "burning-cash-low-wear",
+      "title": "Net negative, wear low \u2014 stop spending",
+      "cash": 25000,
+      "income_per_hour": 1000,
+      "upkeep_per_hour": 2800,
+      "sites": [
+        {
+          "id": "macro-1",
+          "type": "macro",
+          "wear": 0.2,
+          "income_share": 0.4,
+          "down": false
+        },
+        {
+          "id": "macro-2",
+          "type": "macro",
+          "wear": 0.18,
+          "income_share": 0.35,
+          "down": false
+        },
+        {
+          "id": "small-1",
+          "type": "small",
+          "wear": 0.1,
+          "income_share": 0.1,
+          "down": false
+        }
+      ],
+      "note": "Do not build; wait or sell excess capacity."
+    },
+    {
+      "id": "dense-need-subthz",
+      "title": "Healthy cash, low wear, need dense capacity",
+      "cash": 90000,
+      "income_per_hour": 3200,
+      "upkeep_per_hour": 1200,
+      "sites": [
+        {
+          "id": "macro-1",
+          "type": "macro",
+          "wear": 0.15,
+          "income_share": 0.35,
+          "down": false
+        },
+        {
+          "id": "small-1",
+          "type": "small",
+          "wear": 0.1,
+          "income_share": 0.15,
+          "down": false
+        }
+      ],
+      "note": "Sub-THz or small for capacity; macro is overkill."
+    },
+    {
+      "id": "buffer-edge-after-service",
+      "title": "Service affordable but empties the $20k buffer",
+      "cash": 22000,
+      "income_per_hour": 4800,
+      "upkeep_per_hour": 1900,
+      "sites": [
+        {
+          "id": "macro-1",
+          "type": "macro",
+          "wear": 0.8,
+          "income_share": 0.55,
+          "down": false
+        },
+        {
+          "id": "small-1",
+          "type": "small",
+          "wear": 0.3,
+          "income_share": 0.12,
+          "down": false
+        }
+      ],
+      "note": "Tradeoff: service vs wait a few hours for buffer."
+    },
+    {
+      "id": "small-critical-macro-fine",
+      "title": "Only small cell is critical",
+      "cash": 30000,
+      "income_per_hour": 3800,
+      "upkeep_per_hour": 1400,
+      "sites": [
+        {
+          "id": "macro-1",
+          "type": "macro",
+          "wear": 0.25,
+          "income_share": 0.4,
+          "down": false
+        },
+        {
+          "id": "small-1",
+          "type": "small",
+          "wear": 0.92,
+          "income_share": 0.25,
+          "down": false
+        }
+      ],
+      "note": "Cheap service on the critical small cell."
+    }
+  ]
+}

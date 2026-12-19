@@ -21,6 +21,16 @@ SEMIF_DIR=/tmp/SemIf python scripts/semif/smoke_semif_netcity.py
 
 Fixture: `netcity-decisions.jsonl`. Results: `smoke-results.jsonl`.
 
+## Optimality analysis (12 scenarios)
+
+Compares SemIf’s choice to a NetCity **economics oracle** (service/build costs, wear² outage hazard, cash buffer, sensible-bot rules):
+
+```bash
+SEMIF_DIR=/tmp/SemIf python scripts/semif/analyze_semif_optimality.py
+```
+
+Writes `optimality-report.md` and `optimality-results.json`. On CPU `Qwen3-0.6B` expect modest match rates (method works; small model is the quality floor).
+
 ## Self-host / larger models
 
 On a machine with a GPU, point at SemIf’s pinned 4B model:
