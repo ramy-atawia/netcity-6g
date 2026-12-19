@@ -46,9 +46,9 @@ const STORAGE_KEY = "netcity-world-v3";
 /** Real ms between 0.25 game-hour steps. Slow ≈ 72s/day so you can react. */
 type Speed = "slow" | "normal" | "fast";
 const SPEED_MS: Record<Speed, number> = { slow: 750, normal: 400, fast: 200 };
-/** Ask SemIf about every N game hours while playing. */
-const COACH_EVERY_HOURS = 2;
-const COACH_DENY_COOLDOWN_HOURS = 6;
+/** Ask SemIf about every N game hours while playing (paused while a popup is open). */
+const COACH_EVERY_HOURS = 12;
+const COACH_DENY_COOLDOWN_HOURS = 24;
 
 type SemIfOffer = {
   option: CoachOption;
@@ -91,6 +91,8 @@ export function GameApp() {
   const recorderRef = useRef<FlightRecorder | null>(null);
   const sessionIdRef = useRef("pending");
   const coachBusyRef = useRef(false);
+  const coachOpenRef = useRef(false);
+  const coachOfferRef = useRef<SemIfOffer | null>(null);
   const lastCoachAtRef = useRef(-999);
   const denyUntilRef = useRef(0);
   const deniedIdsRef = useRef<Set<string>>(new Set());
@@ -178,6 +180,8 @@ export function GameApp() {
     const tickMs = SPEED_MS[speed];
     const id = setInterval(() => {
       if (document.hidden) return;
+      // Freeze the world while the SemIf popup is open so it can't re-ask / re-render-dismiss.
+      if (coachOpenRef.current) return;
       setG((s) => advance(s, STEP_HOURS, { recorder: recorderRef.current ?? undefined }));
       const rec = recorderRef.current;
       setFlightCount(rec?.size() ?? 0);
@@ -308,10 +312,22 @@ export function GameApp() {
     act(service(g, siteId), { action: "service", detail: { siteId, type: g.sites.find((s) => s.id === siteId)?.type }, cashBefore: g.cash });
   };
 
+  const closeCoach = (mode: "confirm" | "deny") => {
+    const offer = coachOfferRef.current;
+    if (mode === "deny" && offer) deniedIdsRef.current.add(offer.option.id);
+    if (mode === "deny") denyUntilRef.current = latest.current.t + COACH_DENY_COOLDOWN_HOURS;
+    lastCoachAtRef.current = latest.current.t;
+    coachOfferRef.current = null;
+    coachOpenRef.current = false;
+    setCoachOffer(null);
+    setCoachOpen(false);
+  };
+
   const askSemIf = async (state: GameState) => {
     if (coachBusyRef.current || state.status !== "playing") return;
+    if (coachOpenRef.current || coachOfferRef.current) return;
     if (state.t < denyUntilRef.current) return;
-    if (coachOpen) return;
+    if (state.t - lastCoachAtRef.current < COACH_EVERY_HOURS) return;
     const options = buildCoachOptions(state);
     if (options.length < 2) return;
     const filtered = options.filter((o) => !deniedIdsRef.current.has(o.id));
@@ -341,6 +357,10 @@ export function GameApp() {
         setCoachError(data.hint ?? data.detail ?? data.error ?? `SemIf HTTP ${res.status}`);
         return;
       }
+      // Ignore late answers if the player already has a popup or denied recently.
+      if (coachOpenRef.current || coachOfferRef.current) return;
+      if (latest.current.t < denyUntilRef.current) return;
+
       const choice = data.choice;
       const picked = filtered.find((o) => o.id === choice);
       if (!picked || !choice) {
@@ -349,18 +369,19 @@ export function GameApp() {
         return;
       }
       setCoachStatus("ready");
-      if (picked.action.kind === "wait") {
-        lastCoachAtRef.current = state.t;
-        return;
-      }
-      setCoachOffer({
+      lastCoachAtRef.current = latest.current.t;
+      if (picked.action.kind === "wait") return;
+
+      const offer: SemIfOffer = {
         option: picked,
         confidence: data.confidence ?? data.probabilities?.[choice] ?? 0,
         probabilities: data.probabilities ?? {},
         model: data.model?.source,
-      });
+      };
+      coachOfferRef.current = offer;
+      coachOpenRef.current = true;
+      setCoachOffer(offer);
       setCoachOpen(true);
-      lastCoachAtRef.current = state.t;
     } catch (err) {
       setCoachStatus("down");
       setCoachError(err instanceof Error ? err.message : String(err));
@@ -386,15 +407,15 @@ export function GameApp() {
   }, [ready, playing]);
 
   useEffect(() => {
-    if (!ready || !playing || coachOpen) return;
-    if (g.t - lastCoachAtRef.current < COACH_EVERY_HOURS) return;
+    if (!ready || !playing || coachOpenRef.current) return;
     void askSemIf(g);
     // eslint-disable-next-line react-hooks/exhaustive-deps -- poll on game time only
-  }, [ready, playing, g.t, coachOpen]);
+  }, [ready, playing, g.t]);
 
   const confirmCoach = () => {
-    if (!coachOffer) return;
-    const a = coachOffer.option.action;
+    const offer = coachOfferRef.current;
+    if (!offer) return;
+    const a = offer.option.action;
     coachConfirmingRef.current = true;
     if (a.kind === "service") {
       act(service(g, a.siteId), { action: "service", detail: { siteId: a.siteId, type: a.type, source: "semif" }, cashBefore: g.cash });
@@ -403,15 +424,11 @@ export function GameApp() {
     } else if (a.kind === "sell") {
       act(sell(g, a.siteId), { action: "sell", detail: { siteId: a.siteId, type: a.type, source: "semif" }, cashBefore: g.cash });
     }
-    setCoachOffer(null);
-    setCoachOpen(false);
+    closeCoach("confirm");
   };
 
   const denyCoach = () => {
-    if (coachOffer) deniedIdsRef.current.add(coachOffer.option.id);
-    denyUntilRef.current = g.t + COACH_DENY_COOLDOWN_HOURS;
-    setCoachOffer(null);
-    setCoachOpen(false);
+    closeCoach("deny");
   };
 
   const coachTarget =
@@ -494,7 +511,8 @@ export function GameApp() {
             disabled={coachStatus === "asking" || coachStatus === "down" || !playing}
             onClick={() => {
               lastCoachAtRef.current = -999;
-              void askSemIf(g);
+              denyUntilRef.current = 0;
+              void askSemIf(latest.current);
             }}
           >
             Ask SemIf now
@@ -784,24 +802,32 @@ export function GameApp() {
 
       <Dialog
         open={coachOpen}
-        onOpenChange={(open) => {
+        disablePointerDismissal
+        onOpenChange={(open, details) => {
           if (open) {
+            coachOpenRef.current = true;
             setCoachOpen(true);
+            return;
+          }
+          // Ignore focus/outside dismissals from the live map re-rendering under the modal.
+          if (details.reason === "focus-out" || details.reason === "outside-press") {
+            details.cancel();
             return;
           }
           if (coachConfirmingRef.current) {
             coachConfirmingRef.current = false;
-            setCoachOpen(false);
+            closeCoach("confirm");
             return;
           }
-          denyCoach();
+          // escapeKey / closePress / explicit Deny
+          closeCoach("deny");
         }}
       >
-        <DialogContent className="sm:max-w-md" data-testid="semif-coach-dialog">
+        <DialogContent className="sm:max-w-md" data-testid="semif-coach-dialog" showCloseButton={false}>
           <DialogHeader>
             <DialogTitle>{coachTitle}</DialogTitle>
             <DialogDescription>
-              SemIf recommendation on the highlighted grid cell. Confirm to apply it, or deny to skip.
+              SemIf recommendation on the highlighted grid cell. Confirm to apply it, or deny to skip. Time is paused while this is open.
             </DialogDescription>
           </DialogHeader>
           {coachOffer && (
