@@ -31,6 +31,20 @@ SEMIF_DIR=/tmp/SemIf python scripts/semif/analyze_semif_optimality.py
 
 Writes `optimality-report.md` and `optimality-results.json`. On CPU `Qwen3-0.6B` expect modest match rates (method works; small model is the quality floor).
 
+## Prompt / context A/B
+
+```bash
+SEMIF_DIR=/tmp/SemIf python scripts/semif/prompt_ab_experiment.py
+```
+
+On `Qwen3-0.6B`, **`J_prod_shortlist_rich_policy_system`** lifted exact match from ~25% → **75%** and cut infeasible picks to **0** by:
+1. dropping unaffordable options before SemIf runs,
+2. rich operator briefing in `state`,
+3. explicit policy in `question`,
+4. optional NetCity system prompt (forks SemIf’s frozen default).
+
+See `prompt-ab-report.md`.
+
 ## Self-host / larger models
 
 On a machine with a GPU, point at SemIf’s pinned 4B model:
