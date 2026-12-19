@@ -2,10 +2,23 @@
 
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Button } from "@/components/ui/button";
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogFooter,
+  DialogHeader,
+  DialogTitle,
+} from "@/components/ui/dialog";
 import { params } from "./params";
 import { DiagnosticsPanel } from "./diagnostics-panel";
 import { getOrCreateSessionId, resetSessionId, uploadFlightLog } from "./flight-upload";
 import { createFlightRecorder, type FlightRecorder } from "./recorder";
+import {
+  buildCoachOptions,
+  buildSemIfPayload,
+  type CoachOption,
+} from "./candidates";
 import {
   COLS,
   ROWS,
@@ -33,6 +46,16 @@ const STORAGE_KEY = "netcity-world-v3";
 /** Real ms between 0.25 game-hour steps. Slow ≈ 72s/day so you can react. */
 type Speed = "slow" | "normal" | "fast";
 const SPEED_MS: Record<Speed, number> = { slow: 750, normal: 400, fast: 200 };
+/** Ask SemIf about every N game hours while playing. */
+const COACH_EVERY_HOURS = 2;
+const COACH_DENY_COOLDOWN_HOURS = 6;
+
+type SemIfOffer = {
+  option: CoachOption;
+  confidence: number;
+  probabilities: Record<string, number>;
+  model?: string;
+};
 const ZONE_STYLE: Record<string, string> = {
   home: "bg-sky-900/60",
   shops: "bg-amber-800/60",
@@ -61,8 +84,17 @@ export function GameApp() {
   const [sessionId, setSessionId] = useState("pending");
   const [speed, setSpeed] = useState<Speed>("slow");
   const [modelFault, setModelFault] = useState<string | null>(null);
+  const [coachOffer, setCoachOffer] = useState<SemIfOffer | null>(null);
+  const [coachOpen, setCoachOpen] = useState(false);
+  const [coachStatus, setCoachStatus] = useState<"off" | "ready" | "asking" | "down">("off");
+  const [coachError, setCoachError] = useState<string | null>(null);
   const recorderRef = useRef<FlightRecorder | null>(null);
   const sessionIdRef = useRef("pending");
+  const coachBusyRef = useRef(false);
+  const lastCoachAtRef = useRef(-999);
+  const denyUntilRef = useRef(0);
+  const deniedIdsRef = useRef<Set<string>>(new Set());
+  const coachConfirmingRef = useRef(false);
   if (!recorderRef.current) recorderRef.current = createFlightRecorder({ seed: g.seed, mode: "standard", stage: 4 });
 
   useEffect(() => {
@@ -276,6 +308,126 @@ export function GameApp() {
     act(service(g, siteId), { action: "service", detail: { siteId, type: g.sites.find((s) => s.id === siteId)?.type }, cashBefore: g.cash });
   };
 
+  const askSemIf = async (state: GameState) => {
+    if (coachBusyRef.current || state.status !== "playing") return;
+    if (state.t < denyUntilRef.current) return;
+    if (coachOpen) return;
+    const options = buildCoachOptions(state);
+    if (options.length < 2) return;
+    const filtered = options.filter((o) => !deniedIdsRef.current.has(o.id));
+    if (filtered.length < 2) return;
+
+    coachBusyRef.current = true;
+    setCoachStatus("asking");
+    setCoachError(null);
+    try {
+      const payload = buildSemIfPayload(state, filtered);
+      const res = await fetch("/api/coach/decide", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload),
+      });
+      const data = (await res.json()) as {
+        choice?: string;
+        confidence?: number;
+        probabilities?: Record<string, number>;
+        model?: { source?: string };
+        error?: string;
+        detail?: string;
+        hint?: string;
+      };
+      if (!res.ok) {
+        setCoachStatus("down");
+        setCoachError(data.hint ?? data.detail ?? data.error ?? `SemIf HTTP ${res.status}`);
+        return;
+      }
+      const choice = data.choice;
+      const picked = filtered.find((o) => o.id === choice);
+      if (!picked || !choice) {
+        setCoachStatus("ready");
+        setCoachError("SemIf returned an unknown option");
+        return;
+      }
+      setCoachStatus("ready");
+      if (picked.action.kind === "wait") {
+        lastCoachAtRef.current = state.t;
+        return;
+      }
+      setCoachOffer({
+        option: picked,
+        confidence: data.confidence ?? data.probabilities?.[choice] ?? 0,
+        probabilities: data.probabilities ?? {},
+        model: data.model?.source,
+      });
+      setCoachOpen(true);
+      lastCoachAtRef.current = state.t;
+    } catch (err) {
+      setCoachStatus("down");
+      setCoachError(err instanceof Error ? err.message : String(err));
+    } finally {
+      coachBusyRef.current = false;
+    }
+  };
+
+  useEffect(() => {
+    if (!ready || !playing) return;
+    void fetch("/api/coach/decide")
+      .then(async (r) => {
+        setCoachStatus(r.ok ? "ready" : "down");
+        if (!r.ok) {
+          const d = (await r.json().catch(() => ({}))) as { detail?: string };
+          setCoachError(d.detail ?? "SemIf server unreachable");
+        }
+      })
+      .catch(() => {
+        setCoachStatus("down");
+        setCoachError("SemIf server unreachable");
+      });
+  }, [ready, playing]);
+
+  useEffect(() => {
+    if (!ready || !playing || coachOpen) return;
+    if (g.t - lastCoachAtRef.current < COACH_EVERY_HOURS) return;
+    void askSemIf(g);
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- poll on game time only
+  }, [ready, playing, g.t, coachOpen]);
+
+  const confirmCoach = () => {
+    if (!coachOffer) return;
+    const a = coachOffer.option.action;
+    coachConfirmingRef.current = true;
+    if (a.kind === "service") {
+      act(service(g, a.siteId), { action: "service", detail: { siteId: a.siteId, type: a.type, source: "semif" }, cashBefore: g.cash });
+    } else if (a.kind === "build") {
+      act(build(g, a.type, a.x, a.y), { action: "build", detail: { type: a.type, x: a.x, y: a.y, source: "semif" }, cashBefore: g.cash });
+    } else if (a.kind === "sell") {
+      act(sell(g, a.siteId), { action: "sell", detail: { siteId: a.siteId, type: a.type, source: "semif" }, cashBefore: g.cash });
+    }
+    setCoachOffer(null);
+    setCoachOpen(false);
+  };
+
+  const denyCoach = () => {
+    if (coachOffer) deniedIdsRef.current.add(coachOffer.option.id);
+    denyUntilRef.current = g.t + COACH_DENY_COOLDOWN_HOURS;
+    setCoachOffer(null);
+    setCoachOpen(false);
+  };
+
+  const coachTarget =
+    coachOffer && (coachOffer.option.action.kind === "service" || coachOffer.option.action.kind === "build" || coachOffer.option.action.kind === "sell")
+      ? { x: coachOffer.option.action.x, y: coachOffer.option.action.y }
+      : null;
+
+  const coachTitle = (() => {
+    if (!coachOffer) return "SemIf recommendation";
+    const a = coachOffer.option.action;
+    if (a.kind === "service") return `Service ${SITES[a.type].label} at (${a.x},${a.y})?`;
+    if (a.kind === "build") return `Build ${SITES[a.type].label} at (${a.x},${a.y})?`;
+    if (a.kind === "sell") return `Sell ${SITES[a.type].label} at (${a.x},${a.y})?`;
+    return "SemIf recommendation";
+  })();
+
   return (
     <main className="mx-auto flex w-full max-w-6xl flex-1 flex-col gap-4 p-3 sm:p-6">
       <header className="flex flex-wrap items-end justify-between gap-3">
@@ -309,6 +461,43 @@ export function GameApp() {
           </div>
           <Button type="button" size="sm" variant="outline" onClick={() => setModelFault(null)}>
             Dismiss
+          </Button>
+        </div>
+      )}
+
+      {playing && (
+        <div
+          className="flex flex-wrap items-center justify-between gap-2 rounded-xl border bg-card px-3 py-2 text-xs"
+          data-testid="semif-coach-status"
+          role="status"
+        >
+          <div>
+            <span className="font-semibold">SemIf coach</span>
+            <span className="text-muted-foreground">
+              {" "}
+              —{" "}
+              {coachStatus === "asking"
+                ? "asking SemIf…"
+                : coachStatus === "ready"
+                  ? "live (no heuristic)"
+                  : coachStatus === "down"
+                    ? "offline — start scripts/semif/semif_server.py"
+                    : "starting…"}
+            </span>
+            {coachError && <span className="ml-2 text-red-400">{coachError}</span>}
+          </div>
+          <Button
+            type="button"
+            size="sm"
+            variant="outline"
+            data-testid="semif-ask-now"
+            disabled={coachStatus === "asking" || coachStatus === "down" || !playing}
+            onClick={() => {
+              lastCoachAtRef.current = -999;
+              void askSemIf(g);
+            }}
+          >
+            Ask SemIf now
           </Button>
         </div>
       )}
@@ -381,18 +570,21 @@ export function GameApp() {
                   : wearLevel === "warn"
                     ? "bg-amber-400 text-slate-900 ring-2 ring-amber-200"
                     : "bg-white text-slate-900";
+              const coachHere = coachTarget?.x === x && coachTarget?.y === y;
               return (
                 <button
                   key={i}
                   type="button"
                   data-testid={`tile-${x}-${y}`}
-                  aria-label={`${ZONE_NAME[t.zone]} at ${x},${y}${site ? `, ${SITES[site.type].label}${siteDown ? " down" : ""}, ${Math.round(site.wear * 100)}% worn` : ""}`}
+                  aria-label={`${ZONE_NAME[t.zone]} at ${x},${y}${site ? `, ${SITES[site.type].label}${siteDown ? " down" : ""}, ${Math.round(site.wear * 100)}% worn` : ""}${coachHere ? ", SemIf recommendation" : ""}`}
                   onMouseEnter={() => setHover({ x, y })}
                   onFocus={() => setHover({ x, y })}
                   onClick={() => click(x, y)}
                   className={`relative flex aspect-square min-w-0 items-center justify-center rounded-md text-[10px] font-medium outline-none transition focus-visible:ring-2 focus-visible:ring-white ${ZONE_STYLE[t.zone]} ${
                     settled ? `ring-2 ring-inset ${servedColor(ev.tiles[i]?.served ?? 0)}` : t.zone === "water" ? "" : "opacity-60"
-                  } ${inPreview ? "brightness-150 outline outline-2 outline-sky-300" : ""}`}
+                  } ${inPreview ? "brightness-150 outline outline-2 outline-sky-300" : ""} ${
+                    coachHere ? "z-10 outline outline-2 outline-offset-1 outline-violet-300 ring-2 ring-violet-400/80 animate-pulse" : ""
+                  }`}
                 >
                   {site ? (
                     <span className={`flex size-6 items-center justify-center rounded-full text-xs font-bold sm:size-8 sm:text-sm ${siteBadge}`}>
@@ -589,6 +781,53 @@ export function GameApp() {
           </div>
         </aside>
       </div>
+
+      <Dialog
+        open={coachOpen}
+        onOpenChange={(open) => {
+          if (open) {
+            setCoachOpen(true);
+            return;
+          }
+          if (coachConfirmingRef.current) {
+            coachConfirmingRef.current = false;
+            setCoachOpen(false);
+            return;
+          }
+          denyCoach();
+        }}
+      >
+        <DialogContent className="sm:max-w-md" data-testid="semif-coach-dialog">
+          <DialogHeader>
+            <DialogTitle>{coachTitle}</DialogTitle>
+            <DialogDescription>
+              SemIf recommendation on the highlighted grid cell. Confirm to apply it, or deny to skip.
+            </DialogDescription>
+          </DialogHeader>
+          {coachOffer && (
+            <div className="space-y-2 text-sm">
+              <p>{coachOffer.option.description}</p>
+              <p className="text-xs text-muted-foreground">
+                Confidence {Math.round(coachOffer.confidence * 100)}%
+                {coachOffer.model ? ` · ${coachOffer.model}` : ""} · engine SemIf direct logits (no heuristic)
+              </p>
+              {coachTarget && (
+                <p className="text-xs font-medium text-violet-300" data-testid="semif-coach-cell">
+                  Target cell ({coachTarget.x}, {coachTarget.y})
+                </p>
+              )}
+            </div>
+          )}
+          <DialogFooter className="gap-2 sm:justify-end">
+            <Button type="button" variant="outline" data-testid="semif-deny" onClick={denyCoach}>
+              Deny
+            </Button>
+            <Button type="button" data-testid="semif-confirm" onClick={confirmCoach}>
+              Confirm
+            </Button>
+          </DialogFooter>
+        </DialogContent>
+      </Dialog>
     </main>
   );
 }

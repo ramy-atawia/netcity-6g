@@ -1,8 +1,18 @@
-# SemIf decision smoke test (NetCity)
+# SemIf decision smoke test + live coach server (NetCity)
 
 [SemIf](https://github.com/TheoLeeCJ/SemIf-OpenJev) (formerly OpenJev) reads **typed option probabilities** from an open LM in one forward pass — no generated JSON.
 
-This folder smoke-tests that path on **NetCity coach** scenarios (service vs wait vs build).
+The **live game coach** is SemIf-only (no heuristic ranking). Start the server, then open NetCity; recommendations appear as a confirm/deny popup on the target grid cell.
+
+```bash
+git clone --depth 1 https://github.com/TheoLeeCJ/SemIf-OpenJev.git /tmp/SemIf
+# venv with CPU torch + transformers (see below)
+SEMIF_DIR=/tmp/SemIf /tmp/semif-venv/bin/python scripts/semif/semif_server.py --port 9876
+# Next app proxies POST /api/coach/decide → http://127.0.0.1:9876/v1/decide
+# Optional: SEMIF_BASE_URL=http://127.0.0.1:9876
+```
+
+This folder also smoke-tests SemIf on **NetCity coach** scenarios (service vs wait vs build).
 
 ## Why CPU 0.6B here
 
