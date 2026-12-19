@@ -6,7 +6,7 @@ const simUrl = process.env.SIM_URL?.replace(/\/$/, "");
 
 const nextConfig: NextConfig = {
   cacheComponents: true,
-  serverExternalPackages: ["@electric-sql/pglite", "pg"],
+  serverExternalPackages: ["@electric-sql/pglite", "pg", "@huggingface/transformers", "onnxruntime-node"],
   env: { NEXT_PUBLIC_TWIN_SERVER: simUrl ? "1" : "0" },
   devIndicators: false,
   experimental: {

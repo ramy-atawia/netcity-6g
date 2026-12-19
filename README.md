@@ -67,11 +67,14 @@ copy is missing the worker falls back to the jsDelivr CDN.
 
 ### SemIf coach (live game recommendations)
 
-NetCity’s in-game coach is **SemIf-only** (typed option logits; no heuristic ranking). It highlights a grid cell and asks you to **Confirm** or **Deny**.
+NetCity’s in-game coach uses **SemIf-style direct letter logits** (no heuristic ranking). A fixed panel shows the recommendation with **Apply** / **Dismiss** / **Refresh**, and highlights the target cell on the map.
+
+By default the API tries a local Python SemIf server (`SEMIF_BASE_URL`, default `http://127.0.0.1:9876`). If that is unreachable — as on the published app — it scores in-process with `@huggingface/transformers` and `onnx-community/Qwen2.5-0.5B-Instruct` (same A/B/C… slot readout). The first in-process call may take a short warm-up while weights download.
+
+Optional local Python SemIf (faster after warm, matches research scripts):
 
 1. Clone [SemIf](https://github.com/TheoLeeCJ/SemIf-OpenJev) and install a CPU torch + transformers venv (see `scripts/semif/README.md`).
 2. Start the server: `SEMIF_DIR=/tmp/SemIf python scripts/semif/semif_server.py --port 9876`
-3. Run the web app with `SEMIF_BASE_URL=http://127.0.0.1:9876` (default). Without the server, the coach strip shows offline — it will not invent recommendations.
 
 ### Local LLM for the AI advisor (optional)
 

@@ -482,9 +482,9 @@ export function GameApp() {
                   {coachStatus === "asking"
                     ? "updating…"
                     : coachStatus === "ready"
-                      ? "live · no heuristic"
+                      ? "live · SemIf direct logits"
                       : coachStatus === "down"
-                        ? "offline — start scripts/semif/semif_server.py"
+                        ? "offline — decision model failed to load"
                         : "starting…"}
                 </span>
                 {coachError && <span className="text-red-400">{coachError}</span>}
