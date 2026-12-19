@@ -44,6 +44,7 @@ const SITE_LETTER: Record<SiteType, string> = { macro: "M", small: "S", subthz: 
 
 const usd = (n: number) => `${n < 0 ? "-" : ""}$${Math.abs(Math.round(n)).toLocaleString("en-US")}`;
 
+/** Map rings follow live % served (instant), not satisfaction (slow stock). */
 function servedColor(served: number) {
   if (served >= 0.7) return "ring-emerald-400";
   if (served >= 0.4) return "ring-amber-400";
@@ -390,7 +391,7 @@ export function GameApp() {
                   onFocus={() => setHover({ x, y })}
                   onClick={() => click(x, y)}
                   className={`relative flex aspect-square min-w-0 items-center justify-center rounded-md text-[10px] font-medium outline-none transition focus-visible:ring-2 focus-visible:ring-white ${ZONE_STYLE[t.zone]} ${
-                    settled ? `ring-2 ring-inset ${servedColor(t.sat)}` : t.zone === "water" ? "" : "opacity-60"
+                    settled ? `ring-2 ring-inset ${servedColor(ev.tiles[i]?.served ?? 0)}` : t.zone === "water" ? "" : "opacity-60"
                   } ${inPreview ? "brightness-150 outline outline-2 outline-sky-300" : ""}`}
                 >
                   {site ? (
@@ -408,9 +409,9 @@ export function GameApp() {
             })}
           </div>
           <div className="mt-2 flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-muted-foreground">
-            <span><span className="mr-1 inline-block size-2 rounded-full bg-emerald-400" />Well served</span>
-            <span><span className="mr-1 inline-block size-2 rounded-full bg-amber-400" />Struggling</span>
-            <span><span className="mr-1 inline-block size-2 rounded-full bg-red-500" />Unserved</span>
+            <span><span className="mr-1 inline-block size-2 rounded-full bg-emerald-400" />Well served now</span>
+            <span><span className="mr-1 inline-block size-2 rounded-full bg-amber-400" />Struggling now</span>
+            <span><span className="mr-1 inline-block size-2 rounded-full bg-red-500" />Unserved now</span>
             <span><span className="mr-1 inline-block size-2 rounded-full bg-amber-400 ring-1 ring-amber-200" />Worn site</span>
             <span><span className="mr-1 inline-block size-2 rounded-full bg-red-500" />Down / about to break</span>
             <span>Numbers are people living in a block. Dim blocks are empty land.</span>
@@ -441,7 +442,8 @@ export function GameApp() {
                 <span>Water: nothing can be built here.</span>
               ) : hoverTile.pop > 0 ? (
                 <span>
-                  {ZONE_NAME[hoverTile.zone]}: {hoverTile.pop} people, {Math.round(hoverEval.served * 100)}% served, pays {usd(hoverEval.income)} an hour now.
+                  {ZONE_NAME[hoverTile.zone]}: {hoverTile.pop} people, {Math.round(hoverEval.served * 100)}% served now
+                  (mood {Math.round(hoverTile.sat * 100)}% — rises slowly), pays {usd(hoverEval.income)} an hour.
                 </span>
               ) : (
                 <span>{ZONE_NAME[hoverTile.zone]}: empty land. It fills up when a neighbouring block is well served.</span>
