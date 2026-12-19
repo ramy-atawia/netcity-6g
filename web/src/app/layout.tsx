@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
+import { NETCITY_BUILD } from "@/lib/build-id";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -11,9 +12,6 @@ const geistMono = Geist_Mono({
   variable: "--font-geist-mono",
   subsets: ["latin"],
 });
-
-/** Bump to force a fresh client deploy when Safari/iOS caches the shell. */
-export const NETCITY_BUILD = "2026-12-19c";
 
 export const metadata: Metadata = {
   title: "NetCity: grow a 6G network",
