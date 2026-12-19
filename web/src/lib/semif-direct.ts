@@ -81,39 +81,38 @@ export function semifJsStatus(): { ok: boolean; phase: string; model: string; de
   return { ok: true, phase: "idle", model: MODEL_ID, detail: "not_loaded" };
 }
 
-export async function ensureSemIfJsReady(): Promise<void> {
-  if (loadState.phase === "ready") return;
-  if (loadState.phase === "error") throw new Error(loadState.error);
+async function startSemIfJsLoad(): Promise<void> {
+  const started = Date.now();
+  console.info(`[semif-js] loading ${MODEL_ID}…`);
+  const { AutoModelForCausalLM, AutoTokenizer } = await import("@huggingface/transformers");
+  const tokenizer = (await AutoTokenizer.from_pretrained(MODEL_ID)) as unknown as HfTokenizer;
+  const model = (await AutoModelForCausalLM.from_pretrained(MODEL_ID, {
+    dtype: "q4",
+  })) as unknown as HfModel;
+  loadState = { phase: "ready", tokenizer, model };
+  console.info(`[semif-js] ready in ${((Date.now() - started) / 1000).toFixed(1)}s`);
+}
 
-  if (loadState.phase === "idle") {
-    const promise = (async () => {
-      const started = Date.now();
-      console.info(`[semif-js] loading ${MODEL_ID}…`);
-      const { AutoModelForCausalLM, AutoTokenizer } = await import("@huggingface/transformers");
-      const tokenizer = (await AutoTokenizer.from_pretrained(MODEL_ID)) as unknown as HfTokenizer;
-      const model = (await AutoModelForCausalLM.from_pretrained(MODEL_ID, {
-        dtype: "q4",
-      })) as unknown as HfModel;
-      loadState = { phase: "ready", tokenizer, model };
-      console.info(`[semif-js] ready in ${((Date.now() - started) / 1000).toFixed(1)}s`);
-    })().catch((err) => {
+export async function ensureSemIfJsReady(): Promise<void> {
+  // Loop so TypeScript re-reads `loadState` after each await (mutations are invisible to CFA).
+  for (;;) {
+    const state: LoadState = loadState;
+    if (state.phase === "ready") return;
+    if (state.phase === "error") throw new Error(state.error);
+    if (state.phase === "loading") {
+      await state.promise;
+      continue;
+    }
+
+    const promise = startSemIfJsLoad().catch((err) => {
       const message = err instanceof Error ? err.message : String(err);
       loadState = { phase: "error", error: message };
       console.error("[semif-js] load failed", message);
       throw err;
     });
     loadState = { phase: "loading", promise };
+    await promise;
   }
-
-  if (loadState.phase === "loading") {
-    await loadState.promise;
-  }
-
-  // Re-read after await — TypeScript cannot track mutations across the promise.
-  const after = loadState;
-  if (after.phase === "ready") return;
-  if (after.phase === "error") throw new Error(after.error);
-  throw new Error("SemIf JS model failed to load");
 }
 
 function slotIds(tokenizer: HfTokenizer, count: number): number[] {
@@ -131,9 +130,10 @@ function slotIds(tokenizer: HfTokenizer, count: number): number[] {
 
 export async function decideSemIfJs(body: SemIfDecideBody): Promise<SemIfDecideResult> {
   await ensureSemIfJsReady();
-  if (loadState.phase !== "ready") throw new Error("SemIf JS model not ready");
+  const ready = loadState;
+  if (ready.phase !== "ready") throw new Error("SemIf JS model not ready");
 
-  const { tokenizer, model } = loadState;
+  const { tokenizer, model } = ready;
   const options = body.options;
   if (!Array.isArray(options) || options.length < 2 || options.length > LETTERS.length) {
     throw new Error("Need 2–16 options");
