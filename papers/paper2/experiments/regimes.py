@@ -103,6 +103,32 @@ REGIMES = [
         },
         "note": "Five years, about $1.50 per month, macro draw about 12 kW. The 14-day energy cap is lifted so the cash path, not the joule cap, decides solvency.",
     },
+    {
+        "id": "aodt_street",
+        "label": "AODT street\n3.6 GHz, 43 dBm",
+        "seeds": 30,
+        "patch": {
+            "candidates": {"macro": {"freq_ghz": 3.6, "p_max_w": 19.95}},
+            "radio_knobs": {
+                "pl_model": "umi",
+                "min_link_m": 10.0,
+                "h_bs_m": 2.5,
+                "h_ut_m": 1.5,
+                "los_d2_umi_m": 36.0,
+                "sigma_los_db": 4.0,
+                "sigma_nlos_db": 7.82,
+            },
+        },
+        "note": (
+            "Borrowed from NVIDIA Aerial Omniverse Digital Twin, not from its ray tracer. "
+            "The gNB asset is 3.6 GHz, 43 dBm, 30 kHz subcarrier spacing, and FFT size 4096, "
+            "with the panel 2.5 m above the radio and the user at 1.5 m. "
+            "The optional 3GPP setting is UMi-Street Canyon: line-of-sight scale 36 m, "
+            "minimum link 10 m, shadowing 4 dB on line-of-sight and 7.82 dB otherwise. "
+            "Macro bandwidth stays 100 MHz, which is that numerology. "
+            "Sub-THz keeps the exponent model. Ray count, bounces, and materials are not used."
+        ),
+    },
 ]
 
 

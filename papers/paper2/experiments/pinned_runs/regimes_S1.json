@@ -274,6 +274,51 @@
           "good_enough": true
         }
       }
+    },
+    {
+      "id": "aodt_street",
+      "label": "AODT street 3.6 GHz, 43 dBm",
+      "note": "Borrowed from NVIDIA Aerial Omniverse Digital Twin, not from its ray tracer. The gNB asset is 3.6 GHz, 43 dBm, 30 kHz subcarrier spacing, and FFT size 4096, with the panel 2.5 m above the radio and the user at 1.5 m. The optional 3GPP setting is UMi-Street Canyon: line-of-sight scale 36 m, minimum link 10 m, shadowing 4 dB on line-of-sight and 7.82 dB otherwise. Macro bandwidth stays 100 MHz, which is that numerology. Sub-THz keeps the exponent model. Ray count, bounces, and materials are not used.",
+      "seeds": 30,
+      "horizon_days": 14,
+      "slots_per_day": 8,
+      "conditions": {
+        "A": {
+          "n_accepted": 5682,
+          "false_accept_cash": 0.20908130939809927,
+          "false_accept_demand": 0.0,
+          "false_reject_of_C": 0.0,
+          "good_enough": false
+        },
+        "A+": {
+          "n_accepted": 4494,
+          "false_accept_cash": 0.0,
+          "false_accept_demand": 0.0,
+          "false_reject_of_C": 0.0,
+          "good_enough": true
+        },
+        "B": {
+          "n_accepted": 43200,
+          "false_accept_cash": 0.0,
+          "false_accept_demand": 0.8818055555555555,
+          "false_reject_of_C": 0.0,
+          "good_enough": false
+        },
+        "B+": {
+          "n_accepted": 4296,
+          "false_accept_cash": 0.0,
+          "false_accept_demand": 0.16201117318435754,
+          "false_reject_of_C": 0.2870493991989319,
+          "good_enough": false
+        },
+        "C": {
+          "n_accepted": 4494,
+          "false_accept_cash": 0.0,
+          "false_accept_demand": 0.0,
+          "false_reject_of_C": 0.0,
+          "good_enough": true
+        }
+      }
     }
   ]
 }

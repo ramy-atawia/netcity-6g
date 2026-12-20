@@ -116,17 +116,51 @@ class Twin:
             self.blocks[None, :, 0] - np.array([s.x_m for s in self.sites])[:, None],
             self.blocks[None, :, 1] - np.array([s.y_m for s in self.sites])[:, None],
         )
-        self.dist_m = np.maximum(dist, 1.0)
         knobs = cfg["radio_knobs"]
+        self.dist_m = np.maximum(dist, float(knobs.get("min_link_m", 1.0)))
+        self._build_pathloss(knobs)
+
+    def _build_pathloss(self, knobs: dict) -> None:
+        freq = np.array([s.freq_ghz for s in self.sites])[:, None]
+        d = self.dist_m
         d1 = float(knobs["los_d1_m"])
         d2 = float(knobs["los_d2_m"])
-        self.p_los = np.minimum(1.0, (d1 / self.dist_m) * (1.0 - np.exp(-self.dist_m / d2)) + np.exp(-self.dist_m / d2))
-        self.pl_los_db = self._pl(exponent=21.0)
-        self.pl_nlos_db = self._pl(exponent=21.0 + float(knobs["nlos_exponent_extra"]))
+        extra = float(knobs["nlos_exponent_extra"])
+        pl_los = 32.4 + 20.0 * np.log10(freq) + 21.0 * np.log10(d)
+        pl_nlos = 32.4 + 20.0 * np.log10(freq) + (21.0 + extra) * np.log10(d)
+        self.umi_site = np.zeros(len(self.sites), dtype=bool)
+        if knobs.get("pl_model") != "umi":
+            self.p_los = np.minimum(1.0, (d1 / d) * (1.0 - np.exp(-d / d2)) + np.exp(-d / d2))
+            self.pl_los_db = pl_los
+            self.pl_nlos_db = pl_nlos
+            return
 
-    def _pl(self, exponent: float) -> np.ndarray:
-        freq = np.array([s.freq_ghz for s in self.sites])[:, None]
-        return 32.4 + 20.0 * np.log10(freq) + exponent * np.log10(self.dist_m)
+        # 3GPP TR 38.901 UMi-Street Canyon, the optional channel AODT names.
+        # Applied only below 100 GHz. Sub-THz keeps the exponent model.
+        h_bs = float(knobs.get("h_bs_m", 2.5))
+        h_ut = float(knobs.get("h_ut_m", 1.5))
+        d2_umi = float(knobs.get("los_d2_umi_m", 36.0))
+        umi = (freq[:, 0] <= 100.0)
+        self.umi_site = umi
+        d2_site = np.where(umi[:, None], d2_umi, d2)
+        self.p_los = np.minimum(1.0, (d1 / d) * (1.0 - np.exp(-d / d2_site)) + np.exp(-d / d2_site))
+        d3 = np.sqrt(d ** 2 + (h_bs - h_ut) ** 2)
+        h_bs_e = h_bs - 1.0
+        h_ut_e = h_ut - 1.0
+        d_bp = 4.0 * h_bs_e * h_ut_e * (freq * 1e9) / 299_792_458.0
+        pl1 = 32.4 + 21.0 * np.log10(d3) + 20.0 * np.log10(freq)
+        pl2 = (
+            32.4
+            + 40.0 * np.log10(d3)
+            + 20.0 * np.log10(freq)
+            - 9.5 * np.log10(d_bp ** 2 + (h_bs - h_ut) ** 2)
+        )
+        pl_los_umi = np.where(d <= d_bp, pl1, pl2)
+        pl_nlos_p = 35.3 * np.log10(d3) + 22.4 + 21.3 * np.log10(freq) - 0.3 * (h_ut - 1.5)
+        pl_nlos_umi = np.maximum(pl_los_umi, pl_nlos_p)
+        mask = umi[:, None]
+        self.pl_los_db = np.where(mask, pl_los_umi, pl_los)
+        self.pl_nlos_db = np.where(mask, pl_nlos_umi, pl_nlos)
 
     def evaluate(self, seed: int, fidelity: str) -> dict[str, np.ndarray]:
         """Return per-candidate radio and cash arrays. fidelity is 'analytical' or 'slot'."""
@@ -142,8 +176,18 @@ class Twin:
             gain = 10 ** (-pl / 10.0)
         elif fidelity == "slot":
             los = rng.random((s_count, b_count)) < self.p_los
-            shadow = rng.normal(0.0, np.array([s.sigma_shadow_db for s in sites])[:, None], size=(s_count, b_count))
+            sigma = np.array([s.sigma_shadow_db for s in sites])[:, None]
+            knobs = cfg["radio_knobs"]
+            if knobs.get("pl_model") == "umi":
+                sigma = np.where(
+                    self.umi_site[:, None],
+                    np.where(los, float(knobs.get("sigma_los_db", 4.0)), float(knobs.get("sigma_nlos_db", 7.82))),
+                    sigma,
+                )
+            shadow = rng.normal(0.0, sigma, size=(s_count, b_count))
             block = np.where(los, 0.0, np.array([s.blockage_extra_db for s in sites])[:, None])
+            if knobs.get("pl_model") == "umi":
+                block = np.where(self.umi_site[:, None], 0.0, block)
             pl = np.where(los, self.pl_los_db, self.pl_nlos_db) + shadow + block
             gain = 10 ** (-pl / 10.0)
         else:
