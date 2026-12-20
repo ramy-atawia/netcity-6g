@@ -1,0 +1,6608 @@
+{
+  "scenario": {
+    "cell": "one 6G pico, 60 GHz, 100 m",
+    "source": "papers/paper1/experiments/pico_s0.py",
+    "citation": "Fu and Wang, arXiv:2403.03492",
+    "users": 4,
+    "grid_size": 75,
+    "n_seeds": 50,
+    "seeds": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28,
+      29,
+      30,
+      31,
+      32,
+      33,
+      34,
+      35,
+      36,
+      37,
+      38,
+      39,
+      40,
+      41,
+      42,
+      43,
+      44,
+      45,
+      46,
+      47,
+      48,
+      49
+    ],
+    "note": "50-run campaign. Letter TBD tables are not filled. Condition B used a seeded heuristic proposer because no LLM was available in this environment."
+  },
+  "conditions": {
+    "A": "exhaustive 75-point grid on high-fidelity twin; pick best feasible else least loss",
+    "B": "seeded heuristic proposer (no LLM): five discrete proposals scored at high fidelity; keep best feasible else least loss",
+    "C": "fixed agent specification from the pilot (power + far-slice share continuous); SLSQP from five starts; one confirmation"
+  },
+  "within_1pct_rule": "A metric mean is marked within_1pct_of_mean when rel_sem = SEM/|mean| <= 0.01 over the 50 seeds.",
+  "A": {
+    "n_runs": 50,
+    "mean_objective": {
+      "mean": 0.4331764031077593,
+      "std": 2.8490123723857463,
+      "sem": 0.4029111936396669,
+      "n": 50,
+      "rel_sem": 0.9301319064220507,
+      "within_1pct_of_mean": false
+    },
+    "constraint_violation_share": {
+      "mean": 0.02,
+      "std": 0.14142135623730948,
+      "sem": 0.019999999999999993,
+      "n": 50,
+      "rel_sem": 0.9999999999999997,
+      "within_1pct_of_mean": false
+    },
+    "elapsed_s": {
+      "mean": 0.005853818799999573,
+      "std": 0.0006289563474326678,
+      "sem": 8.894785966799231e-05,
+      "n": 50,
+      "rel_sem": 0.015194843350463599,
+      "within_1pct_of_mean": false
+    },
+    "n_feasible": 49,
+    "mean_ndt_calls": 75.0
+  },
+  "B": {
+    "n_runs": 50,
+    "mean_objective": {
+      "mean": 0.4892920895098702,
+      "std": 2.841076767366851,
+      "sem": 0.40178892961533114,
+      "n": 50,
+      "rel_sem": 0.8211637552076674,
+      "within_1pct_of_mean": false
+    },
+    "constraint_violation_share": {
+      "mean": 0.02,
+      "std": 0.14142135623730948,
+      "sem": 0.019999999999999993,
+      "n": 50,
+      "rel_sem": 0.9999999999999997,
+      "within_1pct_of_mean": false
+    },
+    "elapsed_s": {
+      "mean": 0.0005783934399998714,
+      "std": 8.215849351509517e-05,
+      "sem": 1.1618965579318956e-05,
+      "n": 50,
+      "rel_sem": 0.020088342598286627,
+      "within_1pct_of_mean": false
+    },
+    "n_feasible": 49,
+    "mean_ndt_calls": 5.0
+  },
+  "C": {
+    "n_runs": 50,
+    "mean_objective": {
+      "mean": 0.4287366649725616,
+      "std": 2.8487572749075647,
+      "sem": 0.40287511740832976,
+      "n": 50,
+      "rel_sem": 0.9396796456260933,
+      "within_1pct_of_mean": false
+    },
+    "constraint_violation_share": {
+      "mean": 0.02,
+      "std": 0.14142135623730948,
+      "sem": 0.019999999999999993,
+      "n": 50,
+      "rel_sem": 0.9999999999999997,
+      "within_1pct_of_mean": false
+    },
+    "elapsed_s": {
+      "mean": 0.15503411400000033,
+      "std": 0.04323796784174154,
+      "sem": 0.006114772053124263,
+      "n": 50,
+      "rel_sem": 0.039441461594215646,
+      "within_1pct_of_mean": false
+    },
+    "n_feasible": 49,
+    "mean_ndt_calls": 1290.76
+  },
+  "runs": [
+    {
+      "seed": 0,
+      "A": {
+        "objective": 20.175370955594115,
+        "constraint_violation": true,
+        "elapsed_s": 0.006375217999995186,
+        "ndt_calls": 75,
+        "n_feasible_on_grid": 0,
+        "chosen": {
+          "power_w": 0.55,
+          "k0": 1.0,
+          "k1": 3.0,
+          "feasible": false,
+          "p_loss": 0.1,
+          "l_p95_s": 0.0021790318531371283,
+          "energy_w": 0.55,
+          "J": 20.175370955594115,
+          "min_rate_bps": 396047.9897416725,
+          "option": "A"
+        }
+      },
+      "B": {
+        "objective": 20.175370955594115,
+        "constraint_violation": true,
+        "elapsed_s": 0.0005986159999977758,
+        "ndt_calls": 5,
+        "chosen": {
+          "power_w": 0.55,
+          "k0": 1.0,
+          "k1": 3.0,
+          "feasible": false,
+          "p_loss": 0.1,
+          "l_p95_s": 0.0021790318531371283,
+          "energy_w": 0.55,
+          "J": 20.175370955594115,
+          "min_rate_bps": 396047.9897416725,
+          "option": "B",
+          "name": "H2 seed0 anchor",
+          "chosen": true
+        },
+        "proposals": [
+          {
+            "power_w": 0.8,
+            "k0": 1.0,
+            "k1": 3.0,
+            "feasible": false,
+            "p_loss": 0.1,
+            "l_p95_s": 0.001500962515079095,
+            "energy_w": 0.8,
+            "J": 20.205028875452374,
+            "min_rate_bps": 575115.8080885943,
+            "option": "B",
+            "name": "H1 seed0 anchor"
+          },
+          {
+            "power_w": 0.55,
+            "k0": 1.0,
+            "k1": 3.0,
+            "feasible": false,
+            "p_loss": 0.1,
+            "l_p95_s": 0.0021790318531371283,
+            "energy_w": 0.55,
+            "J": 20.175370955594115,
+            "min_rate_bps": 396047.9897416725,
+            "option": "B",
+            "name": "H2 seed0 anchor"
+          },
+          {
+            "power_w": 1.0,
+            "k0": 2.0,
+            "k1": 2.0,
+            "feasible": false,
+            "p_loss": 0.1,
+            "l_p95_s": 0.001207201452941528,
+            "energy_w": 1.0,
+            "J": 20.236216043588247,
+            "min_rate_bps": 715583.5677403786,
+            "option": "B",
+            "name": "H3 seed0 anchor"
+          },
+          {
+            "power_w": 0.1,
+            "k0": 1.0,
+            "k1": 1.0,
+            "feasible": false,
+            "p_loss": 0.1,
+            "l_p95_s": 0.011961620785460944,
+            "energy_w": 0.1,
+            "J": 20.37884862356383,
+            "min_rate_bps": 72128.50343496764,
+            "option": "B",
+            "name": "H4 seed0 heuristic"
+          },
+          {
+            "power_w": 0.55,
+            "k0": 0.0,
+            "k1": 4.0,
+            "feasible": false,
+            "p_loss": 0.6,
+            "l_p95_s": 0.002358787022794809,
+            "energy_w": 0.55,
+            "J": 120.18076361068384,
+            "min_rate_bps": 0.0,
+            "option": "B",
+            "name": "H5 seed0 heuristic"
+          }
+        ]
+      },
+      "C": {
+        "objective": 20.169445742016546,
+        "constraint_violation": true,
+        "elapsed_s": 0.1991224169999981,
+        "ndt_calls": 1586,
+        "chosen": {
+          "power_w": 0.4230936522833443,
+          "k0": 0.0051493752650544344,
+          "k1": 3.9948506247349456,
+          "feasible": false,
+          "p_loss": 0.1,
+          "l_p95_s": 0.002827567051995942,
+          "energy_w": 0.4230936522833443,
+          "J": 20.169445742016546,
+          "min_rate_bps": 305135.1066137238,
+          "option": "C",
+          "ndt_calls": 1586,
+          "name": "C solver confirmation"
+        }
+      }
+    },
+    {
+      "seed": 1,
+      "A": {
+        "objective": 0.022631165226948472,
+        "constraint_violation": false,
+        "elapsed_s": 0.00558228799999938,
+        "ndt_calls": 75,
+        "n_feasible_on_grid": 30,
+        "chosen": {
+          "power_w": 0.1,
+          "k0": 1.0,
+          "k1": 3.0,
+          "feasible": true,
+          "p_loss": 0.0,
+          "l_p95_s": 8.770550756494893e-05,
+          "energy_w": 0.1,
+          "J": 0.022631165226948472,
+          "min_rate_bps": 10567250.987754915,
+          "option": "A"
+        }
+      },
+      "B": {
+        "objective": 0.022758655474819856,
+        "constraint_violation": false,
+        "elapsed_s": 0.0005551879999998732,
+        "ndt_calls": 5,
+        "chosen": {
+          "power_w": 0.1,
+          "k0": 1.0,
+          "k1": 2.0,
+          "feasible": true,
+          "p_loss": 0.0,
+          "l_p95_s": 9.195518249399512e-05,
+          "energy_w": 0.1,
+          "J": 0.022758655474819856,
+          "min_rate_bps": 10110527.62916751,
+          "option": "B",
+          "name": "H5 seed1 heuristic",
+          "chosen": true
+        },
+        "proposals": [
+          {
+            "power_w": 0.8,
+            "k0": 1.0,
+            "k1": 3.0,
+            "feasible": true,
+            "p_loss": 0.0,
+            "l_p95_s": 1.749209527600385e-05,
+            "energy_w": 0.8,
+            "J": 0.16052476285828016,
+            "min_rate_bps": 54247336.08377501,
+            "option": "B",
+            "name": "H1 seed1 anchor"
+          },
+          {
+            "power_w": 0.55,
+            "k0": 1.0,
+            "k1": 3.0,
+            "feasible": true,
+            "p_loss": 0.0,
+            "l_p95_s": 2.230475630484765e-05,
+            "energy_w": 0.55,
+            "J": 0.11066914268914545,
+            "min_rate_bps": 42320363.84809749,
+            "option": "B",
+            "name": "H2 seed1 anchor"
+          },
+          {
+            "power_w": 1.0,
+            "k0": 2.0,
+            "k1": 2.0,
+            "feasible": true,
+            "p_loss": 0.0,
+            "l_p95_s": 1.838184878152783e-05,
+            "energy_w": 1.0,
+            "J": 0.20055145546344585,
+            "min_rate_bps": 52063964.11311755,
+            "option": "B",
+            "name": "H3 seed1 anchor"
+          },
+          {
+            "power_w": 0.55,
+            "k0": 1.0,
+            "k1": 2.0,
+            "feasible": true,
+            "p_loss": 0.0,
+            "l_p95_s": 2.5746390213715338e-05,
+            "energy_w": 0.55,
+            "J": 0.11077239170641147,
+            "min_rate_bps": 36871509.48549949,
+            "option": "B",
+            "name": "H4 seed1 heuristic"
+          },
+          {
+            "power_w": 0.1,
+            "k0": 1.0,
+            "k1": 2.0,
+            "feasible": true,
+            "p_loss": 0.0,
+            "l_p95_s": 9.195518249399512e-05,
+            "energy_w": 0.1,
+            "J": 0.022758655474819856,
+            "min_rate_bps": 10110527.62916751,
+            "option": "B",
+            "name": "H5 seed1 heuristic"
+          }
+        ]
+      },
+      "C": {
+        "objective": 0.022572735690882573,
+        "constraint_violation": false,
+        "elapsed_s": 0.1472147899999996,
+        "ndt_calls": 1212,
+        "chosen": {
+          "power_w": 0.10000000000000038,
+          "k0": 0.132853682728165,
+          "k1": 3.867146317271835,
+          "feasible": true,
+          "p_loss": 0.0,
+          "l_p95_s": 8.575785636274993e-05,
+          "energy_w": 0.10000000000000038,
+          "J": 0.022572735690882573,
+          "min_rate_bps": 10790339.807824258,
+          "option": "C",
+          "ndt_calls": 1212,
+          "name": "C solver confirmation"
+        }
+      }
+    },
+    {
+      "seed": 2,
+      "A": {
+        "objective": 0.021717422441404923,
+        "constraint_violation": false,
+        "elapsed_s": 0.0056073069999982295,
+        "ndt_calls": 75,
+        "n_feasible_on_grid": 30,
+        "chosen": {
+          "power_w": 0.1,
+          "k0": 1.0,
+          "k1": 3.0,
+          "feasible": true,
+          "p_loss": 0.0,
+          "l_p95_s": 5.724741471349732e-05,
+          "energy_w": 0.1,
+          "J": 0.021717422441404923,
+          "min_rate_bps": 7338318.699239556,
+          "option": "A"
+        }
+      },
+      "B": {
+        "objective": 0.11048949657761728,
+        "constraint_violation": false,
+        "elapsed_s": 0.0005699149999998099,
+        "ndt_calls": 5,
+        "chosen": {
+          "power_w": 0.55,
+          "k0": 1.0,
+          "k1": 3.0,
+          "feasible": true,
+          "p_loss": 0.0,
+          "l_p95_s": 1.6316552587242346e-05,
+          "energy_w": 0.55,
+          "J": 0.11048949657761728,
+          "min_rate_bps": 31769465.77632098,
+          "option": "B",
+          "name": "H2 seed2 anchor",
+          "chosen": true
+        },
+        "proposals": [
+          {
+            "power_w": 0.8,
+            "k0": 1.0,
+            "k1": 3.0,
+            "feasible": true,
+            "p_loss": 0.0,
+            "l_p95_s": 1.3176609364217169e-05,
+            "energy_w": 0.8,
+            "J": 0.16039529828092655,
+            "min_rate_bps": 41717866.09065506,
+            "option": "B",
+            "name": "H1 seed2 anchor"
+          },
+          {
+            "power_w": 0.55,
+            "k0": 1.0,
+            "k1": 3.0,
+            "feasible": true,
+            "p_loss": 0.0,
+            "l_p95_s": 1.6316552587242346e-05,
+            "energy_w": 0.55,
+            "J": 0.11048949657761728,
+            "min_rate_bps": 31769465.77632098,
+            "option": "B",
+            "name": "H2 seed2 anchor"
+          },
+          {
+            "power_w": 1.0,
+            "k0": 2.0,
+            "k1": 2.0,
+            "feasible": true,
+            "p_loss": 0.0,
+            "l_p95_s": 1.4497333162517269e-05,
+            "energy_w": 1.0,
+            "J": 0.20043491999487553,
+            "min_rate_bps": 41714992.8695868,
+            "option": "B",
+            "name": "H3 seed2 anchor"
+          },
+          {
+            "power_w": 1.0,
+            "k0": 1.0,
+            "k1": 2.0,
+            "feasible": true,
+            "p_loss": 0.0,
+            "l_p95_s": 1.4497333162517269e-05,
+            "energy_w": 1.0,
+            "J": 0.20043491999487553,
+            "min_rate_bps": 41714992.8695868,
+            "option": "B",
+            "name": "H4 seed2 heuristic"
+          },
+          {
+            "power_w": 0.1,
+            "k0": 0.0,
+            "k1": 3.0,
+            "feasible": false,
+            "p_loss": 0.5,
+            "l_p95_s": 9.883877342083721e-05,
+            "energy_w": 0.1,
+            "J": 100.02296516320263,
+            "min_rate_bps": 0.0,
+            "option": "B",
+            "name": "H5 seed2 heuristic"
+          }
+        ]
+      },
+      "C": {
+        "objective": 0.021669063428007482,
+        "constraint_violation": false,
+        "elapsed_s": 0.1260087040000002,
+        "ndt_calls": 1044,
+        "chosen": {
+          "power_w": 0.10000000000000009,
+          "k0": 0.28329585625841647,
+          "k1": 3.7167041437415835,
+          "feasible": true,
+          "p_loss": 0.0,
+          "l_p95_s": 5.56354476002488e-05,
+          "energy_w": 0.10000000000000009,
+          "J": 0.021669063428007482,
+          "min_rate_bps": 7431635.607026332,
+          "option": "C",
+          "ndt_calls": 1044,
+          "name": "C solver confirmation"
+        }
+      }
+    },
+    {
+      "seed": 3,
+      "A": {
+        "objective": 0.021611945918842468,
+        "constraint_violation": false,
+        "elapsed_s": 0.005882925000001649,
+        "ndt_calls": 75,
+        "n_feasible_on_grid": 30,
+        "chosen": {
+          "power_w": 0.1,
+          "k0": 1.0,
+          "k1": 3.0,
+          "feasible": true,
+          "p_loss": 0.0,
+          "l_p95_s": 5.373153062808214e-05,
+          "energy_w": 0.1,
+          "J": 0.021611945918842468,
+          "min_rate_bps": 4434249.925395441,
+          "option": "A"
+        }
+      },
+      "B": {
+        "objective": 0.06575062143145029,
+        "constraint_violation": false,
+        "elapsed_s": 0.0005836400000021058,
+        "ndt_calls": 5,
+        "chosen": {
+          "power_w": 0.325,
+          "k0": 1.0,
+          "k1": 2.0,
+          "feasible": true,
+          "p_loss": 0.0,
+          "l_p95_s": 2.5020714381676283e-05,
+          "energy_w": 0.325,
+          "J": 0.06575062143145029,
+          "min_rate_bps": 12555662.876506548,
+          "option": "B",
+          "name": "H4 seed3 heuristic",
+          "chosen": true
+        },
+        "proposals": [
+          {
+            "power_w": 0.8,
+            "k0": 1.0,
+            "k1": 3.0,
+            "feasible": true,
+            "p_loss": 0.0,
+            "l_p95_s": 1.255509111632593e-05,
+            "energy_w": 0.8,
+            "J": 0.1603766527334898,
+            "min_rate_bps": 28174087.967545033,
+            "option": "B",
+            "name": "H1 seed3 anchor"
+          },
+          {
+            "power_w": 0.55,
+            "k0": 1.0,
+            "k1": 3.0,
+            "feasible": true,
+            "p_loss": 0.0,
+            "l_p95_s": 1.5508285546635258e-05,
+            "energy_w": 0.55,
+            "J": 0.11046524856639907,
+            "min_rate_bps": 20835087.2646603,
+            "option": "B",
+            "name": "H2 seed3 anchor"
+          },
+          {
+            "power_w": 1.0,
+            "k0": 2.0,
+            "k1": 2.0,
+            "feasible": true,
+            "p_loss": 0.0,
+            "l_p95_s": 1.3866956232433236e-05,
+            "energy_w": 1.0,
+            "J": 0.200416008686973,
+            "min_rate_bps": 29745203.237716362,
+            "option": "B",
+            "name": "H3 seed3 anchor"
+          },
+          {
+            "power_w": 0.325,
+            "k0": 1.0,
+            "k1": 2.0,
+            "feasible": true,
+            "p_loss": 0.0,
+            "l_p95_s": 2.5020714381676283e-05,
+            "energy_w": 0.325,
+            "J": 0.06575062143145029,
+            "min_rate_bps": 12555662.876506548,
+            "option": "B",
+            "name": "H4 seed3 heuristic"
+          },
+          {
+            "power_w": 0.55,
+            "k0": 1.0,
+            "k1": 2.0,
+            "feasible": true,
+            "p_loss": 0.0,
+            "l_p95_s": 1.8527115683893075e-05,
+            "energy_w": 0.55,
+            "J": 0.11055581347051681,
+            "min_rate_bps": 19237379.976892047,
+            "option": "B",
+            "name": "H5 seed3 heuristic"
+          }
+        ]
+      },
+      "C": {
+        "objective": 0.021565182657791424,
+        "constraint_violation": false,
+        "elapsed_s": 0.13899127999999905,
+        "ndt_calls": 1173,
+        "chosen": {
+          "power_w": 0.10000000000000013,
+          "k0": 0.29745886078060524,
+          "k1": 3.7025411392193948,
+          "feasible": true,
+          "p_loss": 0.0,
+          "l_p95_s": 5.21727552597132e-05,
+          "energy_w": 0.10000000000000013,
+          "J": 0.021565182657791424,
+          "min_rate_bps": 4468147.766516539,
+          "option": "C",
+          "ndt_calls": 1173,
+          "name": "C solver confirmation"
+        }
+      }
+    },
+    {
+      "seed": 4,
+      "A": {
+        "objective": 0.021041178088093162,
+        "constraint_violation": false,
+        "elapsed_s": 0.005651213999996685,
+        "ndt_calls": 75,
+        "n_feasible_on_grid": 30,
+        "chosen": {
+          "power_w": 0.1,
+          "k0": 1.0,
+          "k1": 3.0,
+          "feasible": true,
+          "p_loss": 0.0,
+          "l_p95_s": 3.4705936269771904e-05,
+          "energy_w": 0.1,
+          "J": 0.021041178088093162,
+          "min_rate_bps": 4319517.327423456,
+          "option": "A"
+        }
+      },
+      "B": {
+        "objective": 0.1103956473504305,
+        "constraint_violation": false,
+        "elapsed_s": 0.0005308579999976359,
+        "ndt_calls": 5,
+        "chosen": {
+          "power_w": 0.55,
+          "k0": 1.0,
+          "k1": 3.0,
+          "feasible": true,
+          "p_loss": 0.0,
+          "l_p95_s": 1.3188245014349702e-05,
+          "energy_w": 0.55,
+          "J": 0.1103956473504305,
+          "min_rate_bps": 20367559.832196042,
+          "option": "B",
+          "name": "H2 seed4 anchor",
+          "chosen": true
+        },
+        "proposals": [
+          {
+            "power_w": 0.8,
+            "k0": 1.0,
+            "k1": 3.0,
+            "feasible": true,
+            "p_loss": 0.0,
+            "l_p95_s": 1.17893555555387e-05,
+            "energy_w": 0.8,
+            "J": 0.1603536806666662,
+            "min_rate_bps": 27579618.586023588,
+            "option": "B",
+            "name": "H1 seed4 anchor"
+          },
+          {
+            "power_w": 0.55,
+            "k0": 1.0,
+            "k1": 3.0,
+            "feasible": true,
+            "p_loss": 0.0,
+            "l_p95_s": 1.3188245014349702e-05,
+            "energy_w": 0.55,
+            "J": 0.1103956473504305,
+            "min_rate_bps": 20367559.832196042,
+            "option": "B",
+            "name": "H2 seed4 anchor"
+          },
+          {
+            "power_w": 1.0,
+            "k0": 2.0,
+            "k1": 2.0,
+            "feasible": true,
+            "p_loss": 0.0,
+            "l_p95_s": 1.0817220409058045e-05,
+            "energy_w": 1.0,
+            "J": 0.20032451661227174,
+            "min_rate_bps": 29195715.116918664,
+            "option": "B",
+            "name": "H3 seed4 anchor"
+          },
+          {
+            "power_w": 0.325,
+            "k0": 0.0,
+            "k1": 4.0,
+            "feasible": false,
+            "p_loss": 0.5,
+            "l_p95_s": 4.6030773752928806e-05,
+            "energy_w": 0.325,
+            "J": 100.06638092321259,
+            "min_rate_bps": 0.0,
+            "option": "B",
+            "name": "H4 seed4 heuristic"
+          },
+          {
+            "power_w": 0.1,
+            "k0": 0.0,
+            "k1": 4.0,
+            "feasible": false,
+            "p_loss": 0.5,
+            "l_p95_s": 0.00013620710984697253,
+            "energy_w": 0.1,
+            "J": 100.0240862132954,
+            "min_rate_bps": 0.0,
+            "option": "B",
+            "name": "H5 seed4 heuristic"
+          }
+        ]
+      },
+      "C": {
+        "objective": 0.021017411630723234,
+        "constraint_violation": false,
+        "elapsed_s": 0.111436384000001,
+        "ndt_calls": 938,
+        "chosen": {
+          "power_w": 0.10000000000000021,
+          "k0": 0.6421095787280899,
+          "k1": 3.35789042127191,
+          "feasible": true,
+          "p_loss": 0.0,
+          "l_p95_s": 3.391372102410628e-05,
+          "energy_w": 0.10000000000000021,
+          "J": 0.021017411630723234,
+          "min_rate_bps": 4337515.505667199,
+          "option": "C",
+          "ndt_calls": 938,
+          "name": "C solver confirmation"
+        }
+      }
+    },
+    {
+      "seed": 5,
+      "A": {
+        "objective": 0.022244463633528503,
+        "constraint_violation": false,
+        "elapsed_s": 0.005630709999998373,
+        "ndt_calls": 75,
+        "n_feasible_on_grid": 30,
+        "chosen": {
+          "power_w": 0.1,
+          "k0": 1.0,
+          "k1": 3.0,
+          "feasible": true,
+          "p_loss": 0.0,
+          "l_p95_s": 7.481545445094994e-05,
+          "energy_w": 0.1,
+          "J": 0.022244463633528503,
+          "min_rate_bps": 4955719.800961646,
+          "option": "A"
+        }
+      },
+      "B": {
+        "objective": 0.11059303692168468,
+        "constraint_violation": false,
+        "elapsed_s": 0.0005324759999965067,
+        "ndt_calls": 5,
+        "chosen": {
+          "power_w": 0.55,
+          "k0": 1.0,
+          "k1": 3.0,
+          "feasible": true,
+          "p_loss": 0.0,
+          "l_p95_s": 1.976789738948873e-05,
+          "energy_w": 0.55,
+          "J": 0.11059303692168468,
+          "min_rate_bps": 22922574.866293307,
+          "option": "B",
+          "name": "H2 seed5 anchor",
+          "chosen": true
+        },
+        "proposals": [
+          {
+            "power_w": 0.8,
+            "k0": 1.0,
+            "k1": 3.0,
+            "feasible": true,
+            "p_loss": 0.0,
+            "l_p95_s": 1.566111829742628e-05,
+            "energy_w": 0.8,
+            "J": 0.16046983354892283,
+            "min_rate_bps": 30811715.301481236,
+            "option": "B",
+            "name": "H1 seed5 anchor"
+          },
+          {
+            "power_w": 0.55,
+            "k0": 1.0,
+            "k1": 3.0,
+            "feasible": true,
+            "p_loss": 0.0,
+            "l_p95_s": 1.976789738948873e-05,
+            "energy_w": 0.55,
+            "J": 0.11059303692168468,
+            "min_rate_bps": 22922574.866293307,
+            "option": "B",
+            "name": "H2 seed5 anchor"
+          },
+          {
+            "power_w": 1.0,
+            "k0": 2.0,
+            "k1": 2.0,
+            "feasible": true,
+            "p_loss": 0.0,
+            "l_p95_s": 1.6727054822706654e-05,
+            "energy_w": 1.0,
+            "J": 0.2005018116446812,
+            "min_rate_bps": 32155978.079041637,
+            "option": "B",
+            "name": "H3 seed5 anchor"
+          },
+          {
+            "power_w": 0.325,
+            "k0": 0.0,
+            "k1": 2.0,
+            "feasible": false,
+            "p_loss": 0.5,
+            "l_p95_s": 5.3249613316393e-05,
+            "energy_w": 0.325,
+            "J": 100.0665974883995,
+            "min_rate_bps": 0.0,
+            "option": "B",
+            "name": "H4 seed5 heuristic"
+          },
+          {
+            "power_w": 0.55,
+            "k0": 0.0,
+            "k1": 3.0,
+            "feasible": false,
+            "p_loss": 0.5,
+            "l_p95_s": 3.2324328522739155e-05,
+            "energy_w": 0.55,
+            "J": 100.11096972985568,
+            "min_rate_bps": 0.0,
+            "option": "B",
+            "name": "H5 seed5 heuristic"
+          }
+        ]
+      },
+      "C": {
+        "objective": 0.022187677327566296,
+        "constraint_violation": false,
+        "elapsed_s": 0.13628395300000307,
+        "ndt_calls": 1147,
+        "chosen": {
+          "power_w": 0.10000000000000189,
+          "k0": 0.14772617068274219,
+          "k1": 3.852273829317258,
+          "feasible": true,
+          "p_loss": 0.0,
+          "l_p95_s": 7.292257758553062e-05,
+          "energy_w": 0.10000000000000189,
+          "J": 0.022187677327566296,
+          "min_rate_bps": 5005079.878987814,
+          "option": "C",
+          "ndt_calls": 1147,
+          "name": "C solver confirmation"
+        }
+      }
+    },
+    {
+      "seed": 6,
+      "A": {
+        "objective": 0.06830394305089879,
+        "constraint_violation": false,
+        "elapsed_s": 0.005558813000000384,
+        "ndt_calls": 75,
+        "n_feasible_on_grid": 24,
+        "chosen": {
+          "power_w": 0.325,
+          "k0": 1.0,
+          "k1": 3.0,
+          "feasible": true,
+          "p_loss": 0.0,
+          "l_p95_s": 0.00011013143502995987,
+          "energy_w": 0.325,
+          "J": 0.06830394305089879,
+          "min_rate_bps": 2323570.554139082,
+          "option": "A"
+        }
+      },
+      "B": {
+        "objective": 0.11205695880413323,
+        "constraint_violation": false,
+        "elapsed_s": 0.0005333350000000792,
+        "ndt_calls": 5,
+        "chosen": {
+          "power_w": 0.55,
+          "k0": 1.0,
+          "k1": 3.0,
+          "feasible": true,
+          "p_loss": 0.0,
+          "l_p95_s": 6.85652934711071e-05,
+          "energy_w": 0.55,
+          "J": 0.11205695880413323,
+          "min_rate_bps": 3875663.1538026137,
+          "option": "B",
+          "name": "H2 seed6 anchor",
+          "chosen": true
+        },
+        "proposals": [
+          {
+            "power_w": 0.8,
+            "k0": 1.0,
+            "k1": 3.0,
+            "feasible": true,
+            "p_loss": 0.0,
+            "l_p95_s": 4.971010048867677e-05,
+            "energy_w": 0.8,
+            "J": 0.16149130301466033,
+            "min_rate_bps": 5549543.821524989,
+            "option": "B",
+            "name": "H1 seed6 anchor"
+          },
+          {
+            "power_w": 0.55,
+            "k0": 1.0,
+            "k1": 3.0,
+            "feasible": true,
+            "p_loss": 0.0,
+            "l_p95_s": 6.85652934711071e-05,
+            "energy_w": 0.55,
+            "J": 0.11205695880413323,
+            "min_rate_bps": 3875663.1538026137,
+            "option": "B",
+            "name": "H2 seed6 anchor"
+          },
+          {
+            "power_w": 1.0,
+            "k0": 2.0,
+            "k1": 2.0,
+            "feasible": true,
+            "p_loss": 0.0,
+            "l_p95_s": 4.5204296745070156e-05,
+            "energy_w": 1.0,
+            "J": 0.2013561289023521,
+            "min_rate_bps": 6652216.085032973,
+            "option": "B",
+            "name": "H3 seed6 anchor"
+          },
+          {
+            "power_w": 0.325,
+            "k0": 0.0,
+            "k1": 2.0,
+            "feasible": false,
+            "p_loss": 0.5,
+            "l_p95_s": 0.00028309766744699015,
+            "energy_w": 0.325,
+            "J": 100.0734929300234,
+            "min_rate_bps": 0.0,
+            "option": "B",
+            "name": "H4 seed6 heuristic"
+          },
+          {
+            "power_w": 1.0,
+            "k0": 1.0,
+            "k1": 2.0,
+            "feasible": true,
+            "p_loss": 0.0,
+            "l_p95_s": 4.5204296745070156e-05,
+            "energy_w": 1.0,
+            "J": 0.2013561289023521,
+            "min_rate_bps": 6652216.085032973,
+            "option": "B",
+            "name": "H5 seed6 heuristic"
+          }
+        ]
+      },
+      "C": {
+        "objective": 0.03504574899735452,
+        "constraint_violation": false,
+        "elapsed_s": 0.2458943660000017,
+        "ndt_calls": 2091,
+        "chosen": {
+          "power_w": 0.1381609000904063,
+          "k0": 0.997995929767848,
+          "k1": 3.002004070232152,
+          "feasible": true,
+          "p_loss": 0.0,
+          "l_p95_s": 0.00024711896597577534,
+          "energy_w": 0.1381609000904063,
+          "J": 0.03504574899735452,
+          "min_rate_bps": 1000000.0000752462,
+          "option": "C",
+          "ndt_calls": 2091,
+          "name": "C solver confirmation"
+        }
+      }
+    },
+    {
+      "seed": 7,
+      "A": {
+        "objective": 0.02238749050685455,
+        "constraint_violation": false,
+        "elapsed_s": 0.006741449000003286,
+        "ndt_calls": 75,
+        "n_feasible_on_grid": 30,
+        "chosen": {
+          "power_w": 0.1,
+          "k0": 1.0,
+          "k1": 3.0,
+          "feasible": true,
+          "p_loss": 0.0,
+          "l_p95_s": 7.958301689515155e-05,
+          "energy_w": 0.1,
+          "J": 0.02238749050685455,
+          "min_rate_bps": 2008584.3767389192,
+          "option": "A"
+        }
+      },
+      "B": {
+        "objective": 0.02238749050685455,
+        "constraint_violation": false,
+        "elapsed_s": 0.0008411529999960976,
+        "ndt_calls": 5,
+        "chosen": {
+          "power_w": 0.1,
+          "k0": 1.0,
+          "k1": 3.0,
+          "feasible": true,
+          "p_loss": 0.0,
+          "l_p95_s": 7.958301689515155e-05,
+          "energy_w": 0.1,
+          "J": 0.02238749050685455,
+          "min_rate_bps": 2008584.3767389192,
+          "option": "B",
+          "name": "H4 seed7 heuristic",
+          "chosen": true
+        },
+        "proposals": [
+          {
+            "power_w": 0.8,
+            "k0": 1.0,
+            "k1": 3.0,
+            "feasible": true,
+            "p_loss": 0.0,
+            "l_p95_s": 1.609721128071318e-05,
+            "energy_w": 0.8,
+            "J": 0.16048291633842143,
+            "min_rate_bps": 14302054.256261315,
+            "option": "B",
+            "name": "H1 seed7 anchor"
+          },
+          {
+            "power_w": 0.55,
+            "k0": 1.0,
+            "k1": 3.0,
+            "feasible": true,
+            "p_loss": 0.0,
+            "l_p95_s": 2.0489019791442217e-05,
+            "energy_w": 0.55,
+            "J": 0.11061467059374328,
+            "min_rate_bps": 10224779.181274904,
+            "option": "B",
+            "name": "H2 seed7 anchor"
+          },
+          {
+            "power_w": 1.0,
+            "k0": 2.0,
+            "k1": 2.0,
+            "feasible": true,
+            "p_loss": 0.0,
+            "l_p95_s": 1.6955049871500795e-05,
+            "energy_w": 1.0,
+            "J": 0.20050865149614502,
+            "min_rate_bps": 16208525.323323317,
+            "option": "B",
+            "name": "H3 seed7 anchor"
+          },
+          {
+            "power_w": 0.1,
+            "k0": 1.0,
+            "k1": 3.0,
+            "feasible": true,
+            "p_loss": 0.0,
+            "l_p95_s": 7.958301689515155e-05,
+            "energy_w": 0.1,
+            "J": 0.02238749050685455,
+            "min_rate_bps": 2008584.3767389192,
+            "option": "B",
+            "name": "H4 seed7 heuristic"
+          },
+          {
+            "power_w": 0.775,
+            "k0": 0.0,
+            "k1": 1.0,
+            "feasible": false,
+            "p_loss": 0.5,
+            "l_p95_s": 5.926821629600494e-05,
+            "energy_w": 0.775,
+            "J": 100.15677804648888,
+            "min_rate_bps": 0.0,
+            "option": "B",
+            "name": "H5 seed7 heuristic"
+          }
+        ]
+      },
+      "C": {
+        "objective": 0.022332613785470724,
+        "constraint_violation": false,
+        "elapsed_s": 0.17181872999999825,
+        "ndt_calls": 1310,
+        "chosen": {
+          "power_w": 0.10000000000000106,
+          "k0": 0.17047418755793098,
+          "k1": 3.829525812442069,
+          "feasible": true,
+          "p_loss": 0.0,
+          "l_p95_s": 7.775379284901708e-05,
+          "energy_w": 0.10000000000000106,
+          "J": 0.022332613785470724,
+          "min_rate_bps": 2016604.3264354758,
+          "option": "C",
+          "ndt_calls": 1310,
+          "name": "C solver confirmation"
+        }
+      }
+    },
+    {
+      "seed": 8,
+      "A": {
+        "objective": 0.021981853418984298,
+        "constraint_violation": false,
+        "elapsed_s": 0.005578188999997735,
+        "ndt_calls": 75,
+        "n_feasible_on_grid": 30,
+        "chosen": {
+          "power_w": 0.1,
+          "k0": 1.0,
+          "k1": 3.0,
+          "feasible": true,
+          "p_loss": 0.0,
+          "l_p95_s": 6.606178063280982e-05,
+          "energy_w": 0.1,
+          "J": 0.021981853418984298,
+          "min_rate_bps": 3098838.951775044,
+          "option": "A"
+        }
+      },
+      "B": {
+        "objective": 0.11053792920678383,
+        "constraint_violation": false,
+        "elapsed_s": 0.0005570220000024051,
+        "ndt_calls": 5,
+        "chosen": {
+          "power_w": 0.55,
+          "k0": 1.0,
+          "k1": 3.0,
+          "feasible": true,
+          "p_loss": 0.0,
+          "l_p95_s": 1.79309735594607e-05,
+          "energy_w": 0.55,
+          "J": 0.11053792920678383,
+          "min_rate_bps": 15193263.667677676,
+          "option": "B",
+          "name": "H2 seed8 anchor",
+          "chosen": true
+        },
+        "proposals": [
+          {
+            "power_w": 0.8,
+            "k0": 1.0,
+            "k1": 3.0,
+            "feasible": true,
+            "p_loss": 0.0,
+            "l_p95_s": 1.4295263206758138e-05,
+            "energy_w": 0.8,
+            "J": 0.1604288578962028,
+            "min_rate_bps": 20902225.60293112,
+            "option": "B",
+            "name": "H1 seed8 anchor"
+          },
+          {
+            "power_w": 0.55,
+            "k0": 1.0,
+            "k1": 3.0,
+            "feasible": true,
+            "p_loss": 0.0,
+            "l_p95_s": 1.79309735594607e-05,
+            "energy_w": 0.55,
+            "J": 0.11053792920678383,
+            "min_rate_bps": 15193263.667677676,
+            "option": "B",
+            "name": "H2 seed8 anchor"
+          },
+          {
+            "power_w": 1.0,
+            "k0": 2.0,
+            "k1": 2.0,
+            "feasible": true,
+            "p_loss": 0.0,
+            "l_p95_s": 1.5417879178616686e-05,
+            "energy_w": 1.0,
+            "J": 0.20046253637535852,
+            "min_rate_bps": 22850019.791641,
+            "option": "B",
+            "name": "H3 seed8 anchor"
+          },
+          {
+            "power_w": 0.55,
+            "k0": 1.0,
+            "k1": 1.0,
+            "feasible": true,
+            "p_loss": 0.0,
+            "l_p95_s": 2.9483666196630026e-05,
+            "energy_w": 0.55,
+            "J": 0.11088450998589891,
+            "min_rate_bps": 12252052.70574358,
+            "option": "B",
+            "name": "H4 seed8 heuristic"
+          },
+          {
+            "power_w": 0.1,
+            "k0": 0.0,
+            "k1": 4.0,
+            "feasible": false,
+            "p_loss": 0.5,
+            "l_p95_s": 0.00019894652945707432,
+            "energy_w": 0.1,
+            "J": 100.02596839588371,
+            "min_rate_bps": 0.0,
+            "option": "B",
+            "name": "H5 seed8 heuristic"
+          }
+        ]
+      },
+      "C": {
+        "objective": 0.021929551604315665,
+        "constraint_violation": false,
+        "elapsed_s": 0.1550129379999987,
+        "ndt_calls": 1224,
+        "chosen": {
+          "power_w": 0.10000000000000028,
+          "k0": 0.21046586474399032,
+          "k1": 3.7895341352560097,
+          "feasible": true,
+          "p_loss": 0.0,
+          "l_p95_s": 6.431838681052024e-05,
+          "energy_w": 0.10000000000000028,
+          "J": 0.021929551604315665,
+          "min_rate_bps": 3117123.550274564,
+          "option": "C",
+          "ndt_calls": 1224,
+          "name": "C solver confirmation"
+        }
+      }
+    },
+    {
+      "seed": 9,
+      "A": {
+        "objective": 0.021321268754123053,
+        "constraint_violation": false,
+        "elapsed_s": 0.005583131999998159,
+        "ndt_calls": 75,
+        "n_feasible_on_grid": 30,
+        "chosen": {
+          "power_w": 0.1,
+          "k0": 1.0,
+          "k1": 3.0,
+          "feasible": true,
+          "p_loss": 0.0,
+          "l_p95_s": 4.404229180410159e-05,
+          "energy_w": 0.1,
+          "J": 0.021321268754123053,
+          "min_rate_bps": 8238181.935018121,
+          "option": "A"
+        }
+      },
+      "B": {
+        "objective": 0.06591568494615449,
+        "constraint_violation": false,
+        "elapsed_s": 0.0005704069999978856,
+        "ndt_calls": 5,
+        "chosen": {
+          "power_w": 0.325,
+          "k0": 1.0,
+          "k1": 1.0,
+          "feasible": true,
+          "p_loss": 0.0,
+          "l_p95_s": 3.0522831538482985e-05,
+          "energy_w": 0.325,
+          "J": 0.06591568494615449,
+          "min_rate_bps": 17256846.806371026,
+          "option": "B",
+          "name": "H5 seed9 heuristic",
+          "chosen": true
+        },
+        "proposals": [
+          {
+            "power_w": 0.8,
+            "k0": 1.0,
+            "k1": 3.0,
+            "feasible": true,
+            "p_loss": 0.0,
+            "l_p95_s": 1.1186192210740723e-05,
+            "energy_w": 0.8,
+            "J": 0.16033558576632226,
+            "min_rate_bps": 45432431.98979081,
+            "option": "B",
+            "name": "H1 seed9 anchor"
+          },
+          {
+            "power_w": 0.55,
+            "k0": 1.0,
+            "k1": 3.0,
+            "feasible": true,
+            "p_loss": 0.0,
+            "l_p95_s": 1.3602947873239925e-05,
+            "energy_w": 0.55,
+            "J": 0.11040808843619722,
+            "min_rate_bps": 34856810.28931952,
+            "option": "B",
+            "name": "H2 seed9 anchor"
+          },
+          {
+            "power_w": 1.0,
+            "k0": 2.0,
+            "k1": 2.0,
+            "feasible": true,
+            "p_loss": 0.0,
+            "l_p95_s": 1.2645662509125012e-05,
+            "energy_w": 1.0,
+            "J": 0.20037936987527377,
+            "min_rate_bps": 44844149.28259612,
+            "option": "B",
+            "name": "H3 seed9 anchor"
+          },
+          {
+            "power_w": 0.775,
+            "k0": 1.0,
+            "k1": 1.0,
+            "feasible": true,
+            "p_loss": 0.0,
+            "l_p95_s": 2.1376229199490733e-05,
+            "energy_w": 0.775,
+            "J": 0.15564128687598475,
+            "min_rate_bps": 28378401.12238854,
+            "option": "B",
+            "name": "H4 seed9 heuristic"
+          },
+          {
+            "power_w": 0.325,
+            "k0": 1.0,
+            "k1": 1.0,
+            "feasible": true,
+            "p_loss": 0.0,
+            "l_p95_s": 3.0522831538482985e-05,
+            "energy_w": 0.325,
+            "J": 0.06591568494615449,
+            "min_rate_bps": 17256846.806371026,
+            "option": "B",
+            "name": "H5 seed9 heuristic"
+          }
+        ]
+      },
+      "C": {
+        "objective": 0.021276500825400693,
+        "constraint_violation": false,
+        "elapsed_s": 0.13238434600000204,
+        "ndt_calls": 1125,
+        "chosen": {
+          "power_w": 0.1,
+          "k0": 0.32181867736235414,
+          "k1": 3.678181322637646,
+          "feasible": true,
+          "p_loss": 0.0,
+          "l_p95_s": 4.2550027513356344e-05,
+          "energy_w": 0.1,
+          "J": 0.021276500825400693,
+          "min_rate_bps": 8350150.055832877,
+          "option": "C",
+          "ndt_calls": 1125,
+          "name": "C solver confirmation"
+        }
+      }
+    },
+    {
+      "seed": 10,
+      "A": {
+        "objective": 0.02241171467868964,
+        "constraint_violation": false,
+        "elapsed_s": 0.005603290000003369,
+        "ndt_calls": 75,
+        "n_feasible_on_grid": 30,
+        "chosen": {
+          "power_w": 0.1,
+          "k0": 1.0,
+          "k1": 3.0,
+          "feasible": true,
+          "p_loss": 0.0,
+          "l_p95_s": 8.039048928965455e-05,
+          "energy_w": 0.1,
+          "J": 0.02241171467868964,
+          "min_rate_bps": 9455525.035756579,
+          "option": "A"
+        }
+      },
+      "B": {
+        "objective": 0.11062683563236715,
+        "constraint_violation": false,
+        "elapsed_s": 0.0005271879999995122,
+        "ndt_calls": 5,
+        "chosen": {
+          "power_w": 0.55,
+          "k0": 1.0,
+          "k1": 3.0,
+          "feasible": true,
+          "p_loss": 0.0,
+          "l_p95_s": 2.0894521078904706e-05,
+          "energy_w": 0.55,
+          "J": 0.11062683563236715,
+          "min_rate_bps": 38845966.14965006,
+          "option": "B",
+          "name": "H2 seed10 anchor",
+          "chosen": true
+        },
+        "proposals": [
+          {
+            "power_w": 0.8,
+            "k0": 1.0,
+            "k1": 3.0,
+            "feasible": true,
+            "p_loss": 0.0,
+            "l_p95_s": 1.648500173607451e-05,
+            "energy_w": 0.8,
+            "J": 0.16049455005208227,
+            "min_rate_bps": 50171181.37326696,
+            "option": "B",
+            "name": "H1 seed10 anchor"
+          },
+          {
+            "power_w": 0.55,
+            "k0": 1.0,
+            "k1": 3.0,
+            "feasible": true,
+            "p_loss": 0.0,
+            "l_p95_s": 2.0894521078904706e-05,
+            "energy_w": 0.55,
+            "J": 0.11062683563236715,
+            "min_rate_bps": 38845966.14965006,
+            "option": "B",
+            "name": "H2 seed10 anchor"
+          },
+          {
+            "power_w": 1.0,
+            "k0": 2.0,
+            "k1": 2.0,
+            "feasible": true,
+            "p_loss": 0.0,
+            "l_p95_s": 1.7491792023036815e-05,
+            "energy_w": 1.0,
+            "J": 0.20052475376069112,
+            "min_rate_bps": 48758696.67281154,
+            "option": "B",
+            "name": "H3 seed10 anchor"
+          },
+          {
+            "power_w": 0.775,
+            "k0": 0.0,
+            "k1": 2.0,
+            "feasible": false,
+            "p_loss": 0.5,
+            "l_p95_s": 2.1941121596547453e-05,
+            "energy_w": 0.775,
+            "J": 100.1556582336479,
+            "min_rate_bps": 0.0,
+            "option": "B",
+            "name": "H4 seed10 heuristic"
+          },
+          {
+            "power_w": 0.1,
+            "k0": 0.0,
+            "k1": 1.0,
+            "feasible": false,
+            "p_loss": 0.5,
+            "l_p95_s": 0.00011018438876287945,
+            "energy_w": 0.1,
+            "J": 100.02330553166288,
+            "min_rate_bps": 0.0,
+            "option": "B",
+            "name": "H5 seed10 heuristic"
+          }
+        ]
+      },
+      "C": {
+        "objective": 0.022357796201881042,
+        "constraint_violation": false,
+        "elapsed_s": 0.1400585920000026,
+        "ndt_calls": 1152,
+        "chosen": {
+          "power_w": 0.1000000000000007,
+          "k0": 0.21091905791137355,
+          "k1": 3.7890809420886264,
+          "feasible": true,
+          "p_loss": 0.0,
+          "l_p95_s": 7.859320672936331e-05,
+          "energy_w": 0.1000000000000007,
+          "J": 0.022357796201881042,
+          "min_rate_bps": 9621765.765680717,
+          "option": "C",
+          "ndt_calls": 1152,
+          "name": "C solver confirmation"
+        }
+      }
+    },
+    {
+      "seed": 11,
+      "A": {
+        "objective": 0.024652472982448156,
+        "constraint_violation": false,
+        "elapsed_s": 0.00790859300000335,
+        "ndt_calls": 75,
+        "n_feasible_on_grid": 30,
+        "chosen": {
+          "power_w": 0.1,
+          "k0": 1.0,
+          "k1": 3.0,
+          "feasible": true,
+          "p_loss": 0.0,
+          "l_p95_s": 0.00015508243274827175,
+          "energy_w": 0.1,
+          "J": 0.024652472982448156,
+          "min_rate_bps": 1439218.2871084001,
+          "option": "A"
+        }
+      },
+      "B": {
+        "objective": 0.11104644526238983,
+        "constraint_violation": false,
+        "elapsed_s": 0.0006490649999975062,
+        "ndt_calls": 5,
+        "chosen": {
+          "power_w": 0.55,
+          "k0": 1.0,
+          "k1": 3.0,
+          "feasible": true,
+          "p_loss": 0.0,
+          "l_p95_s": 3.4881508746326906e-05,
+          "energy_w": 0.55,
+          "J": 0.11104644526238983,
+          "min_rate_bps": 7480138.7167710215,
+          "option": "B",
+          "name": "H2 seed11 anchor",
+          "chosen": true
+        },
+        "proposals": [
+          {
+            "power_w": 0.8,
+            "k0": 1.0,
+            "k1": 3.0,
+            "feasible": true,
+            "p_loss": 0.0,
+            "l_p95_s": 2.6305820021500552e-05,
+            "energy_w": 0.8,
+            "J": 0.16078917460064504,
+            "min_rate_bps": 10565920.322137838,
+            "option": "B",
+            "name": "H1 seed11 anchor"
+          },
+          {
+            "power_w": 0.55,
+            "k0": 1.0,
+            "k1": 3.0,
+            "feasible": true,
+            "p_loss": 0.0,
+            "l_p95_s": 3.4881508746326906e-05,
+            "energy_w": 0.55,
+            "J": 0.11104644526238983,
+            "min_rate_bps": 7480138.7167710215,
+            "option": "B",
+            "name": "H2 seed11 anchor"
+          },
+          {
+            "power_w": 1.0,
+            "k0": 2.0,
+            "k1": 2.0,
+            "feasible": true,
+            "p_loss": 0.0,
+            "l_p95_s": 2.583427585405884e-05,
+            "energy_w": 1.0,
+            "J": 0.20077502827562177,
+            "min_rate_bps": 12248618.401236,
+            "option": "B",
+            "name": "H3 seed11 anchor"
+          },
+          {
+            "power_w": 0.775,
+            "k0": 0.0,
+            "k1": 4.0,
+            "feasible": false,
+            "p_loss": 0.5,
+            "l_p95_s": 6.199278906750094e-05,
+            "energy_w": 0.775,
+            "J": 100.15685978367202,
+            "min_rate_bps": 0.0,
+            "option": "B",
+            "name": "H4 seed11 heuristic"
+          },
+          {
+            "power_w": 0.775,
+            "k0": 1.0,
+            "k1": 3.0,
+            "feasible": true,
+            "p_loss": 0.0,
+            "l_p95_s": 2.6920060988018e-05,
+            "energy_w": 0.775,
+            "J": 0.15580760182964057,
+            "min_rate_bps": 10265142.901489818,
+            "option": "B",
+            "name": "H5 seed11 heuristic"
+          }
+        ]
+      },
+      "C": {
+        "objective": 0.024589696706933964,
+        "constraint_violation": false,
+        "elapsed_s": 0.16978527399999876,
+        "ndt_calls": 1405,
+        "chosen": {
+          "power_w": 0.10000000000000006,
+          "k0": 0.07385240578750629,
+          "k1": 3.9261475942124937,
+          "feasible": true,
+          "p_loss": 0.0,
+          "l_p95_s": 0.00015298989023113162,
+          "energy_w": 0.10000000000000006,
+          "J": 0.024589696706933964,
+          "min_rate_bps": 1443712.8774798757,
+          "option": "C",
+          "ndt_calls": 1405,
+          "name": "C solver confirmation"
+        }
+      }
+    },
+    {
+      "seed": 12,
+      "A": {
+        "objective": 0.025019200986376736,
+        "constraint_violation": false,
+        "elapsed_s": 0.005579446999995241,
+        "ndt_calls": 75,
+        "n_feasible_on_grid": 30,
+        "chosen": {
+          "power_w": 0.1,
+          "k0": 1.0,
+          "k1": 3.0,
+          "feasible": true,
+          "p_loss": 0.0,
+          "l_p95_s": 0.0001673066995458911,
+          "energy_w": 0.1,
+          "J": 0.025019200986376736,
+          "min_rate_bps": 3819687.8421217855,
+          "option": "A"
+        }
+      },
+      "B": {
+        "objective": 0.11111734833031298,
+        "constraint_violation": false,
+        "elapsed_s": 0.000535407000000987,
+        "ndt_calls": 5,
+        "chosen": {
+          "power_w": 0.55,
+          "k0": 1.0,
+          "k1": 3.0,
+          "feasible": true,
+          "p_loss": 0.0,
+          "l_p95_s": 3.7244944343765476e-05,
+          "energy_w": 0.55,
+          "J": 0.11111734833031298,
+          "min_rate_bps": 18294319.450324446,
+          "option": "B",
+          "name": "H2 seed12 anchor",
+          "chosen": true
+        },
+        "proposals": [
+          {
+            "power_w": 0.8,
+            "k0": 1.0,
+            "k1": 3.0,
+            "feasible": true,
+            "p_loss": 0.0,
+            "l_p95_s": 2.8005325991949855e-05,
+            "energy_w": 0.8,
+            "J": 0.16084015977975852,
+            "min_rate_bps": 24926272.911281306,
+            "option": "B",
+            "name": "H1 seed12 anchor"
+          },
+          {
+            "power_w": 0.55,
+            "k0": 1.0,
+            "k1": 3.0,
+            "feasible": true,
+            "p_loss": 0.0,
+            "l_p95_s": 3.7244944343765476e-05,
+            "energy_w": 0.55,
+            "J": 0.11111734833031298,
+            "min_rate_bps": 18294319.450324446,
+            "option": "B",
+            "name": "H2 seed12 anchor"
+          },
+          {
+            "power_w": 1.0,
+            "k0": 2.0,
+            "k1": 2.0,
+            "feasible": true,
+            "p_loss": 0.0,
+            "l_p95_s": 2.737411401626189e-05,
+            "energy_w": 1.0,
+            "J": 0.20082122342048786,
+            "min_rate_bps": 26713737.379372098,
+            "option": "B",
+            "name": "H3 seed12 anchor"
+          },
+          {
+            "power_w": 0.55,
+            "k0": 0.0,
+            "k1": 1.0,
+            "feasible": false,
+            "p_loss": 0.5,
+            "l_p95_s": 6.130817483769097e-05,
+            "energy_w": 0.55,
+            "J": 100.11183924524514,
+            "min_rate_bps": 0.0,
+            "option": "B",
+            "name": "H4 seed12 heuristic"
+          },
+          {
+            "power_w": 0.325,
+            "k0": 0.0,
+            "k1": 2.0,
+            "feasible": false,
+            "p_loss": 0.5,
+            "l_p95_s": 7.697765000664912e-05,
+            "energy_w": 0.325,
+            "J": 100.0673093295002,
+            "min_rate_bps": 0.0,
+            "option": "B",
+            "name": "H5 seed12 heuristic"
+          }
+        ]
+      },
+      "C": {
+        "objective": 0.02495432109495386,
+        "constraint_violation": false,
+        "elapsed_s": 0.14972251200000386,
+        "ndt_calls": 1221,
+        "chosen": {
+          "power_w": 0.10000000000000007,
+          "k0": 0.04339957919341497,
+          "k1": 3.956600420806585,
+          "feasible": true,
+          "p_loss": 0.0,
+          "l_p95_s": 0.00016514403649846144,
+          "energy_w": 0.10000000000000007,
+          "J": 0.02495432109495386,
+          "min_rate_bps": 3851891.169202477,
+          "option": "C",
+          "ndt_calls": 1221,
+          "name": "C solver confirmation"
+        }
+      }
+    },
+    {
+      "seed": 13,
+      "A": {
+        "objective": 0.11603826910665799,
+        "constraint_violation": false,
+        "elapsed_s": 0.005583010999998805,
+        "ndt_calls": 75,
+        "n_feasible_on_grid": 18,
+        "chosen": {
+          "power_w": 0.55,
+          "k0": 1.0,
+          "k1": 3.0,
+          "feasible": true,
+          "p_loss": 0.0,
+          "l_p95_s": 0.00020127563688859896,
+          "energy_w": 0.55,
+          "J": 0.11603826910665799,
+          "min_rate_bps": 1202662.2828943057,
+          "option": "A"
+        }
+      },
+      "B": {
+        "objective": 0.11603826910665799,
+        "constraint_violation": false,
+        "elapsed_s": 0.000536822000000825,
+        "ndt_calls": 5,
+        "chosen": {
+          "power_w": 0.55,
+          "k0": 1.0,
+          "k1": 3.0,
+          "feasible": true,
+          "p_loss": 0.0,
+          "l_p95_s": 0.00020127563688859896,
+          "energy_w": 0.55,
+          "J": 0.11603826910665799,
+          "min_rate_bps": 1202662.2828943057,
+          "option": "B",
+          "name": "H2 seed13 anchor",
+          "chosen": true
+        },
+        "proposals": [
+          {
+            "power_w": 0.8,
+            "k0": 1.0,
+            "k1": 3.0,
+            "feasible": true,
+            "p_loss": 0.0,
+            "l_p95_s": 0.00014114593493663253,
+            "energy_w": 0.8,
+            "J": 0.164234378048099,
+            "min_rate_bps": 1740612.1573304518,
+            "option": "B",
+            "name": "H1 seed13 anchor"
+          },
+          {
+            "power_w": 0.55,
+            "k0": 1.0,
+            "k1": 3.0,
+            "feasible": true,
+            "p_loss": 0.0,
+            "l_p95_s": 0.00020127563688859896,
+            "energy_w": 0.55,
+            "J": 0.11603826910665799,
+            "min_rate_bps": 1202662.2828943057,
+            "option": "B",
+            "name": "H2 seed13 anchor"
+          },
+          {
+            "power_w": 1.0,
+            "k0": 2.0,
+            "k1": 2.0,
+            "feasible": true,
+            "p_loss": 0.0,
+            "l_p95_s": 0.00011896040419220646,
+            "energy_w": 1.0,
+            "J": 0.20356881212576622,
+            "min_rate_bps": 2146014.9861966227,
+            "option": "B",
+            "name": "H3 seed13 anchor"
+          },
+          {
+            "power_w": 0.55,
+            "k0": 0.0,
+            "k1": 4.0,
+            "feasible": false,
+            "p_loss": 0.5,
+            "l_p95_s": 0.0005306971540742461,
+            "energy_w": 0.55,
+            "J": 100.12592091462223,
+            "min_rate_bps": 0.0,
+            "option": "B",
+            "name": "H4 seed13 heuristic"
+          },
+          {
+            "power_w": 0.55,
+            "k0": 1.0,
+            "k1": 1.0,
+            "feasible": true,
+            "p_loss": 0.0,
+            "l_p95_s": 0.00021859587365042135,
+            "energy_w": 0.55,
+            "J": 0.11655787620951266,
+            "min_rate_bps": 1176878.7015410333,
+            "option": "B",
+            "name": "H5 seed13 heuristic"
+          }
+        ]
+      },
+      "C": {
+        "objective": 0.09833499616312974,
+        "constraint_violation": false,
+        "elapsed_s": 0.24790485699999465,
+        "ndt_calls": 2105,
+        "chosen": {
+          "power_w": 0.45585594607442564,
+          "k0": 0.02960051261167429,
+          "k1": 3.9703994873883257,
+          "feasible": true,
+          "p_loss": 0.0,
+          "l_p95_s": 0.0002387935649414866,
+          "energy_w": 0.45585594607442564,
+          "J": 0.09833499616312974,
+          "min_rate_bps": 1000934.4126187667,
+          "option": "C",
+          "ndt_calls": 2105,
+          "name": "C solver confirmation"
+        }
+      }
+    },
+    {
+      "seed": 14,
+      "A": {
+        "objective": 0.021404217188392863,
+        "constraint_violation": false,
+        "elapsed_s": 0.005632314999999721,
+        "ndt_calls": 75,
+        "n_feasible_on_grid": 30,
+        "chosen": {
+          "power_w": 0.1,
+          "k0": 1.0,
+          "k1": 3.0,
+          "feasible": true,
+          "p_loss": 0.0,
+          "l_p95_s": 4.680723961309534e-05,
+          "energy_w": 0.1,
+          "J": 0.021404217188392863,
+          "min_rate_bps": 5967219.429672269,
+          "option": "A"
+        }
+      },
+      "B": {
+        "objective": 0.11042389726658146,
+        "constraint_violation": false,
+        "elapsed_s": 0.0005329889999998727,
+        "ndt_calls": 5,
+        "chosen": {
+          "power_w": 0.55,
+          "k0": 1.0,
+          "k1": 3.0,
+          "feasible": true,
+          "p_loss": 0.0,
+          "l_p95_s": 1.4129908886048239e-05,
+          "energy_w": 0.55,
+          "J": 0.11042389726658146,
+          "min_rate_bps": 26808339.881974738,
+          "option": "B",
+          "name": "H2 seed14 anchor",
+          "chosen": true
+        },
+        "proposals": [
+          {
+            "power_w": 0.8,
+            "k0": 1.0,
+            "k1": 3.0,
+            "feasible": true,
+            "p_loss": 0.0,
+            "l_p95_s": 1.2531849700426814e-05,
+            "energy_w": 0.8,
+            "J": 0.16037595549101283,
+            "min_rate_bps": 35653284.157396145,
+            "option": "B",
+            "name": "H1 seed14 anchor"
+          },
+          {
+            "power_w": 0.55,
+            "k0": 1.0,
+            "k1": 3.0,
+            "feasible": true,
+            "p_loss": 0.0,
+            "l_p95_s": 1.4129908886048239e-05,
+            "energy_w": 0.55,
+            "J": 0.11042389726658146,
+            "min_rate_bps": 26808339.881974738,
+            "option": "B",
+            "name": "H2 seed14 anchor"
+          },
+          {
+            "power_w": 1.0,
+            "k0": 2.0,
+            "k1": 2.0,
+            "feasible": true,
+            "p_loss": 0.0,
+            "l_p95_s": 1.2969226908741241e-05,
+            "energy_w": 1.0,
+            "J": 0.20038907680726226,
+            "min_rate_bps": 36474712.20940281,
+            "option": "B",
+            "name": "H3 seed14 anchor"
+          },
+          {
+            "power_w": 0.325,
+            "k0": 0.0,
+            "k1": 2.0,
+            "feasible": false,
+            "p_loss": 0.5,
+            "l_p95_s": 4.3181569369243165e-05,
+            "energy_w": 0.325,
+            "J": 100.06629544708107,
+            "min_rate_bps": 0.0,
+            "option": "B",
+            "name": "H4 seed14 heuristic"
+          },
+          {
+            "power_w": 0.775,
+            "k0": 1.0,
+            "k1": 3.0,
+            "feasible": true,
+            "p_loss": 0.0,
+            "l_p95_s": 1.2639432172070312e-05,
+            "energy_w": 0.775,
+            "J": 0.15537918296516215,
+            "min_rate_bps": 34831092.057456955,
+            "option": "B",
+            "name": "H5 seed14 heuristic"
+          }
+        ]
+      },
+      "C": {
+        "objective": 0.021363327391756223,
+        "constraint_violation": false,
+        "elapsed_s": 0.13591092799999416,
+        "ndt_calls": 1150,
+        "chosen": {
+          "power_w": 0.1000000000000006,
+          "k0": 0.3933904984838308,
+          "k1": 3.606609501516169,
+          "feasible": true,
+          "p_loss": 0.0,
+          "l_p95_s": 4.544424639187006e-05,
+          "energy_w": 0.1000000000000006,
+          "J": 0.021363327391756223,
+          "min_rate_bps": 6021228.616983018,
+          "option": "C",
+          "ndt_calls": 1150,
+          "name": "C solver confirmation"
+        }
+      }
+    },
+    {
+      "seed": 15,
+      "A": {
+        "objective": 0.02925546628529193,
+        "constraint_violation": false,
+        "elapsed_s": 0.005845202000003269,
+        "ndt_calls": 75,
+        "n_feasible_on_grid": 30,
+        "chosen": {
+          "power_w": 0.1,
+          "k0": 1.0,
+          "k1": 3.0,
+          "feasible": true,
+          "p_loss": 0.0,
+          "l_p95_s": 0.00030851554284306416,
+          "energy_w": 0.1,
+          "J": 0.02925546628529193,
+          "min_rate_bps": 1295011.655416088,
+          "option": "A"
+        }
+      },
+      "B": {
+        "objective": 0.11189611234005106,
+        "constraint_violation": false,
+        "elapsed_s": 0.000539396999997166,
+        "ndt_calls": 5,
+        "chosen": {
+          "power_w": 0.55,
+          "k0": 1.0,
+          "k1": 3.0,
+          "feasible": true,
+          "p_loss": 0.0,
+          "l_p95_s": 6.320374466836846e-05,
+          "energy_w": 0.55,
+          "J": 0.11189611234005106,
+          "min_rate_bps": 6767064.219257201,
+          "option": "B",
+          "name": "H2 seed15 anchor",
+          "chosen": true
+        },
+        "proposals": [
+          {
+            "power_w": 0.8,
+            "k0": 1.0,
+            "k1": 3.0,
+            "feasible": true,
+            "p_loss": 0.0,
+            "l_p95_s": 4.602187407782409e-05,
+            "energy_w": 0.8,
+            "J": 0.16138065622233475,
+            "min_rate_bps": 9583791.888819575,
+            "option": "B",
+            "name": "H1 seed15 anchor"
+          },
+          {
+            "power_w": 0.55,
+            "k0": 1.0,
+            "k1": 3.0,
+            "feasible": true,
+            "p_loss": 0.0,
+            "l_p95_s": 6.320374466836846e-05,
+            "energy_w": 0.55,
+            "J": 0.11189611234005106,
+            "min_rate_bps": 6767064.219257201,
+            "option": "B",
+            "name": "H2 seed15 anchor"
+          },
+          {
+            "power_w": 1.0,
+            "k0": 2.0,
+            "k1": 2.0,
+            "feasible": true,
+            "p_loss": 0.0,
+            "l_p95_s": 4.224596241442222e-05,
+            "energy_w": 1.0,
+            "J": 0.20126737887243268,
+            "min_rate_bps": 11179832.76083787,
+            "option": "B",
+            "name": "H3 seed15 anchor"
+          },
+          {
+            "power_w": 1.0,
+            "k0": 0.0,
+            "k1": 4.0,
+            "feasible": false,
+            "p_loss": 0.5,
+            "l_p95_s": 6.0951821224697545e-05,
+            "energy_w": 1.0,
+            "J": 100.20182855463675,
+            "min_rate_bps": 0.0,
+            "option": "B",
+            "name": "H4 seed15 heuristic"
+          },
+          {
+            "power_w": 1.0,
+            "k0": 0.0,
+            "k1": 3.0,
+            "feasible": false,
+            "p_loss": 0.5,
+            "l_p95_s": 6.304152150648464e-05,
+            "energy_w": 1.0,
+            "J": 100.2018912456452,
+            "min_rate_bps": 0.0,
+            "option": "B",
+            "name": "H5 seed15 heuristic"
+          }
+        ]
+      },
+      "C": {
+        "objective": 0.02918897449443439,
+        "constraint_violation": false,
+        "elapsed_s": 0.17135316699999947,
+        "ndt_calls": 1430,
+        "chosen": {
+          "power_w": 0.10000000000000002,
+          "k0": 0.030302974073388,
+          "k1": 3.969697025926612,
+          "feasible": true,
+          "p_loss": 0.0,
+          "l_p95_s": 0.0003062991498144795,
+          "energy_w": 0.10000000000000002,
+          "J": 0.02918897449443439,
+          "min_rate_bps": 1298782.2701475169,
+          "option": "C",
+          "ndt_calls": 1430,
+          "name": "C solver confirmation"
+        }
+      }
+    },
+    {
+      "seed": 16,
+      "A": {
+        "objective": 0.024483942352645817,
+        "constraint_violation": false,
+        "elapsed_s": 0.00554322499999671,
+        "ndt_calls": 75,
+        "n_feasible_on_grid": 30,
+        "chosen": {
+          "power_w": 0.1,
+          "k0": 1.0,
+          "k1": 3.0,
+          "feasible": true,
+          "p_loss": 0.0,
+          "l_p95_s": 0.0001494647450881938,
+          "energy_w": 0.1,
+          "J": 0.024483942352645817,
+          "min_rate_bps": 3993197.7728430126,
+          "option": "A"
+        }
+      },
+      "B": {
+        "objective": 0.11101785387655892,
+        "constraint_violation": false,
+        "elapsed_s": 0.0005417300000019054,
+        "ndt_calls": 5,
+        "chosen": {
+          "power_w": 0.55,
+          "k0": 1.0,
+          "k1": 3.0,
+          "feasible": true,
+          "p_loss": 0.0,
+          "l_p95_s": 3.392846255196348e-05,
+          "energy_w": 0.55,
+          "J": 0.11101785387655892,
+          "min_rate_bps": 19020876.20529731,
+          "option": "B",
+          "name": "H2 seed16 anchor",
+          "chosen": true
+        },
+        "proposals": [
+          {
+            "power_w": 0.8,
+            "k0": 1.0,
+            "k1": 3.0,
+            "feasible": true,
+            "p_loss": 0.0,
+            "l_p95_s": 2.5685190481078107e-05,
+            "energy_w": 0.8,
+            "J": 0.16077055571443238,
+            "min_rate_bps": 25859372.356561717,
+            "option": "B",
+            "name": "H1 seed16 anchor"
+          },
+          {
+            "power_w": 0.55,
+            "k0": 1.0,
+            "k1": 3.0,
+            "feasible": true,
+            "p_loss": 0.0,
+            "l_p95_s": 3.392846255196348e-05,
+            "energy_w": 0.55,
+            "J": 0.11101785387655892,
+            "min_rate_bps": 19020876.20529731,
+            "option": "B",
+            "name": "H2 seed16 anchor"
+          },
+          {
+            "power_w": 1.0,
+            "k0": 2.0,
+            "k1": 2.0,
+            "feasible": true,
+            "p_loss": 0.0,
+            "l_p95_s": 2.5417140556079383e-05,
+            "energy_w": 1.0,
+            "J": 0.2007625142166824,
+            "min_rate_bps": 27592190.04519508,
+            "option": "B",
+            "name": "H3 seed16 anchor"
+          },
+          {
+            "power_w": 0.775,
+            "k0": 0.0,
+            "k1": 1.0,
+            "feasible": false,
+            "p_loss": 0.5,
+            "l_p95_s": 4.726192268512961e-05,
+            "energy_w": 0.775,
+            "J": 100.15641785768055,
+            "min_rate_bps": 0.0,
+            "option": "B",
+            "name": "H4 seed16 heuristic"
+          },
+          {
+            "power_w": 0.1,
+            "k0": 0.0,
+            "k1": 4.0,
+            "feasible": false,
+            "p_loss": 0.5,
+            "l_p95_s": 0.00020035680231146363,
+            "energy_w": 0.1,
+            "J": 100.02601070406935,
+            "min_rate_bps": 0.0,
+            "option": "B",
+            "name": "H5 seed16 heuristic"
+          }
+        ]
+      },
+      "C": {
+        "objective": 0.024423954040152723,
+        "constraint_violation": false,
+        "elapsed_s": 0.12643717400000298,
+        "ndt_calls": 1069,
+        "chosen": {
+          "power_w": 0.10000000000000006,
+          "k0": 0.1314161243370684,
+          "k1": 3.8685838756629316,
+          "feasible": true,
+          "p_loss": 0.0,
+          "l_p95_s": 0.00014746513467175698,
+          "energy_w": 0.10000000000000006,
+          "J": 0.024423954040152723,
+          "min_rate_bps": 4025836.3438394917,
+          "option": "C",
+          "ndt_calls": 1069,
+          "name": "C solver confirmation"
+        }
+      }
+    },
+    {
+      "seed": 17,
+      "A": {
+        "objective": 0.02193650136944688,
+        "constraint_violation": false,
+        "elapsed_s": 0.005612175999999636,
+        "ndt_calls": 75,
+        "n_feasible_on_grid": 30,
+        "chosen": {
+          "power_w": 0.1,
+          "k0": 1.0,
+          "k1": 3.0,
+          "feasible": true,
+          "p_loss": 0.0,
+          "l_p95_s": 6.455004564822921e-05,
+          "energy_w": 0.1,
+          "J": 0.02193650136944688,
+          "min_rate_bps": 14610989.488530323,
+          "option": "A"
+        }
+      },
+      "B": {
+        "objective": 0.1105602860703219,
+        "constraint_violation": false,
+        "elapsed_s": 0.0005310779999945225,
+        "ndt_calls": 5,
+        "chosen": {
+          "power_w": 0.55,
+          "k0": 1.0,
+          "k1": 3.0,
+          "feasible": true,
+          "p_loss": 0.0,
+          "l_p95_s": 1.8676202344062792e-05,
+          "energy_w": 0.55,
+          "J": 0.1105602860703219,
+          "min_rate_bps": 48450011.54039111,
+          "option": "B",
+          "name": "H2 seed17 anchor",
+          "chosen": true
+        },
+        "proposals": [
+          {
+            "power_w": 0.8,
+            "k0": 1.0,
+            "k1": 3.0,
+            "feasible": true,
+            "p_loss": 0.0,
+            "l_p95_s": 1.4991900171626488e-05,
+            "energy_w": 0.8,
+            "J": 0.16044975700514882,
+            "min_rate_bps": 54819139.86280913,
+            "option": "B",
+            "name": "H1 seed17 anchor"
+          },
+          {
+            "power_w": 0.55,
+            "k0": 1.0,
+            "k1": 3.0,
+            "feasible": true,
+            "p_loss": 0.0,
+            "l_p95_s": 1.8676202344062792e-05,
+            "energy_w": 0.55,
+            "J": 0.1105602860703219,
+            "min_rate_bps": 48450011.54039111,
+            "option": "B",
+            "name": "H2 seed17 anchor"
+          },
+          {
+            "power_w": 1.0,
+            "k0": 2.0,
+            "k1": 2.0,
+            "feasible": true,
+            "p_loss": 0.0,
+            "l_p95_s": 1.5512408899499563e-05,
+            "energy_w": 1.0,
+            "J": 0.200465372266985,
+            "min_rate_bps": 62461451.2499942,
+            "option": "B",
+            "name": "H3 seed17 anchor"
+          },
+          {
+            "power_w": 1.0,
+            "k0": 1.0,
+            "k1": 1.0,
+            "feasible": true,
+            "p_loss": 0.0,
+            "l_p95_s": 2.3171723314315824e-05,
+            "energy_w": 1.0,
+            "J": 0.20069515169942947,
+            "min_rate_bps": 42059996.59983053,
+            "option": "B",
+            "name": "H4 seed17 heuristic"
+          },
+          {
+            "power_w": 1.0,
+            "k0": 0.0,
+            "k1": 3.0,
+            "feasible": false,
+            "p_loss": 0.5,
+            "l_p95_s": 1.2881812724407383e-05,
+            "energy_w": 1.0,
+            "J": 100.20038645438173,
+            "min_rate_bps": 0.0,
+            "option": "B",
+            "name": "H5 seed17 heuristic"
+          }
+        ]
+      },
+      "C": {
+        "objective": 0.021899238099958803,
+        "constraint_violation": false,
+        "elapsed_s": 0.13193611799999871,
+        "ndt_calls": 1128,
+        "chosen": {
+          "power_w": 0.10000000000000035,
+          "k0": 0.4843905743725627,
+          "k1": 3.5156094256274373,
+          "feasible": true,
+          "p_loss": 0.0,
+          "l_p95_s": 6.330793666529099e-05,
+          "energy_w": 0.10000000000000035,
+          "J": 0.021899238099958803,
+          "min_rate_bps": 14882412.704853127,
+          "option": "C",
+          "ndt_calls": 1128,
+          "name": "C solver confirmation"
+        }
+      }
+    },
+    {
+      "seed": 18,
+      "A": {
+        "objective": 0.02609992503336559,
+        "constraint_violation": false,
+        "elapsed_s": 0.005801007999998831,
+        "ndt_calls": 75,
+        "n_feasible_on_grid": 30,
+        "chosen": {
+          "power_w": 0.1,
+          "k0": 1.0,
+          "k1": 3.0,
+          "feasible": true,
+          "p_loss": 0.0,
+          "l_p95_s": 0.00020333083444551965,
+          "energy_w": 0.1,
+          "J": 0.02609992503336559,
+          "min_rate_bps": 4723481.760882356,
+          "option": "A"
+        }
+      },
+      "B": {
+        "objective": 0.11131729304677629,
+        "constraint_violation": false,
+        "elapsed_s": 0.0005479330000000004,
+        "ndt_calls": 5,
+        "chosen": {
+          "power_w": 0.55,
+          "k0": 1.0,
+          "k1": 3.0,
+          "feasible": true,
+          "p_loss": 0.0,
+          "l_p95_s": 4.390976822587587e-05,
+          "energy_w": 0.55,
+          "J": 0.11131729304677629,
+          "min_rate_bps": 22000359.874438077,
+          "option": "B",
+          "name": "H2 seed18 anchor",
+          "chosen": true
+        },
+        "proposals": [
+          {
+            "power_w": 0.8,
+            "k0": 1.0,
+            "k1": 3.0,
+            "feasible": true,
+            "p_loss": 0.0,
+            "l_p95_s": 3.2653219208744697e-05,
+            "energy_w": 0.8,
+            "J": 0.16097959657626237,
+            "min_rate_bps": 29649761.602926925,
+            "option": "B",
+            "name": "H1 seed18 anchor"
+          },
+          {
+            "power_w": 0.55,
+            "k0": 1.0,
+            "k1": 3.0,
+            "feasible": true,
+            "p_loss": 0.0,
+            "l_p95_s": 4.390976822587587e-05,
+            "energy_w": 0.55,
+            "J": 0.11131729304677629,
+            "min_rate_bps": 22000359.874438077,
+            "option": "B",
+            "name": "H2 seed18 anchor"
+          },
+          {
+            "power_w": 1.0,
+            "k0": 2.0,
+            "k1": 2.0,
+            "feasible": true,
+            "p_loss": 0.0,
+            "l_p95_s": 3.1263043020798053e-05,
+            "energy_w": 1.0,
+            "J": 0.20093789129062395,
+            "min_rate_bps": 31099323.523034163,
+            "option": "B",
+            "name": "H3 seed18 anchor"
+          },
+          {
+            "power_w": 0.775,
+            "k0": 0.0,
+            "k1": 4.0,
+            "feasible": false,
+            "p_loss": 0.5,
+            "l_p95_s": 3.2063724799422555e-05,
+            "energy_w": 0.775,
+            "J": 100.15596191174399,
+            "min_rate_bps": 0.0,
+            "option": "B",
+            "name": "H4 seed18 heuristic"
+          },
+          {
+            "power_w": 1.0,
+            "k0": 0.0,
+            "k1": 3.0,
+            "feasible": false,
+            "p_loss": 0.5,
+            "l_p95_s": 2.809921169143915e-05,
+            "energy_w": 1.0,
+            "J": 100.20084297635074,
+            "min_rate_bps": 0.0,
+            "option": "B",
+            "name": "H5 seed18 heuristic"
+          }
+        ]
+      },
+      "C": {
+        "objective": 0.026034678222061736,
+        "constraint_violation": false,
+        "elapsed_s": 0.17317006799999746,
+        "ndt_calls": 1448,
+        "chosen": {
+          "power_w": 0.10000000000000006,
+          "k0": 0.043931943071481516,
+          "k1": 3.9560680569285185,
+          "feasible": true,
+          "p_loss": 0.0,
+          "l_p95_s": 0.00020115594073539074,
+          "energy_w": 0.10000000000000006,
+          "J": 0.026034678222061736,
+          "min_rate_bps": 4772562.275665046,
+          "option": "C",
+          "ndt_calls": 1448,
+          "name": "C solver confirmation"
+        }
+      }
+    },
+    {
+      "seed": 19,
+      "A": {
+        "objective": 0.02363270122430587,
+        "constraint_violation": false,
+        "elapsed_s": 0.0055574370000002205,
+        "ndt_calls": 75,
+        "n_feasible_on_grid": 30,
+        "chosen": {
+          "power_w": 0.1,
+          "k0": 1.0,
+          "k1": 3.0,
+          "feasible": true,
+          "p_loss": 0.0,
+          "l_p95_s": 0.00012109004081019563,
+          "energy_w": 0.1,
+          "J": 0.02363270122430587,
+          "min_rate_bps": 2648693.2304050433,
+          "option": "A"
+        }
+      },
+      "B": {
+        "objective": 0.06672933870662541,
+        "constraint_violation": false,
+        "elapsed_s": 0.0005365610000040988,
+        "ndt_calls": 5,
+        "chosen": {
+          "power_w": 0.325,
+          "k0": 1.0,
+          "k1": 1.0,
+          "feasible": true,
+          "p_loss": 0.0,
+          "l_p95_s": 5.7644623554180274e-05,
+          "energy_w": 0.325,
+          "J": 0.06672933870662541,
+          "min_rate_bps": 7181971.958091055,
+          "option": "B",
+          "name": "H5 seed19 heuristic",
+          "chosen": true
+        },
+        "proposals": [
+          {
+            "power_w": 0.8,
+            "k0": 1.0,
+            "k1": 3.0,
+            "feasible": true,
+            "p_loss": 0.0,
+            "l_p95_s": 2.1906777120771484e-05,
+            "energy_w": 0.8,
+            "J": 0.16065720331362318,
+            "min_rate_bps": 18258043.713181023,
+            "option": "B",
+            "name": "H1 seed19 anchor"
+          },
+          {
+            "power_w": 0.55,
+            "k0": 1.0,
+            "k1": 3.0,
+            "feasible": true,
+            "p_loss": 0.0,
+            "l_p95_s": 2.8577445905595387e-05,
+            "energy_w": 0.55,
+            "J": 0.11085732337716787,
+            "min_rate_bps": 13184822.46328303,
+            "option": "B",
+            "name": "H2 seed19 anchor"
+          },
+          {
+            "power_w": 1.0,
+            "k0": 2.0,
+            "k1": 2.0,
+            "feasible": true,
+            "p_loss": 0.0,
+            "l_p95_s": 2.2155895943888063e-05,
+            "energy_w": 1.0,
+            "J": 0.20066467687831666,
+            "min_rate_bps": 20238397.01050547,
+            "option": "B",
+            "name": "H3 seed19 anchor"
+          },
+          {
+            "power_w": 0.775,
+            "k0": 1.0,
+            "k1": 2.0,
+            "feasible": true,
+            "p_loss": 0.0,
+            "l_p95_s": 2.5791231998780925e-05,
+            "energy_w": 0.775,
+            "J": 0.15577373695996347,
+            "min_rate_bps": 16573407.632327614,
+            "option": "B",
+            "name": "H4 seed19 heuristic"
+          },
+          {
+            "power_w": 0.325,
+            "k0": 1.0,
+            "k1": 1.0,
+            "feasible": true,
+            "p_loss": 0.0,
+            "l_p95_s": 5.7644623554180274e-05,
+            "energy_w": 0.325,
+            "J": 0.06672933870662541,
+            "min_rate_bps": 7181971.958091055,
+            "option": "B",
+            "name": "H5 seed19 heuristic"
+          }
+        ]
+      },
+      "C": {
+        "objective": 0.02357060857304018,
+        "constraint_violation": false,
+        "elapsed_s": 0.13915156699999898,
+        "ndt_calls": 1142,
+        "chosen": {
+          "power_w": 0.10000000000000045,
+          "k0": 0.0779927404036429,
+          "k1": 3.922007259596357,
+          "feasible": true,
+          "p_loss": 0.0,
+          "l_p95_s": 0.00011902028576800306,
+          "energy_w": 0.10000000000000045,
+          "J": 0.02357060857304018,
+          "min_rate_bps": 2663803.6188617847,
+          "option": "C",
+          "ndt_calls": 1142,
+          "name": "C solver confirmation"
+        }
+      }
+    },
+    {
+      "seed": 20,
+      "A": {
+        "objective": 0.022014602630674205,
+        "constraint_violation": false,
+        "elapsed_s": 0.005622010999999816,
+        "ndt_calls": 75,
+        "n_feasible_on_grid": 30,
+        "chosen": {
+          "power_w": 0.1,
+          "k0": 1.0,
+          "k1": 3.0,
+          "feasible": true,
+          "p_loss": 0.0,
+          "l_p95_s": 6.715342102247342e-05,
+          "energy_w": 0.1,
+          "J": 0.022014602630674205,
+          "min_rate_bps": 12863230.93010593,
+          "option": "A"
+        }
+      },
+      "B": {
+        "objective": 0.11054957303700404,
+        "constraint_violation": false,
+        "elapsed_s": 0.0005693519999994123,
+        "ndt_calls": 5,
+        "chosen": {
+          "power_w": 0.55,
+          "k0": 1.0,
+          "k1": 3.0,
+          "feasible": true,
+          "p_loss": 0.0,
+          "l_p95_s": 1.8319101233467625e-05,
+          "energy_w": 0.55,
+          "J": 0.11054957303700404,
+          "min_rate_bps": 49055819.88543072,
+          "option": "B",
+          "name": "H2 seed20 anchor",
+          "chosen": true
+        },
+        "proposals": [
+          {
+            "power_w": 0.8,
+            "k0": 1.0,
+            "k1": 3.0,
+            "feasible": true,
+            "p_loss": 0.0,
+            "l_p95_s": 1.4637809443846125e-05,
+            "energy_w": 0.8,
+            "J": 0.1604391342833154,
+            "min_rate_bps": 62028756.2239487,
+            "option": "B",
+            "name": "H1 seed20 anchor"
+          },
+          {
+            "power_w": 0.55,
+            "k0": 1.0,
+            "k1": 3.0,
+            "feasible": true,
+            "p_loss": 0.0,
+            "l_p95_s": 1.8319101233467625e-05,
+            "energy_w": 0.55,
+            "J": 0.11054957303700404,
+            "min_rate_bps": 49055819.88543072,
+            "option": "B",
+            "name": "H2 seed20 anchor"
+          },
+          {
+            "power_w": 1.0,
+            "k0": 2.0,
+            "k1": 2.0,
+            "feasible": true,
+            "p_loss": 0.0,
+            "l_p95_s": 1.584479878706277e-05,
+            "energy_w": 1.0,
+            "J": 0.20047534396361189,
+            "min_rate_bps": 58236185.60302378,
+            "option": "B",
+            "name": "H3 seed20 anchor"
+          },
+          {
+            "power_w": 0.1,
+            "k0": 0.0,
+            "k1": 1.0,
+            "feasible": false,
+            "p_loss": 0.5,
+            "l_p95_s": 8.872194847905051e-05,
+            "energy_w": 0.1,
+            "J": 100.02266165845437,
+            "min_rate_bps": 0.0,
+            "option": "B",
+            "name": "H4 seed20 heuristic"
+          },
+          {
+            "power_w": 0.55,
+            "k0": 2.0,
+            "k1": 2.0,
+            "feasible": true,
+            "p_loss": 0.0,
+            "l_p95_s": 2.1577959797236728e-05,
+            "energy_w": 0.55,
+            "J": 0.11064733879391711,
+            "min_rate_bps": 42113404.84527657,
+            "option": "B",
+            "name": "H5 seed20 heuristic"
+          }
+        ]
+      },
+      "C": {
+        "objective": 0.021961334956771602,
+        "constraint_violation": false,
+        "elapsed_s": 0.15729417000000012,
+        "ndt_calls": 1317,
+        "chosen": {
+          "power_w": 0.10000000000000064,
+          "k0": 0.20992940137671345,
+          "k1": 3.7900705986232865,
+          "feasible": true,
+          "p_loss": 0.0,
+          "l_p95_s": 6.537783189238241e-05,
+          "energy_w": 0.10000000000000064,
+          "J": 0.021961334956771602,
+          "min_rate_bps": 13167327.617023738,
+          "option": "C",
+          "ndt_calls": 1317,
+          "name": "C solver confirmation"
+        }
+      }
+    },
+    {
+      "seed": 21,
+      "A": {
+        "objective": 0.02302360787459688,
+        "constraint_violation": false,
+        "elapsed_s": 0.005694372000000669,
+        "ndt_calls": 75,
+        "n_feasible_on_grid": 30,
+        "chosen": {
+          "power_w": 0.1,
+          "k0": 1.0,
+          "k1": 3.0,
+          "feasible": true,
+          "p_loss": 0.0,
+          "l_p95_s": 0.00010078692915322922,
+          "energy_w": 0.1,
+          "J": 0.02302360787459688,
+          "min_rate_bps": 5490022.35714128,
+          "option": "A"
+        }
+      },
+      "B": {
+        "objective": 0.11074360251659741,
+        "constraint_violation": false,
+        "elapsed_s": 0.0005613450000012676,
+        "ndt_calls": 5,
+        "chosen": {
+          "power_w": 0.55,
+          "k0": 1.0,
+          "k1": 3.0,
+          "feasible": true,
+          "p_loss": 0.0,
+          "l_p95_s": 2.47867505532466e-05,
+          "energy_w": 0.55,
+          "J": 0.11074360251659741,
+          "min_rate_bps": 25000833.75514743,
+          "option": "B",
+          "name": "H2 seed21 anchor",
+          "chosen": true
+        },
+        "proposals": [
+          {
+            "power_w": 0.8,
+            "k0": 1.0,
+            "k1": 3.0,
+            "feasible": true,
+            "p_loss": 0.0,
+            "l_p95_s": 1.9249493750688655e-05,
+            "energy_w": 0.8,
+            "J": 0.16057748481252068,
+            "min_rate_bps": 33411800.441252366,
+            "option": "B",
+            "name": "H1 seed21 anchor"
+          },
+          {
+            "power_w": 0.55,
+            "k0": 1.0,
+            "k1": 3.0,
+            "feasible": true,
+            "p_loss": 0.0,
+            "l_p95_s": 2.47867505532466e-05,
+            "energy_w": 0.55,
+            "J": 0.11074360251659741,
+            "min_rate_bps": 25000833.75514743,
+            "option": "B",
+            "name": "H2 seed21 anchor"
+          },
+          {
+            "power_w": 1.0,
+            "k0": 2.0,
+            "k1": 2.0,
+            "feasible": true,
+            "p_loss": 0.0,
+            "l_p95_s": 1.9906392038550158e-05,
+            "energy_w": 1.0,
+            "J": 0.2005971917611565,
+            "min_rate_bps": 34491488.62978453,
+            "option": "B",
+            "name": "H3 seed21 anchor"
+          },
+          {
+            "power_w": 0.1,
+            "k0": 0.0,
+            "k1": 2.0,
+            "feasible": false,
+            "p_loss": 0.5,
+            "l_p95_s": 0.00014797405883484307,
+            "energy_w": 0.1,
+            "J": 100.02443922176505,
+            "min_rate_bps": 0.0,
+            "option": "B",
+            "name": "H4 seed21 heuristic"
+          },
+          {
+            "power_w": 0.775,
+            "k0": 0.0,
+            "k1": 3.0,
+            "feasible": false,
+            "p_loss": 0.5,
+            "l_p95_s": 2.5438424361874297e-05,
+            "energy_w": 0.775,
+            "J": 100.15576315273086,
+            "min_rate_bps": 0.0,
+            "option": "B",
+            "name": "H5 seed21 heuristic"
+          }
+        ]
+      },
+      "C": {
+        "objective": 0.022962452937958823,
+        "constraint_violation": false,
+        "elapsed_s": 0.13546847099999582,
+        "ndt_calls": 1136,
+        "chosen": {
+          "power_w": 0.10000000000000044,
+          "k0": 0.088648622658829,
+          "k1": 3.911351377341171,
+          "feasible": true,
+          "p_loss": 0.0,
+          "l_p95_s": 9.874843126529116e-05,
+          "energy_w": 0.10000000000000044,
+          "J": 0.022962452937958823,
+          "min_rate_bps": 5553750.660410875,
+          "option": "C",
+          "ndt_calls": 1136,
+          "name": "C solver confirmation"
+        }
+      }
+    },
+    {
+      "seed": 22,
+      "A": {
+        "objective": 0.023432266834264106,
+        "constraint_violation": false,
+        "elapsed_s": 0.00558216099999953,
+        "ndt_calls": 75,
+        "n_feasible_on_grid": 30,
+        "chosen": {
+          "power_w": 0.1,
+          "k0": 1.0,
+          "k1": 3.0,
+          "feasible": true,
+          "p_loss": 0.0,
+          "l_p95_s": 0.00011440889447547006,
+          "energy_w": 0.1,
+          "J": 0.023432266834264106,
+          "min_rate_bps": 8178932.49061576,
+          "option": "A"
+        }
+      },
+      "B": {
+        "objective": 0.06634639909116921,
+        "constraint_violation": false,
+        "elapsed_s": 0.0005545040000001222,
+        "ndt_calls": 5,
+        "chosen": {
+          "power_w": 0.325,
+          "k0": 1.0,
+          "k1": 2.0,
+          "feasible": true,
+          "p_loss": 0.0,
+          "l_p95_s": 4.4879969705640135e-05,
+          "energy_w": 0.325,
+          "J": 0.06634639909116921,
+          "min_rate_bps": 21112099.42683725,
+          "option": "B",
+          "name": "H5 seed22 heuristic",
+          "chosen": true
+        },
+        "proposals": [
+          {
+            "power_w": 0.8,
+            "k0": 1.0,
+            "k1": 3.0,
+            "feasible": true,
+            "p_loss": 0.0,
+            "l_p95_s": 2.1085479779841584e-05,
+            "energy_w": 0.8,
+            "J": 0.16063256439339527,
+            "min_rate_bps": 45193695.52786043,
+            "option": "B",
+            "name": "H1 seed22 anchor"
+          },
+          {
+            "power_w": 0.55,
+            "k0": 1.0,
+            "k1": 3.0,
+            "feasible": true,
+            "p_loss": 0.0,
+            "l_p95_s": 2.7376127622263418e-05,
+            "energy_w": 0.55,
+            "J": 0.11082128382866792,
+            "min_rate_bps": 34657316.443712264,
+            "option": "B",
+            "name": "H2 seed22 anchor"
+          },
+          {
+            "power_w": 1.0,
+            "k0": 2.0,
+            "k1": 2.0,
+            "feasible": true,
+            "p_loss": 0.0,
+            "l_p95_s": 2.1504798582335127e-05,
+            "energy_w": 1.0,
+            "J": 0.20064514395747007,
+            "min_rate_bps": 44644714.44498445,
+            "option": "B",
+            "name": "H3 seed22 anchor"
+          },
+          {
+            "power_w": 0.775,
+            "k0": 1.0,
+            "k1": 2.0,
+            "feasible": true,
+            "p_loss": 0.0,
+            "l_p95_s": 2.4948372194064278e-05,
+            "energy_w": 0.775,
+            "J": 0.15574845116582195,
+            "min_rate_bps": 38367146.172566585,
+            "option": "B",
+            "name": "H4 seed22 heuristic"
+          },
+          {
+            "power_w": 0.325,
+            "k0": 1.0,
+            "k1": 2.0,
+            "feasible": true,
+            "p_loss": 0.0,
+            "l_p95_s": 4.4879969705640135e-05,
+            "energy_w": 0.325,
+            "J": 0.06634639909116921,
+            "min_rate_bps": 21112099.42683725,
+            "option": "B",
+            "name": "H5 seed22 heuristic"
+          }
+        ]
+      },
+      "C": {
+        "objective": 0.023371765707250487,
+        "constraint_violation": false,
+        "elapsed_s": 0.15533705900000427,
+        "ndt_calls": 1308,
+        "chosen": {
+          "power_w": 0.10000000000000009,
+          "k0": 0.10979315351386099,
+          "k1": 3.890206846486139,
+          "feasible": true,
+          "p_loss": 0.0,
+          "l_p95_s": 0.00011239219024168229,
+          "energy_w": 0.10000000000000009,
+          "J": 0.023371765707250487,
+          "min_rate_bps": 8316528.704070001,
+          "option": "C",
+          "ndt_calls": 1308,
+          "name": "C solver confirmation"
+        }
+      }
+    },
+    {
+      "seed": 23,
+      "A": {
+        "objective": 0.022380140501164346,
+        "constraint_violation": false,
+        "elapsed_s": 0.005734721999999692,
+        "ndt_calls": 75,
+        "n_feasible_on_grid": 30,
+        "chosen": {
+          "power_w": 0.1,
+          "k0": 1.0,
+          "k1": 3.0,
+          "feasible": true,
+          "p_loss": 0.0,
+          "l_p95_s": 7.933801670547807e-05,
+          "energy_w": 0.1,
+          "J": 0.022380140501164346,
+          "min_rate_bps": 12594188.407800455,
+          "option": "A"
+        }
+      },
+      "B": {
+        "objective": 0.022506566805943762,
+        "constraint_violation": false,
+        "elapsed_s": 0.0006224649999992948,
+        "ndt_calls": 5,
+        "chosen": {
+          "power_w": 0.1,
+          "k0": 1.0,
+          "k1": 2.0,
+          "feasible": true,
+          "p_loss": 0.0,
+          "l_p95_s": 8.355222686479189e-05,
+          "energy_w": 0.1,
+          "J": 0.022506566805943762,
+          "min_rate_bps": 11959403.710085494,
+          "option": "B",
+          "name": "H4 seed23 heuristic",
+          "chosen": true
+        },
+        "proposals": [
+          {
+            "power_w": 0.8,
+            "k0": 1.0,
+            "k1": 3.0,
+            "feasible": true,
+            "p_loss": 0.0,
+            "l_p95_s": 1.6342690586314954e-05,
+            "energy_w": 0.8,
+            "J": 0.16049028071758947,
+            "min_rate_bps": 61156481.55718208,
+            "option": "B",
+            "name": "H1 seed23 anchor"
+          },
+          {
+            "power_w": 0.55,
+            "k0": 1.0,
+            "k1": 3.0,
+            "feasible": true,
+            "p_loss": 0.0,
+            "l_p95_s": 2.069401916337241e-05,
+            "energy_w": 0.55,
+            "J": 0.11062082057490119,
+            "min_rate_bps": 48294403.99392164,
+            "option": "B",
+            "name": "H2 seed23 anchor"
+          },
+          {
+            "power_w": 1.0,
+            "k0": 2.0,
+            "k1": 2.0,
+            "feasible": true,
+            "p_loss": 0.0,
+            "l_p95_s": 1.73676442273967e-05,
+            "energy_w": 1.0,
+            "J": 0.20052102932682192,
+            "min_rate_bps": 57552467.61456009,
+            "option": "B",
+            "name": "H3 seed23 anchor"
+          },
+          {
+            "power_w": 0.1,
+            "k0": 1.0,
+            "k1": 2.0,
+            "feasible": true,
+            "p_loss": 0.0,
+            "l_p95_s": 8.355222686479189e-05,
+            "energy_w": 0.1,
+            "J": 0.022506566805943762,
+            "min_rate_bps": 11959403.710085494,
+            "option": "B",
+            "name": "H4 seed23 heuristic"
+          },
+          {
+            "power_w": 0.775,
+            "k0": 1.0,
+            "k1": 2.0,
+            "feasible": true,
+            "p_loss": 0.0,
+            "l_p95_s": 1.9822912771834737e-05,
+            "energy_w": 0.775,
+            "J": 0.15559468738315507,
+            "min_rate_bps": 50422245.36618026,
+            "option": "B",
+            "name": "H5 seed23 heuristic"
+          }
+        ]
+      },
+      "C": {
+        "objective": 0.02232332136995932,
+        "constraint_violation": false,
+        "elapsed_s": 0.15637432700000176,
+        "ndt_calls": 1296,
+        "chosen": {
+          "power_w": 0.10000000000000062,
+          "k0": 0.15627087446823928,
+          "k1": 3.8437291255317607,
+          "feasible": true,
+          "p_loss": 0.0,
+          "l_p95_s": 7.744404566530655e-05,
+          "energy_w": 0.10000000000000062,
+          "J": 0.02232332136995932,
+          "min_rate_bps": 12901955.969854886,
+          "option": "C",
+          "ndt_calls": 1296,
+          "name": "C solver confirmation"
+        }
+      }
+    },
+    {
+      "seed": 24,
+      "A": {
+        "objective": 0.021049061789428926,
+        "constraint_violation": false,
+        "elapsed_s": 0.005741937999999891,
+        "ndt_calls": 75,
+        "n_feasible_on_grid": 30,
+        "chosen": {
+          "power_w": 0.1,
+          "k0": 1.0,
+          "k1": 3.0,
+          "feasible": true,
+          "p_loss": 0.0,
+          "l_p95_s": 3.496872631429734e-05,
+          "energy_w": 0.1,
+          "J": 0.021049061789428926,
+          "min_rate_bps": 10083878.959257562,
+          "option": "A"
+        }
+      },
+      "B": {
+        "objective": 0.11045422583967456,
+        "constraint_violation": false,
+        "elapsed_s": 0.0005985029999990843,
+        "ndt_calls": 5,
+        "chosen": {
+          "power_w": 0.55,
+          "k0": 1.0,
+          "k1": 3.0,
+          "feasible": true,
+          "p_loss": 0.0,
+          "l_p95_s": 1.5140861322484687e-05,
+          "energy_w": 0.55,
+          "J": 0.11045422583967456,
+          "min_rate_bps": 40828313.77189305,
+          "option": "B",
+          "name": "H2 seed24 anchor",
+          "chosen": true
+        },
+        "proposals": [
+          {
+            "power_w": 0.8,
+            "k0": 1.0,
+            "k1": 3.0,
+            "feasible": true,
+            "p_loss": 0.0,
+            "l_p95_s": 1.3636865492365423e-05,
+            "energy_w": 0.8,
+            "J": 0.16040910596477098,
+            "min_rate_bps": 52502409.152455404,
+            "option": "B",
+            "name": "H1 seed24 anchor"
+          },
+          {
+            "power_w": 0.55,
+            "k0": 1.0,
+            "k1": 3.0,
+            "feasible": true,
+            "p_loss": 0.0,
+            "l_p95_s": 1.5140861322484687e-05,
+            "energy_w": 0.55,
+            "J": 0.11045422583967456,
+            "min_rate_bps": 40828313.77189305,
+            "option": "B",
+            "name": "H2 seed24 anchor"
+          },
+          {
+            "power_w": 1.0,
+            "k0": 2.0,
+            "k1": 2.0,
+            "feasible": true,
+            "p_loss": 0.0,
+            "l_p95_s": 1.127833546006966e-05,
+            "energy_w": 1.0,
+            "J": 0.2003383500638021,
+            "min_rate_bps": 50655616.04812178,
+            "option": "B",
+            "name": "H3 seed24 anchor"
+          },
+          {
+            "power_w": 0.55,
+            "k0": 0.0,
+            "k1": 1.0,
+            "feasible": false,
+            "p_loss": 0.5,
+            "l_p95_s": 3.0070630750677178e-05,
+            "energy_w": 0.55,
+            "J": 100.11090211892252,
+            "min_rate_bps": 0.0,
+            "option": "B",
+            "name": "H4 seed24 heuristic"
+          },
+          {
+            "power_w": 0.775,
+            "k0": 1.0,
+            "k1": 1.0,
+            "feasible": true,
+            "p_loss": 0.0,
+            "l_p95_s": 1.9320996028939e-05,
+            "energy_w": 0.775,
+            "J": 0.1555796298808682,
+            "min_rate_bps": 31587538.41328827,
+            "option": "B",
+            "name": "H5 seed24 heuristic"
+          }
+        ]
+      },
+      "C": {
+        "objective": 0.021029605747229264,
+        "constraint_violation": false,
+        "elapsed_s": 0.11446346700000021,
+        "ndt_calls": 944,
+        "chosen": {
+          "power_w": 0.10000000000000168,
+          "k0": 0.7267365934314411,
+          "k1": 3.273263406568559,
+          "feasible": true,
+          "p_loss": 0.0,
+          "l_p95_s": 3.43201915742976e-05,
+          "energy_w": 0.10000000000000168,
+          "J": 0.021029605747229264,
+          "min_rate_bps": 10158395.445801498,
+          "option": "C",
+          "ndt_calls": 944,
+          "name": "C solver confirmation"
+        }
+      }
+    },
+    {
+      "seed": 25,
+      "A": {
+        "objective": 0.06668440900750165,
+        "constraint_violation": false,
+        "elapsed_s": 0.005813181999997141,
+        "ndt_calls": 75,
+        "n_feasible_on_grid": 24,
+        "chosen": {
+          "power_w": 0.325,
+          "k0": 1.0,
+          "k1": 3.0,
+          "feasible": true,
+          "p_loss": 0.0,
+          "l_p95_s": 5.614696691672152e-05,
+          "energy_w": 0.325,
+          "J": 0.06668440900750165,
+          "min_rate_bps": 2427922.8855359326,
+          "option": "A"
+        }
+      },
+      "B": {
+        "objective": 0.06677368112719555,
+        "constraint_violation": false,
+        "elapsed_s": 0.0006464539999981866,
+        "ndt_calls": 5,
+        "chosen": {
+          "power_w": 0.325,
+          "k0": 2.0,
+          "k1": 2.0,
+          "feasible": true,
+          "p_loss": 0.0,
+          "l_p95_s": 5.912270423985149e-05,
+          "energy_w": 0.325,
+          "J": 0.06677368112719555,
+          "min_rate_bps": 2509580.653838291,
+          "option": "B",
+          "name": "H5 seed25 heuristic",
+          "chosen": true
+        },
+        "proposals": [
+          {
+            "power_w": 0.8,
+            "k0": 1.0,
+            "k1": 3.0,
+            "feasible": true,
+            "p_loss": 0.0,
+            "l_p95_s": 3.116238878448506e-05,
+            "energy_w": 0.8,
+            "J": 0.1609348716635346,
+            "min_rate_bps": 5475307.14226555,
+            "option": "B",
+            "name": "H1 seed25 anchor"
+          },
+          {
+            "power_w": 0.55,
+            "k0": 1.0,
+            "k1": 3.0,
+            "feasible": true,
+            "p_loss": 0.0,
+            "l_p95_s": 3.831061476867804e-05,
+            "energy_w": 0.55,
+            "J": 0.11114931844306035,
+            "min_rate_bps": 3935726.0120435604,
+            "option": "B",
+            "name": "H2 seed25 anchor"
+          },
+          {
+            "power_w": 1.0,
+            "k0": 2.0,
+            "k1": 2.0,
+            "feasible": true,
+            "p_loss": 0.0,
+            "l_p95_s": 2.610424354003631e-05,
+            "energy_w": 1.0,
+            "J": 0.2007831273062011,
+            "min_rate_bps": 7222769.104046797,
+            "option": "B",
+            "name": "H3 seed25 anchor"
+          },
+          {
+            "power_w": 0.55,
+            "k0": 1.0,
+            "k1": 1.0,
+            "feasible": true,
+            "p_loss": 0.0,
+            "l_p95_s": 4.915586850526873e-05,
+            "energy_w": 0.55,
+            "J": 0.11147467605515808,
+            "min_rate_bps": 3935726.0120435604,
+            "option": "B",
+            "name": "H4 seed25 heuristic"
+          },
+          {
+            "power_w": 0.325,
+            "k0": 2.0,
+            "k1": 2.0,
+            "feasible": true,
+            "p_loss": 0.0,
+            "l_p95_s": 5.912270423985149e-05,
+            "energy_w": 0.325,
+            "J": 0.06677368112719555,
+            "min_rate_bps": 2509580.653838291,
+            "option": "B",
+            "name": "H5 seed25 heuristic"
+          }
+        ]
+      },
+      "C": {
+        "objective": 0.029348262675067686,
+        "constraint_violation": false,
+        "elapsed_s": 0.2500509190000031,
+        "ndt_calls": 2056,
+        "chosen": {
+          "power_w": 0.12680108977379007,
+          "k0": 1.9989891799663617,
+          "k1": 2.0010108200336383,
+          "feasible": true,
+          "p_loss": 0.0,
+          "l_p95_s": 0.00013293482401032243,
+          "energy_w": 0.12680108977379007,
+          "J": 0.029348262675067686,
+          "min_rate_bps": 1000000.0000479381,
+          "option": "C",
+          "ndt_calls": 2056,
+          "name": "C solver confirmation"
+        }
+      }
+    },
+    {
+      "seed": 26,
+      "A": {
+        "objective": 0.023296428622475596,
+        "constraint_violation": false,
+        "elapsed_s": 0.005649011999999232,
+        "ndt_calls": 75,
+        "n_feasible_on_grid": 30,
+        "chosen": {
+          "power_w": 0.1,
+          "k0": 1.0,
+          "k1": 3.0,
+          "feasible": true,
+          "p_loss": 0.0,
+          "l_p95_s": 0.0001098809540825197,
+          "energy_w": 0.1,
+          "J": 0.023296428622475596,
+          "min_rate_bps": 4103576.530651797,
+          "option": "A"
+        }
+      },
+      "B": {
+        "objective": 0.11079490680023545,
+        "constraint_violation": false,
+        "elapsed_s": 0.0005543890000012652,
+        "ndt_calls": 5,
+        "chosen": {
+          "power_w": 0.55,
+          "k0": 1.0,
+          "k1": 3.0,
+          "feasible": true,
+          "p_loss": 0.0,
+          "l_p95_s": 2.6496893341181105e-05,
+          "energy_w": 0.55,
+          "J": 0.11079490680023545,
+          "min_rate_bps": 19479246.050294667,
+          "option": "B",
+          "name": "H2 seed26 anchor",
+          "chosen": true
+        },
+        "proposals": [
+          {
+            "power_w": 0.8,
+            "k0": 1.0,
+            "k1": 3.0,
+            "feasible": true,
+            "p_loss": 0.0,
+            "l_p95_s": 2.0453939039253124e-05,
+            "energy_w": 0.8,
+            "J": 0.1606136181711776,
+            "min_rate_bps": 26446227.615410235,
+            "option": "B",
+            "name": "H1 seed26 anchor"
+          },
+          {
+            "power_w": 0.55,
+            "k0": 1.0,
+            "k1": 3.0,
+            "feasible": true,
+            "p_loss": 0.0,
+            "l_p95_s": 2.6496893341181105e-05,
+            "energy_w": 0.55,
+            "J": 0.11079490680023545,
+            "min_rate_bps": 19479246.050294667,
+            "option": "B",
+            "name": "H2 seed26 anchor"
+          },
+          {
+            "power_w": 1.0,
+            "k0": 2.0,
+            "k1": 2.0,
+            "feasible": true,
+            "p_loss": 0.0,
+            "l_p95_s": 2.0938185839950604e-05,
+            "energy_w": 1.0,
+            "J": 0.20062814557519854,
+            "min_rate_bps": 28141515.005017463,
+            "option": "B",
+            "name": "H3 seed26 anchor"
+          },
+          {
+            "power_w": 0.55,
+            "k0": 2.0,
+            "k1": 2.0,
+            "feasible": true,
+            "p_loss": 0.0,
+            "l_p95_s": 3.006646783966839e-05,
+            "energy_w": 0.55,
+            "J": 0.11090199403519006,
+            "min_rate_bps": 18064009.15190978,
+            "option": "B",
+            "name": "H4 seed26 heuristic"
+          },
+          {
+            "power_w": 0.55,
+            "k0": 0.0,
+            "k1": 1.0,
+            "feasible": false,
+            "p_loss": 0.5,
+            "l_p95_s": 5.3861577584828304e-05,
+            "energy_w": 0.55,
+            "J": 100.11161584732754,
+            "min_rate_bps": 0.0,
+            "option": "B",
+            "name": "H5 seed26 heuristic"
+          }
+        ]
+      },
+      "C": {
+        "objective": 0.023234456679009894,
+        "constraint_violation": false,
+        "elapsed_s": 0.17698051400000026,
+        "ndt_calls": 1439,
+        "chosen": {
+          "power_w": 0.10000000000000035,
+          "k0": 0.07720305523157434,
+          "k1": 3.9227969447684257,
+          "feasible": true,
+          "p_loss": 0.0,
+          "l_p95_s": 0.00010781522263366073,
+          "energy_w": 0.10000000000000035,
+          "J": 0.023234456679009894,
+          "min_rate_bps": 4139695.1490876917,
+          "option": "C",
+          "ndt_calls": 1439,
+          "name": "C solver confirmation"
+        }
+      }
+    },
+    {
+      "seed": 27,
+      "A": {
+        "objective": 0.027833891249380203,
+        "constraint_violation": false,
+        "elapsed_s": 0.005989825999996867,
+        "ndt_calls": 75,
+        "n_feasible_on_grid": 30,
+        "chosen": {
+          "power_w": 0.1,
+          "k0": 1.0,
+          "k1": 3.0,
+          "feasible": true,
+          "p_loss": 0.0,
+          "l_p95_s": 0.0002611297083126734,
+          "energy_w": 0.1,
+          "J": 0.027833891249380203,
+          "min_rate_bps": 1852135.2713159884,
+          "option": "A"
+        }
+      },
+      "B": {
+        "objective": 0.11163578217345071,
+        "constraint_violation": false,
+        "elapsed_s": 0.0005665110000023788,
+        "ndt_calls": 5,
+        "chosen": {
+          "power_w": 0.55,
+          "k0": 1.0,
+          "k1": 3.0,
+          "feasible": true,
+          "p_loss": 0.0,
+          "l_p95_s": 5.4526072448356545e-05,
+          "energy_w": 0.55,
+          "J": 0.11163578217345071,
+          "min_rate_bps": 9481533.273663884,
+          "option": "B",
+          "name": "H2 seed27 anchor",
+          "chosen": true
+        },
+        "proposals": [
+          {
+            "power_w": 0.8,
+            "k0": 1.0,
+            "k1": 3.0,
+            "feasible": true,
+            "p_loss": 0.0,
+            "l_p95_s": 4.0017119848811214e-05,
+            "energy_w": 0.8,
+            "J": 0.16120051359546436,
+            "min_rate_bps": 13297027.733665848,
+            "option": "B",
+            "name": "H1 seed27 anchor"
+          },
+          {
+            "power_w": 0.55,
+            "k0": 1.0,
+            "k1": 3.0,
+            "feasible": true,
+            "p_loss": 0.0,
+            "l_p95_s": 5.4526072448356545e-05,
+            "energy_w": 0.55,
+            "J": 0.11163578217345071,
+            "min_rate_bps": 9481533.273663884,
+            "option": "B",
+            "name": "H2 seed27 anchor"
+          },
+          {
+            "power_w": 1.0,
+            "k0": 2.0,
+            "k1": 2.0,
+            "feasible": true,
+            "p_loss": 0.0,
+            "l_p95_s": 3.733254264048018e-05,
+            "energy_w": 1.0,
+            "J": 0.2011199762792144,
+            "min_rate_bps": 15158976.53305033,
+            "option": "B",
+            "name": "H3 seed27 anchor"
+          },
+          {
+            "power_w": 0.1,
+            "k0": 0.0,
+            "k1": 3.0,
+            "feasible": false,
+            "p_loss": 0.5,
+            "l_p95_s": 0.00040786005526961794,
+            "energy_w": 0.1,
+            "J": 100.03223580165809,
+            "min_rate_bps": 0.0,
+            "option": "B",
+            "name": "H4 seed27 heuristic"
+          },
+          {
+            "power_w": 0.1,
+            "k0": 0.0,
+            "k1": 1.0,
+            "feasible": false,
+            "p_loss": 0.5,
+            "l_p95_s": 0.00042573612225136264,
+            "energy_w": 0.1,
+            "J": 100.03277208366754,
+            "min_rate_bps": 0.0,
+            "option": "B",
+            "name": "H5 seed27 heuristic"
+          }
+        ]
+      },
+      "C": {
+        "objective": 0.027768384683708805,
+        "constraint_violation": false,
+        "elapsed_s": 0.15413739199999554,
+        "ndt_calls": 1179,
+        "chosen": {
+          "power_w": 0.10000000000000023,
+          "k0": 0.045533646882957246,
+          "k1": 3.9544663531170428,
+          "feasible": true,
+          "p_loss": 0.0,
+          "l_p95_s": 0.0002589461561236254,
+          "energy_w": 0.10000000000000023,
+          "J": 0.027768384683708805,
+          "min_rate_bps": 1859742.1611216448,
+          "option": "C",
+          "ndt_calls": 1179,
+          "name": "C solver confirmation"
+        }
+      }
+    },
+    {
+      "seed": 28,
+      "A": {
+        "objective": 0.0713107511068572,
+        "constraint_violation": false,
+        "elapsed_s": 0.00625509500000021,
+        "ndt_calls": 75,
+        "n_feasible_on_grid": 24,
+        "chosen": {
+          "power_w": 0.325,
+          "k0": 1.0,
+          "k1": 3.0,
+          "feasible": true,
+          "p_loss": 0.0,
+          "l_p95_s": 0.00021035837022857288,
+          "energy_w": 0.325,
+          "J": 0.0713107511068572,
+          "min_rate_bps": 2805789.1228510626,
+          "option": "A"
+        }
+      },
+      "B": {
+        "objective": 0.11383816780477804,
+        "constraint_violation": false,
+        "elapsed_s": 0.0008852670000010221,
+        "ndt_calls": 5,
+        "chosen": {
+          "power_w": 0.55,
+          "k0": 1.0,
+          "k1": 3.0,
+          "feasible": true,
+          "p_loss": 0.0,
+          "l_p95_s": 0.00012793892682593433,
+          "energy_w": 0.55,
+          "J": 0.11383816780477804,
+          "min_rate_bps": 4666384.044352463,
+          "option": "B",
+          "name": "H2 seed28 anchor",
+          "chosen": true
+        },
+        "proposals": [
+          {
+            "power_w": 0.8,
+            "k0": 1.0,
+            "k1": 3.0,
+            "feasible": true,
+            "p_loss": 0.0,
+            "l_p95_s": 9.068316034731024e-05,
+            "energy_w": 0.8,
+            "J": 0.16272049481041934,
+            "min_rate_bps": 6661329.421701781,
+            "option": "B",
+            "name": "H1 seed28 anchor"
+          },
+          {
+            "power_w": 0.55,
+            "k0": 1.0,
+            "k1": 3.0,
+            "feasible": true,
+            "p_loss": 0.0,
+            "l_p95_s": 0.00012793892682593433,
+            "energy_w": 0.55,
+            "J": 0.11383816780477804,
+            "min_rate_bps": 4666384.044352463,
+            "option": "B",
+            "name": "H2 seed28 anchor"
+          },
+          {
+            "power_w": 1.0,
+            "k0": 2.0,
+            "k1": 2.0,
+            "feasible": true,
+            "p_loss": 0.0,
+            "l_p95_s": 7.844538072585228e-05,
+            "energy_w": 1.0,
+            "J": 0.20235336142177557,
+            "min_rate_bps": 7923299.539111955,
+            "option": "B",
+            "name": "H3 seed28 anchor"
+          },
+          {
+            "power_w": 0.325,
+            "k0": 0.0,
+            "k1": 2.0,
+            "feasible": false,
+            "p_loss": 0.5,
+            "l_p95_s": 0.0002917169066569375,
+            "energy_w": 0.325,
+            "J": 100.0737515071997,
+            "min_rate_bps": 0.0,
+            "option": "B",
+            "name": "H4 seed28 heuristic"
+          },
+          {
+            "power_w": 0.1,
+            "k0": 1.0,
+            "k1": 3.0,
+            "feasible": false,
+            "p_loss": 0.05,
+            "l_p95_s": 0.0006632733147725764,
+            "energy_w": 0.1,
+            "J": 10.039898199443178,
+            "min_rate_bps": 878920.3052666646,
+            "option": "B",
+            "name": "H5 seed28 heuristic"
+          }
+        ]
+      },
+      "C": {
+        "objective": 0.04023687917438063,
+        "constraint_violation": false,
+        "elapsed_s": 0.21439246399999945,
+        "ndt_calls": 1604,
+        "chosen": {
+          "power_w": 0.11375251054542428,
+          "k0": 0.4981024280351152,
+          "k1": 3.501897571964885,
+          "feasible": true,
+          "p_loss": 0.0,
+          "l_p95_s": 0.0005828792355098591,
+          "energy_w": 0.11375251054542428,
+          "J": 0.04023687917438063,
+          "min_rate_bps": 1000000.0001071184,
+          "option": "C",
+          "ndt_calls": 1604,
+          "name": "C solver confirmation"
+        }
+      }
+    },
+    {
+      "seed": 29,
+      "A": {
+        "objective": 0.021491147233687957,
+        "constraint_violation": false,
+        "elapsed_s": 0.008948358999994355,
+        "ndt_calls": 75,
+        "n_feasible_on_grid": 30,
+        "chosen": {
+          "power_w": 0.1,
+          "k0": 2.0,
+          "k1": 2.0,
+          "feasible": true,
+          "p_loss": 0.0,
+          "l_p95_s": 4.970490778959847e-05,
+          "energy_w": 0.1,
+          "J": 0.021491147233687957,
+          "min_rate_bps": 5793304.365685286,
+          "option": "A"
+        }
+      },
+      "B": {
+        "objective": 0.1105052166690957,
+        "constraint_violation": false,
+        "elapsed_s": 0.000837696999994364,
+        "ndt_calls": 5,
+        "chosen": {
+          "power_w": 0.55,
+          "k0": 2.0,
+          "k1": 2.0,
+          "feasible": true,
+          "p_loss": 0.0,
+          "l_p95_s": 1.6840555636522735e-05,
+          "energy_w": 0.55,
+          "J": 0.1105052166690957,
+          "min_rate_bps": 24240814.491923675,
+          "option": "B",
+          "name": "H5 seed29 heuristic",
+          "chosen": true
+        },
+        "proposals": [
+          {
+            "power_w": 0.8,
+            "k0": 1.0,
+            "k1": 3.0,
+            "feasible": true,
+            "p_loss": 0.0,
+            "l_p95_s": 2.0248486034697972e-05,
+            "energy_w": 0.8,
+            "J": 0.16060745458104098,
+            "min_rate_bps": 35552937.70663151,
+            "option": "B",
+            "name": "H1 seed29 anchor"
+          },
+          {
+            "power_w": 0.55,
+            "k0": 1.0,
+            "k1": 3.0,
+            "feasible": true,
+            "p_loss": 0.0,
+            "l_p95_s": 2.3385607489862163e-05,
+            "energy_w": 0.55,
+            "J": 0.11070156822469587,
+            "min_rate_bps": 26727112.866891503,
+            "option": "B",
+            "name": "H2 seed29 anchor"
+          },
+          {
+            "power_w": 1.0,
+            "k0": 2.0,
+            "k1": 2.0,
+            "feasible": true,
+            "p_loss": 0.0,
+            "l_p95_s": 1.2818813203419186e-05,
+            "energy_w": 1.0,
+            "J": 0.20038456439610258,
+            "min_rate_bps": 36386496.368307576,
+            "option": "B",
+            "name": "H3 seed29 anchor"
+          },
+          {
+            "power_w": 0.1,
+            "k0": 0.0,
+            "k1": 1.0,
+            "feasible": false,
+            "p_loss": 0.5,
+            "l_p95_s": 0.00012626128224350484,
+            "energy_w": 0.1,
+            "J": 100.0237878384673,
+            "min_rate_bps": 0.0,
+            "option": "B",
+            "name": "H4 seed29 heuristic"
+          },
+          {
+            "power_w": 0.55,
+            "k0": 2.0,
+            "k1": 2.0,
+            "feasible": true,
+            "p_loss": 0.0,
+            "l_p95_s": 1.6840555636522735e-05,
+            "energy_w": 0.55,
+            "J": 0.1105052166690957,
+            "min_rate_bps": 24240814.491923675,
+            "option": "B",
+            "name": "H5 seed29 heuristic"
+          }
+        ]
+      },
+      "C": {
+        "objective": 0.02146239942548078,
+        "constraint_violation": false,
+        "elapsed_s": 0.05537272499999801,
+        "ndt_calls": 347,
+        "chosen": {
+          "power_w": 0.1,
+          "k0": 1.8178070257548389,
+          "k1": 2.182192974245161,
+          "feasible": true,
+          "p_loss": 0.0,
+          "l_p95_s": 4.874664751602583e-05,
+          "energy_w": 0.1,
+          "J": 0.02146239942548078,
+          "min_rate_bps": 5830462.770659575,
+          "option": "C",
+          "ndt_calls": 347,
+          "name": "C solver confirmation"
+        }
+      }
+    },
+    {
+      "seed": 30,
+      "A": {
+        "objective": 0.022967027002164526,
+        "constraint_violation": false,
+        "elapsed_s": 0.007298210999998389,
+        "ndt_calls": 75,
+        "n_feasible_on_grid": 30,
+        "chosen": {
+          "power_w": 0.1,
+          "k0": 1.0,
+          "k1": 3.0,
+          "feasible": true,
+          "p_loss": 0.0,
+          "l_p95_s": 9.89009000721507e-05,
+          "energy_w": 0.1,
+          "J": 0.022967027002164526,
+          "min_rate_bps": 8562842.92196062,
+          "option": "A"
+        }
+      },
+      "B": {
+        "objective": 0.11073323143806858,
+        "constraint_violation": false,
+        "elapsed_s": 0.0007689020000043456,
+        "ndt_calls": 5,
+        "chosen": {
+          "power_w": 0.55,
+          "k0": 1.0,
+          "k1": 3.0,
+          "feasible": true,
+          "p_loss": 0.0,
+          "l_p95_s": 2.444104793561906e-05,
+          "energy_w": 0.55,
+          "J": 0.11073323143806858,
+          "min_rate_bps": 35940881.87077246,
+          "option": "B",
+          "name": "H2 seed30 anchor",
+          "chosen": true
+        },
+        "proposals": [
+          {
+            "power_w": 0.8,
+            "k0": 1.0,
+            "k1": 3.0,
+            "feasible": true,
+            "p_loss": 0.0,
+            "l_p95_s": 1.9009679487827333e-05,
+            "energy_w": 0.8,
+            "J": 0.16057029038463486,
+            "min_rate_bps": 46726755.44456201,
+            "option": "B",
+            "name": "H1 seed30 anchor"
+          },
+          {
+            "power_w": 0.55,
+            "k0": 1.0,
+            "k1": 3.0,
+            "feasible": true,
+            "p_loss": 0.0,
+            "l_p95_s": 2.444104793561906e-05,
+            "energy_w": 0.55,
+            "J": 0.11073323143806858,
+            "min_rate_bps": 35940881.87077246,
+            "option": "B",
+            "name": "H2 seed30 anchor"
+          },
+          {
+            "power_w": 1.0,
+            "k0": 2.0,
+            "k1": 2.0,
+            "feasible": true,
+            "p_loss": 0.0,
+            "l_p95_s": 1.9708179902661868e-05,
+            "energy_w": 1.0,
+            "J": 0.20059124539707987,
+            "min_rate_bps": 45921570.09080329,
+            "option": "B",
+            "name": "H3 seed30 anchor"
+          },
+          {
+            "power_w": 0.325,
+            "k0": 0.0,
+            "k1": 3.0,
+            "feasible": false,
+            "p_loss": 0.5,
+            "l_p95_s": 3.9076795244752675e-05,
+            "energy_w": 0.325,
+            "J": 100.06617230385734,
+            "min_rate_bps": 0.0,
+            "option": "B",
+            "name": "H4 seed30 heuristic"
+          },
+          {
+            "power_w": 0.775,
+            "k0": 0.0,
+            "k1": 3.0,
+            "feasible": false,
+            "p_loss": 0.5,
+            "l_p95_s": 2.069676604807246e-05,
+            "energy_w": 0.775,
+            "J": 100.15562090298144,
+            "min_rate_bps": 0.0,
+            "option": "B",
+            "name": "H5 seed30 heuristic"
+          }
+        ]
+      },
+      "C": {
+        "objective": 0.02290812902025177,
+        "constraint_violation": false,
+        "elapsed_s": 0.19843390900000202,
+        "ndt_calls": 1479,
+        "chosen": {
+          "power_w": 0.10000000000000027,
+          "k0": 0.13167725832190458,
+          "k1": 3.8683227416780954,
+          "feasible": true,
+          "p_loss": 0.0,
+          "l_p95_s": 9.693763400839045e-05,
+          "energy_w": 0.10000000000000027,
+          "J": 0.02290812902025177,
+          "min_rate_bps": 8710522.664226366,
+          "option": "C",
+          "ndt_calls": 1479,
+          "name": "C solver confirmation"
+        }
+      }
+    },
+    {
+      "seed": 31,
+      "A": {
+        "objective": 0.06662910711780189,
+        "constraint_violation": false,
+        "elapsed_s": 0.005874197999993669,
+        "ndt_calls": 75,
+        "n_feasible_on_grid": 24,
+        "chosen": {
+          "power_w": 0.325,
+          "k0": 1.0,
+          "k1": 3.0,
+          "feasible": true,
+          "p_loss": 0.0,
+          "l_p95_s": 5.4303570593396206e-05,
+          "energy_w": 0.325,
+          "J": 0.06662910711780189,
+          "min_rate_bps": 2643565.2325416715,
+          "option": "A"
+        }
+      },
+      "B": {
+        "objective": 0.11105676135334767,
+        "constraint_violation": false,
+        "elapsed_s": 0.0005690160000000333,
+        "ndt_calls": 5,
+        "chosen": {
+          "power_w": 0.55,
+          "k0": 1.0,
+          "k1": 3.0,
+          "feasible": true,
+          "p_loss": 0.0,
+          "l_p95_s": 3.522537844492201e-05,
+          "energy_w": 0.55,
+          "J": 0.11105676135334767,
+          "min_rate_bps": 4400879.140792568,
+          "option": "B",
+          "name": "H2 seed31 anchor",
+          "chosen": true
+        },
+        "proposals": [
+          {
+            "power_w": 0.8,
+            "k0": 1.0,
+            "k1": 3.0,
+            "feasible": true,
+            "p_loss": 0.0,
+            "l_p95_s": 2.646724910471857e-05,
+            "energy_w": 0.8,
+            "J": 0.1607940174731416,
+            "min_rate_bps": 6288753.470545033,
+            "option": "B",
+            "name": "H1 seed31 anchor"
+          },
+          {
+            "power_w": 0.55,
+            "k0": 1.0,
+            "k1": 3.0,
+            "feasible": true,
+            "p_loss": 0.0,
+            "l_p95_s": 3.522537844492201e-05,
+            "energy_w": 0.55,
+            "J": 0.11105676135334767,
+            "min_rate_bps": 4400879.140792568,
+            "option": "B",
+            "name": "H2 seed31 anchor"
+          },
+          {
+            "power_w": 1.0,
+            "k0": 2.0,
+            "k1": 2.0,
+            "feasible": true,
+            "p_loss": 0.0,
+            "l_p95_s": 2.5788064555019168e-05,
+            "energy_w": 1.0,
+            "J": 0.2007736419366506,
+            "min_rate_bps": 7499415.1971660955,
+            "option": "B",
+            "name": "H3 seed31 anchor"
+          },
+          {
+            "power_w": 0.1,
+            "k0": 0.0,
+            "k1": 1.0,
+            "feasible": false,
+            "p_loss": 0.55,
+            "l_p95_s": 0.0007285093571571676,
+            "energy_w": 0.1,
+            "J": 110.04185528071471,
+            "min_rate_bps": 0.0,
+            "option": "B",
+            "name": "H4 seed31 heuristic"
+          },
+          {
+            "power_w": 0.1,
+            "k0": 0.0,
+            "k1": 4.0,
+            "feasible": false,
+            "p_loss": 0.55,
+            "l_p95_s": 0.0007087154131504198,
+            "energy_w": 0.1,
+            "J": 110.04126146239452,
+            "min_rate_bps": 0.0,
+            "option": "B",
+            "name": "H5 seed31 heuristic"
+          }
+        ]
+      },
+      "C": {
+        "objective": 0.028105720545231368,
+        "constraint_violation": false,
+        "elapsed_s": 0.2516368040000003,
+        "ndt_calls": 2156,
+        "chosen": {
+          "power_w": 0.12091556173433468,
+          "k0": 0.4977195178035325,
+          "k1": 3.5022804821964675,
+          "feasible": true,
+          "p_loss": 0.0,
+          "l_p95_s": 0.00013075360661214767,
+          "energy_w": 0.12091556173433468,
+          "J": 0.028105720545231368,
+          "min_rate_bps": 1000000.0000330409,
+          "option": "C",
+          "ndt_calls": 2156,
+          "name": "C solver confirmation"
+        }
+      }
+    },
+    {
+      "seed": 32,
+      "A": {
+        "objective": 0.021497925880640267,
+        "constraint_violation": false,
+        "elapsed_s": 0.005569015000006061,
+        "ndt_calls": 75,
+        "n_feasible_on_grid": 30,
+        "chosen": {
+          "power_w": 0.1,
+          "k0": 1.0,
+          "k1": 3.0,
+          "feasible": true,
+          "p_loss": 0.0,
+          "l_p95_s": 4.9930862688008796e-05,
+          "energy_w": 0.1,
+          "J": 0.021497925880640267,
+          "min_rate_bps": 9720560.833830701,
+          "option": "A"
+        }
+      },
+      "B": {
+        "objective": 0.11044551309972096,
+        "constraint_violation": false,
+        "elapsed_s": 0.0005345140000017068,
+        "ndt_calls": 5,
+        "chosen": {
+          "power_w": 0.55,
+          "k0": 1.0,
+          "k1": 3.0,
+          "feasible": true,
+          "p_loss": 0.0,
+          "l_p95_s": 1.48504366573648e-05,
+          "energy_w": 0.55,
+          "J": 0.11044551309972096,
+          "min_rate_bps": 39688167.44444731,
+          "option": "B",
+          "name": "H2 seed32 anchor",
+          "chosen": true
+        },
+        "proposals": [
+          {
+            "power_w": 0.8,
+            "k0": 1.0,
+            "k1": 3.0,
+            "feasible": true,
+            "p_loss": 0.0,
+            "l_p95_s": 1.2112259382201402e-05,
+            "energy_w": 0.8,
+            "J": 0.16036336778146607,
+            "min_rate_bps": 51163443.487680316,
+            "option": "B",
+            "name": "H1 seed32 anchor"
+          },
+          {
+            "power_w": 0.55,
+            "k0": 1.0,
+            "k1": 3.0,
+            "feasible": true,
+            "p_loss": 0.0,
+            "l_p95_s": 1.48504366573648e-05,
+            "energy_w": 0.55,
+            "J": 0.11044551309972096,
+            "min_rate_bps": 39688167.44444731,
+            "option": "B",
+            "name": "H2 seed32 anchor"
+          },
+          {
+            "power_w": 1.0,
+            "k0": 2.0,
+            "k1": 2.0,
+            "feasible": true,
+            "p_loss": 0.0,
+            "l_p95_s": 1.3526264909427198e-05,
+            "energy_w": 1.0,
+            "J": 0.20040578794728284,
+            "min_rate_bps": 49568306.92408273,
+            "option": "B",
+            "name": "H3 seed32 anchor"
+          },
+          {
+            "power_w": 0.775,
+            "k0": 2.0,
+            "k1": 2.0,
+            "feasible": true,
+            "p_loss": 0.0,
+            "l_p95_s": 1.5144503865048447e-05,
+            "energy_w": 0.775,
+            "J": 0.15545433511595147,
+            "min_rate_bps": 42931541.308418244,
+            "option": "B",
+            "name": "H4 seed32 heuristic"
+          },
+          {
+            "power_w": 0.775,
+            "k0": 0.0,
+            "k1": 1.0,
+            "feasible": false,
+            "p_loss": 0.5,
+            "l_p95_s": 2.773538591050035e-05,
+            "energy_w": 0.775,
+            "J": 100.15583206157731,
+            "min_rate_bps": 0.0,
+            "option": "B",
+            "name": "H5 seed32 heuristic"
+          }
+        ]
+      },
+      "C": {
+        "objective": 0.02144917655035143,
+        "constraint_violation": false,
+        "elapsed_s": 0.11329251000000085,
+        "ndt_calls": 968,
+        "chosen": {
+          "power_w": 0.1,
+          "k0": 0.2646284030209669,
+          "k1": 3.735371596979033,
+          "feasible": true,
+          "p_loss": 0.0,
+          "l_p95_s": 4.830588501171429e-05,
+          "energy_w": 0.1,
+          "J": 0.02144917655035143,
+          "min_rate_bps": 9886268.326554872,
+          "option": "C",
+          "ndt_calls": 968,
+          "name": "C solver confirmation"
+        }
+      }
+    },
+    {
+      "seed": 33,
+      "A": {
+        "objective": 0.022035738151725617,
+        "constraint_violation": false,
+        "elapsed_s": 0.0056244810000052325,
+        "ndt_calls": 75,
+        "n_feasible_on_grid": 30,
+        "chosen": {
+          "power_w": 0.1,
+          "k0": 1.0,
+          "k1": 3.0,
+          "feasible": true,
+          "p_loss": 0.0,
+          "l_p95_s": 6.785793839085376e-05,
+          "energy_w": 0.1,
+          "J": 0.022035738151725617,
+          "min_rate_bps": 2572604.974608521,
+          "option": "A"
+        }
+      },
+      "B": {
+        "objective": 0.02215705621914529,
+        "constraint_violation": false,
+        "elapsed_s": 0.0005357759999995437,
+        "ndt_calls": 5,
+        "chosen": {
+          "power_w": 0.1,
+          "k0": 1.0,
+          "k1": 2.0,
+          "feasible": true,
+          "p_loss": 0.0,
+          "l_p95_s": 7.190187397150959e-05,
+          "energy_w": 0.1,
+          "J": 0.02215705621914529,
+          "min_rate_bps": 2542960.8334313,
+          "option": "B",
+          "name": "H5 seed33 heuristic",
+          "chosen": true
+        },
+        "proposals": [
+          {
+            "power_w": 0.8,
+            "k0": 1.0,
+            "k1": 3.0,
+            "feasible": true,
+            "p_loss": 0.0,
+            "l_p95_s": 1.4489031844430804e-05,
+            "energy_w": 0.8,
+            "J": 0.16043467095533295,
+            "min_rate_bps": 17800286.989004914,
+            "option": "B",
+            "name": "H1 seed33 anchor"
+          },
+          {
+            "power_w": 0.55,
+            "k0": 1.0,
+            "k1": 3.0,
+            "feasible": true,
+            "p_loss": 0.0,
+            "l_p95_s": 1.8228838394906328e-05,
+            "energy_w": 0.55,
+            "J": 0.11054686515184721,
+            "min_rate_bps": 12839534.301730767,
+            "option": "B",
+            "name": "H2 seed33 anchor"
+          },
+          {
+            "power_w": 1.0,
+            "k0": 2.0,
+            "k1": 2.0,
+            "feasible": true,
+            "p_loss": 0.0,
+            "l_p95_s": 1.5551522382692686e-05,
+            "energy_w": 1.0,
+            "J": 0.20046654567148078,
+            "min_rate_bps": 19779898.964372598,
+            "option": "B",
+            "name": "H3 seed33 anchor"
+          },
+          {
+            "power_w": 0.775,
+            "k0": 0.0,
+            "k1": 1.0,
+            "feasible": false,
+            "p_loss": 0.5,
+            "l_p95_s": 5.062112982784088e-05,
+            "energy_w": 0.775,
+            "J": 100.15651863389483,
+            "min_rate_bps": 0.0,
+            "option": "B",
+            "name": "H4 seed33 heuristic"
+          },
+          {
+            "power_w": 0.1,
+            "k0": 1.0,
+            "k1": 2.0,
+            "feasible": true,
+            "p_loss": 0.0,
+            "l_p95_s": 7.190187397150959e-05,
+            "energy_w": 0.1,
+            "J": 0.02215705621914529,
+            "min_rate_bps": 2542960.8334313,
+            "option": "B",
+            "name": "H5 seed33 heuristic"
+          }
+        ]
+      },
+      "C": {
+        "objective": 0.021985272129253795,
+        "constraint_violation": false,
+        "elapsed_s": 0.15801675500000556,
+        "ndt_calls": 1365,
+        "chosen": {
+          "power_w": 0.10000000000000055,
+          "k0": 0.24214497365305565,
+          "k1": 3.7578550263469443,
+          "feasible": true,
+          "p_loss": 0.0,
+          "l_p95_s": 6.617573764178948e-05,
+          "energy_w": 0.10000000000000055,
+          "J": 0.021985272129253795,
+          "min_rate_bps": 2584823.897949793,
+          "option": "C",
+          "ndt_calls": 1365,
+          "name": "C solver confirmation"
+        }
+      }
+    },
+    {
+      "seed": 34,
+      "A": {
+        "objective": 0.021456655359059964,
+        "constraint_violation": false,
+        "elapsed_s": 0.005601476999999022,
+        "ndt_calls": 75,
+        "n_feasible_on_grid": 30,
+        "chosen": {
+          "power_w": 0.1,
+          "k0": 1.0,
+          "k1": 3.0,
+          "feasible": true,
+          "p_loss": 0.0,
+          "l_p95_s": 4.855517863533199e-05,
+          "energy_w": 0.1,
+          "J": 0.021456655359059964,
+          "min_rate_bps": 15092223.356029505,
+          "option": "A"
+        }
+      },
+      "B": {
+        "objective": 0.02190912315317371,
+        "constraint_violation": false,
+        "elapsed_s": 0.0005463970000008089,
+        "ndt_calls": 5,
+        "chosen": {
+          "power_w": 0.1,
+          "k0": 1.0,
+          "k1": 1.0,
+          "feasible": true,
+          "p_loss": 0.0,
+          "l_p95_s": 6.363743843912351e-05,
+          "energy_w": 0.1,
+          "J": 0.02190912315317371,
+          "min_rate_bps": 12184161.893001057,
+          "option": "B",
+          "name": "H5 seed34 heuristic",
+          "chosen": true
+        },
+        "proposals": [
+          {
+            "power_w": 0.8,
+            "k0": 1.0,
+            "k1": 3.0,
+            "feasible": true,
+            "p_loss": 0.0,
+            "l_p95_s": 1.4643916423967452e-05,
+            "energy_w": 0.8,
+            "J": 0.16043931749271906,
+            "min_rate_bps": 58303131.637745224,
+            "option": "B",
+            "name": "H1 seed34 anchor"
+          },
+          {
+            "power_w": 0.55,
+            "k0": 1.0,
+            "k1": 3.0,
+            "feasible": true,
+            "p_loss": 0.0,
+            "l_p95_s": 1.820089518472083e-05,
+            "energy_w": 0.55,
+            "J": 0.11054602685554164,
+            "min_rate_bps": 51866446.127712175,
+            "option": "B",
+            "name": "H2 seed34 anchor"
+          },
+          {
+            "power_w": 1.0,
+            "k0": 2.0,
+            "k1": 2.0,
+            "feasible": true,
+            "p_loss": 0.0,
+            "l_p95_s": 1.336820608410841e-05,
+            "energy_w": 1.0,
+            "J": 0.20040104618252327,
+            "min_rate_bps": 63565037.7497128,
+            "option": "B",
+            "name": "H3 seed34 anchor"
+          },
+          {
+            "power_w": 1.0,
+            "k0": 1.0,
+            "k1": 1.0,
+            "feasible": true,
+            "p_loss": 0.0,
+            "l_p95_s": 2.0517674088333557e-05,
+            "energy_w": 1.0,
+            "J": 0.20061553022265002,
+            "min_rate_bps": 42664465.38934061,
+            "option": "B",
+            "name": "H4 seed34 heuristic"
+          },
+          {
+            "power_w": 0.1,
+            "k0": 1.0,
+            "k1": 1.0,
+            "feasible": true,
+            "p_loss": 0.0,
+            "l_p95_s": 6.363743843912351e-05,
+            "energy_w": 0.1,
+            "J": 0.02190912315317371,
+            "min_rate_bps": 12184161.893001057,
+            "option": "B",
+            "name": "H5 seed34 heuristic"
+          }
+        ]
+      },
+      "C": {
+        "objective": 0.021434947940866377,
+        "constraint_violation": false,
+        "elapsed_s": 0.10119622799999917,
+        "ndt_calls": 875,
+        "chosen": {
+          "power_w": 0.10000000000000148,
+          "k0": 0.7098249495351303,
+          "k1": 3.2901750504648697,
+          "feasible": true,
+          "p_loss": 0.0,
+          "l_p95_s": 4.783159802886936e-05,
+          "energy_w": 0.10000000000000148,
+          "J": 0.021434947940866377,
+          "min_rate_bps": 15264281.108583363,
+          "option": "C",
+          "ndt_calls": 875,
+          "name": "C solver confirmation"
+        }
+      }
+    },
+    {
+      "seed": 35,
+      "A": {
+        "objective": 0.02390552346470685,
+        "constraint_violation": false,
+        "elapsed_s": 0.005637029000006066,
+        "ndt_calls": 75,
+        "n_feasible_on_grid": 30,
+        "chosen": {
+          "power_w": 0.1,
+          "k0": 1.0,
+          "k1": 3.0,
+          "feasible": true,
+          "p_loss": 0.0,
+          "l_p95_s": 0.00013018411549022826,
+          "energy_w": 0.1,
+          "J": 0.02390552346470685,
+          "min_rate_bps": 2591681.948233249,
+          "option": "A"
+        }
+      },
+      "B": {
+        "objective": 0.11109537199669131,
+        "constraint_violation": false,
+        "elapsed_s": 0.000537335000004191,
+        "ndt_calls": 5,
+        "chosen": {
+          "power_w": 0.55,
+          "k0": 1.0,
+          "k1": 3.0,
+          "feasible": true,
+          "p_loss": 0.0,
+          "l_p95_s": 3.6512399889710096e-05,
+          "energy_w": 0.55,
+          "J": 0.11109537199669131,
+          "min_rate_bps": 12926267.05649874,
+          "option": "B",
+          "name": "H2 seed35 anchor",
+          "chosen": true
+        },
+        "proposals": [
+          {
+            "power_w": 0.8,
+            "k0": 1.0,
+            "k1": 3.0,
+            "feasible": true,
+            "p_loss": 0.0,
+            "l_p95_s": 3.0168469544169574e-05,
+            "energy_w": 0.8,
+            "J": 0.1609050540863251,
+            "min_rate_bps": 17915360.237991743,
+            "option": "B",
+            "name": "H1 seed35 anchor"
+          },
+          {
+            "power_w": 0.55,
+            "k0": 1.0,
+            "k1": 3.0,
+            "feasible": true,
+            "p_loss": 0.0,
+            "l_p95_s": 3.6512399889710096e-05,
+            "energy_w": 0.55,
+            "J": 0.11109537199669131,
+            "min_rate_bps": 12926267.05649874,
+            "option": "B",
+            "name": "H2 seed35 anchor"
+          },
+          {
+            "power_w": 1.0,
+            "k0": 2.0,
+            "k1": 2.0,
+            "feasible": true,
+            "p_loss": 0.0,
+            "l_p95_s": 2.3194572174055167e-05,
+            "energy_w": 1.0,
+            "J": 0.20069583716522166,
+            "min_rate_bps": 19895342.232450373,
+            "option": "B",
+            "name": "H3 seed35 anchor"
+          },
+          {
+            "power_w": 0.55,
+            "k0": 0.0,
+            "k1": 1.0,
+            "feasible": false,
+            "p_loss": 0.5,
+            "l_p95_s": 6.999715467917241e-05,
+            "energy_w": 0.55,
+            "J": 100.11209991464038,
+            "min_rate_bps": 0.0,
+            "option": "B",
+            "name": "H4 seed35 heuristic"
+          },
+          {
+            "power_w": 0.1,
+            "k0": 0.0,
+            "k1": 4.0,
+            "feasible": false,
+            "p_loss": 0.5,
+            "l_p95_s": 0.0002624989380413354,
+            "energy_w": 0.1,
+            "J": 100.02787496814123,
+            "min_rate_bps": 0.0,
+            "option": "B",
+            "name": "H5 seed35 heuristic"
+          }
+        ]
+      },
+      "C": {
+        "objective": 0.023874732132551275,
+        "constraint_violation": false,
+        "elapsed_s": 0.12223634699999764,
+        "ndt_calls": 1057,
+        "chosen": {
+          "power_w": 0.1,
+          "k0": 0.604545958557674,
+          "k1": 3.395454041442326,
+          "feasible": true,
+          "p_loss": 0.0,
+          "l_p95_s": 0.00012915773775170906,
+          "energy_w": 0.1,
+          "J": 0.023874732132551275,
+          "min_rate_bps": 2598823.7156012487,
+          "option": "C",
+          "ndt_calls": 1057,
+          "name": "C solver confirmation"
+        }
+      }
+    },
+    {
+      "seed": 36,
+      "A": {
+        "objective": 0.021314740522645825,
+        "constraint_violation": false,
+        "elapsed_s": 0.005643982000002268,
+        "ndt_calls": 75,
+        "n_feasible_on_grid": 30,
+        "chosen": {
+          "power_w": 0.1,
+          "k0": 1.0,
+          "k1": 3.0,
+          "feasible": true,
+          "p_loss": 0.0,
+          "l_p95_s": 4.3824684088194036e-05,
+          "energy_w": 0.1,
+          "J": 0.021314740522645825,
+          "min_rate_bps": 20867512.765709512,
+          "option": "A"
+        }
+      },
+      "B": {
+        "objective": 0.11040854021564808,
+        "constraint_violation": false,
+        "elapsed_s": 0.0005187659999990046,
+        "ndt_calls": 5,
+        "chosen": {
+          "power_w": 0.55,
+          "k0": 1.0,
+          "k1": 3.0,
+          "feasible": true,
+          "p_loss": 0.0,
+          "l_p95_s": 1.3618007188268775e-05,
+          "energy_w": 0.55,
+          "J": 0.11040854021564808,
+          "min_rate_bps": 69129019.6739771,
+          "option": "B",
+          "name": "H2 seed36 anchor",
+          "chosen": true
+        },
+        "proposals": [
+          {
+            "power_w": 0.8,
+            "k0": 1.0,
+            "k1": 3.0,
+            "feasible": true,
+            "p_loss": 0.0,
+            "l_p95_s": 1.1744720475136182e-05,
+            "energy_w": 0.8,
+            "J": 0.16035234161425413,
+            "min_rate_bps": 84471338.54266319,
+            "option": "B",
+            "name": "H1 seed36 anchor"
+          },
+          {
+            "power_w": 0.55,
+            "k0": 1.0,
+            "k1": 3.0,
+            "feasible": true,
+            "p_loss": 0.0,
+            "l_p95_s": 1.3618007188268775e-05,
+            "energy_w": 0.55,
+            "J": 0.11040854021564808,
+            "min_rate_bps": 69129019.6739771,
+            "option": "B",
+            "name": "H2 seed36 anchor"
+          },
+          {
+            "power_w": 1.0,
+            "k0": 2.0,
+            "k1": 2.0,
+            "feasible": true,
+            "p_loss": 0.0,
+            "l_p95_s": 1.2702337742834474e-05,
+            "energy_w": 1.0,
+            "J": 0.20038107013228504,
+            "min_rate_bps": 75269271.32296677,
+            "option": "B",
+            "name": "H3 seed36 anchor"
+          },
+          {
+            "power_w": 0.55,
+            "k0": 0.0,
+            "k1": 1.0,
+            "feasible": false,
+            "p_loss": 0.5,
+            "l_p95_s": 2.502663313175778e-05,
+            "energy_w": 0.55,
+            "J": 100.11075079899395,
+            "min_rate_bps": 0.0,
+            "option": "B",
+            "name": "H4 seed36 heuristic"
+          },
+          {
+            "power_w": 0.325,
+            "k0": 0.0,
+            "k1": 4.0,
+            "feasible": false,
+            "p_loss": 0.5,
+            "l_p95_s": 1.752013832082996e-05,
+            "energy_w": 0.325,
+            "J": 100.06552560414963,
+            "min_rate_bps": 0.0,
+            "option": "B",
+            "name": "H5 seed36 heuristic"
+          }
+        ]
+      },
+      "C": {
+        "objective": 0.021271550508983952,
+        "constraint_violation": false,
+        "elapsed_s": 0.12509515700000406,
+        "ndt_calls": 1079,
+        "chosen": {
+          "power_w": 0.10000000000000032,
+          "k0": 0.3560801121519299,
+          "k1": 3.64391988784807,
+          "feasible": true,
+          "p_loss": 0.0,
+          "l_p95_s": 4.23850169661295e-05,
+          "energy_w": 0.10000000000000032,
+          "J": 0.021271550508983952,
+          "min_rate_bps": 21520967.959363233,
+          "option": "C",
+          "ndt_calls": 1079,
+          "name": "C solver confirmation"
+        }
+      }
+    },
+    {
+      "seed": 37,
+      "A": {
+        "objective": 0.021815968558899165,
+        "constraint_violation": false,
+        "elapsed_s": 0.005606781999993871,
+        "ndt_calls": 75,
+        "n_feasible_on_grid": 30,
+        "chosen": {
+          "power_w": 0.1,
+          "k0": 1.0,
+          "k1": 3.0,
+          "feasible": true,
+          "p_loss": 0.0,
+          "l_p95_s": 6.053228529663874e-05,
+          "energy_w": 0.1,
+          "J": 0.021815968558899165,
+          "min_rate_bps": 4609348.768184773,
+          "option": "A"
+        }
+      },
+      "B": {
+        "objective": 0.022277654193098673,
+        "constraint_violation": false,
+        "elapsed_s": 0.0005558319999963146,
+        "ndt_calls": 5,
+        "chosen": {
+          "power_w": 0.1,
+          "k0": 1.0,
+          "k1": 1.0,
+          "feasible": true,
+          "p_loss": 0.0,
+          "l_p95_s": 7.592180643662235e-05,
+          "energy_w": 0.1,
+          "J": 0.022277654193098673,
+          "min_rate_bps": 4264870.456430394,
+          "option": "B",
+          "name": "H4 seed37 heuristic",
+          "chosen": true
+        },
+        "proposals": [
+          {
+            "power_w": 0.8,
+            "k0": 1.0,
+            "k1": 3.0,
+            "feasible": true,
+            "p_loss": 0.0,
+            "l_p95_s": 1.3876258154723388e-05,
+            "energy_w": 0.8,
+            "J": 0.16041628774464173,
+            "min_rate_bps": 29071308.729928523,
+            "option": "B",
+            "name": "H1 seed37 anchor"
+          },
+          {
+            "power_w": 0.55,
+            "k0": 1.0,
+            "k1": 3.0,
+            "feasible": true,
+            "p_loss": 0.0,
+            "l_p95_s": 1.691197238385484e-05,
+            "energy_w": 0.55,
+            "J": 0.11050735917151566,
+            "min_rate_bps": 21542785.59841714,
+            "option": "B",
+            "name": "H2 seed37 anchor"
+          },
+          {
+            "power_w": 1.0,
+            "k0": 2.0,
+            "k1": 2.0,
+            "feasible": true,
+            "p_loss": 0.0,
+            "l_p95_s": 1.4832276092994078e-05,
+            "energy_w": 1.0,
+            "J": 0.20044496828278982,
+            "min_rate_bps": 30570172.646517746,
+            "option": "B",
+            "name": "H3 seed37 anchor"
+          },
+          {
+            "power_w": 0.1,
+            "k0": 1.0,
+            "k1": 1.0,
+            "feasible": true,
+            "p_loss": 0.0,
+            "l_p95_s": 7.592180643662235e-05,
+            "energy_w": 0.1,
+            "J": 0.022277654193098673,
+            "min_rate_bps": 4264870.456430394,
+            "option": "B",
+            "name": "H4 seed37 heuristic"
+          },
+          {
+            "power_w": 1.0,
+            "k0": 0.0,
+            "k1": 1.0,
+            "feasible": false,
+            "p_loss": 0.5,
+            "l_p95_s": 3.29955669082032e-05,
+            "energy_w": 1.0,
+            "J": 100.20098986700725,
+            "min_rate_bps": 0.0,
+            "option": "B",
+            "name": "H5 seed37 heuristic"
+          }
+        ]
+      },
+      "C": {
+        "objective": 0.02176967560402579,
+        "constraint_violation": false,
+        "elapsed_s": 0.13531364800000034,
+        "ndt_calls": 1168,
+        "chosen": {
+          "power_w": 0.10000000000000113,
+          "k0": 0.31998872779688803,
+          "k1": 3.680011272203112,
+          "feasible": true,
+          "p_loss": 0.0,
+          "l_p95_s": 5.898918680085214e-05,
+          "energy_w": 0.10000000000000113,
+          "J": 0.02176967560402579,
+          "min_rate_bps": 4644985.038969425,
+          "option": "C",
+          "ndt_calls": 1168,
+          "name": "C solver confirmation"
+        }
+      }
+    },
+    {
+      "seed": 38,
+      "A": {
+        "objective": 0.02336281762748271,
+        "constraint_violation": false,
+        "elapsed_s": 0.00553086400000069,
+        "ndt_calls": 75,
+        "n_feasible_on_grid": 30,
+        "chosen": {
+          "power_w": 0.1,
+          "k0": 1.0,
+          "k1": 3.0,
+          "feasible": true,
+          "p_loss": 0.0,
+          "l_p95_s": 0.00011209392091609021,
+          "energy_w": 0.1,
+          "J": 0.02336281762748271,
+          "min_rate_bps": 8022486.124176063,
+          "option": "A"
+        }
+      },
+      "B": {
+        "objective": 0.02349256668671006,
+        "constraint_violation": false,
+        "elapsed_s": 0.0005863370000014356,
+        "ndt_calls": 5,
+        "chosen": {
+          "power_w": 0.1,
+          "k0": 2.0,
+          "k1": 2.0,
+          "feasible": true,
+          "p_loss": 0.0,
+          "l_p95_s": 0.00011641888955700181,
+          "energy_w": 0.1,
+          "J": 0.02349256668671006,
+          "min_rate_bps": 7751772.892279014,
+          "option": "B",
+          "name": "H4 seed38 heuristic",
+          "chosen": true
+        },
+        "proposals": [
+          {
+            "power_w": 0.8,
+            "k0": 1.0,
+            "k1": 3.0,
+            "feasible": true,
+            "p_loss": 0.0,
+            "l_p95_s": 2.0777241547367013e-05,
+            "energy_w": 0.8,
+            "J": 0.16062331724642104,
+            "min_rate_bps": 44559481.281931296,
+            "option": "B",
+            "name": "H1 seed38 anchor"
+          },
+          {
+            "power_w": 0.55,
+            "k0": 1.0,
+            "k1": 3.0,
+            "feasible": true,
+            "p_loss": 0.0,
+            "l_p95_s": 2.6939467091720002e-05,
+            "energy_w": 0.55,
+            "J": 0.11080818401275161,
+            "min_rate_bps": 34128056.99434563,
+            "option": "B",
+            "name": "H2 seed38 anchor"
+          },
+          {
+            "power_w": 1.0,
+            "k0": 2.0,
+            "k1": 2.0,
+            "feasible": true,
+            "p_loss": 0.0,
+            "l_p95_s": 2.123915016630215e-05,
+            "energy_w": 1.0,
+            "J": 0.20063717450498908,
+            "min_rate_bps": 44113817.44025255,
+            "option": "B",
+            "name": "H3 seed38 anchor"
+          },
+          {
+            "power_w": 0.1,
+            "k0": 2.0,
+            "k1": 2.0,
+            "feasible": true,
+            "p_loss": 0.0,
+            "l_p95_s": 0.00011641888955700181,
+            "energy_w": 0.1,
+            "J": 0.02349256668671006,
+            "min_rate_bps": 7751772.892279014,
+            "option": "B",
+            "name": "H4 seed38 heuristic"
+          },
+          {
+            "power_w": 0.325,
+            "k0": 1.0,
+            "k1": 2.0,
+            "feasible": true,
+            "p_loss": 0.0,
+            "l_p95_s": 4.414565055827592e-05,
+            "energy_w": 0.325,
+            "J": 0.06632436951674828,
+            "min_rate_bps": 20781691.931388002,
+            "option": "B",
+            "name": "H5 seed38 heuristic"
+          }
+        ]
+      },
+      "C": {
+        "objective": 0.023301724802038775,
+        "constraint_violation": false,
+        "elapsed_s": 0.12960483300000192,
+        "ndt_calls": 1110,
+        "chosen": {
+          "power_w": 0.10000000000000012,
+          "k0": 0.09737692853850355,
+          "k1": 3.9026230714614965,
+          "feasible": true,
+          "p_loss": 0.0,
+          "l_p95_s": 0.00011005749340129167,
+          "energy_w": 0.10000000000000012,
+          "J": 0.023301724802038775,
+          "min_rate_bps": 8156391.805324334,
+          "option": "C",
+          "ndt_calls": 1110,
+          "name": "C solver confirmation"
+        }
+      }
+    },
+    {
+      "seed": 39,
+      "A": {
+        "objective": 0.02342642029622986,
+        "constraint_violation": false,
+        "elapsed_s": 0.00568197100000134,
+        "ndt_calls": 75,
+        "n_feasible_on_grid": 30,
+        "chosen": {
+          "power_w": 0.1,
+          "k0": 1.0,
+          "k1": 3.0,
+          "feasible": true,
+          "p_loss": 0.0,
+          "l_p95_s": 0.00011421400987432853,
+          "energy_w": 0.1,
+          "J": 0.02342642029622986,
+          "min_rate_bps": 1165363.9164139163,
+          "option": "A"
+        }
+      },
+      "B": {
+        "objective": 0.1108112755167932,
+        "constraint_violation": false,
+        "elapsed_s": 0.0005158980000032898,
+        "ndt_calls": 5,
+        "chosen": {
+          "power_w": 0.55,
+          "k0": 1.0,
+          "k1": 3.0,
+          "feasible": true,
+          "p_loss": 0.0,
+          "l_p95_s": 2.7042517226439934e-05,
+          "energy_w": 0.55,
+          "J": 0.1108112755167932,
+          "min_rate_bps": 6119508.454504375,
+          "option": "B",
+          "name": "H2 seed39 anchor",
+          "chosen": true
+        },
+        "proposals": [
+          {
+            "power_w": 0.8,
+            "k0": 1.0,
+            "k1": 3.0,
+            "feasible": true,
+            "p_loss": 0.0,
+            "l_p95_s": 2.0717087966443227e-05,
+            "energy_w": 0.8,
+            "J": 0.16062151263899332,
+            "min_rate_bps": 8687625.256842084,
+            "option": "B",
+            "name": "H1 seed39 anchor"
+          },
+          {
+            "power_w": 0.55,
+            "k0": 1.0,
+            "k1": 3.0,
+            "feasible": true,
+            "p_loss": 0.0,
+            "l_p95_s": 2.7042517226439934e-05,
+            "energy_w": 0.55,
+            "J": 0.1108112755167932,
+            "min_rate_bps": 6119508.454504375,
+            "option": "B",
+            "name": "H2 seed39 anchor"
+          },
+          {
+            "power_w": 1.0,
+            "k0": 2.0,
+            "k1": 2.0,
+            "feasible": true,
+            "p_loss": 0.0,
+            "l_p95_s": 2.0903307230997837e-05,
+            "energy_w": 1.0,
+            "J": 0.20062709921692995,
+            "min_rate_bps": 10193677.121008528,
+            "option": "B",
+            "name": "H3 seed39 anchor"
+          },
+          {
+            "power_w": 0.325,
+            "k0": 0.0,
+            "k1": 1.0,
+            "feasible": false,
+            "p_loss": 0.5,
+            "l_p95_s": 0.00017740406097315826,
+            "energy_w": 0.325,
+            "J": 100.0703221218292,
+            "min_rate_bps": 0.0,
+            "option": "B",
+            "name": "H4 seed39 heuristic"
+          },
+          {
+            "power_w": 0.775,
+            "k0": 0.0,
+            "k1": 2.0,
+            "feasible": false,
+            "p_loss": 0.5,
+            "l_p95_s": 7.621075136464877e-05,
+            "energy_w": 0.775,
+            "J": 100.15728632254094,
+            "min_rate_bps": 0.0,
+            "option": "B",
+            "name": "H5 seed39 heuristic"
+          }
+        ]
+      },
+      "C": {
+        "objective": 0.023368003758232416,
+        "constraint_violation": false,
+        "elapsed_s": 0.13372821200000118,
+        "ndt_calls": 1139,
+        "chosen": {
+          "power_w": 0.10000000000000021,
+          "k0": 0.12535137672406238,
+          "k1": 3.8746486232759376,
+          "feasible": true,
+          "p_loss": 0.0,
+          "l_p95_s": 0.00011226679194107898,
+          "energy_w": 0.10000000000000021,
+          "J": 0.023368003758232416,
+          "min_rate_bps": 1168186.026770894,
+          "option": "C",
+          "ndt_calls": 1139,
+          "name": "C solver confirmation"
+        }
+      }
+    },
+    {
+      "seed": 40,
+      "A": {
+        "objective": 0.02606331885412321,
+        "constraint_violation": false,
+        "elapsed_s": 0.005695394999996495,
+        "ndt_calls": 75,
+        "n_feasible_on_grid": 30,
+        "chosen": {
+          "power_w": 0.1,
+          "k0": 1.0,
+          "k1": 3.0,
+          "feasible": true,
+          "p_loss": 0.0,
+          "l_p95_s": 0.00020211062847077355,
+          "energy_w": 0.1,
+          "J": 0.02606331885412321,
+          "min_rate_bps": 3482613.06296039,
+          "option": "A"
+        }
+      },
+      "B": {
+        "objective": 0.11131045022634888,
+        "constraint_violation": false,
+        "elapsed_s": 0.0005372589999979027,
+        "ndt_calls": 5,
+        "chosen": {
+          "power_w": 0.55,
+          "k0": 1.0,
+          "k1": 3.0,
+          "feasible": true,
+          "p_loss": 0.0,
+          "l_p95_s": 4.368167421162874e-05,
+          "energy_w": 0.55,
+          "J": 0.11131045022634888,
+          "min_rate_bps": 16861202.76700417,
+          "option": "B",
+          "name": "H2 seed40 anchor",
+          "chosen": true
+        },
+        "proposals": [
+          {
+            "power_w": 0.8,
+            "k0": 1.0,
+            "k1": 3.0,
+            "feasible": true,
+            "p_loss": 0.0,
+            "l_p95_s": 3.2492915676587505e-05,
+            "energy_w": 0.8,
+            "J": 0.16097478747029764,
+            "min_rate_bps": 23075127.943028808,
+            "option": "B",
+            "name": "H1 seed40 anchor"
+          },
+          {
+            "power_w": 0.55,
+            "k0": 1.0,
+            "k1": 3.0,
+            "feasible": true,
+            "p_loss": 0.0,
+            "l_p95_s": 4.368167421162874e-05,
+            "energy_w": 0.55,
+            "J": 0.11131045022634888,
+            "min_rate_bps": 16861202.76700417,
+            "option": "B",
+            "name": "H2 seed40 anchor"
+          },
+          {
+            "power_w": 1.0,
+            "k0": 2.0,
+            "k1": 2.0,
+            "feasible": true,
+            "p_loss": 0.0,
+            "l_p95_s": 3.112600696438893e-05,
+            "energy_w": 1.0,
+            "J": 0.20093378020893168,
+            "min_rate_bps": 24952027.551152956,
+            "option": "B",
+            "name": "H3 seed40 anchor"
+          },
+          {
+            "power_w": 0.325,
+            "k0": 0.0,
+            "k1": 3.0,
+            "feasible": false,
+            "p_loss": 0.5,
+            "l_p95_s": 8.203583319197209e-05,
+            "energy_w": 0.325,
+            "J": 100.06746107499576,
+            "min_rate_bps": 0.0,
+            "option": "B",
+            "name": "H4 seed40 heuristic"
+          },
+          {
+            "power_w": 0.55,
+            "k0": 2.0,
+            "k1": 2.0,
+            "feasible": true,
+            "p_loss": 0.0,
+            "l_p95_s": 4.76120496400791e-05,
+            "energy_w": 0.55,
+            "J": 0.11142836148920239,
+            "min_rate_bps": 15772666.998275237,
+            "option": "B",
+            "name": "H5 seed40 heuristic"
+          }
+        ]
+      },
+      "C": {
+        "objective": 0.02599781064476111,
+        "constraint_violation": false,
+        "elapsed_s": 0.13085592100000554,
+        "ndt_calls": 1111,
+        "chosen": {
+          "power_w": 0.10000000000000016,
+          "k0": 0.038468631606702,
+          "k1": 3.961531368393298,
+          "feasible": true,
+          "p_loss": 0.0,
+          "l_p95_s": 0.00019992702149203588,
+          "energy_w": 0.10000000000000016,
+          "J": 0.02599781064476111,
+          "min_rate_bps": 3509518.4212527224,
+          "option": "C",
+          "ndt_calls": 1111,
+          "name": "C solver confirmation"
+        }
+      }
+    },
+    {
+      "seed": 41,
+      "A": {
+        "objective": 0.022006739705801488,
+        "constraint_violation": false,
+        "elapsed_s": 0.006145371000002342,
+        "ndt_calls": 75,
+        "n_feasible_on_grid": 30,
+        "chosen": {
+          "power_w": 0.1,
+          "k0": 1.0,
+          "k1": 3.0,
+          "feasible": true,
+          "p_loss": 0.0,
+          "l_p95_s": 6.689132352671609e-05,
+          "energy_w": 0.1,
+          "J": 0.022006739705801488,
+          "min_rate_bps": 4498527.264941286,
+          "option": "A"
+        }
+      },
+      "B": {
+        "objective": 0.11054558883240588,
+        "constraint_violation": false,
+        "elapsed_s": 0.0005452620000028219,
+        "ndt_calls": 5,
+        "chosen": {
+          "power_w": 0.55,
+          "k0": 1.0,
+          "k1": 3.0,
+          "feasible": true,
+          "p_loss": 0.0,
+          "l_p95_s": 1.8186294413529013e-05,
+          "energy_w": 0.55,
+          "J": 0.11054558883240588,
+          "min_rate_bps": 21095687.633861747,
+          "option": "B",
+          "name": "H2 seed41 anchor",
+          "chosen": true
+        },
+        "proposals": [
+          {
+            "power_w": 0.8,
+            "k0": 1.0,
+            "k1": 3.0,
+            "feasible": true,
+            "p_loss": 0.0,
+            "l_p95_s": 1.4512950408815137e-05,
+            "energy_w": 0.8,
+            "J": 0.1604353885122645,
+            "min_rate_bps": 28504843.335731357,
+            "option": "B",
+            "name": "H1 seed41 anchor"
+          },
+          {
+            "power_w": 0.55,
+            "k0": 1.0,
+            "k1": 3.0,
+            "feasible": true,
+            "p_loss": 0.0,
+            "l_p95_s": 1.8186294413529013e-05,
+            "energy_w": 0.55,
+            "J": 0.11054558883240588,
+            "min_rate_bps": 21095687.633861747,
+            "option": "B",
+            "name": "H2 seed41 anchor"
+          },
+          {
+            "power_w": 1.0,
+            "k0": 2.0,
+            "k1": 2.0,
+            "feasible": true,
+            "p_loss": 0.0,
+            "l_p95_s": 1.5678028600306315e-05,
+            "energy_w": 1.0,
+            "J": 0.2004703408580092,
+            "min_rate_bps": 30049928.07192859,
+            "option": "B",
+            "name": "H3 seed41 anchor"
+          },
+          {
+            "power_w": 0.55,
+            "k0": 1.0,
+            "k1": 1.0,
+            "feasible": true,
+            "p_loss": 0.0,
+            "l_p95_s": 2.9987413271340685e-05,
+            "energy_w": 0.55,
+            "J": 0.11089962239814023,
+            "min_rate_bps": 16016681.532758748,
+            "option": "B",
+            "name": "H4 seed41 heuristic"
+          },
+          {
+            "power_w": 1.0,
+            "k0": 0.0,
+            "k1": 1.0,
+            "feasible": false,
+            "p_loss": 0.5,
+            "l_p95_s": 3.3811943527100395e-05,
+            "energy_w": 1.0,
+            "J": 100.20101435830581,
+            "min_rate_bps": 0.0,
+            "option": "B",
+            "name": "H5 seed41 heuristic"
+          }
+        ]
+      },
+      "C": {
+        "objective": 0.02195413136931215,
+        "constraint_violation": false,
+        "elapsed_s": 0.13893743599999908,
+        "ndt_calls": 1201,
+        "chosen": {
+          "power_w": 0.10000000000000123,
+          "k0": 0.21434598576449915,
+          "k1": 3.785654014235501,
+          "feasible": true,
+          "p_loss": 0.0,
+          "l_p95_s": 6.513771231039677e-05,
+          "energy_w": 0.10000000000000123,
+          "J": 0.02195413136931215,
+          "min_rate_bps": 4536713.1086642165,
+          "option": "C",
+          "ndt_calls": 1201,
+          "name": "C solver confirmation"
+        }
+      }
+    },
+    {
+      "seed": 42,
+      "A": {
+        "objective": 0.022305912390887906,
+        "constraint_violation": false,
+        "elapsed_s": 0.005596491000005699,
+        "ndt_calls": 75,
+        "n_feasible_on_grid": 30,
+        "chosen": {
+          "power_w": 0.1,
+          "k0": 1.0,
+          "k1": 3.0,
+          "feasible": true,
+          "p_loss": 0.0,
+          "l_p95_s": 7.686374636293009e-05,
+          "energy_w": 0.1,
+          "J": 0.022305912390887906,
+          "min_rate_bps": 8248759.576239285,
+          "option": "A"
+        }
+      },
+      "B": {
+        "objective": 0.11060619186077353,
+        "constraint_violation": false,
+        "elapsed_s": 0.000556070000001796,
+        "ndt_calls": 5,
+        "chosen": {
+          "power_w": 0.55,
+          "k0": 1.0,
+          "k1": 3.0,
+          "feasible": true,
+          "p_loss": 0.0,
+          "l_p95_s": 2.020639535911695e-05,
+          "energy_w": 0.55,
+          "J": 0.11060619186077353,
+          "min_rate_bps": 34892371.05392224,
+          "option": "B",
+          "name": "H2 seed42 anchor",
+          "chosen": true
+        },
+        "proposals": [
+          {
+            "power_w": 0.8,
+            "k0": 1.0,
+            "k1": 3.0,
+            "feasible": true,
+            "p_loss": 0.0,
+            "l_p95_s": 1.5990649766515808e-05,
+            "energy_w": 0.8,
+            "J": 0.1604797194929955,
+            "min_rate_bps": 45474969.78058834,
+            "option": "B",
+            "name": "H1 seed42 anchor"
+          },
+          {
+            "power_w": 0.55,
+            "k0": 1.0,
+            "k1": 3.0,
+            "feasible": true,
+            "p_loss": 0.0,
+            "l_p95_s": 2.020639535911695e-05,
+            "energy_w": 0.55,
+            "J": 0.11060619186077353,
+            "min_rate_bps": 34892371.05392224,
+            "option": "B",
+            "name": "H2 seed42 anchor"
+          },
+          {
+            "power_w": 1.0,
+            "k0": 2.0,
+            "k1": 2.0,
+            "feasible": true,
+            "p_loss": 0.0,
+            "l_p95_s": 1.7049458317797446e-05,
+            "energy_w": 1.0,
+            "J": 0.20051148374953393,
+            "min_rate_bps": 44879661.01314009,
+            "option": "B",
+            "name": "H3 seed42 anchor"
+          },
+          {
+            "power_w": 0.775,
+            "k0": 1.0,
+            "k1": 2.0,
+            "feasible": true,
+            "p_loss": 0.0,
+            "l_p95_s": 1.9434672478210925e-05,
+            "energy_w": 0.775,
+            "J": 0.15558304017434635,
+            "min_rate_bps": 38583901.558854535,
+            "option": "B",
+            "name": "H4 seed42 heuristic"
+          },
+          {
+            "power_w": 0.775,
+            "k0": 0.0,
+            "k1": 4.0,
+            "feasible": false,
+            "p_loss": 0.5,
+            "l_p95_s": 1.778896994407159e-05,
+            "energy_w": 0.775,
+            "J": 100.15553366909832,
+            "min_rate_bps": 0.0,
+            "option": "B",
+            "name": "H5 seed42 heuristic"
+          }
+        ]
+      },
+      "C": {
+        "objective": 0.02224671020532792,
+        "constraint_violation": false,
+        "elapsed_s": 0.1343147600000023,
+        "ndt_calls": 1148,
+        "chosen": {
+          "power_w": 0.10000000000000192,
+          "k0": 0.10735378773117432,
+          "k1": 3.8926462122688257,
+          "feasible": true,
+          "p_loss": 0.0,
+          "l_p95_s": 7.48903401775845e-05,
+          "energy_w": 0.10000000000000192,
+          "J": 0.02224671020532792,
+          "min_rate_bps": 8388983.673389161,
+          "option": "C",
+          "ndt_calls": 1148,
+          "name": "C solver confirmation"
+        }
+      }
+    },
+    {
+      "seed": 43,
+      "A": {
+        "objective": 0.0680447478488047,
+        "constraint_violation": false,
+        "elapsed_s": 0.005579636000000221,
+        "ndt_calls": 75,
+        "n_feasible_on_grid": 24,
+        "chosen": {
+          "power_w": 0.325,
+          "k0": 1.0,
+          "k1": 3.0,
+          "feasible": true,
+          "p_loss": 0.0,
+          "l_p95_s": 0.00010149159496015666,
+          "energy_w": 0.325,
+          "J": 0.0680447478488047,
+          "min_rate_bps": 1273618.802340949,
+          "option": "A"
+        }
+      },
+      "B": {
+        "objective": 0.11190061900303296,
+        "constraint_violation": false,
+        "elapsed_s": 0.0005286800000021685,
+        "ndt_calls": 5,
+        "chosen": {
+          "power_w": 0.55,
+          "k0": 1.0,
+          "k1": 3.0,
+          "feasible": true,
+          "p_loss": 0.0,
+          "l_p95_s": 6.335396676776455e-05,
+          "energy_w": 0.55,
+          "J": 0.11190061900303296,
+          "min_rate_bps": 2138113.254998423,
+          "option": "B",
+          "name": "H2 seed43 anchor",
+          "chosen": true
+        },
+        "proposals": [
+          {
+            "power_w": 0.8,
+            "k0": 1.0,
+            "k1": 3.0,
+            "feasible": true,
+            "p_loss": 0.0,
+            "l_p95_s": 4.6025088990931554e-05,
+            "energy_w": 0.8,
+            "J": 0.16138075266972798,
+            "min_rate_bps": 3082734.0438574217,
+            "option": "B",
+            "name": "H1 seed43 anchor"
+          },
+          {
+            "power_w": 0.55,
+            "k0": 1.0,
+            "k1": 3.0,
+            "feasible": true,
+            "p_loss": 0.0,
+            "l_p95_s": 6.335396676776455e-05,
+            "energy_w": 0.55,
+            "J": 0.11190061900303296,
+            "min_rate_bps": 2138113.254998423,
+            "option": "B",
+            "name": "H2 seed43 anchor"
+          },
+          {
+            "power_w": 1.0,
+            "k0": 2.0,
+            "k1": 2.0,
+            "feasible": true,
+            "p_loss": 0.0,
+            "l_p95_s": 4.1979146493171705e-05,
+            "energy_w": 1.0,
+            "J": 0.20125937439479516,
+            "min_rate_bps": 3762106.5633497285,
+            "option": "B",
+            "name": "H3 seed43 anchor"
+          },
+          {
+            "power_w": 0.775,
+            "k0": 1.0,
+            "k1": 3.0,
+            "feasible": true,
+            "p_loss": 0.0,
+            "l_p95_s": 4.725972463394859e-05,
+            "energy_w": 0.775,
+            "J": 0.15641779173901849,
+            "min_rate_bps": 2989010.71919161,
+            "option": "B",
+            "name": "H4 seed43 heuristic"
+          },
+          {
+            "power_w": 0.1,
+            "k0": 0.0,
+            "k1": 1.0,
+            "feasible": false,
+            "p_loss": 0.55,
+            "l_p95_s": 0.0014970752482916874,
+            "energy_w": 0.1,
+            "J": 110.06491225744875,
+            "min_rate_bps": 0.0,
+            "option": "B",
+            "name": "H5 seed43 heuristic"
+          }
+        ]
+      },
+      "C": {
+        "objective": 0.054603523836290545,
+        "constraint_violation": false,
+        "elapsed_s": 0.2241188579999971,
+        "ndt_calls": 1968,
+        "chosen": {
+          "power_w": 0.2541946107297905,
+          "k0": 0.1598682890437395,
+          "k1": 3.8401317109562605,
+          "feasible": true,
+          "p_loss": 0.0,
+          "l_p95_s": 0.0001254867230110814,
+          "energy_w": 0.2541946107297905,
+          "J": 0.054603523836290545,
+          "min_rate_bps": 1000697.5740676813,
+          "option": "C",
+          "ndt_calls": 1968,
+          "name": "C solver confirmation"
+        }
+      }
+    },
+    {
+      "seed": 44,
+      "A": {
+        "objective": 0.021260330340267353,
+        "constraint_violation": false,
+        "elapsed_s": 0.0056193710000016495,
+        "ndt_calls": 75,
+        "n_feasible_on_grid": 30,
+        "chosen": {
+          "power_w": 0.1,
+          "k0": 1.0,
+          "k1": 3.0,
+          "feasible": true,
+          "p_loss": 0.0,
+          "l_p95_s": 4.2011011342245016e-05,
+          "energy_w": 0.1,
+          "J": 0.021260330340267353,
+          "min_rate_bps": 12091047.92536185,
+          "option": "A"
+        }
+      },
+      "B": {
+        "objective": 0.0216998910830861,
+        "constraint_violation": false,
+        "elapsed_s": 0.000600816000002169,
+        "ndt_calls": 5,
+        "chosen": {
+          "power_w": 0.1,
+          "k0": 1.0,
+          "k1": 1.0,
+          "feasible": true,
+          "p_loss": 0.0,
+          "l_p95_s": 5.666303610286989e-05,
+          "energy_w": 0.1,
+          "J": 0.0216998910830861,
+          "min_rate_bps": 10105322.709602699,
+          "option": "B",
+          "name": "H4 seed44 heuristic",
+          "chosen": true
+        },
+        "proposals": [
+          {
+            "power_w": 0.8,
+            "k0": 1.0,
+            "k1": 3.0,
+            "feasible": true,
+            "p_loss": 0.0,
+            "l_p95_s": 1.2491898139987135e-05,
+            "energy_w": 0.8,
+            "J": 0.16037475694419964,
+            "min_rate_bps": 59498549.76136969,
+            "option": "B",
+            "name": "H1 seed44 anchor"
+          },
+          {
+            "power_w": 0.55,
+            "k0": 1.0,
+            "k1": 3.0,
+            "feasible": true,
+            "p_loss": 0.0,
+            "l_p95_s": 1.3756522259852291e-05,
+            "energy_w": 0.55,
+            "J": 0.11041269566779559,
+            "min_rate_bps": 46851523.9639719,
+            "option": "B",
+            "name": "H2 seed44 anchor"
+          },
+          {
+            "power_w": 1.0,
+            "k0": 2.0,
+            "k1": 2.0,
+            "feasible": true,
+            "p_loss": 0.0,
+            "l_p95_s": 1.2405106881045727e-05,
+            "energy_w": 1.0,
+            "J": 0.20037215320643137,
+            "min_rate_bps": 56247489.952082604,
+            "option": "B",
+            "name": "H3 seed44 anchor"
+          },
+          {
+            "power_w": 0.1,
+            "k0": 1.0,
+            "k1": 1.0,
+            "feasible": true,
+            "p_loss": 0.0,
+            "l_p95_s": 5.666303610286989e-05,
+            "energy_w": 0.1,
+            "J": 0.0216998910830861,
+            "min_rate_bps": 10105322.709602699,
+            "option": "B",
+            "name": "H4 seed44 heuristic"
+          },
+          {
+            "power_w": 0.325,
+            "k0": 1.0,
+            "k1": 2.0,
+            "feasible": true,
+            "p_loss": 0.0,
+            "l_p95_s": 2.1181577652840674e-05,
+            "energy_w": 0.325,
+            "J": 0.06563544732958522,
+            "min_rate_bps": 28777988.281383816,
+            "option": "B",
+            "name": "H5 seed44 heuristic"
+          }
+        ]
+      },
+      "C": {
+        "objective": 0.021221986735623217,
+        "constraint_violation": false,
+        "elapsed_s": 0.11559238800000315,
+        "ndt_calls": 972,
+        "chosen": {
+          "power_w": 0.1,
+          "k0": 0.4353776507357461,
+          "k1": 3.564622349264254,
+          "feasible": true,
+          "p_loss": 0.0,
+          "l_p95_s": 4.073289118744047e-05,
+          "energy_w": 0.1,
+          "J": 0.021221986735623217,
+          "min_rate_bps": 12294360.06425532,
+          "option": "C",
+          "ndt_calls": 972,
+          "name": "C solver confirmation"
+        }
+      }
+    },
+    {
+      "seed": 45,
+      "A": {
+        "objective": 0.023130275262264525,
+        "constraint_violation": false,
+        "elapsed_s": 0.0055960830000003625,
+        "ndt_calls": 75,
+        "n_feasible_on_grid": 30,
+        "chosen": {
+          "power_w": 0.1,
+          "k0": 1.0,
+          "k1": 3.0,
+          "feasible": true,
+          "p_loss": 0.0,
+          "l_p95_s": 0.00010434250874215067,
+          "energy_w": 0.1,
+          "J": 0.023130275262264525,
+          "min_rate_bps": 4863522.251981433,
+          "option": "A"
+        }
+      },
+      "B": {
+        "objective": 0.023259193034687865,
+        "constraint_violation": false,
+        "elapsed_s": 0.0005426640000010252,
+        "ndt_calls": 5,
+        "chosen": {
+          "power_w": 0.1,
+          "k0": 2.0,
+          "k1": 2.0,
+          "feasible": true,
+          "p_loss": 0.0,
+          "l_p95_s": 0.00010863976782292865,
+          "energy_w": 0.1,
+          "J": 0.023259193034687865,
+          "min_rate_bps": 4760388.914939376,
+          "option": "B",
+          "name": "H5 seed45 heuristic",
+          "chosen": true
+        },
+        "proposals": [
+          {
+            "power_w": 0.8,
+            "k0": 1.0,
+            "k1": 3.0,
+            "feasible": true,
+            "p_loss": 0.0,
+            "l_p95_s": 1.9721775135848126e-05,
+            "energy_w": 0.8,
+            "J": 0.16059165325407548,
+            "min_rate_bps": 30352811.308958855,
+            "option": "B",
+            "name": "H1 seed45 anchor"
+          },
+          {
+            "power_w": 0.55,
+            "k0": 1.0,
+            "k1": 3.0,
+            "feasible": true,
+            "p_loss": 0.0,
+            "l_p95_s": 2.54565795108551e-05,
+            "energy_w": 0.55,
+            "J": 0.11076369738532567,
+            "min_rate_bps": 22557865.634551063,
+            "option": "B",
+            "name": "H2 seed45 anchor"
+          },
+          {
+            "power_w": 1.0,
+            "k0": 2.0,
+            "k1": 2.0,
+            "feasible": true,
+            "p_loss": 0.0,
+            "l_p95_s": 2.0312070003431445e-05,
+            "energy_w": 1.0,
+            "J": 0.20060936210010297,
+            "min_rate_bps": 31739646.9915065,
+            "option": "B",
+            "name": "H3 seed45 anchor"
+          },
+          {
+            "power_w": 0.325,
+            "k0": 1.0,
+            "k1": 2.0,
+            "feasible": true,
+            "p_loss": 0.0,
+            "l_p95_s": 4.165728615682643e-05,
+            "energy_w": 0.325,
+            "J": 0.0662497185847048,
+            "min_rate_bps": 13613374.563731257,
+            "option": "B",
+            "name": "H4 seed45 heuristic"
+          },
+          {
+            "power_w": 0.1,
+            "k0": 2.0,
+            "k1": 2.0,
+            "feasible": true,
+            "p_loss": 0.0,
+            "l_p95_s": 0.00010863976782292865,
+            "energy_w": 0.1,
+            "J": 0.023259193034687865,
+            "min_rate_bps": 4760388.914939376,
+            "option": "B",
+            "name": "H5 seed45 heuristic"
+          }
+        ]
+      },
+      "C": {
+        "objective": 0.023069839259249065,
+        "constraint_violation": false,
+        "elapsed_s": 0.14244175600000375,
+        "ndt_calls": 1214,
+        "chosen": {
+          "power_w": 0.10000000000000103,
+          "k0": 0.10423544535375129,
+          "k1": 3.8957645546462487,
+          "feasible": true,
+          "p_loss": 0.0,
+          "l_p95_s": 0.00010232797530829526,
+          "energy_w": 0.10000000000000103,
+          "J": 0.023069839259249065,
+          "min_rate_bps": 4912972.1123696705,
+          "option": "C",
+          "ndt_calls": 1214,
+          "name": "C solver confirmation"
+        }
+      }
+    },
+    {
+      "seed": 46,
+      "A": {
+        "objective": 0.06616219991713357,
+        "constraint_violation": false,
+        "elapsed_s": 0.005658677999996087,
+        "ndt_calls": 75,
+        "n_feasible_on_grid": 24,
+        "chosen": {
+          "power_w": 0.325,
+          "k0": 1.0,
+          "k1": 3.0,
+          "feasible": true,
+          "p_loss": 0.0,
+          "l_p95_s": 3.8739997237785666e-05,
+          "energy_w": 0.325,
+          "J": 0.06616219991713357,
+          "min_rate_bps": 3115109.916851519,
+          "option": "A"
+        }
+      },
+      "B": {
+        "objective": 0.11077294731890322,
+        "constraint_violation": false,
+        "elapsed_s": 0.0005606789999959005,
+        "ndt_calls": 5,
+        "chosen": {
+          "power_w": 0.55,
+          "k0": 1.0,
+          "k1": 3.0,
+          "feasible": true,
+          "p_loss": 0.0,
+          "l_p95_s": 2.5764910630106653e-05,
+          "energy_w": 0.55,
+          "J": 0.11077294731890322,
+          "min_rate_bps": 5171239.175256018,
+          "option": "B",
+          "name": "H2 seed46 anchor",
+          "chosen": true
+        },
+        "proposals": [
+          {
+            "power_w": 0.8,
+            "k0": 1.0,
+            "k1": 3.0,
+            "feasible": true,
+            "p_loss": 0.0,
+            "l_p95_s": 1.9748115232713042e-05,
+            "energy_w": 0.8,
+            "J": 0.16059244345698143,
+            "min_rate_bps": 7367759.426796297,
+            "option": "B",
+            "name": "H1 seed46 anchor"
+          },
+          {
+            "power_w": 0.55,
+            "k0": 1.0,
+            "k1": 3.0,
+            "feasible": true,
+            "p_loss": 0.0,
+            "l_p95_s": 2.5764910630106653e-05,
+            "energy_w": 0.55,
+            "J": 0.11077294731890322,
+            "min_rate_bps": 5171239.175256018,
+            "option": "B",
+            "name": "H2 seed46 anchor"
+          },
+          {
+            "power_w": 1.0,
+            "k0": 2.0,
+            "k1": 2.0,
+            "feasible": true,
+            "p_loss": 0.0,
+            "l_p95_s": 1.993193029262648e-05,
+            "energy_w": 1.0,
+            "J": 0.2005979579087788,
+            "min_rate_bps": 8721425.005100824,
+            "option": "B",
+            "name": "H3 seed46 anchor"
+          },
+          {
+            "power_w": 0.55,
+            "k0": 1.0,
+            "k1": 1.0,
+            "feasible": true,
+            "p_loss": 0.0,
+            "l_p95_s": 3.7749647508624146e-05,
+            "energy_w": 0.55,
+            "J": 0.11113248942525873,
+            "min_rate_bps": 4743963.973048907,
+            "option": "B",
+            "name": "H4 seed46 heuristic"
+          },
+          {
+            "power_w": 0.1,
+            "k0": 0.0,
+            "k1": 1.0,
+            "feasible": false,
+            "p_loss": 0.55,
+            "l_p95_s": 0.0006066764914493853,
+            "energy_w": 0.1,
+            "J": 110.03820029474348,
+            "min_rate_bps": 0.0,
+            "option": "B",
+            "name": "H5 seed46 heuristic"
+          }
+        ]
+      },
+      "C": {
+        "objective": 0.023583079509118123,
+        "constraint_violation": false,
+        "elapsed_s": 0.26513177599999693,
+        "ndt_calls": 2251,
+        "chosen": {
+          "power_w": 0.10216393986011539,
+          "k0": 0.5060519486417938,
+          "k1": 3.493948051358206,
+          "feasible": true,
+          "p_loss": 0.0,
+          "l_p95_s": 0.000105009717903168,
+          "energy_w": 0.10216393986011539,
+          "J": 0.023583079509118123,
+          "min_rate_bps": 1000000.0000288907,
+          "option": "C",
+          "ndt_calls": 2251,
+          "name": "C solver confirmation"
+        }
+      }
+    },
+    {
+      "seed": 47,
+      "A": {
+        "objective": 0.02175850923802413,
+        "constraint_violation": false,
+        "elapsed_s": 0.005628121000000874,
+        "ndt_calls": 75,
+        "n_feasible_on_grid": 30,
+        "chosen": {
+          "power_w": 0.1,
+          "k0": 1.0,
+          "k1": 3.0,
+          "feasible": true,
+          "p_loss": 0.0,
+          "l_p95_s": 5.8616974600804244e-05,
+          "energy_w": 0.1,
+          "J": 0.02175850923802413,
+          "min_rate_bps": 5068571.866969858,
+          "option": "A"
+        }
+      },
+      "B": {
+        "objective": 0.022218745546813405,
+        "constraint_violation": false,
+        "elapsed_s": 0.0005341179999973633,
+        "ndt_calls": 5,
+        "chosen": {
+          "power_w": 0.1,
+          "k0": 1.0,
+          "k1": 1.0,
+          "feasible": true,
+          "p_loss": 0.0,
+          "l_p95_s": 7.395818489378003e-05,
+          "energy_w": 0.1,
+          "J": 0.022218745546813405,
+          "min_rate_bps": 4657001.318344587,
+          "option": "B",
+          "name": "H4 seed47 heuristic",
+          "chosen": true
+        },
+        "proposals": [
+          {
+            "power_w": 0.8,
+            "k0": 1.0,
+            "k1": 3.0,
+            "feasible": true,
+            "p_loss": 0.0,
+            "l_p95_s": 1.3323043865374577e-05,
+            "energy_w": 0.8,
+            "J": 0.16039969131596127,
+            "min_rate_bps": 31369228.00805743,
+            "option": "B",
+            "name": "H1 seed47 anchor"
+          },
+          {
+            "power_w": 0.55,
+            "k0": 1.0,
+            "k1": 3.0,
+            "feasible": true,
+            "p_loss": 0.0,
+            "l_p95_s": 1.6541522573086552e-05,
+            "energy_w": 0.55,
+            "J": 0.11049624567719261,
+            "min_rate_bps": 23366504.237771306,
+            "option": "B",
+            "name": "H2 seed47 anchor"
+          },
+          {
+            "power_w": 1.0,
+            "k0": 2.0,
+            "k1": 2.0,
+            "feasible": true,
+            "p_loss": 0.0,
+            "l_p95_s": 1.4599960517021115e-05,
+            "energy_w": 1.0,
+            "J": 0.20043799881551064,
+            "min_rate_bps": 32660069.608868588,
+            "option": "B",
+            "name": "H3 seed47 anchor"
+          },
+          {
+            "power_w": 0.1,
+            "k0": 1.0,
+            "k1": 1.0,
+            "feasible": true,
+            "p_loss": 0.0,
+            "l_p95_s": 7.395818489378003e-05,
+            "energy_w": 0.1,
+            "J": 0.022218745546813405,
+            "min_rate_bps": 4657001.318344587,
+            "option": "B",
+            "name": "H4 seed47 heuristic"
+          },
+          {
+            "power_w": 0.55,
+            "k0": 0.0,
+            "k1": 1.0,
+            "feasible": false,
+            "p_loss": 0.5,
+            "l_p95_s": 4.354824431135368e-05,
+            "energy_w": 0.55,
+            "J": 100.11130644732934,
+            "min_rate_bps": 0.0,
+            "option": "B",
+            "name": "H5 seed47 heuristic"
+          }
+        ]
+      },
+      "C": {
+        "objective": 0.021705890613072883,
+        "constraint_violation": false,
+        "elapsed_s": 0.14571381200000388,
+        "ndt_calls": 1247,
+        "chosen": {
+          "power_w": 0.10000000000000021,
+          "k0": 0.20155759537412088,
+          "k1": 3.798442404625879,
+          "feasible": true,
+          "p_loss": 0.0,
+          "l_p95_s": 5.686302043576126e-05,
+          "energy_w": 0.10000000000000021,
+          "J": 0.021705890613072883,
+          "min_rate_bps": 5117577.423167385,
+          "option": "C",
+          "ndt_calls": 1247,
+          "name": "C solver confirmation"
+        }
+      }
+    },
+    {
+      "seed": 48,
+      "A": {
+        "objective": 0.021032643851273215,
+        "constraint_violation": false,
+        "elapsed_s": 0.005577842999997529,
+        "ndt_calls": 75,
+        "n_feasible_on_grid": 30,
+        "chosen": {
+          "power_w": 0.1,
+          "k0": 1.0,
+          "k1": 3.0,
+          "feasible": true,
+          "p_loss": 0.0,
+          "l_p95_s": 3.4421461709107024e-05,
+          "energy_w": 0.1,
+          "J": 0.021032643851273215,
+          "min_rate_bps": 8704393.869638238,
+          "option": "A"
+        }
+      },
+      "B": {
+        "objective": 0.11034553882078595,
+        "constraint_violation": false,
+        "elapsed_s": 0.0005603569999976798,
+        "ndt_calls": 5,
+        "chosen": {
+          "power_w": 0.55,
+          "k0": 1.0,
+          "k1": 3.0,
+          "feasible": true,
+          "p_loss": 0.0,
+          "l_p95_s": 1.1517960692864256e-05,
+          "energy_w": 0.55,
+          "J": 0.11034553882078595,
+          "min_rate_bps": 36408819.44585557,
+          "option": "B",
+          "name": "H2 seed48 anchor",
+          "chosen": true
+        },
+        "proposals": [
+          {
+            "power_w": 0.8,
+            "k0": 1.0,
+            "k1": 3.0,
+            "feasible": true,
+            "p_loss": 0.0,
+            "l_p95_s": 9.628662124145719e-06,
+            "energy_w": 0.8,
+            "J": 0.1602888598637244,
+            "min_rate_bps": 47283906.980205335,
+            "option": "B",
+            "name": "H1 seed48 anchor"
+          },
+          {
+            "power_w": 0.55,
+            "k0": 1.0,
+            "k1": 3.0,
+            "feasible": true,
+            "p_loss": 0.0,
+            "l_p95_s": 1.1517960692864256e-05,
+            "energy_w": 0.55,
+            "J": 0.11034553882078595,
+            "min_rate_bps": 36408819.44585557,
+            "option": "B",
+            "name": "H2 seed48 anchor"
+          },
+          {
+            "power_w": 1.0,
+            "k0": 2.0,
+            "k1": 2.0,
+            "feasible": true,
+            "p_loss": 0.0,
+            "l_p95_s": 1.1149499988448316e-05,
+            "energy_w": 1.0,
+            "J": 0.20033448499965345,
+            "min_rate_bps": 46383402.82200889,
+            "option": "B",
+            "name": "H3 seed48 anchor"
+          },
+          {
+            "power_w": 1.0,
+            "k0": 1.0,
+            "k1": 1.0,
+            "feasible": true,
+            "p_loss": 0.0,
+            "l_p95_s": 1.7618929136316103e-05,
+            "energy_w": 1.0,
+            "J": 0.2005285678740895,
+            "min_rate_bps": 33009845.950400807,
+            "option": "B",
+            "name": "H4 seed48 heuristic"
+          },
+          {
+            "power_w": 0.1,
+            "k0": 0.0,
+            "k1": 1.0,
+            "feasible": false,
+            "p_loss": 0.5,
+            "l_p95_s": 9.218721452734587e-05,
+            "energy_w": 0.1,
+            "J": 100.02276561643582,
+            "min_rate_bps": 0.0,
+            "option": "B",
+            "name": "H5 seed48 heuristic"
+          }
+        ]
+      },
+      "C": {
+        "objective": 0.02099229933184657,
+        "constraint_violation": false,
+        "elapsed_s": 0.1211142780000003,
+        "ndt_calls": 1048,
+        "chosen": {
+          "power_w": 0.10000000000000053,
+          "k0": 0.37127119909469286,
+          "k1": 3.628728800905307,
+          "feasible": true,
+          "p_loss": 0.0,
+          "l_p95_s": 3.307664439488208e-05,
+          "energy_w": 0.10000000000000053,
+          "J": 0.02099229933184657,
+          "min_rate_bps": 8821507.415211914,
+          "option": "C",
+          "ndt_calls": 1048,
+          "name": "C solver confirmation"
+        }
+      }
+    },
+    {
+      "seed": 49,
+      "A": {
+        "objective": 0.022581149306577897,
+        "constraint_violation": false,
+        "elapsed_s": 0.005638313999995148,
+        "ndt_calls": 75,
+        "n_feasible_on_grid": 30,
+        "chosen": {
+          "power_w": 0.1,
+          "k0": 1.0,
+          "k1": 3.0,
+          "feasible": true,
+          "p_loss": 0.0,
+          "l_p95_s": 8.603831021926311e-05,
+          "energy_w": 0.1,
+          "J": 0.022581149306577897,
+          "min_rate_bps": 7740420.944652039,
+          "option": "A"
+        }
+      },
+      "B": {
+        "objective": 0.06637993757644421,
+        "constraint_violation": false,
+        "elapsed_s": 0.0005377270000010981,
+        "ndt_calls": 5,
+        "chosen": {
+          "power_w": 0.325,
+          "k0": 1.0,
+          "k1": 1.0,
+          "feasible": true,
+          "p_loss": 0.0,
+          "l_p95_s": 4.599791921480717e-05,
+          "energy_w": 0.325,
+          "J": 0.06637993757644421,
+          "min_rate_bps": 16521870.638238616,
+          "option": "B",
+          "name": "H4 seed49 heuristic",
+          "chosen": true
+        },
+        "proposals": [
+          {
+            "power_w": 0.8,
+            "k0": 1.0,
+            "k1": 3.0,
+            "feasible": true,
+            "p_loss": 0.0,
+            "l_p95_s": 1.751524828763564e-05,
+            "energy_w": 0.8,
+            "J": 0.1605254574486291,
+            "min_rate_bps": 43401644.68215455,
+            "option": "B",
+            "name": "H1 seed49 anchor"
+          },
+          {
+            "power_w": 0.55,
+            "k0": 1.0,
+            "k1": 3.0,
+            "feasible": true,
+            "p_loss": 0.0,
+            "l_p95_s": 2.197859787894992e-05,
+            "energy_w": 0.55,
+            "J": 0.11065935793636851,
+            "min_rate_bps": 33164492.749230776,
+            "option": "B",
+            "name": "H2 seed49 anchor"
+          },
+          {
+            "power_w": 1.0,
+            "k0": 2.0,
+            "k1": 2.0,
+            "feasible": true,
+            "p_loss": 0.0,
+            "l_p95_s": 1.8170954528649095e-05,
+            "energy_w": 1.0,
+            "J": 0.2005451286358595,
+            "min_rate_bps": 43140438.54120901,
+            "option": "B",
+            "name": "H3 seed49 anchor"
+          },
+          {
+            "power_w": 0.325,
+            "k0": 1.0,
+            "k1": 1.0,
+            "feasible": true,
+            "p_loss": 0.0,
+            "l_p95_s": 4.599791921480717e-05,
+            "energy_w": 0.325,
+            "J": 0.06637993757644421,
+            "min_rate_bps": 16521870.638238616,
+            "option": "B",
+            "name": "H4 seed49 heuristic"
+          },
+          {
+            "power_w": 0.325,
+            "k0": 3.0,
+            "k1": 0.0,
+            "feasible": false,
+            "p_loss": 0.5,
+            "l_p95_s": 9.224526241881197e-06,
+            "energy_w": 0.325,
+            "J": 100.06527673578725,
+            "min_rate_bps": 0.0,
+            "option": "B",
+            "name": "H5 seed49 heuristic"
+          }
+        ]
+      },
+      "C": {
+        "objective": 0.02253036182251252,
+        "constraint_violation": false,
+        "elapsed_s": 0.1454606389999995,
+        "ndt_calls": 1256,
+        "chosen": {
+          "power_w": 0.10000000000000028,
+          "k0": 0.2713169280540271,
+          "k1": 3.728683071945973,
+          "feasible": true,
+          "p_loss": 0.0,
+          "l_p95_s": 8.434539408374865e-05,
+          "energy_w": 0.10000000000000028,
+          "J": 0.02253036182251252,
+          "min_rate_bps": 7845502.768005987,
+          "option": "C",
+          "ndt_calls": 1256,
+          "name": "C solver confirmation"
+        }
+      }
+    }
+  ]
+}
