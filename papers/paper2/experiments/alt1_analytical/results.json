@@ -1,0 +1,103 @@
+{
+  "alt": "1_analytical",
+  "scenario": "S1_short_list",
+  "n_runs": 50,
+  "conditions": {
+    "A": {
+      "cash_fail_share": 0.96,
+      "rate_fail_share": 0.0,
+      "accepted_share": 0.556927
+    },
+    "B": {
+      "cash_fail_share": 0.0,
+      "rate_fail_share": 1.0,
+      "accepted_share": 0.96875
+    },
+    "C": {
+      "cash_fail_share": 0.0,
+      "rate_fail_share": 0.0,
+      "accepted_share": 0.526042
+    }
+  },
+  "within_1pct_band": false,
+  "notes": "alt1 analytical; scenario=S1_short_list; n_runs=50; runtime_s=116.4; workers=8; A: jackknife mean drifted >1% (accepted max dev=0.0186)",
+  "runtime_s": 116.39,
+  "all_scenarios": [
+    {
+      "alt": "1_analytical",
+      "scenario": "S1_short_list",
+      "n_runs": 50,
+      "conditions": {
+        "A": {
+          "cash_fail_share": 0.96,
+          "rate_fail_share": 0.0,
+          "accepted_share": 0.556927
+        },
+        "B": {
+          "cash_fail_share": 0.0,
+          "rate_fail_share": 1.0,
+          "accepted_share": 0.96875
+        },
+        "C": {
+          "cash_fail_share": 0.0,
+          "rate_fail_share": 0.0,
+          "accepted_share": 0.526042
+        }
+      },
+      "within_1pct_band": false,
+      "notes": "alt1 analytical; scenario=S1_short_list; n_runs=50; runtime_s=116.4; workers=8; A: jackknife mean drifted >1% (accepted max dev=0.0186)",
+      "runtime_s": 116.39
+    },
+    {
+      "alt": "1_analytical",
+      "scenario": "S2_long_horizon",
+      "n_runs": 50,
+      "conditions": {
+        "A": {
+          "cash_fail_share": 0.54,
+          "rate_fail_share": 0.0,
+          "accepted_share": 0.592601
+        },
+        "B": {
+          "cash_fail_share": 0.0,
+          "rate_fail_share": 1.0,
+          "accepted_share": 0.984848
+        },
+        "C": {
+          "cash_fail_share": 0.0,
+          "rate_fail_share": 0.0,
+          "accepted_share": 0.577828
+        }
+      },
+      "within_1pct_band": false,
+      "notes": "alt1 analytical; scenario=S2_long_horizon; n_runs=50; runtime_s=525.0; workers=8; A: jackknife mean drifted >1% (accepted max dev=0.0131)",
+      "runtime_s": 525.02
+    },
+    {
+      "alt": "1_analytical",
+      "scenario": "S3_more_blocks",
+      "n_runs": 50,
+      "conditions": {
+        "A": {
+          "cash_fail_share": 1.0,
+          "rate_fail_share": 0.0,
+          "accepted_share": 0.011212
+        },
+        "B": {
+          "cash_fail_share": 0.0,
+          "rate_fail_share": 1.0,
+          "accepted_share": 0.984848
+        },
+        "C": {
+          "cash_fail_share": 0.0,
+          "rate_fail_share": 0.0,
+          "accepted_share": 0.005859
+        }
+      },
+      "within_1pct_band": true,
+      "notes": "alt1 analytical; scenario=S3_more_blocks; n_runs=50; runtime_s=261.2; workers=8; jackknife means within 1% band of displayed means",
+      "runtime_s": 261.18
+    }
+  ],
+  "detail_runs_path": "results_runs.json"
+}

@@ -5,7 +5,9 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import time
+from concurrent.futures import ProcessPoolExecutor, as_completed
 from pathlib import Path
 from typing import Any
 
@@ -26,71 +28,75 @@ def _aggregate(runs: list[dict[str, Any]], mean_band: float) -> dict[str, Any]:
         "rate_fail_share": float(rate.mean()),
         "accepted_share": float(acc.mean()),
     }
-    # Each run's indicator/share should lie within mean_band of the displayed mean
-    # for the 1% reporting rule. For Bernoulli shares, check |x - mean| <= band
-    # only when we treat per-run accepted_share; for fail indicators, the mean
-    # itself is the share — we verify that no single-run accepted_share drifts
-    # beyond the band (fail indicators are 0/1 so they can sit outside a 1%
-    # band around an intermediate mean; the letter's rule applies to the
-    # displayed averages being stable across the 50-run sample).
-    within = bool(
-        np.all(np.abs(acc - means["accepted_share"]) <= mean_band + 1e-12)
-        or len(runs) < 2
-    )
-    # Also check bootstrap stability: jackknife means within band of reported mean.
+    # Stability rule: leave-one-out means stay within mean_band of the displayed mean.
+    within = True
     if len(runs) >= 2:
-        jack_ok = True
         for i in range(len(runs)):
             mask = np.ones(len(runs), dtype=bool)
             mask[i] = False
-            for key, arr in (
-                ("cash_fail_share", cash),
-                ("rate_fail_share", rate),
-                ("accepted_share", acc),
+            for arr, key in (
+                (cash, "cash_fail_share"),
+                (rate, "rate_fail_share"),
+                (acc, "accepted_share"),
             ):
                 jmean = float(arr[mask].mean())
                 if abs(jmean - means[key]) > mean_band + 1e-12:
-                    jack_ok = False
+                    within = False
                     break
-            if not jack_ok:
+            if not within:
                 break
-        within = jack_ok
     means["within_1pct_band"] = within
     means["per_run_accepted_max_dev"] = float(np.max(np.abs(acc - means["accepted_share"])))
     return means
 
 
-def run_scenario(freeze: dict[str, Any], scenario: str) -> dict[str, Any]:
+def _one_seed(args: tuple[dict[str, Any], int, list[str]]) -> dict[str, Any]:
+    cfg, seed, conditions = args
+    out: dict[str, Any] = {"seed": seed, "conditions": {}}
+    for cond in conditions:
+        cr = run_condition(cond, cfg, seed)
+        out["conditions"][cond] = {
+            "seed": seed,
+            "cash_fail": bool(cr.cash_fail),
+            "rate_fail": bool(cr.rate_fail),
+            "accepted_share": float(cr.accepted_share),
+            "n_accepted": int(cr.n_accepted),
+            "n_candidates": int(cr.n_candidates),
+            "no_plan": bool(cr.no_plan),
+            "chosen_cid": None if cr.chosen is None else cr.chosen.candidate.cid,
+            "chosen_builds": None
+            if cr.chosen is None
+            else list(cr.chosen.candidate.build_ids),
+        }
+    return out
+
+
+def run_scenario(freeze: dict[str, Any], scenario: str, workers: int | None = None) -> dict[str, Any]:
     cfg = scenario_cfg(freeze, scenario)
     n_runs = int(cfg["n_runs"])
     seed_base = int(cfg["seed_base"])
     mean_band = float(cfg["mean_band"])
     conditions = list(cfg["conditions"])
+    workers = workers or min(os.cpu_count() or 2, 8)
 
     per_cond: dict[str, list[dict[str, Any]]] = {c: [] for c in conditions}
     t0 = time.perf_counter()
-    for i in range(n_runs):
-        seed = seed_base + i
-        for cond in conditions:
-            cr = run_condition(cond, cfg, seed)
-            per_cond[cond].append(
-                {
-                    "seed": seed,
-                    "cash_fail": bool(cr.cash_fail),
-                    "rate_fail": bool(cr.rate_fail),
-                    "accepted_share": float(cr.accepted_share),
-                    "n_accepted": int(cr.n_accepted),
-                    "n_candidates": int(cr.n_candidates),
-                    "no_plan": bool(cr.no_plan),
-                    "chosen_cid": None if cr.chosen is None else cr.chosen.candidate.cid,
-                    "chosen_builds": None
-                    if cr.chosen is None
-                    else list(cr.chosen.candidate.build_ids),
-                }
-            )
-        if (i + 1) % 10 == 0 or i == 0:
-            elapsed = time.perf_counter() - t0
-            print(f"  [{scenario}] seed {i + 1}/{n_runs}  ({elapsed:.1f}s)", flush=True)
+    tasks = [(cfg, seed_base + i, conditions) for i in range(n_runs)]
+    done = 0
+    with ProcessPoolExecutor(max_workers=workers) as pool:
+        futs = [pool.submit(_one_seed, t) for t in tasks]
+        for fut in as_completed(futs):
+            row = fut.result()
+            for cond in conditions:
+                per_cond[cond].append(row["conditions"][cond])
+            done += 1
+            if done % 10 == 0 or done == 1:
+                elapsed = time.perf_counter() - t0
+                print(f"  [{scenario}] seed {done}/{n_runs}  ({elapsed:.1f}s)", flush=True)
+
+    # Stable order by seed
+    for cond in conditions:
+        per_cond[cond].sort(key=lambda r: r["seed"])
 
     elapsed = time.perf_counter() - t0
     out_conds: dict[str, Any] = {}
@@ -112,12 +118,14 @@ def run_scenario(freeze: dict[str, Any], scenario: str) -> dict[str, Any]:
 
     note = (
         f"alt1 analytical; scenario={scenario}; n_runs={n_runs}; "
-        f"runtime_s={elapsed:.1f}"
+        f"runtime_s={elapsed:.1f}; workers={workers}"
     )
     if notes_parts:
         note += "; " + "; ".join(notes_parts)
     elif band_ok:
         note += "; jackknife means within 1% band of displayed means"
+    else:
+        note += "; within_1pct_band=False"
 
     return {
         "alt": "1_analytical",
@@ -140,6 +148,7 @@ def main() -> None:
         help="Scenarios to run (default: S1_short_list)",
     )
     ap.add_argument("--n-runs", type=int, default=None, help="Override freeze n_runs")
+    ap.add_argument("--workers", type=int, default=None, help="Process pool size")
     ap.add_argument("-o", "--output", type=Path, default=ROOT / "results.json")
     args = ap.parse_args()
 
@@ -150,7 +159,7 @@ def main() -> None:
     results: list[dict[str, Any]] = []
     for sc in args.scenarios:
         print(f"=== scenario {sc} ===", flush=True)
-        results.append(run_scenario(freeze, sc))
+        results.append(run_scenario(freeze, sc, workers=args.workers))
 
     # Primary schema object is the first (S1) result; extras nested under "all_scenarios".
     primary = {k: v for k, v in results[0].items() if k != "runs"}

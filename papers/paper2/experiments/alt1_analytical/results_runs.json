@@ -1,0 +1,6301 @@
+{
+  "S1_short_list": {
+    "A": [
+      {
+        "seed": 20261220,
+        "cash_fail": true,
+        "rate_fail": false,
+        "accepted_share": 0.5598958333333334,
+        "n_accepted": 215,
+        "n_candidates": 384,
+        "no_plan": false,
+        "chosen_cid": 352,
+        "chosen_builds": [
+          "small_1",
+          "small_2",
+          "small_3",
+          "subthz_0",
+          "subthz_1",
+          "subthz_2",
+          "subthz_3"
+        ]
+      },
+      {
+        "seed": 20261221,
+        "cash_fail": true,
+        "rate_fail": false,
+        "accepted_share": 0.5625,
+        "n_accepted": 216,
+        "n_candidates": 384,
+        "no_plan": false,
+        "chosen_cid": 355,
+        "chosen_builds": [
+          "small_1",
+          "small_2",
+          "small_3",
+          "subthz_0",
+          "subthz_1",
+          "subthz_2",
+          "subthz_3"
+        ]
+      },
+      {
+        "seed": 20261222,
+        "cash_fail": true,
+        "rate_fail": false,
+        "accepted_share": 0.5677083333333334,
+        "n_accepted": 218,
+        "n_candidates": 384,
+        "no_plan": false,
+        "chosen_cid": 352,
+        "chosen_builds": [
+          "small_1",
+          "small_2",
+          "small_3",
+          "subthz_0",
+          "subthz_1",
+          "subthz_2",
+          "subthz_3"
+        ]
+      },
+      {
+        "seed": 20261223,
+        "cash_fail": true,
+        "rate_fail": false,
+        "accepted_share": 0.5494791666666666,
+        "n_accepted": 211,
+        "n_candidates": 384,
+        "no_plan": false,
+        "chosen_cid": 349,
+        "chosen_builds": [
+          "small_1",
+          "small_2",
+          "small_3",
+          "subthz_0",
+          "subthz_1",
+          "subthz_2",
+          "subthz_3"
+        ]
+      },
+      {
+        "seed": 20261224,
+        "cash_fail": true,
+        "rate_fail": false,
+        "accepted_share": 0.5546875,
+        "n_accepted": 213,
+        "n_candidates": 384,
+        "no_plan": false,
+        "chosen_cid": 355,
+        "chosen_builds": [
+          "small_1",
+          "small_2",
+          "small_3",
+          "subthz_0",
+          "subthz_1",
+          "subthz_2",
+          "subthz_3"
+        ]
+      },
+      {
+        "seed": 20261225,
+        "cash_fail": true,
+        "rate_fail": false,
+        "accepted_share": 0.5520833333333334,
+        "n_accepted": 212,
+        "n_candidates": 384,
+        "no_plan": false,
+        "chosen_cid": 358,
+        "chosen_builds": [
+          "small_1",
+          "small_2",
+          "small_3",
+          "subthz_0",
+          "subthz_1",
+          "subthz_2",
+          "subthz_3"
+        ]
+      },
+      {
+        "seed": 20261226,
+        "cash_fail": true,
+        "rate_fail": false,
+        "accepted_share": 0.5729166666666666,
+        "n_accepted": 220,
+        "n_candidates": 384,
+        "no_plan": false,
+        "chosen_cid": 355,
+        "chosen_builds": [
+          "small_1",
+          "small_2",
+          "small_3",
+          "subthz_0",
+          "subthz_1",
+          "subthz_2",
+          "subthz_3"
+        ]
+      },
+      {
+        "seed": 20261227,
+        "cash_fail": true,
+        "rate_fail": false,
+        "accepted_share": 0.5546875,
+        "n_accepted": 213,
+        "n_candidates": 384,
+        "no_plan": false,
+        "chosen_cid": 358,
+        "chosen_builds": [
+          "small_1",
+          "small_2",
+          "small_3",
+          "subthz_0",
+          "subthz_1",
+          "subthz_2",
+          "subthz_3"
+        ]
+      },
+      {
+        "seed": 20261228,
+        "cash_fail": true,
+        "rate_fail": false,
+        "accepted_share": 0.5520833333333334,
+        "n_accepted": 212,
+        "n_candidates": 384,
+        "no_plan": false,
+        "chosen_cid": 355,
+        "chosen_builds": [
+          "small_1",
+          "small_2",
+          "small_3",
+          "subthz_0",
+          "subthz_1",
+          "subthz_2",
+          "subthz_3"
+        ]
+      },
+      {
+        "seed": 20261229,
+        "cash_fail": true,
+        "rate_fail": false,
+        "accepted_share": 0.5677083333333334,
+        "n_accepted": 218,
+        "n_candidates": 384,
+        "no_plan": false,
+        "chosen_cid": 355,
+        "chosen_builds": [
+          "small_1",
+          "small_2",
+          "small_3",
+          "subthz_0",
+          "subthz_1",
+          "subthz_2",
+          "subthz_3"
+        ]
+      },
+      {
+        "seed": 20261230,
+        "cash_fail": true,
+        "rate_fail": false,
+        "accepted_share": 0.5598958333333334,
+        "n_accepted": 215,
+        "n_candidates": 384,
+        "no_plan": false,
+        "chosen_cid": 355,
+        "chosen_builds": [
+          "small_1",
+          "small_2",
+          "small_3",
+          "subthz_0",
+          "subthz_1",
+          "subthz_2",
+          "subthz_3"
+        ]
+      },
+      {
+        "seed": 20261231,
+        "cash_fail": true,
+        "rate_fail": false,
+        "accepted_share": 0.5520833333333334,
+        "n_accepted": 212,
+        "n_candidates": 384,
+        "no_plan": false,
+        "chosen_cid": 358,
+        "chosen_builds": [
+          "small_1",
+          "small_2",
+          "small_3",
+          "subthz_0",
+          "subthz_1",
+          "subthz_2",
+          "subthz_3"
+        ]
+      },
+      {
+        "seed": 20261232,
+        "cash_fail": true,
+        "rate_fail": false,
+        "accepted_share": 0.5677083333333334,
+        "n_accepted": 218,
+        "n_candidates": 384,
+        "no_plan": false,
+        "chosen_cid": 355,
+        "chosen_builds": [
+          "small_1",
+          "small_2",
+          "small_3",
+          "subthz_0",
+          "subthz_1",
+          "subthz_2",
+          "subthz_3"
+        ]
+      },
+      {
+        "seed": 20261233,
+        "cash_fail": true,
+        "rate_fail": false,
+        "accepted_share": 0.5494791666666666,
+        "n_accepted": 211,
+        "n_candidates": 384,
+        "no_plan": false,
+        "chosen_cid": 358,
+        "chosen_builds": [
+          "small_1",
+          "small_2",
+          "small_3",
+          "subthz_0",
+          "subthz_1",
+          "subthz_2",
+          "subthz_3"
+        ]
+      },
+      {
+        "seed": 20261234,
+        "cash_fail": true,
+        "rate_fail": false,
+        "accepted_share": 0.546875,
+        "n_accepted": 210,
+        "n_candidates": 384,
+        "no_plan": false,
+        "chosen_cid": 358,
+        "chosen_builds": [
+          "small_1",
+          "small_2",
+          "small_3",
+          "subthz_0",
+          "subthz_1",
+          "subthz_2",
+          "subthz_3"
+        ]
+      },
+      {
+        "seed": 20261235,
+        "cash_fail": true,
+        "rate_fail": false,
+        "accepted_share": 0.5520833333333334,
+        "n_accepted": 212,
+        "n_candidates": 384,
+        "no_plan": false,
+        "chosen_cid": 358,
+        "chosen_builds": [
+          "small_1",
+          "small_2",
+          "small_3",
+          "subthz_0",
+          "subthz_1",
+          "subthz_2",
+          "subthz_3"
+        ]
+      },
+      {
+        "seed": 20261236,
+        "cash_fail": true,
+        "rate_fail": false,
+        "accepted_share": 0.5572916666666666,
+        "n_accepted": 214,
+        "n_candidates": 384,
+        "no_plan": false,
+        "chosen_cid": 357,
+        "chosen_builds": [
+          "small_1",
+          "small_2",
+          "small_3",
+          "subthz_0",
+          "subthz_1",
+          "subthz_2",
+          "subthz_3"
+        ]
+      },
+      {
+        "seed": 20261237,
+        "cash_fail": true,
+        "rate_fail": false,
+        "accepted_share": 0.5390625,
+        "n_accepted": 207,
+        "n_candidates": 384,
+        "no_plan": false,
+        "chosen_cid": 358,
+        "chosen_builds": [
+          "small_1",
+          "small_2",
+          "small_3",
+          "subthz_0",
+          "subthz_1",
+          "subthz_2",
+          "subthz_3"
+        ]
+      },
+      {
+        "seed": 20261238,
+        "cash_fail": true,
+        "rate_fail": false,
+        "accepted_share": 0.5494791666666666,
+        "n_accepted": 211,
+        "n_candidates": 384,
+        "no_plan": false,
+        "chosen_cid": 355,
+        "chosen_builds": [
+          "small_1",
+          "small_2",
+          "small_3",
+          "subthz_0",
+          "subthz_1",
+          "subthz_2",
+          "subthz_3"
+        ]
+      },
+      {
+        "seed": 20261239,
+        "cash_fail": true,
+        "rate_fail": false,
+        "accepted_share": 0.5546875,
+        "n_accepted": 213,
+        "n_candidates": 384,
+        "no_plan": false,
+        "chosen_cid": 358,
+        "chosen_builds": [
+          "small_1",
+          "small_2",
+          "small_3",
+          "subthz_0",
+          "subthz_1",
+          "subthz_2",
+          "subthz_3"
+        ]
+      },
+      {
+        "seed": 20261240,
+        "cash_fail": true,
+        "rate_fail": false,
+        "accepted_share": 0.5598958333333334,
+        "n_accepted": 215,
+        "n_candidates": 384,
+        "no_plan": false,
+        "chosen_cid": 349,
+        "chosen_builds": [
+          "small_1",
+          "small_2",
+          "small_3",
+          "subthz_0",
+          "subthz_1",
+          "subthz_2",
+          "subthz_3"
+        ]
+      },
+      {
+        "seed": 20261241,
+        "cash_fail": true,
+        "rate_fail": false,
+        "accepted_share": 0.5494791666666666,
+        "n_accepted": 211,
+        "n_candidates": 384,
+        "no_plan": false,
+        "chosen_cid": 358,
+        "chosen_builds": [
+          "small_1",
+          "small_2",
+          "small_3",
+          "subthz_0",
+          "subthz_1",
+          "subthz_2",
+          "subthz_3"
+        ]
+      },
+      {
+        "seed": 20261242,
+        "cash_fail": true,
+        "rate_fail": false,
+        "accepted_share": 0.5651041666666666,
+        "n_accepted": 217,
+        "n_candidates": 384,
+        "no_plan": false,
+        "chosen_cid": 358,
+        "chosen_builds": [
+          "small_1",
+          "small_2",
+          "small_3",
+          "subthz_0",
+          "subthz_1",
+          "subthz_2",
+          "subthz_3"
+        ]
+      },
+      {
+        "seed": 20261243,
+        "cash_fail": false,
+        "rate_fail": false,
+        "accepted_share": 0.5598958333333334,
+        "n_accepted": 215,
+        "n_candidates": 384,
+        "no_plan": false,
+        "chosen_cid": 381,
+        "chosen_builds": [
+          "subthz_0",
+          "subthz_1",
+          "subthz_2",
+          "subthz_3"
+        ]
+      },
+      {
+        "seed": 20261244,
+        "cash_fail": false,
+        "rate_fail": false,
+        "accepted_share": 0.5625,
+        "n_accepted": 216,
+        "n_candidates": 384,
+        "no_plan": false,
+        "chosen_cid": 381,
+        "chosen_builds": [
+          "subthz_0",
+          "subthz_1",
+          "subthz_2",
+          "subthz_3"
+        ]
+      },
+      {
+        "seed": 20261245,
+        "cash_fail": true,
+        "rate_fail": false,
+        "accepted_share": 0.5520833333333334,
+        "n_accepted": 212,
+        "n_candidates": 384,
+        "no_plan": false,
+        "chosen_cid": 358,
+        "chosen_builds": [
+          "small_1",
+          "small_2",
+          "small_3",
+          "subthz_0",
+          "subthz_1",
+          "subthz_2",
+          "subthz_3"
+        ]
+      },
+      {
+        "seed": 20261246,
+        "cash_fail": true,
+        "rate_fail": false,
+        "accepted_share": 0.5598958333333334,
+        "n_accepted": 215,
+        "n_candidates": 384,
+        "no_plan": false,
+        "chosen_cid": 355,
+        "chosen_builds": [
+          "small_1",
+          "small_2",
+          "small_3",
+          "subthz_0",
+          "subthz_1",
+          "subthz_2",
+          "subthz_3"
+        ]
+      },
+      {
+        "seed": 20261247,
+        "cash_fail": true,
+        "rate_fail": false,
+        "accepted_share": 0.5442708333333334,
+        "n_accepted": 209,
+        "n_candidates": 384,
+        "no_plan": false,
+        "chosen_cid": 358,
+        "chosen_builds": [
+          "small_1",
+          "small_2",
+          "small_3",
+          "subthz_0",
+          "subthz_1",
+          "subthz_2",
+          "subthz_3"
+        ]
+      },
+      {
+        "seed": 20261248,
+        "cash_fail": true,
+        "rate_fail": false,
+        "accepted_share": 0.5546875,
+        "n_accepted": 213,
+        "n_candidates": 384,
+        "no_plan": false,
+        "chosen_cid": 355,
+        "chosen_builds": [
+          "small_1",
+          "small_2",
+          "small_3",
+          "subthz_0",
+          "subthz_1",
+          "subthz_2",
+          "subthz_3"
+        ]
+      },
+      {
+        "seed": 20261249,
+        "cash_fail": true,
+        "rate_fail": false,
+        "accepted_share": 0.5729166666666666,
+        "n_accepted": 220,
+        "n_candidates": 384,
+        "no_plan": false,
+        "chosen_cid": 358,
+        "chosen_builds": [
+          "small_1",
+          "small_2",
+          "small_3",
+          "subthz_0",
+          "subthz_1",
+          "subthz_2",
+          "subthz_3"
+        ]
+      },
+      {
+        "seed": 20261250,
+        "cash_fail": true,
+        "rate_fail": false,
+        "accepted_share": 0.5598958333333334,
+        "n_accepted": 215,
+        "n_candidates": 384,
+        "no_plan": false,
+        "chosen_cid": 358,
+        "chosen_builds": [
+          "small_1",
+          "small_2",
+          "small_3",
+          "subthz_0",
+          "subthz_1",
+          "subthz_2",
+          "subthz_3"
+        ]
+      },
+      {
+        "seed": 20261251,
+        "cash_fail": true,
+        "rate_fail": false,
+        "accepted_share": 0.5442708333333334,
+        "n_accepted": 209,
+        "n_candidates": 384,
+        "no_plan": false,
+        "chosen_cid": 352,
+        "chosen_builds": [
+          "small_1",
+          "small_2",
+          "small_3",
+          "subthz_0",
+          "subthz_1",
+          "subthz_2",
+          "subthz_3"
+        ]
+      },
+      {
+        "seed": 20261252,
+        "cash_fail": true,
+        "rate_fail": false,
+        "accepted_share": 0.5546875,
+        "n_accepted": 213,
+        "n_candidates": 384,
+        "no_plan": false,
+        "chosen_cid": 358,
+        "chosen_builds": [
+          "small_1",
+          "small_2",
+          "small_3",
+          "subthz_0",
+          "subthz_1",
+          "subthz_2",
+          "subthz_3"
+        ]
+      },
+      {
+        "seed": 20261253,
+        "cash_fail": true,
+        "rate_fail": false,
+        "accepted_share": 0.546875,
+        "n_accepted": 210,
+        "n_candidates": 384,
+        "no_plan": false,
+        "chosen_cid": 355,
+        "chosen_builds": [
+          "small_1",
+          "small_2",
+          "small_3",
+          "subthz_0",
+          "subthz_1",
+          "subthz_2",
+          "subthz_3"
+        ]
+      },
+      {
+        "seed": 20261254,
+        "cash_fail": true,
+        "rate_fail": false,
+        "accepted_share": 0.546875,
+        "n_accepted": 210,
+        "n_candidates": 384,
+        "no_plan": false,
+        "chosen_cid": 355,
+        "chosen_builds": [
+          "small_1",
+          "small_2",
+          "small_3",
+          "subthz_0",
+          "subthz_1",
+          "subthz_2",
+          "subthz_3"
+        ]
+      },
+      {
+        "seed": 20261255,
+        "cash_fail": true,
+        "rate_fail": false,
+        "accepted_share": 0.5572916666666666,
+        "n_accepted": 214,
+        "n_candidates": 384,
+        "no_plan": false,
+        "chosen_cid": 355,
+        "chosen_builds": [
+          "small_1",
+          "small_2",
+          "small_3",
+          "subthz_0",
+          "subthz_1",
+          "subthz_2",
+          "subthz_3"
+        ]
+      },
+      {
+        "seed": 20261256,
+        "cash_fail": true,
+        "rate_fail": false,
+        "accepted_share": 0.5625,
+        "n_accepted": 216,
+        "n_candidates": 384,
+        "no_plan": false,
+        "chosen_cid": 355,
+        "chosen_builds": [
+          "small_1",
+          "small_2",
+          "small_3",
+          "subthz_0",
+          "subthz_1",
+          "subthz_2",
+          "subthz_3"
+        ]
+      },
+      {
+        "seed": 20261257,
+        "cash_fail": true,
+        "rate_fail": false,
+        "accepted_share": 0.5625,
+        "n_accepted": 216,
+        "n_candidates": 384,
+        "no_plan": false,
+        "chosen_cid": 352,
+        "chosen_builds": [
+          "small_1",
+          "small_2",
+          "small_3",
+          "subthz_0",
+          "subthz_1",
+          "subthz_2",
+          "subthz_3"
+        ]
+      },
+      {
+        "seed": 20261258,
+        "cash_fail": true,
+        "rate_fail": false,
+        "accepted_share": 0.5755208333333334,
+        "n_accepted": 221,
+        "n_candidates": 384,
+        "no_plan": false,
+        "chosen_cid": 355,
+        "chosen_builds": [
+          "small_1",
+          "small_2",
+          "small_3",
+          "subthz_0",
+          "subthz_1",
+          "subthz_2",
+          "subthz_3"
+        ]
+      },
+      {
+        "seed": 20261259,
+        "cash_fail": true,
+        "rate_fail": false,
+        "accepted_share": 0.5677083333333334,
+        "n_accepted": 218,
+        "n_candidates": 384,
+        "no_plan": false,
+        "chosen_cid": 352,
+        "chosen_builds": [
+          "small_1",
+          "small_2",
+          "small_3",
+          "subthz_0",
+          "subthz_1",
+          "subthz_2",
+          "subthz_3"
+        ]
+      },
+      {
+        "seed": 20261260,
+        "cash_fail": true,
+        "rate_fail": false,
+        "accepted_share": 0.5546875,
+        "n_accepted": 213,
+        "n_candidates": 384,
+        "no_plan": false,
+        "chosen_cid": 355,
+        "chosen_builds": [
+          "small_1",
+          "small_2",
+          "small_3",
+          "subthz_0",
+          "subthz_1",
+          "subthz_2",
+          "subthz_3"
+        ]
+      },
+      {
+        "seed": 20261261,
+        "cash_fail": true,
+        "rate_fail": false,
+        "accepted_share": 0.5494791666666666,
+        "n_accepted": 211,
+        "n_candidates": 384,
+        "no_plan": false,
+        "chosen_cid": 355,
+        "chosen_builds": [
+          "small_1",
+          "small_2",
+          "small_3",
+          "subthz_0",
+          "subthz_1",
+          "subthz_2",
+          "subthz_3"
+        ]
+      },
+      {
+        "seed": 20261262,
+        "cash_fail": true,
+        "rate_fail": false,
+        "accepted_share": 0.5494791666666666,
+        "n_accepted": 211,
+        "n_candidates": 384,
+        "no_plan": false,
+        "chosen_cid": 358,
+        "chosen_builds": [
+          "small_1",
+          "small_2",
+          "small_3",
+          "subthz_0",
+          "subthz_1",
+          "subthz_2",
+          "subthz_3"
+        ]
+      },
+      {
+        "seed": 20261263,
+        "cash_fail": true,
+        "rate_fail": false,
+        "accepted_share": 0.5598958333333334,
+        "n_accepted": 215,
+        "n_candidates": 384,
+        "no_plan": false,
+        "chosen_cid": 355,
+        "chosen_builds": [
+          "small_1",
+          "small_2",
+          "small_3",
+          "subthz_0",
+          "subthz_1",
+          "subthz_2",
+          "subthz_3"
+        ]
+      },
+      {
+        "seed": 20261264,
+        "cash_fail": true,
+        "rate_fail": false,
+        "accepted_share": 0.5520833333333334,
+        "n_accepted": 212,
+        "n_candidates": 384,
+        "no_plan": false,
+        "chosen_cid": 357,
+        "chosen_builds": [
+          "small_1",
+          "small_2",
+          "small_3",
+          "subthz_0",
+          "subthz_1",
+          "subthz_2",
+          "subthz_3"
+        ]
+      },
+      {
+        "seed": 20261265,
+        "cash_fail": true,
+        "rate_fail": false,
+        "accepted_share": 0.5625,
+        "n_accepted": 216,
+        "n_candidates": 384,
+        "no_plan": false,
+        "chosen_cid": 349,
+        "chosen_builds": [
+          "small_1",
+          "small_2",
+          "small_3",
+          "subthz_0",
+          "subthz_1",
+          "subthz_2",
+          "subthz_3"
+        ]
+      },
+      {
+        "seed": 20261266,
+        "cash_fail": true,
+        "rate_fail": false,
+        "accepted_share": 0.5625,
+        "n_accepted": 216,
+        "n_candidates": 384,
+        "no_plan": false,
+        "chosen_cid": 358,
+        "chosen_builds": [
+          "small_1",
+          "small_2",
+          "small_3",
+          "subthz_0",
+          "subthz_1",
+          "subthz_2",
+          "subthz_3"
+        ]
+      },
+      {
+        "seed": 20261267,
+        "cash_fail": true,
+        "rate_fail": false,
+        "accepted_share": 0.5520833333333334,
+        "n_accepted": 212,
+        "n_candidates": 384,
+        "no_plan": false,
+        "chosen_cid": 358,
+        "chosen_builds": [
+          "small_1",
+          "small_2",
+          "small_3",
+          "subthz_0",
+          "subthz_1",
+          "subthz_2",
+          "subthz_3"
+        ]
+      },
+      {
+        "seed": 20261268,
+        "cash_fail": true,
+        "rate_fail": false,
+        "accepted_share": 0.5677083333333334,
+        "n_accepted": 218,
+        "n_candidates": 384,
+        "no_plan": false,
+        "chosen_cid": 355,
+        "chosen_builds": [
+          "small_1",
+          "small_2",
+          "small_3",
+          "subthz_0",
+          "subthz_1",
+          "subthz_2",
+          "subthz_3"
+        ]
+      },
+      {
+        "seed": 20261269,
+        "cash_fail": true,
+        "rate_fail": false,
+        "accepted_share": 0.5546875,
+        "n_accepted": 213,
+        "n_candidates": 384,
+        "no_plan": false,
+        "chosen_cid": 349,
+        "chosen_builds": [
+          "small_1",
+          "small_2",
+          "small_3",
+          "subthz_0",
+          "subthz_1",
+          "subthz_2",
+          "subthz_3"
+        ]
+      }
+    ],
+    "B": [
+      {
+        "seed": 20261220,
+        "cash_fail": false,
+        "rate_fail": true,
+        "accepted_share": 0.96875,
+        "n_accepted": 372,
+        "n_candidates": 384,
+        "no_plan": false,
+        "chosen_cid": 0,
+        "chosen_builds": []
+      },
+      {
+        "seed": 20261221,
+        "cash_fail": false,
+        "rate_fail": true,
+        "accepted_share": 0.96875,
+        "n_accepted": 372,
+        "n_candidates": 384,
+        "no_plan": false,
+        "chosen_cid": 0,
+        "chosen_builds": []
+      },
+      {
+        "seed": 20261222,
+        "cash_fail": false,
+        "rate_fail": true,
+        "accepted_share": 0.96875,
+        "n_accepted": 372,
+        "n_candidates": 384,
+        "no_plan": false,
+        "chosen_cid": 0,
+        "chosen_builds": []
+      },
+      {
+        "seed": 20261223,
+        "cash_fail": false,
+        "rate_fail": true,
+        "accepted_share": 0.96875,
+        "n_accepted": 372,
+        "n_candidates": 384,
+        "no_plan": false,
+        "chosen_cid": 0,
+        "chosen_builds": []
+      },
+      {
+        "seed": 20261224,
+        "cash_fail": false,
+        "rate_fail": true,
+        "accepted_share": 0.96875,
+        "n_accepted": 372,
+        "n_candidates": 384,
+        "no_plan": false,
+        "chosen_cid": 0,
+        "chosen_builds": []
+      },
+      {
+        "seed": 20261225,
+        "cash_fail": false,
+        "rate_fail": true,
+        "accepted_share": 0.96875,
+        "n_accepted": 372,
+        "n_candidates": 384,
+        "no_plan": false,
+        "chosen_cid": 0,
+        "chosen_builds": []
+      },
+      {
+        "seed": 20261226,
+        "cash_fail": false,
+        "rate_fail": true,
+        "accepted_share": 0.96875,
+        "n_accepted": 372,
+        "n_candidates": 384,
+        "no_plan": false,
+        "chosen_cid": 0,
+        "chosen_builds": []
+      },
+      {
+        "seed": 20261227,
+        "cash_fail": false,
+        "rate_fail": true,
+        "accepted_share": 0.96875,
+        "n_accepted": 372,
+        "n_candidates": 384,
+        "no_plan": false,
+        "chosen_cid": 0,
+        "chosen_builds": []
+      },
+      {
+        "seed": 20261228,
+        "cash_fail": false,
+        "rate_fail": true,
+        "accepted_share": 0.96875,
+        "n_accepted": 372,
+        "n_candidates": 384,
+        "no_plan": false,
+        "chosen_cid": 0,
+        "chosen_builds": []
+      },
+      {
+        "seed": 20261229,
+        "cash_fail": false,
+        "rate_fail": true,
+        "accepted_share": 0.96875,
+        "n_accepted": 372,
+        "n_candidates": 384,
+        "no_plan": false,
+        "chosen_cid": 0,
+        "chosen_builds": []
+      },
+      {
+        "seed": 20261230,
+        "cash_fail": false,
+        "rate_fail": true,
+        "accepted_share": 0.96875,
+        "n_accepted": 372,
+        "n_candidates": 384,
+        "no_plan": false,
+        "chosen_cid": 0,
+        "chosen_builds": []
+      },
+      {
+        "seed": 20261231,
+        "cash_fail": false,
+        "rate_fail": true,
+        "accepted_share": 0.96875,
+        "n_accepted": 372,
+        "n_candidates": 384,
+        "no_plan": false,
+        "chosen_cid": 0,
+        "chosen_builds": []
+      },
+      {
+        "seed": 20261232,
+        "cash_fail": false,
+        "rate_fail": true,
+        "accepted_share": 0.96875,
+        "n_accepted": 372,
+        "n_candidates": 384,
+        "no_plan": false,
+        "chosen_cid": 0,
+        "chosen_builds": []
+      },
+      {
+        "seed": 20261233,
+        "cash_fail": false,
+        "rate_fail": true,
+        "accepted_share": 0.96875,
+        "n_accepted": 372,
+        "n_candidates": 384,
+        "no_plan": false,
+        "chosen_cid": 0,
+        "chosen_builds": []
+      },
+      {
+        "seed": 20261234,
+        "cash_fail": false,
+        "rate_fail": true,
+        "accepted_share": 0.96875,
+        "n_accepted": 372,
+        "n_candidates": 384,
+        "no_plan": false,
+        "chosen_cid": 0,
+        "chosen_builds": []
+      },
+      {
+        "seed": 20261235,
+        "cash_fail": false,
+        "rate_fail": true,
+        "accepted_share": 0.96875,
+        "n_accepted": 372,
+        "n_candidates": 384,
+        "no_plan": false,
+        "chosen_cid": 0,
+        "chosen_builds": []
+      },
+      {
+        "seed": 20261236,
+        "cash_fail": false,
+        "rate_fail": true,
+        "accepted_share": 0.96875,
+        "n_accepted": 372,
+        "n_candidates": 384,
+        "no_plan": false,
+        "chosen_cid": 0,
+        "chosen_builds": []
+      },
+      {
+        "seed": 20261237,
+        "cash_fail": false,
+        "rate_fail": true,
+        "accepted_share": 0.96875,
+        "n_accepted": 372,
+        "n_candidates": 384,
+        "no_plan": false,
+        "chosen_cid": 0,
+        "chosen_builds": []
+      },
+      {
+        "seed": 20261238,
+        "cash_fail": false,
+        "rate_fail": true,
+        "accepted_share": 0.96875,
+        "n_accepted": 372,
+        "n_candidates": 384,
+        "no_plan": false,
+        "chosen_cid": 0,
+        "chosen_builds": []
+      },
+      {
+        "seed": 20261239,
+        "cash_fail": false,
+        "rate_fail": true,
+        "accepted_share": 0.96875,
+        "n_accepted": 372,
+        "n_candidates": 384,
+        "no_plan": false,
+        "chosen_cid": 0,
+        "chosen_builds": []
+      },
+      {
+        "seed": 20261240,
+        "cash_fail": false,
+        "rate_fail": true,
+        "accepted_share": 0.96875,
+        "n_accepted": 372,
+        "n_candidates": 384,
+        "no_plan": false,
+        "chosen_cid": 0,
+        "chosen_builds": []
+      },
+      {
+        "seed": 20261241,
+        "cash_fail": false,
+        "rate_fail": true,
+        "accepted_share": 0.96875,
+        "n_accepted": 372,
+        "n_candidates": 384,
+        "no_plan": false,
+        "chosen_cid": 0,
+        "chosen_builds": []
+      },
+      {
+        "seed": 20261242,
+        "cash_fail": false,
+        "rate_fail": true,
+        "accepted_share": 0.96875,
+        "n_accepted": 372,
+        "n_candidates": 384,
+        "no_plan": false,
+        "chosen_cid": 0,
+        "chosen_builds": []
+      },
+      {
+        "seed": 20261243,
+        "cash_fail": false,
+        "rate_fail": true,
+        "accepted_share": 0.96875,
+        "n_accepted": 372,
+        "n_candidates": 384,
+        "no_plan": false,
+        "chosen_cid": 0,
+        "chosen_builds": []
+      },
+      {
+        "seed": 20261244,
+        "cash_fail": false,
+        "rate_fail": true,
+        "accepted_share": 0.96875,
+        "n_accepted": 372,
+        "n_candidates": 384,
+        "no_plan": false,
+        "chosen_cid": 0,
+        "chosen_builds": []
+      },
+      {
+        "seed": 20261245,
+        "cash_fail": false,
+        "rate_fail": true,
+        "accepted_share": 0.96875,
+        "n_accepted": 372,
+        "n_candidates": 384,
+        "no_plan": false,
+        "chosen_cid": 0,
+        "chosen_builds": []
+      },
+      {
+        "seed": 20261246,
+        "cash_fail": false,
+        "rate_fail": true,
+        "accepted_share": 0.96875,
+        "n_accepted": 372,
+        "n_candidates": 384,
+        "no_plan": false,
+        "chosen_cid": 0,
+        "chosen_builds": []
+      },
+      {
+        "seed": 20261247,
+        "cash_fail": false,
+        "rate_fail": true,
+        "accepted_share": 0.96875,
+        "n_accepted": 372,
+        "n_candidates": 384,
+        "no_plan": false,
+        "chosen_cid": 0,
+        "chosen_builds": []
+      },
+      {
+        "seed": 20261248,
+        "cash_fail": false,
+        "rate_fail": true,
+        "accepted_share": 0.96875,
+        "n_accepted": 372,
+        "n_candidates": 384,
+        "no_plan": false,
+        "chosen_cid": 0,
+        "chosen_builds": []
+      },
+      {
+        "seed": 20261249,
+        "cash_fail": false,
+        "rate_fail": true,
+        "accepted_share": 0.96875,
+        "n_accepted": 372,
+        "n_candidates": 384,
+        "no_plan": false,
+        "chosen_cid": 0,
+        "chosen_builds": []
+      },
+      {
+        "seed": 20261250,
+        "cash_fail": false,
+        "rate_fail": true,
+        "accepted_share": 0.96875,
+        "n_accepted": 372,
+        "n_candidates": 384,
+        "no_plan": false,
+        "chosen_cid": 0,
+        "chosen_builds": []
+      },
+      {
+        "seed": 20261251,
+        "cash_fail": false,
+        "rate_fail": true,
+        "accepted_share": 0.96875,
+        "n_accepted": 372,
+        "n_candidates": 384,
+        "no_plan": false,
+        "chosen_cid": 0,
+        "chosen_builds": []
+      },
+      {
+        "seed": 20261252,
+        "cash_fail": false,
+        "rate_fail": true,
+        "accepted_share": 0.96875,
+        "n_accepted": 372,
+        "n_candidates": 384,
+        "no_plan": false,
+        "chosen_cid": 0,
+        "chosen_builds": []
+      },
+      {
+        "seed": 20261253,
+        "cash_fail": false,
+        "rate_fail": true,
+        "accepted_share": 0.96875,
+        "n_accepted": 372,
+        "n_candidates": 384,
+        "no_plan": false,
+        "chosen_cid": 0,
+        "chosen_builds": []
+      },
+      {
+        "seed": 20261254,
+        "cash_fail": false,
+        "rate_fail": true,
+        "accepted_share": 0.96875,
+        "n_accepted": 372,
+        "n_candidates": 384,
+        "no_plan": false,
+        "chosen_cid": 0,
+        "chosen_builds": []
+      },
+      {
+        "seed": 20261255,
+        "cash_fail": false,
+        "rate_fail": true,
+        "accepted_share": 0.96875,
+        "n_accepted": 372,
+        "n_candidates": 384,
+        "no_plan": false,
+        "chosen_cid": 0,
+        "chosen_builds": []
+      },
+      {
+        "seed": 20261256,
+        "cash_fail": false,
+        "rate_fail": true,
+        "accepted_share": 0.96875,
+        "n_accepted": 372,
+        "n_candidates": 384,
+        "no_plan": false,
+        "chosen_cid": 0,
+        "chosen_builds": []
+      },
+      {
+        "seed": 20261257,
+        "cash_fail": false,
+        "rate_fail": true,
+        "accepted_share": 0.96875,
+        "n_accepted": 372,
+        "n_candidates": 384,
+        "no_plan": false,
+        "chosen_cid": 0,
+        "chosen_builds": []
+      },
+      {
+        "seed": 20261258,
+        "cash_fail": false,
+        "rate_fail": true,
+        "accepted_share": 0.96875,
+        "n_accepted": 372,
+        "n_candidates": 384,
+        "no_plan": false,
+        "chosen_cid": 0,
+        "chosen_builds": []
+      },
+      {
+        "seed": 20261259,
+        "cash_fail": false,
+        "rate_fail": true,
+        "accepted_share": 0.96875,
+        "n_accepted": 372,
+        "n_candidates": 384,
+        "no_plan": false,
+        "chosen_cid": 0,
+        "chosen_builds": []
+      },
+      {
+        "seed": 20261260,
+        "cash_fail": false,
+        "rate_fail": true,
+        "accepted_share": 0.96875,
+        "n_accepted": 372,
+        "n_candidates": 384,
+        "no_plan": false,
+        "chosen_cid": 0,
+        "chosen_builds": []
+      },
+      {
+        "seed": 20261261,
+        "cash_fail": false,
+        "rate_fail": true,
+        "accepted_share": 0.96875,
+        "n_accepted": 372,
+        "n_candidates": 384,
+        "no_plan": false,
+        "chosen_cid": 0,
+        "chosen_builds": []
+      },
+      {
+        "seed": 20261262,
+        "cash_fail": false,
+        "rate_fail": true,
+        "accepted_share": 0.96875,
+        "n_accepted": 372,
+        "n_candidates": 384,
+        "no_plan": false,
+        "chosen_cid": 0,
+        "chosen_builds": []
+      },
+      {
+        "seed": 20261263,
+        "cash_fail": false,
+        "rate_fail": true,
+        "accepted_share": 0.96875,
+        "n_accepted": 372,
+        "n_candidates": 384,
+        "no_plan": false,
+        "chosen_cid": 0,
+        "chosen_builds": []
+      },
+      {
+        "seed": 20261264,
+        "cash_fail": false,
+        "rate_fail": true,
+        "accepted_share": 0.96875,
+        "n_accepted": 372,
+        "n_candidates": 384,
+        "no_plan": false,
+        "chosen_cid": 0,
+        "chosen_builds": []
+      },
+      {
+        "seed": 20261265,
+        "cash_fail": false,
+        "rate_fail": true,
+        "accepted_share": 0.96875,
+        "n_accepted": 372,
+        "n_candidates": 384,
+        "no_plan": false,
+        "chosen_cid": 0,
+        "chosen_builds": []
+      },
+      {
+        "seed": 20261266,
+        "cash_fail": false,
+        "rate_fail": true,
+        "accepted_share": 0.96875,
+        "n_accepted": 372,
+        "n_candidates": 384,
+        "no_plan": false,
+        "chosen_cid": 0,
+        "chosen_builds": []
+      },
+      {
+        "seed": 20261267,
+        "cash_fail": false,
+        "rate_fail": true,
+        "accepted_share": 0.96875,
+        "n_accepted": 372,
+        "n_candidates": 384,
+        "no_plan": false,
+        "chosen_cid": 0,
+        "chosen_builds": []
+      },
+      {
+        "seed": 20261268,
+        "cash_fail": false,
+        "rate_fail": true,
+        "accepted_share": 0.96875,
+        "n_accepted": 372,
+        "n_candidates": 384,
+        "no_plan": false,
+        "chosen_cid": 0,
+        "chosen_builds": []
+      },
+      {
+        "seed": 20261269,
+        "cash_fail": false,
+        "rate_fail": true,
+        "accepted_share": 0.96875,
+        "n_accepted": 372,
+        "n_candidates": 384,
+        "no_plan": false,
+        "chosen_cid": 0,
+        "chosen_builds": []
+      }
+    ],
+    "C": [
+      {
+        "seed": 20261220,
+        "cash_fail": false,
+        "rate_fail": false,
+        "accepted_share": 0.5286458333333334,
+        "n_accepted": 203,
+        "n_candidates": 384,
+        "no_plan": false,
+        "chosen_cid": 1,
+        "chosen_builds": []
+      },
+      {
+        "seed": 20261221,
+        "cash_fail": false,
+        "rate_fail": false,
+        "accepted_share": 0.53125,
+        "n_accepted": 204,
+        "n_candidates": 384,
+        "no_plan": false,
+        "chosen_cid": 4,
+        "chosen_builds": []
+      },
+      {
+        "seed": 20261222,
+        "cash_fail": false,
+        "rate_fail": false,
+        "accepted_share": 0.5364583333333334,
+        "n_accepted": 206,
+        "n_candidates": 384,
+        "no_plan": false,
+        "chosen_cid": 1,
+        "chosen_builds": []
+      },
+      {
+        "seed": 20261223,
+        "cash_fail": false,
+        "rate_fail": false,
+        "accepted_share": 0.5182291666666666,
+        "n_accepted": 199,
+        "n_candidates": 384,
+        "no_plan": false,
+        "chosen_cid": 4,
+        "chosen_builds": []
+      },
+      {
+        "seed": 20261224,
+        "cash_fail": false,
+        "rate_fail": false,
+        "accepted_share": 0.5234375,
+        "n_accepted": 201,
+        "n_candidates": 384,
+        "no_plan": false,
+        "chosen_cid": 4,
+        "chosen_builds": []
+      },
+      {
+        "seed": 20261225,
+        "cash_fail": false,
+        "rate_fail": false,
+        "accepted_share": 0.5208333333333334,
+        "n_accepted": 200,
+        "n_candidates": 384,
+        "no_plan": false,
+        "chosen_cid": 1,
+        "chosen_builds": []
+      },
+      {
+        "seed": 20261226,
+        "cash_fail": false,
+        "rate_fail": false,
+        "accepted_share": 0.5416666666666666,
+        "n_accepted": 208,
+        "n_candidates": 384,
+        "no_plan": false,
+        "chosen_cid": 1,
+        "chosen_builds": []
+      },
+      {
+        "seed": 20261227,
+        "cash_fail": false,
+        "rate_fail": false,
+        "accepted_share": 0.5234375,
+        "n_accepted": 201,
+        "n_candidates": 384,
+        "no_plan": false,
+        "chosen_cid": 4,
+        "chosen_builds": []
+      },
+      {
+        "seed": 20261228,
+        "cash_fail": false,
+        "rate_fail": false,
+        "accepted_share": 0.5208333333333334,
+        "n_accepted": 200,
+        "n_candidates": 384,
+        "no_plan": false,
+        "chosen_cid": 4,
+        "chosen_builds": []
+      },
+      {
+        "seed": 20261229,
+        "cash_fail": false,
+        "rate_fail": false,
+        "accepted_share": 0.5364583333333334,
+        "n_accepted": 206,
+        "n_candidates": 384,
+        "no_plan": false,
+        "chosen_cid": 1,
+        "chosen_builds": []
+      },
+      {
+        "seed": 20261230,
+        "cash_fail": false,
+        "rate_fail": false,
+        "accepted_share": 0.5286458333333334,
+        "n_accepted": 203,
+        "n_candidates": 384,
+        "no_plan": false,
+        "chosen_cid": 1,
+        "chosen_builds": []
+      },
+      {
+        "seed": 20261231,
+        "cash_fail": false,
+        "rate_fail": false,
+        "accepted_share": 0.5208333333333334,
+        "n_accepted": 200,
+        "n_candidates": 384,
+        "no_plan": false,
+        "chosen_cid": 4,
+        "chosen_builds": []
+      },
+      {
+        "seed": 20261232,
+        "cash_fail": false,
+        "rate_fail": false,
+        "accepted_share": 0.5364583333333334,
+        "n_accepted": 206,
+        "n_candidates": 384,
+        "no_plan": false,
+        "chosen_cid": 1,
+        "chosen_builds": []
+      },
+      {
+        "seed": 20261233,
+        "cash_fail": false,
+        "rate_fail": false,
+        "accepted_share": 0.5182291666666666,
+        "n_accepted": 199,
+        "n_candidates": 384,
+        "no_plan": false,
+        "chosen_cid": 4,
+        "chosen_builds": []
+      },
+      {
+        "seed": 20261234,
+        "cash_fail": false,
+        "rate_fail": false,
+        "accepted_share": 0.5182291666666666,
+        "n_accepted": 199,
+        "n_candidates": 384,
+        "no_plan": false,
+        "chosen_cid": 1,
+        "chosen_builds": []
+      },
+      {
+        "seed": 20261235,
+        "cash_fail": false,
+        "rate_fail": false,
+        "accepted_share": 0.5208333333333334,
+        "n_accepted": 200,
+        "n_candidates": 384,
+        "no_plan": false,
+        "chosen_cid": 4,
+        "chosen_builds": []
+      },
+      {
+        "seed": 20261236,
+        "cash_fail": false,
+        "rate_fail": false,
+        "accepted_share": 0.5260416666666666,
+        "n_accepted": 202,
+        "n_candidates": 384,
+        "no_plan": false,
+        "chosen_cid": 4,
+        "chosen_builds": []
+      },
+      {
+        "seed": 20261237,
+        "cash_fail": false,
+        "rate_fail": false,
+        "accepted_share": 0.5104166666666666,
+        "n_accepted": 196,
+        "n_candidates": 384,
+        "no_plan": false,
+        "chosen_cid": 1,
+        "chosen_builds": []
+      },
+      {
+        "seed": 20261238,
+        "cash_fail": false,
+        "rate_fail": false,
+        "accepted_share": 0.5182291666666666,
+        "n_accepted": 199,
+        "n_candidates": 384,
+        "no_plan": false,
+        "chosen_cid": 1,
+        "chosen_builds": []
+      },
+      {
+        "seed": 20261239,
+        "cash_fail": false,
+        "rate_fail": false,
+        "accepted_share": 0.5234375,
+        "n_accepted": 201,
+        "n_candidates": 384,
+        "no_plan": false,
+        "chosen_cid": 1,
+        "chosen_builds": []
+      },
+      {
+        "seed": 20261240,
+        "cash_fail": false,
+        "rate_fail": false,
+        "accepted_share": 0.5286458333333334,
+        "n_accepted": 203,
+        "n_candidates": 384,
+        "no_plan": false,
+        "chosen_cid": 1,
+        "chosen_builds": []
+      },
+      {
+        "seed": 20261241,
+        "cash_fail": false,
+        "rate_fail": false,
+        "accepted_share": 0.5182291666666666,
+        "n_accepted": 199,
+        "n_candidates": 384,
+        "no_plan": false,
+        "chosen_cid": 1,
+        "chosen_builds": []
+      },
+      {
+        "seed": 20261242,
+        "cash_fail": false,
+        "rate_fail": false,
+        "accepted_share": 0.5338541666666666,
+        "n_accepted": 205,
+        "n_candidates": 384,
+        "no_plan": false,
+        "chosen_cid": 1,
+        "chosen_builds": []
+      },
+      {
+        "seed": 20261243,
+        "cash_fail": false,
+        "rate_fail": false,
+        "accepted_share": 0.5286458333333334,
+        "n_accepted": 203,
+        "n_candidates": 384,
+        "no_plan": false,
+        "chosen_cid": 1,
+        "chosen_builds": []
+      },
+      {
+        "seed": 20261244,
+        "cash_fail": false,
+        "rate_fail": false,
+        "accepted_share": 0.53125,
+        "n_accepted": 204,
+        "n_candidates": 384,
+        "no_plan": false,
+        "chosen_cid": 4,
+        "chosen_builds": []
+      },
+      {
+        "seed": 20261245,
+        "cash_fail": false,
+        "rate_fail": false,
+        "accepted_share": 0.5208333333333334,
+        "n_accepted": 200,
+        "n_candidates": 384,
+        "no_plan": false,
+        "chosen_cid": 1,
+        "chosen_builds": []
+      },
+      {
+        "seed": 20261246,
+        "cash_fail": false,
+        "rate_fail": false,
+        "accepted_share": 0.5286458333333334,
+        "n_accepted": 203,
+        "n_candidates": 384,
+        "no_plan": false,
+        "chosen_cid": 1,
+        "chosen_builds": []
+      },
+      {
+        "seed": 20261247,
+        "cash_fail": false,
+        "rate_fail": false,
+        "accepted_share": 0.5130208333333334,
+        "n_accepted": 197,
+        "n_candidates": 384,
+        "no_plan": false,
+        "chosen_cid": 1,
+        "chosen_builds": []
+      },
+      {
+        "seed": 20261248,
+        "cash_fail": false,
+        "rate_fail": false,
+        "accepted_share": 0.5234375,
+        "n_accepted": 201,
+        "n_candidates": 384,
+        "no_plan": false,
+        "chosen_cid": 4,
+        "chosen_builds": []
+      },
+      {
+        "seed": 20261249,
+        "cash_fail": false,
+        "rate_fail": false,
+        "accepted_share": 0.5416666666666666,
+        "n_accepted": 208,
+        "n_candidates": 384,
+        "no_plan": false,
+        "chosen_cid": 4,
+        "chosen_builds": []
+      },
+      {
+        "seed": 20261250,
+        "cash_fail": false,
+        "rate_fail": false,
+        "accepted_share": 0.5286458333333334,
+        "n_accepted": 203,
+        "n_candidates": 384,
+        "no_plan": false,
+        "chosen_cid": 1,
+        "chosen_builds": []
+      },
+      {
+        "seed": 20261251,
+        "cash_fail": false,
+        "rate_fail": false,
+        "accepted_share": 0.5130208333333334,
+        "n_accepted": 197,
+        "n_candidates": 384,
+        "no_plan": false,
+        "chosen_cid": 1,
+        "chosen_builds": []
+      },
+      {
+        "seed": 20261252,
+        "cash_fail": false,
+        "rate_fail": false,
+        "accepted_share": 0.5234375,
+        "n_accepted": 201,
+        "n_candidates": 384,
+        "no_plan": false,
+        "chosen_cid": 1,
+        "chosen_builds": []
+      },
+      {
+        "seed": 20261253,
+        "cash_fail": false,
+        "rate_fail": false,
+        "accepted_share": 0.515625,
+        "n_accepted": 198,
+        "n_candidates": 384,
+        "no_plan": false,
+        "chosen_cid": 1,
+        "chosen_builds": []
+      },
+      {
+        "seed": 20261254,
+        "cash_fail": false,
+        "rate_fail": false,
+        "accepted_share": 0.5182291666666666,
+        "n_accepted": 199,
+        "n_candidates": 384,
+        "no_plan": false,
+        "chosen_cid": 4,
+        "chosen_builds": []
+      },
+      {
+        "seed": 20261255,
+        "cash_fail": false,
+        "rate_fail": false,
+        "accepted_share": 0.5260416666666666,
+        "n_accepted": 202,
+        "n_candidates": 384,
+        "no_plan": false,
+        "chosen_cid": 1,
+        "chosen_builds": []
+      },
+      {
+        "seed": 20261256,
+        "cash_fail": false,
+        "rate_fail": false,
+        "accepted_share": 0.53125,
+        "n_accepted": 204,
+        "n_candidates": 384,
+        "no_plan": false,
+        "chosen_cid": 1,
+        "chosen_builds": []
+      },
+      {
+        "seed": 20261257,
+        "cash_fail": false,
+        "rate_fail": false,
+        "accepted_share": 0.5338541666666666,
+        "n_accepted": 205,
+        "n_candidates": 384,
+        "no_plan": false,
+        "chosen_cid": 4,
+        "chosen_builds": []
+      },
+      {
+        "seed": 20261258,
+        "cash_fail": false,
+        "rate_fail": false,
+        "accepted_share": 0.5442708333333334,
+        "n_accepted": 209,
+        "n_candidates": 384,
+        "no_plan": false,
+        "chosen_cid": 1,
+        "chosen_builds": []
+      },
+      {
+        "seed": 20261259,
+        "cash_fail": false,
+        "rate_fail": false,
+        "accepted_share": 0.5390625,
+        "n_accepted": 207,
+        "n_candidates": 384,
+        "no_plan": false,
+        "chosen_cid": 1,
+        "chosen_builds": []
+      },
+      {
+        "seed": 20261260,
+        "cash_fail": false,
+        "rate_fail": false,
+        "accepted_share": 0.5234375,
+        "n_accepted": 201,
+        "n_candidates": 384,
+        "no_plan": false,
+        "chosen_cid": 1,
+        "chosen_builds": []
+      },
+      {
+        "seed": 20261261,
+        "cash_fail": false,
+        "rate_fail": false,
+        "accepted_share": 0.5182291666666666,
+        "n_accepted": 199,
+        "n_candidates": 384,
+        "no_plan": false,
+        "chosen_cid": 1,
+        "chosen_builds": []
+      },
+      {
+        "seed": 20261262,
+        "cash_fail": false,
+        "rate_fail": false,
+        "accepted_share": 0.5182291666666666,
+        "n_accepted": 199,
+        "n_candidates": 384,
+        "no_plan": false,
+        "chosen_cid": 4,
+        "chosen_builds": []
+      },
+      {
+        "seed": 20261263,
+        "cash_fail": false,
+        "rate_fail": false,
+        "accepted_share": 0.5286458333333334,
+        "n_accepted": 203,
+        "n_candidates": 384,
+        "no_plan": false,
+        "chosen_cid": 1,
+        "chosen_builds": []
+      },
+      {
+        "seed": 20261264,
+        "cash_fail": false,
+        "rate_fail": false,
+        "accepted_share": 0.5234375,
+        "n_accepted": 201,
+        "n_candidates": 384,
+        "no_plan": false,
+        "chosen_cid": 1,
+        "chosen_builds": []
+      },
+      {
+        "seed": 20261265,
+        "cash_fail": false,
+        "rate_fail": false,
+        "accepted_share": 0.5338541666666666,
+        "n_accepted": 205,
+        "n_candidates": 384,
+        "no_plan": false,
+        "chosen_cid": 4,
+        "chosen_builds": []
+      },
+      {
+        "seed": 20261266,
+        "cash_fail": false,
+        "rate_fail": false,
+        "accepted_share": 0.53125,
+        "n_accepted": 204,
+        "n_candidates": 384,
+        "no_plan": false,
+        "chosen_cid": 1,
+        "chosen_builds": []
+      },
+      {
+        "seed": 20261267,
+        "cash_fail": false,
+        "rate_fail": false,
+        "accepted_share": 0.5208333333333334,
+        "n_accepted": 200,
+        "n_candidates": 384,
+        "no_plan": false,
+        "chosen_cid": 1,
+        "chosen_builds": []
+      },
+      {
+        "seed": 20261268,
+        "cash_fail": false,
+        "rate_fail": false,
+        "accepted_share": 0.5364583333333334,
+        "n_accepted": 206,
+        "n_candidates": 384,
+        "no_plan": false,
+        "chosen_cid": 1,
+        "chosen_builds": []
+      },
+      {
+        "seed": 20261269,
+        "cash_fail": false,
+        "rate_fail": false,
+        "accepted_share": 0.5234375,
+        "n_accepted": 201,
+        "n_candidates": 384,
+        "no_plan": false,
+        "chosen_cid": 1,
+        "chosen_builds": []
+      }
+    ]
+  },
+  "S2_long_horizon": {
+    "A": [
+      {
+        "seed": 20261220,
+        "cash_fail": false,
+        "rate_fail": false,
+        "accepted_share": 0.5921717171717171,
+        "n_accepted": 469,
+        "n_candidates": 792,
+        "no_plan": false,
+        "chosen_cid": 789,
+        "chosen_builds": [
+          "subthz_0",
+          "subthz_1",
+          "subthz_2",
+          "subthz_3"
+        ]
+      },
+      {
+        "seed": 20261221,
+        "cash_fail": false,
+        "rate_fail": false,
+        "accepted_share": 0.5871212121212122,
+        "n_accepted": 465,
+        "n_candidates": 792,
+        "no_plan": false,
+        "chosen_cid": 789,
+        "chosen_builds": [
+          "subthz_0",
+          "subthz_1",
+          "subthz_2",
+          "subthz_3"
+        ]
+      },
+      {
+        "seed": 20261222,
+        "cash_fail": true,
+        "rate_fail": false,
+        "accepted_share": 0.5909090909090909,
+        "n_accepted": 468,
+        "n_candidates": 792,
+        "no_plan": false,
+        "chosen_cid": 772,
+        "chosen_builds": [
+          "small_1",
+          "small_2",
+          "small_3",
+          "subthz_0",
+          "subthz_1",
+          "subthz_2",
+          "subthz_3"
+        ]
+      },
+      {
+        "seed": 20261223,
+        "cash_fail": true,
+        "rate_fail": false,
+        "accepted_share": 0.5972222222222222,
+        "n_accepted": 473,
+        "n_candidates": 792,
+        "no_plan": false,
+        "chosen_cid": 772,
+        "chosen_builds": [
+          "small_1",
+          "small_2",
+          "small_3",
+          "subthz_0",
+          "subthz_1",
+          "subthz_2",
+          "subthz_3"
+        ]
+      },
+      {
+        "seed": 20261224,
+        "cash_fail": true,
+        "rate_fail": false,
+        "accepted_share": 0.5997474747474747,
+        "n_accepted": 475,
+        "n_candidates": 792,
+        "no_plan": false,
+        "chosen_cid": 778,
+        "chosen_builds": [
+          "small_1",
+          "small_2",
+          "small_3",
+          "subthz_0",
+          "subthz_1",
+          "subthz_2",
+          "subthz_3"
+        ]
+      },
+      {
+        "seed": 20261225,
+        "cash_fail": false,
+        "rate_fail": false,
+        "accepted_share": 0.5972222222222222,
+        "n_accepted": 473,
+        "n_candidates": 792,
+        "no_plan": false,
+        "chosen_cid": 789,
+        "chosen_builds": [
+          "subthz_0",
+          "subthz_1",
+          "subthz_2",
+          "subthz_3"
+        ]
+      },
+      {
+        "seed": 20261226,
+        "cash_fail": false,
+        "rate_fail": false,
+        "accepted_share": 0.5871212121212122,
+        "n_accepted": 465,
+        "n_candidates": 792,
+        "no_plan": false,
+        "chosen_cid": 789,
+        "chosen_builds": [
+          "subthz_0",
+          "subthz_1",
+          "subthz_2",
+          "subthz_3"
+        ]
+      },
+      {
+        "seed": 20261227,
+        "cash_fail": false,
+        "rate_fail": false,
+        "accepted_share": 0.5833333333333334,
+        "n_accepted": 462,
+        "n_candidates": 792,
+        "no_plan": false,
+        "chosen_cid": 790,
+        "chosen_builds": [
+          "subthz_0",
+          "subthz_1",
+          "subthz_2",
+          "subthz_3"
+        ]
+      },
+      {
+        "seed": 20261228,
+        "cash_fail": true,
+        "rate_fail": false,
+        "accepted_share": 0.5871212121212122,
+        "n_accepted": 465,
+        "n_candidates": 792,
+        "no_plan": false,
+        "chosen_cid": 778,
+        "chosen_builds": [
+          "small_1",
+          "small_2",
+          "small_3",
+          "subthz_0",
+          "subthz_1",
+          "subthz_2",
+          "subthz_3"
+        ]
+      },
+      {
+        "seed": 20261229,
+        "cash_fail": false,
+        "rate_fail": false,
+        "accepted_share": 0.5946969696969697,
+        "n_accepted": 471,
+        "n_candidates": 792,
+        "no_plan": false,
+        "chosen_cid": 789,
+        "chosen_builds": [
+          "subthz_0",
+          "subthz_1",
+          "subthz_2",
+          "subthz_3"
+        ]
+      },
+      {
+        "seed": 20261230,
+        "cash_fail": true,
+        "rate_fail": false,
+        "accepted_share": 0.5972222222222222,
+        "n_accepted": 473,
+        "n_candidates": 792,
+        "no_plan": false,
+        "chosen_cid": 775,
+        "chosen_builds": [
+          "small_1",
+          "small_2",
+          "small_3",
+          "subthz_0",
+          "subthz_1",
+          "subthz_2",
+          "subthz_3"
+        ]
+      },
+      {
+        "seed": 20261231,
+        "cash_fail": true,
+        "rate_fail": false,
+        "accepted_share": 0.5946969696969697,
+        "n_accepted": 471,
+        "n_candidates": 792,
+        "no_plan": false,
+        "chosen_cid": 769,
+        "chosen_builds": [
+          "small_1",
+          "small_2",
+          "small_3",
+          "subthz_0",
+          "subthz_1",
+          "subthz_2",
+          "subthz_3"
+        ]
+      },
+      {
+        "seed": 20261232,
+        "cash_fail": true,
+        "rate_fail": false,
+        "accepted_share": 0.5934343434343434,
+        "n_accepted": 470,
+        "n_candidates": 792,
+        "no_plan": false,
+        "chosen_cid": 769,
+        "chosen_builds": [
+          "small_1",
+          "small_2",
+          "small_3",
+          "subthz_0",
+          "subthz_1",
+          "subthz_2",
+          "subthz_3"
+        ]
+      },
+      {
+        "seed": 20261233,
+        "cash_fail": true,
+        "rate_fail": false,
+        "accepted_share": 0.5921717171717171,
+        "n_accepted": 469,
+        "n_candidates": 792,
+        "no_plan": false,
+        "chosen_cid": 778,
+        "chosen_builds": [
+          "small_1",
+          "small_2",
+          "small_3",
+          "subthz_0",
+          "subthz_1",
+          "subthz_2",
+          "subthz_3"
+        ]
+      },
+      {
+        "seed": 20261234,
+        "cash_fail": true,
+        "rate_fail": false,
+        "accepted_share": 0.5959595959595959,
+        "n_accepted": 472,
+        "n_candidates": 792,
+        "no_plan": false,
+        "chosen_cid": 772,
+        "chosen_builds": [
+          "small_1",
+          "small_2",
+          "small_3",
+          "subthz_0",
+          "subthz_1",
+          "subthz_2",
+          "subthz_3"
+        ]
+      },
+      {
+        "seed": 20261235,
+        "cash_fail": true,
+        "rate_fail": false,
+        "accepted_share": 0.5921717171717171,
+        "n_accepted": 469,
+        "n_candidates": 792,
+        "no_plan": false,
+        "chosen_cid": 778,
+        "chosen_builds": [
+          "small_1",
+          "small_2",
+          "small_3",
+          "subthz_0",
+          "subthz_1",
+          "subthz_2",
+          "subthz_3"
+        ]
+      },
+      {
+        "seed": 20261236,
+        "cash_fail": true,
+        "rate_fail": false,
+        "accepted_share": 0.5883838383838383,
+        "n_accepted": 466,
+        "n_candidates": 792,
+        "no_plan": false,
+        "chosen_cid": 778,
+        "chosen_builds": [
+          "small_1",
+          "small_2",
+          "small_3",
+          "subthz_0",
+          "subthz_1",
+          "subthz_2",
+          "subthz_3"
+        ]
+      },
+      {
+        "seed": 20261237,
+        "cash_fail": false,
+        "rate_fail": false,
+        "accepted_share": 0.5946969696969697,
+        "n_accepted": 471,
+        "n_candidates": 792,
+        "no_plan": false,
+        "chosen_cid": 789,
+        "chosen_builds": [
+          "subthz_0",
+          "subthz_1",
+          "subthz_2",
+          "subthz_3"
+        ]
+      },
+      {
+        "seed": 20261238,
+        "cash_fail": true,
+        "rate_fail": false,
+        "accepted_share": 0.5972222222222222,
+        "n_accepted": 473,
+        "n_candidates": 792,
+        "no_plan": false,
+        "chosen_cid": 778,
+        "chosen_builds": [
+          "small_1",
+          "small_2",
+          "small_3",
+          "subthz_0",
+          "subthz_1",
+          "subthz_2",
+          "subthz_3"
+        ]
+      },
+      {
+        "seed": 20261239,
+        "cash_fail": false,
+        "rate_fail": false,
+        "accepted_share": 0.5845959595959596,
+        "n_accepted": 463,
+        "n_candidates": 792,
+        "no_plan": false,
+        "chosen_cid": 789,
+        "chosen_builds": [
+          "subthz_0",
+          "subthz_1",
+          "subthz_2",
+          "subthz_3"
+        ]
+      },
+      {
+        "seed": 20261240,
+        "cash_fail": true,
+        "rate_fail": false,
+        "accepted_share": 0.5896464646464646,
+        "n_accepted": 467,
+        "n_candidates": 792,
+        "no_plan": false,
+        "chosen_cid": 778,
+        "chosen_builds": [
+          "small_1",
+          "small_2",
+          "small_3",
+          "subthz_0",
+          "subthz_1",
+          "subthz_2",
+          "subthz_3"
+        ]
+      },
+      {
+        "seed": 20261241,
+        "cash_fail": false,
+        "rate_fail": false,
+        "accepted_share": 0.5934343434343434,
+        "n_accepted": 470,
+        "n_candidates": 792,
+        "no_plan": false,
+        "chosen_cid": 789,
+        "chosen_builds": [
+          "subthz_0",
+          "subthz_1",
+          "subthz_2",
+          "subthz_3"
+        ]
+      },
+      {
+        "seed": 20261242,
+        "cash_fail": false,
+        "rate_fail": false,
+        "accepted_share": 0.5871212121212122,
+        "n_accepted": 465,
+        "n_candidates": 792,
+        "no_plan": false,
+        "chosen_cid": 789,
+        "chosen_builds": [
+          "subthz_0",
+          "subthz_1",
+          "subthz_2",
+          "subthz_3"
+        ]
+      },
+      {
+        "seed": 20261243,
+        "cash_fail": false,
+        "rate_fail": false,
+        "accepted_share": 0.5896464646464646,
+        "n_accepted": 467,
+        "n_candidates": 792,
+        "no_plan": false,
+        "chosen_cid": 790,
+        "chosen_builds": [
+          "subthz_0",
+          "subthz_1",
+          "subthz_2",
+          "subthz_3"
+        ]
+      },
+      {
+        "seed": 20261244,
+        "cash_fail": true,
+        "rate_fail": false,
+        "accepted_share": 0.5871212121212122,
+        "n_accepted": 465,
+        "n_candidates": 792,
+        "no_plan": false,
+        "chosen_cid": 778,
+        "chosen_builds": [
+          "small_1",
+          "small_2",
+          "small_3",
+          "subthz_0",
+          "subthz_1",
+          "subthz_2",
+          "subthz_3"
+        ]
+      },
+      {
+        "seed": 20261245,
+        "cash_fail": true,
+        "rate_fail": false,
+        "accepted_share": 0.5972222222222222,
+        "n_accepted": 473,
+        "n_candidates": 792,
+        "no_plan": false,
+        "chosen_cid": 769,
+        "chosen_builds": [
+          "small_1",
+          "small_2",
+          "small_3",
+          "subthz_0",
+          "subthz_1",
+          "subthz_2",
+          "subthz_3"
+        ]
+      },
+      {
+        "seed": 20261246,
+        "cash_fail": false,
+        "rate_fail": false,
+        "accepted_share": 0.5883838383838383,
+        "n_accepted": 466,
+        "n_candidates": 792,
+        "no_plan": false,
+        "chosen_cid": 789,
+        "chosen_builds": [
+          "subthz_0",
+          "subthz_1",
+          "subthz_2",
+          "subthz_3"
+        ]
+      },
+      {
+        "seed": 20261247,
+        "cash_fail": false,
+        "rate_fail": false,
+        "accepted_share": 0.601010101010101,
+        "n_accepted": 476,
+        "n_candidates": 792,
+        "no_plan": false,
+        "chosen_cid": 789,
+        "chosen_builds": [
+          "subthz_0",
+          "subthz_1",
+          "subthz_2",
+          "subthz_3"
+        ]
+      },
+      {
+        "seed": 20261248,
+        "cash_fail": true,
+        "rate_fail": false,
+        "accepted_share": 0.5959595959595959,
+        "n_accepted": 472,
+        "n_candidates": 792,
+        "no_plan": false,
+        "chosen_cid": 778,
+        "chosen_builds": [
+          "small_1",
+          "small_2",
+          "small_3",
+          "subthz_0",
+          "subthz_1",
+          "subthz_2",
+          "subthz_3"
+        ]
+      },
+      {
+        "seed": 20261249,
+        "cash_fail": false,
+        "rate_fail": false,
+        "accepted_share": 0.5883838383838383,
+        "n_accepted": 466,
+        "n_candidates": 792,
+        "no_plan": false,
+        "chosen_cid": 789,
+        "chosen_builds": [
+          "subthz_0",
+          "subthz_1",
+          "subthz_2",
+          "subthz_3"
+        ]
+      },
+      {
+        "seed": 20261250,
+        "cash_fail": false,
+        "rate_fail": false,
+        "accepted_share": 0.5909090909090909,
+        "n_accepted": 468,
+        "n_candidates": 792,
+        "no_plan": false,
+        "chosen_cid": 789,
+        "chosen_builds": [
+          "subthz_0",
+          "subthz_1",
+          "subthz_2",
+          "subthz_3"
+        ]
+      },
+      {
+        "seed": 20261251,
+        "cash_fail": true,
+        "rate_fail": false,
+        "accepted_share": 0.5909090909090909,
+        "n_accepted": 468,
+        "n_candidates": 792,
+        "no_plan": false,
+        "chosen_cid": 778,
+        "chosen_builds": [
+          "small_1",
+          "small_2",
+          "small_3",
+          "subthz_0",
+          "subthz_1",
+          "subthz_2",
+          "subthz_3"
+        ]
+      },
+      {
+        "seed": 20261252,
+        "cash_fail": false,
+        "rate_fail": false,
+        "accepted_share": 0.601010101010101,
+        "n_accepted": 476,
+        "n_candidates": 792,
+        "no_plan": false,
+        "chosen_cid": 790,
+        "chosen_builds": [
+          "subthz_0",
+          "subthz_1",
+          "subthz_2",
+          "subthz_3"
+        ]
+      },
+      {
+        "seed": 20261253,
+        "cash_fail": true,
+        "rate_fail": false,
+        "accepted_share": 0.5959595959595959,
+        "n_accepted": 472,
+        "n_candidates": 792,
+        "no_plan": false,
+        "chosen_cid": 778,
+        "chosen_builds": [
+          "small_1",
+          "small_2",
+          "small_3",
+          "subthz_0",
+          "subthz_1",
+          "subthz_2",
+          "subthz_3"
+        ]
+      },
+      {
+        "seed": 20261254,
+        "cash_fail": true,
+        "rate_fail": false,
+        "accepted_share": 0.5997474747474747,
+        "n_accepted": 475,
+        "n_candidates": 792,
+        "no_plan": false,
+        "chosen_cid": 772,
+        "chosen_builds": [
+          "small_1",
+          "small_2",
+          "small_3",
+          "subthz_0",
+          "subthz_1",
+          "subthz_2",
+          "subthz_3"
+        ]
+      },
+      {
+        "seed": 20261255,
+        "cash_fail": false,
+        "rate_fail": false,
+        "accepted_share": 0.5946969696969697,
+        "n_accepted": 471,
+        "n_candidates": 792,
+        "no_plan": false,
+        "chosen_cid": 789,
+        "chosen_builds": [
+          "subthz_0",
+          "subthz_1",
+          "subthz_2",
+          "subthz_3"
+        ]
+      },
+      {
+        "seed": 20261256,
+        "cash_fail": true,
+        "rate_fail": false,
+        "accepted_share": 0.5795454545454546,
+        "n_accepted": 459,
+        "n_candidates": 792,
+        "no_plan": false,
+        "chosen_cid": 769,
+        "chosen_builds": [
+          "small_1",
+          "small_2",
+          "small_3",
+          "subthz_0",
+          "subthz_1",
+          "subthz_2",
+          "subthz_3"
+        ]
+      },
+      {
+        "seed": 20261257,
+        "cash_fail": true,
+        "rate_fail": false,
+        "accepted_share": 0.5984848484848485,
+        "n_accepted": 474,
+        "n_candidates": 792,
+        "no_plan": false,
+        "chosen_cid": 778,
+        "chosen_builds": [
+          "small_1",
+          "small_2",
+          "small_3",
+          "subthz_0",
+          "subthz_1",
+          "subthz_2",
+          "subthz_3"
+        ]
+      },
+      {
+        "seed": 20261258,
+        "cash_fail": true,
+        "rate_fail": false,
+        "accepted_share": 0.5845959595959596,
+        "n_accepted": 463,
+        "n_candidates": 792,
+        "no_plan": false,
+        "chosen_cid": 775,
+        "chosen_builds": [
+          "small_1",
+          "small_2",
+          "small_3",
+          "subthz_0",
+          "subthz_1",
+          "subthz_2",
+          "subthz_3"
+        ]
+      },
+      {
+        "seed": 20261259,
+        "cash_fail": false,
+        "rate_fail": false,
+        "accepted_share": 0.5896464646464646,
+        "n_accepted": 467,
+        "n_candidates": 792,
+        "no_plan": false,
+        "chosen_cid": 790,
+        "chosen_builds": [
+          "subthz_0",
+          "subthz_1",
+          "subthz_2",
+          "subthz_3"
+        ]
+      },
+      {
+        "seed": 20261260,
+        "cash_fail": true,
+        "rate_fail": false,
+        "accepted_share": 0.5934343434343434,
+        "n_accepted": 470,
+        "n_candidates": 792,
+        "no_plan": false,
+        "chosen_cid": 769,
+        "chosen_builds": [
+          "small_1",
+          "small_2",
+          "small_3",
+          "subthz_0",
+          "subthz_1",
+          "subthz_2",
+          "subthz_3"
+        ]
+      },
+      {
+        "seed": 20261261,
+        "cash_fail": false,
+        "rate_fail": false,
+        "accepted_share": 0.5934343434343434,
+        "n_accepted": 470,
+        "n_candidates": 792,
+        "no_plan": false,
+        "chosen_cid": 789,
+        "chosen_builds": [
+          "subthz_0",
+          "subthz_1",
+          "subthz_2",
+          "subthz_3"
+        ]
+      },
+      {
+        "seed": 20261262,
+        "cash_fail": true,
+        "rate_fail": false,
+        "accepted_share": 0.5997474747474747,
+        "n_accepted": 475,
+        "n_candidates": 792,
+        "no_plan": false,
+        "chosen_cid": 778,
+        "chosen_builds": [
+          "small_1",
+          "small_2",
+          "small_3",
+          "subthz_0",
+          "subthz_1",
+          "subthz_2",
+          "subthz_3"
+        ]
+      },
+      {
+        "seed": 20261263,
+        "cash_fail": true,
+        "rate_fail": false,
+        "accepted_share": 0.5997474747474747,
+        "n_accepted": 475,
+        "n_candidates": 792,
+        "no_plan": false,
+        "chosen_cid": 775,
+        "chosen_builds": [
+          "small_1",
+          "small_2",
+          "small_3",
+          "subthz_0",
+          "subthz_1",
+          "subthz_2",
+          "subthz_3"
+        ]
+      },
+      {
+        "seed": 20261264,
+        "cash_fail": false,
+        "rate_fail": false,
+        "accepted_share": 0.5909090909090909,
+        "n_accepted": 468,
+        "n_candidates": 792,
+        "no_plan": false,
+        "chosen_cid": 790,
+        "chosen_builds": [
+          "subthz_0",
+          "subthz_1",
+          "subthz_2",
+          "subthz_3"
+        ]
+      },
+      {
+        "seed": 20261265,
+        "cash_fail": false,
+        "rate_fail": false,
+        "accepted_share": 0.5883838383838383,
+        "n_accepted": 466,
+        "n_candidates": 792,
+        "no_plan": false,
+        "chosen_cid": 790,
+        "chosen_builds": [
+          "subthz_0",
+          "subthz_1",
+          "subthz_2",
+          "subthz_3"
+        ]
+      },
+      {
+        "seed": 20261266,
+        "cash_fail": false,
+        "rate_fail": false,
+        "accepted_share": 0.5959595959595959,
+        "n_accepted": 472,
+        "n_candidates": 792,
+        "no_plan": false,
+        "chosen_cid": 789,
+        "chosen_builds": [
+          "subthz_0",
+          "subthz_1",
+          "subthz_2",
+          "subthz_3"
+        ]
+      },
+      {
+        "seed": 20261267,
+        "cash_fail": true,
+        "rate_fail": false,
+        "accepted_share": 0.5909090909090909,
+        "n_accepted": 468,
+        "n_candidates": 792,
+        "no_plan": false,
+        "chosen_cid": 778,
+        "chosen_builds": [
+          "small_1",
+          "small_2",
+          "small_3",
+          "subthz_0",
+          "subthz_1",
+          "subthz_2",
+          "subthz_3"
+        ]
+      },
+      {
+        "seed": 20261268,
+        "cash_fail": true,
+        "rate_fail": false,
+        "accepted_share": 0.5959595959595959,
+        "n_accepted": 472,
+        "n_candidates": 792,
+        "no_plan": false,
+        "chosen_cid": 771,
+        "chosen_builds": [
+          "small_1",
+          "small_2",
+          "small_3",
+          "subthz_0",
+          "subthz_1",
+          "subthz_2",
+          "subthz_3"
+        ]
+      },
+      {
+        "seed": 20261269,
+        "cash_fail": false,
+        "rate_fail": false,
+        "accepted_share": 0.5909090909090909,
+        "n_accepted": 468,
+        "n_candidates": 792,
+        "no_plan": false,
+        "chosen_cid": 789,
+        "chosen_builds": [
+          "subthz_0",
+          "subthz_1",
+          "subthz_2",
+          "subthz_3"
+        ]
+      }
+    ],
+    "B": [
+      {
+        "seed": 20261220,
+        "cash_fail": false,
+        "rate_fail": true,
+        "accepted_share": 0.9848484848484849,
+        "n_accepted": 780,
+        "n_candidates": 792,
+        "no_plan": false,
+        "chosen_cid": 0,
+        "chosen_builds": []
+      },
+      {
+        "seed": 20261221,
+        "cash_fail": false,
+        "rate_fail": true,
+        "accepted_share": 0.9848484848484849,
+        "n_accepted": 780,
+        "n_candidates": 792,
+        "no_plan": false,
+        "chosen_cid": 0,
+        "chosen_builds": []
+      },
+      {
+        "seed": 20261222,
+        "cash_fail": false,
+        "rate_fail": true,
+        "accepted_share": 0.9848484848484849,
+        "n_accepted": 780,
+        "n_candidates": 792,
+        "no_plan": false,
+        "chosen_cid": 0,
+        "chosen_builds": []
+      },
+      {
+        "seed": 20261223,
+        "cash_fail": false,
+        "rate_fail": true,
+        "accepted_share": 0.9848484848484849,
+        "n_accepted": 780,
+        "n_candidates": 792,
+        "no_plan": false,
+        "chosen_cid": 0,
+        "chosen_builds": []
+      },
+      {
+        "seed": 20261224,
+        "cash_fail": false,
+        "rate_fail": true,
+        "accepted_share": 0.9848484848484849,
+        "n_accepted": 780,
+        "n_candidates": 792,
+        "no_plan": false,
+        "chosen_cid": 0,
+        "chosen_builds": []
+      },
+      {
+        "seed": 20261225,
+        "cash_fail": false,
+        "rate_fail": true,
+        "accepted_share": 0.9848484848484849,
+        "n_accepted": 780,
+        "n_candidates": 792,
+        "no_plan": false,
+        "chosen_cid": 0,
+        "chosen_builds": []
+      },
+      {
+        "seed": 20261226,
+        "cash_fail": false,
+        "rate_fail": true,
+        "accepted_share": 0.9848484848484849,
+        "n_accepted": 780,
+        "n_candidates": 792,
+        "no_plan": false,
+        "chosen_cid": 0,
+        "chosen_builds": []
+      },
+      {
+        "seed": 20261227,
+        "cash_fail": false,
+        "rate_fail": true,
+        "accepted_share": 0.9848484848484849,
+        "n_accepted": 780,
+        "n_candidates": 792,
+        "no_plan": false,
+        "chosen_cid": 0,
+        "chosen_builds": []
+      },
+      {
+        "seed": 20261228,
+        "cash_fail": false,
+        "rate_fail": true,
+        "accepted_share": 0.9848484848484849,
+        "n_accepted": 780,
+        "n_candidates": 792,
+        "no_plan": false,
+        "chosen_cid": 0,
+        "chosen_builds": []
+      },
+      {
+        "seed": 20261229,
+        "cash_fail": false,
+        "rate_fail": true,
+        "accepted_share": 0.9848484848484849,
+        "n_accepted": 780,
+        "n_candidates": 792,
+        "no_plan": false,
+        "chosen_cid": 0,
+        "chosen_builds": []
+      },
+      {
+        "seed": 20261230,
+        "cash_fail": false,
+        "rate_fail": true,
+        "accepted_share": 0.9848484848484849,
+        "n_accepted": 780,
+        "n_candidates": 792,
+        "no_plan": false,
+        "chosen_cid": 0,
+        "chosen_builds": []
+      },
+      {
+        "seed": 20261231,
+        "cash_fail": false,
+        "rate_fail": true,
+        "accepted_share": 0.9848484848484849,
+        "n_accepted": 780,
+        "n_candidates": 792,
+        "no_plan": false,
+        "chosen_cid": 0,
+        "chosen_builds": []
+      },
+      {
+        "seed": 20261232,
+        "cash_fail": false,
+        "rate_fail": true,
+        "accepted_share": 0.9848484848484849,
+        "n_accepted": 780,
+        "n_candidates": 792,
+        "no_plan": false,
+        "chosen_cid": 0,
+        "chosen_builds": []
+      },
+      {
+        "seed": 20261233,
+        "cash_fail": false,
+        "rate_fail": true,
+        "accepted_share": 0.9848484848484849,
+        "n_accepted": 780,
+        "n_candidates": 792,
+        "no_plan": false,
+        "chosen_cid": 0,
+        "chosen_builds": []
+      },
+      {
+        "seed": 20261234,
+        "cash_fail": false,
+        "rate_fail": true,
+        "accepted_share": 0.9848484848484849,
+        "n_accepted": 780,
+        "n_candidates": 792,
+        "no_plan": false,
+        "chosen_cid": 0,
+        "chosen_builds": []
+      },
+      {
+        "seed": 20261235,
+        "cash_fail": false,
+        "rate_fail": true,
+        "accepted_share": 0.9848484848484849,
+        "n_accepted": 780,
+        "n_candidates": 792,
+        "no_plan": false,
+        "chosen_cid": 0,
+        "chosen_builds": []
+      },
+      {
+        "seed": 20261236,
+        "cash_fail": false,
+        "rate_fail": true,
+        "accepted_share": 0.9848484848484849,
+        "n_accepted": 780,
+        "n_candidates": 792,
+        "no_plan": false,
+        "chosen_cid": 0,
+        "chosen_builds": []
+      },
+      {
+        "seed": 20261237,
+        "cash_fail": false,
+        "rate_fail": true,
+        "accepted_share": 0.9848484848484849,
+        "n_accepted": 780,
+        "n_candidates": 792,
+        "no_plan": false,
+        "chosen_cid": 0,
+        "chosen_builds": []
+      },
+      {
+        "seed": 20261238,
+        "cash_fail": false,
+        "rate_fail": true,
+        "accepted_share": 0.9848484848484849,
+        "n_accepted": 780,
+        "n_candidates": 792,
+        "no_plan": false,
+        "chosen_cid": 0,
+        "chosen_builds": []
+      },
+      {
+        "seed": 20261239,
+        "cash_fail": false,
+        "rate_fail": true,
+        "accepted_share": 0.9848484848484849,
+        "n_accepted": 780,
+        "n_candidates": 792,
+        "no_plan": false,
+        "chosen_cid": 0,
+        "chosen_builds": []
+      },
+      {
+        "seed": 20261240,
+        "cash_fail": false,
+        "rate_fail": true,
+        "accepted_share": 0.9848484848484849,
+        "n_accepted": 780,
+        "n_candidates": 792,
+        "no_plan": false,
+        "chosen_cid": 0,
+        "chosen_builds": []
+      },
+      {
+        "seed": 20261241,
+        "cash_fail": false,
+        "rate_fail": true,
+        "accepted_share": 0.9848484848484849,
+        "n_accepted": 780,
+        "n_candidates": 792,
+        "no_plan": false,
+        "chosen_cid": 0,
+        "chosen_builds": []
+      },
+      {
+        "seed": 20261242,
+        "cash_fail": false,
+        "rate_fail": true,
+        "accepted_share": 0.9848484848484849,
+        "n_accepted": 780,
+        "n_candidates": 792,
+        "no_plan": false,
+        "chosen_cid": 0,
+        "chosen_builds": []
+      },
+      {
+        "seed": 20261243,
+        "cash_fail": false,
+        "rate_fail": true,
+        "accepted_share": 0.9848484848484849,
+        "n_accepted": 780,
+        "n_candidates": 792,
+        "no_plan": false,
+        "chosen_cid": 0,
+        "chosen_builds": []
+      },
+      {
+        "seed": 20261244,
+        "cash_fail": false,
+        "rate_fail": true,
+        "accepted_share": 0.9848484848484849,
+        "n_accepted": 780,
+        "n_candidates": 792,
+        "no_plan": false,
+        "chosen_cid": 0,
+        "chosen_builds": []
+      },
+      {
+        "seed": 20261245,
+        "cash_fail": false,
+        "rate_fail": true,
+        "accepted_share": 0.9848484848484849,
+        "n_accepted": 780,
+        "n_candidates": 792,
+        "no_plan": false,
+        "chosen_cid": 0,
+        "chosen_builds": []
+      },
+      {
+        "seed": 20261246,
+        "cash_fail": false,
+        "rate_fail": true,
+        "accepted_share": 0.9848484848484849,
+        "n_accepted": 780,
+        "n_candidates": 792,
+        "no_plan": false,
+        "chosen_cid": 0,
+        "chosen_builds": []
+      },
+      {
+        "seed": 20261247,
+        "cash_fail": false,
+        "rate_fail": true,
+        "accepted_share": 0.9848484848484849,
+        "n_accepted": 780,
+        "n_candidates": 792,
+        "no_plan": false,
+        "chosen_cid": 0,
+        "chosen_builds": []
+      },
+      {
+        "seed": 20261248,
+        "cash_fail": false,
+        "rate_fail": true,
+        "accepted_share": 0.9848484848484849,
+        "n_accepted": 780,
+        "n_candidates": 792,
+        "no_plan": false,
+        "chosen_cid": 0,
+        "chosen_builds": []
+      },
+      {
+        "seed": 20261249,
+        "cash_fail": false,
+        "rate_fail": true,
+        "accepted_share": 0.9848484848484849,
+        "n_accepted": 780,
+        "n_candidates": 792,
+        "no_plan": false,
+        "chosen_cid": 0,
+        "chosen_builds": []
+      },
+      {
+        "seed": 20261250,
+        "cash_fail": false,
+        "rate_fail": true,
+        "accepted_share": 0.9848484848484849,
+        "n_accepted": 780,
+        "n_candidates": 792,
+        "no_plan": false,
+        "chosen_cid": 0,
+        "chosen_builds": []
+      },
+      {
+        "seed": 20261251,
+        "cash_fail": false,
+        "rate_fail": true,
+        "accepted_share": 0.9848484848484849,
+        "n_accepted": 780,
+        "n_candidates": 792,
+        "no_plan": false,
+        "chosen_cid": 0,
+        "chosen_builds": []
+      },
+      {
+        "seed": 20261252,
+        "cash_fail": false,
+        "rate_fail": true,
+        "accepted_share": 0.9848484848484849,
+        "n_accepted": 780,
+        "n_candidates": 792,
+        "no_plan": false,
+        "chosen_cid": 0,
+        "chosen_builds": []
+      },
+      {
+        "seed": 20261253,
+        "cash_fail": false,
+        "rate_fail": true,
+        "accepted_share": 0.9848484848484849,
+        "n_accepted": 780,
+        "n_candidates": 792,
+        "no_plan": false,
+        "chosen_cid": 0,
+        "chosen_builds": []
+      },
+      {
+        "seed": 20261254,
+        "cash_fail": false,
+        "rate_fail": true,
+        "accepted_share": 0.9848484848484849,
+        "n_accepted": 780,
+        "n_candidates": 792,
+        "no_plan": false,
+        "chosen_cid": 0,
+        "chosen_builds": []
+      },
+      {
+        "seed": 20261255,
+        "cash_fail": false,
+        "rate_fail": true,
+        "accepted_share": 0.9848484848484849,
+        "n_accepted": 780,
+        "n_candidates": 792,
+        "no_plan": false,
+        "chosen_cid": 0,
+        "chosen_builds": []
+      },
+      {
+        "seed": 20261256,
+        "cash_fail": false,
+        "rate_fail": true,
+        "accepted_share": 0.9848484848484849,
+        "n_accepted": 780,
+        "n_candidates": 792,
+        "no_plan": false,
+        "chosen_cid": 0,
+        "chosen_builds": []
+      },
+      {
+        "seed": 20261257,
+        "cash_fail": false,
+        "rate_fail": true,
+        "accepted_share": 0.9848484848484849,
+        "n_accepted": 780,
+        "n_candidates": 792,
+        "no_plan": false,
+        "chosen_cid": 0,
+        "chosen_builds": []
+      },
+      {
+        "seed": 20261258,
+        "cash_fail": false,
+        "rate_fail": true,
+        "accepted_share": 0.9848484848484849,
+        "n_accepted": 780,
+        "n_candidates": 792,
+        "no_plan": false,
+        "chosen_cid": 0,
+        "chosen_builds": []
+      },
+      {
+        "seed": 20261259,
+        "cash_fail": false,
+        "rate_fail": true,
+        "accepted_share": 0.9848484848484849,
+        "n_accepted": 780,
+        "n_candidates": 792,
+        "no_plan": false,
+        "chosen_cid": 0,
+        "chosen_builds": []
+      },
+      {
+        "seed": 20261260,
+        "cash_fail": false,
+        "rate_fail": true,
+        "accepted_share": 0.9848484848484849,
+        "n_accepted": 780,
+        "n_candidates": 792,
+        "no_plan": false,
+        "chosen_cid": 0,
+        "chosen_builds": []
+      },
+      {
+        "seed": 20261261,
+        "cash_fail": false,
+        "rate_fail": true,
+        "accepted_share": 0.9848484848484849,
+        "n_accepted": 780,
+        "n_candidates": 792,
+        "no_plan": false,
+        "chosen_cid": 0,
+        "chosen_builds": []
+      },
+      {
+        "seed": 20261262,
+        "cash_fail": false,
+        "rate_fail": true,
+        "accepted_share": 0.9848484848484849,
+        "n_accepted": 780,
+        "n_candidates": 792,
+        "no_plan": false,
+        "chosen_cid": 0,
+        "chosen_builds": []
+      },
+      {
+        "seed": 20261263,
+        "cash_fail": false,
+        "rate_fail": true,
+        "accepted_share": 0.9848484848484849,
+        "n_accepted": 780,
+        "n_candidates": 792,
+        "no_plan": false,
+        "chosen_cid": 0,
+        "chosen_builds": []
+      },
+      {
+        "seed": 20261264,
+        "cash_fail": false,
+        "rate_fail": true,
+        "accepted_share": 0.9848484848484849,
+        "n_accepted": 780,
+        "n_candidates": 792,
+        "no_plan": false,
+        "chosen_cid": 0,
+        "chosen_builds": []
+      },
+      {
+        "seed": 20261265,
+        "cash_fail": false,
+        "rate_fail": true,
+        "accepted_share": 0.9848484848484849,
+        "n_accepted": 780,
+        "n_candidates": 792,
+        "no_plan": false,
+        "chosen_cid": 0,
+        "chosen_builds": []
+      },
+      {
+        "seed": 20261266,
+        "cash_fail": false,
+        "rate_fail": true,
+        "accepted_share": 0.9848484848484849,
+        "n_accepted": 780,
+        "n_candidates": 792,
+        "no_plan": false,
+        "chosen_cid": 0,
+        "chosen_builds": []
+      },
+      {
+        "seed": 20261267,
+        "cash_fail": false,
+        "rate_fail": true,
+        "accepted_share": 0.9848484848484849,
+        "n_accepted": 780,
+        "n_candidates": 792,
+        "no_plan": false,
+        "chosen_cid": 0,
+        "chosen_builds": []
+      },
+      {
+        "seed": 20261268,
+        "cash_fail": false,
+        "rate_fail": true,
+        "accepted_share": 0.9848484848484849,
+        "n_accepted": 780,
+        "n_candidates": 792,
+        "no_plan": false,
+        "chosen_cid": 0,
+        "chosen_builds": []
+      },
+      {
+        "seed": 20261269,
+        "cash_fail": false,
+        "rate_fail": true,
+        "accepted_share": 0.9848484848484849,
+        "n_accepted": 780,
+        "n_candidates": 792,
+        "no_plan": false,
+        "chosen_cid": 0,
+        "chosen_builds": []
+      }
+    ],
+    "C": [
+      {
+        "seed": 20261220,
+        "cash_fail": false,
+        "rate_fail": false,
+        "accepted_share": 0.577020202020202,
+        "n_accepted": 457,
+        "n_candidates": 792,
+        "no_plan": false,
+        "chosen_cid": 1,
+        "chosen_builds": []
+      },
+      {
+        "seed": 20261221,
+        "cash_fail": false,
+        "rate_fail": false,
+        "accepted_share": 0.5732323232323232,
+        "n_accepted": 454,
+        "n_candidates": 792,
+        "no_plan": false,
+        "chosen_cid": 4,
+        "chosen_builds": []
+      },
+      {
+        "seed": 20261222,
+        "cash_fail": false,
+        "rate_fail": false,
+        "accepted_share": 0.5757575757575758,
+        "n_accepted": 456,
+        "n_candidates": 792,
+        "no_plan": false,
+        "chosen_cid": 1,
+        "chosen_builds": []
+      },
+      {
+        "seed": 20261223,
+        "cash_fail": false,
+        "rate_fail": false,
+        "accepted_share": 0.5820707070707071,
+        "n_accepted": 461,
+        "n_candidates": 792,
+        "no_plan": false,
+        "chosen_cid": 1,
+        "chosen_builds": []
+      },
+      {
+        "seed": 20261224,
+        "cash_fail": false,
+        "rate_fail": false,
+        "accepted_share": 0.5845959595959596,
+        "n_accepted": 463,
+        "n_candidates": 792,
+        "no_plan": false,
+        "chosen_cid": 4,
+        "chosen_builds": []
+      },
+      {
+        "seed": 20261225,
+        "cash_fail": false,
+        "rate_fail": false,
+        "accepted_share": 0.5820707070707071,
+        "n_accepted": 461,
+        "n_candidates": 792,
+        "no_plan": false,
+        "chosen_cid": 4,
+        "chosen_builds": []
+      },
+      {
+        "seed": 20261226,
+        "cash_fail": false,
+        "rate_fail": false,
+        "accepted_share": 0.571969696969697,
+        "n_accepted": 453,
+        "n_candidates": 792,
+        "no_plan": false,
+        "chosen_cid": 4,
+        "chosen_builds": []
+      },
+      {
+        "seed": 20261227,
+        "cash_fail": false,
+        "rate_fail": false,
+        "accepted_share": 0.5681818181818182,
+        "n_accepted": 450,
+        "n_candidates": 792,
+        "no_plan": false,
+        "chosen_cid": 1,
+        "chosen_builds": []
+      },
+      {
+        "seed": 20261228,
+        "cash_fail": false,
+        "rate_fail": false,
+        "accepted_share": 0.571969696969697,
+        "n_accepted": 453,
+        "n_candidates": 792,
+        "no_plan": false,
+        "chosen_cid": 4,
+        "chosen_builds": []
+      },
+      {
+        "seed": 20261229,
+        "cash_fail": false,
+        "rate_fail": false,
+        "accepted_share": 0.5795454545454546,
+        "n_accepted": 459,
+        "n_candidates": 792,
+        "no_plan": false,
+        "chosen_cid": 1,
+        "chosen_builds": []
+      },
+      {
+        "seed": 20261230,
+        "cash_fail": false,
+        "rate_fail": false,
+        "accepted_share": 0.5820707070707071,
+        "n_accepted": 461,
+        "n_candidates": 792,
+        "no_plan": false,
+        "chosen_cid": 1,
+        "chosen_builds": []
+      },
+      {
+        "seed": 20261231,
+        "cash_fail": false,
+        "rate_fail": false,
+        "accepted_share": 0.5795454545454546,
+        "n_accepted": 459,
+        "n_candidates": 792,
+        "no_plan": false,
+        "chosen_cid": 7,
+        "chosen_builds": []
+      },
+      {
+        "seed": 20261232,
+        "cash_fail": false,
+        "rate_fail": false,
+        "accepted_share": 0.5808080808080808,
+        "n_accepted": 460,
+        "n_candidates": 792,
+        "no_plan": false,
+        "chosen_cid": 1,
+        "chosen_builds": []
+      },
+      {
+        "seed": 20261233,
+        "cash_fail": false,
+        "rate_fail": false,
+        "accepted_share": 0.577020202020202,
+        "n_accepted": 457,
+        "n_candidates": 792,
+        "no_plan": false,
+        "chosen_cid": 1,
+        "chosen_builds": []
+      },
+      {
+        "seed": 20261234,
+        "cash_fail": false,
+        "rate_fail": false,
+        "accepted_share": 0.5820707070707071,
+        "n_accepted": 461,
+        "n_candidates": 792,
+        "no_plan": false,
+        "chosen_cid": 7,
+        "chosen_builds": []
+      },
+      {
+        "seed": 20261235,
+        "cash_fail": false,
+        "rate_fail": false,
+        "accepted_share": 0.577020202020202,
+        "n_accepted": 457,
+        "n_candidates": 792,
+        "no_plan": false,
+        "chosen_cid": 4,
+        "chosen_builds": []
+      },
+      {
+        "seed": 20261236,
+        "cash_fail": false,
+        "rate_fail": false,
+        "accepted_share": 0.5732323232323232,
+        "n_accepted": 454,
+        "n_candidates": 792,
+        "no_plan": false,
+        "chosen_cid": 1,
+        "chosen_builds": []
+      },
+      {
+        "seed": 20261237,
+        "cash_fail": false,
+        "rate_fail": false,
+        "accepted_share": 0.5820707070707071,
+        "n_accepted": 461,
+        "n_candidates": 792,
+        "no_plan": false,
+        "chosen_cid": 4,
+        "chosen_builds": []
+      },
+      {
+        "seed": 20261238,
+        "cash_fail": false,
+        "rate_fail": false,
+        "accepted_share": 0.5820707070707071,
+        "n_accepted": 461,
+        "n_candidates": 792,
+        "no_plan": false,
+        "chosen_cid": 1,
+        "chosen_builds": []
+      },
+      {
+        "seed": 20261239,
+        "cash_fail": false,
+        "rate_fail": false,
+        "accepted_share": 0.571969696969697,
+        "n_accepted": 453,
+        "n_candidates": 792,
+        "no_plan": false,
+        "chosen_cid": 1,
+        "chosen_builds": []
+      },
+      {
+        "seed": 20261240,
+        "cash_fail": false,
+        "rate_fail": false,
+        "accepted_share": 0.5744949494949495,
+        "n_accepted": 455,
+        "n_candidates": 792,
+        "no_plan": false,
+        "chosen_cid": 1,
+        "chosen_builds": []
+      },
+      {
+        "seed": 20261241,
+        "cash_fail": false,
+        "rate_fail": false,
+        "accepted_share": 0.5782828282828283,
+        "n_accepted": 458,
+        "n_candidates": 792,
+        "no_plan": false,
+        "chosen_cid": 1,
+        "chosen_builds": []
+      },
+      {
+        "seed": 20261242,
+        "cash_fail": false,
+        "rate_fail": false,
+        "accepted_share": 0.571969696969697,
+        "n_accepted": 453,
+        "n_candidates": 792,
+        "no_plan": false,
+        "chosen_cid": 4,
+        "chosen_builds": []
+      },
+      {
+        "seed": 20261243,
+        "cash_fail": false,
+        "rate_fail": false,
+        "accepted_share": 0.5744949494949495,
+        "n_accepted": 455,
+        "n_candidates": 792,
+        "no_plan": false,
+        "chosen_cid": 1,
+        "chosen_builds": []
+      },
+      {
+        "seed": 20261244,
+        "cash_fail": false,
+        "rate_fail": false,
+        "accepted_share": 0.571969696969697,
+        "n_accepted": 453,
+        "n_candidates": 792,
+        "no_plan": false,
+        "chosen_cid": 4,
+        "chosen_builds": []
+      },
+      {
+        "seed": 20261245,
+        "cash_fail": false,
+        "rate_fail": false,
+        "accepted_share": 0.5820707070707071,
+        "n_accepted": 461,
+        "n_candidates": 792,
+        "no_plan": false,
+        "chosen_cid": 4,
+        "chosen_builds": []
+      },
+      {
+        "seed": 20261246,
+        "cash_fail": false,
+        "rate_fail": false,
+        "accepted_share": 0.5732323232323232,
+        "n_accepted": 454,
+        "n_candidates": 792,
+        "no_plan": false,
+        "chosen_cid": 1,
+        "chosen_builds": []
+      },
+      {
+        "seed": 20261247,
+        "cash_fail": false,
+        "rate_fail": false,
+        "accepted_share": 0.5858585858585859,
+        "n_accepted": 464,
+        "n_candidates": 792,
+        "no_plan": false,
+        "chosen_cid": 4,
+        "chosen_builds": []
+      },
+      {
+        "seed": 20261248,
+        "cash_fail": false,
+        "rate_fail": false,
+        "accepted_share": 0.5820707070707071,
+        "n_accepted": 461,
+        "n_candidates": 792,
+        "no_plan": false,
+        "chosen_cid": 1,
+        "chosen_builds": []
+      },
+      {
+        "seed": 20261249,
+        "cash_fail": false,
+        "rate_fail": false,
+        "accepted_share": 0.5732323232323232,
+        "n_accepted": 454,
+        "n_candidates": 792,
+        "no_plan": false,
+        "chosen_cid": 7,
+        "chosen_builds": []
+      },
+      {
+        "seed": 20261250,
+        "cash_fail": false,
+        "rate_fail": false,
+        "accepted_share": 0.5757575757575758,
+        "n_accepted": 456,
+        "n_candidates": 792,
+        "no_plan": false,
+        "chosen_cid": 4,
+        "chosen_builds": []
+      },
+      {
+        "seed": 20261251,
+        "cash_fail": false,
+        "rate_fail": false,
+        "accepted_share": 0.577020202020202,
+        "n_accepted": 457,
+        "n_candidates": 792,
+        "no_plan": false,
+        "chosen_cid": 4,
+        "chosen_builds": []
+      },
+      {
+        "seed": 20261252,
+        "cash_fail": false,
+        "rate_fail": false,
+        "accepted_share": 0.5858585858585859,
+        "n_accepted": 464,
+        "n_candidates": 792,
+        "no_plan": false,
+        "chosen_cid": 1,
+        "chosen_builds": []
+      },
+      {
+        "seed": 20261253,
+        "cash_fail": false,
+        "rate_fail": false,
+        "accepted_share": 0.5808080808080808,
+        "n_accepted": 460,
+        "n_candidates": 792,
+        "no_plan": false,
+        "chosen_cid": 1,
+        "chosen_builds": []
+      },
+      {
+        "seed": 20261254,
+        "cash_fail": false,
+        "rate_fail": false,
+        "accepted_share": 0.5858585858585859,
+        "n_accepted": 464,
+        "n_candidates": 792,
+        "no_plan": false,
+        "chosen_cid": 4,
+        "chosen_builds": []
+      },
+      {
+        "seed": 20261255,
+        "cash_fail": false,
+        "rate_fail": false,
+        "accepted_share": 0.5795454545454546,
+        "n_accepted": 459,
+        "n_candidates": 792,
+        "no_plan": false,
+        "chosen_cid": 1,
+        "chosen_builds": []
+      },
+      {
+        "seed": 20261256,
+        "cash_fail": false,
+        "rate_fail": false,
+        "accepted_share": 0.5643939393939394,
+        "n_accepted": 447,
+        "n_candidates": 792,
+        "no_plan": false,
+        "chosen_cid": 4,
+        "chosen_builds": []
+      },
+      {
+        "seed": 20261257,
+        "cash_fail": false,
+        "rate_fail": false,
+        "accepted_share": 0.5833333333333334,
+        "n_accepted": 462,
+        "n_candidates": 792,
+        "no_plan": false,
+        "chosen_cid": 1,
+        "chosen_builds": []
+      },
+      {
+        "seed": 20261258,
+        "cash_fail": false,
+        "rate_fail": false,
+        "accepted_share": 0.5694444444444444,
+        "n_accepted": 451,
+        "n_candidates": 792,
+        "no_plan": false,
+        "chosen_cid": 1,
+        "chosen_builds": []
+      },
+      {
+        "seed": 20261259,
+        "cash_fail": false,
+        "rate_fail": false,
+        "accepted_share": 0.5744949494949495,
+        "n_accepted": 455,
+        "n_candidates": 792,
+        "no_plan": false,
+        "chosen_cid": 4,
+        "chosen_builds": []
+      },
+      {
+        "seed": 20261260,
+        "cash_fail": false,
+        "rate_fail": false,
+        "accepted_share": 0.5782828282828283,
+        "n_accepted": 458,
+        "n_candidates": 792,
+        "no_plan": false,
+        "chosen_cid": 4,
+        "chosen_builds": []
+      },
+      {
+        "seed": 20261261,
+        "cash_fail": false,
+        "rate_fail": false,
+        "accepted_share": 0.5782828282828283,
+        "n_accepted": 458,
+        "n_candidates": 792,
+        "no_plan": false,
+        "chosen_cid": 4,
+        "chosen_builds": []
+      },
+      {
+        "seed": 20261262,
+        "cash_fail": false,
+        "rate_fail": false,
+        "accepted_share": 0.5845959595959596,
+        "n_accepted": 463,
+        "n_candidates": 792,
+        "no_plan": false,
+        "chosen_cid": 1,
+        "chosen_builds": []
+      },
+      {
+        "seed": 20261263,
+        "cash_fail": false,
+        "rate_fail": false,
+        "accepted_share": 0.5845959595959596,
+        "n_accepted": 463,
+        "n_candidates": 792,
+        "no_plan": false,
+        "chosen_cid": 1,
+        "chosen_builds": []
+      },
+      {
+        "seed": 20261264,
+        "cash_fail": false,
+        "rate_fail": false,
+        "accepted_share": 0.577020202020202,
+        "n_accepted": 457,
+        "n_candidates": 792,
+        "no_plan": false,
+        "chosen_cid": 4,
+        "chosen_builds": []
+      },
+      {
+        "seed": 20261265,
+        "cash_fail": false,
+        "rate_fail": false,
+        "accepted_share": 0.5732323232323232,
+        "n_accepted": 454,
+        "n_candidates": 792,
+        "no_plan": false,
+        "chosen_cid": 1,
+        "chosen_builds": []
+      },
+      {
+        "seed": 20261266,
+        "cash_fail": false,
+        "rate_fail": false,
+        "accepted_share": 0.5808080808080808,
+        "n_accepted": 460,
+        "n_candidates": 792,
+        "no_plan": false,
+        "chosen_cid": 1,
+        "chosen_builds": []
+      },
+      {
+        "seed": 20261267,
+        "cash_fail": false,
+        "rate_fail": false,
+        "accepted_share": 0.5782828282828283,
+        "n_accepted": 458,
+        "n_candidates": 792,
+        "no_plan": false,
+        "chosen_cid": 1,
+        "chosen_builds": []
+      },
+      {
+        "seed": 20261268,
+        "cash_fail": false,
+        "rate_fail": false,
+        "accepted_share": 0.5808080808080808,
+        "n_accepted": 460,
+        "n_candidates": 792,
+        "no_plan": false,
+        "chosen_cid": 4,
+        "chosen_builds": []
+      },
+      {
+        "seed": 20261269,
+        "cash_fail": false,
+        "rate_fail": false,
+        "accepted_share": 0.577020202020202,
+        "n_accepted": 457,
+        "n_candidates": 792,
+        "no_plan": false,
+        "chosen_cid": 4,
+        "chosen_builds": []
+      }
+    ]
+  },
+  "S3_more_blocks": {
+    "A": [
+      {
+        "seed": 20261220,
+        "cash_fail": true,
+        "rate_fail": false,
+        "accepted_share": 0.012626262626262626,
+        "n_accepted": 10,
+        "n_candidates": 792,
+        "no_plan": false,
+        "chosen_cid": 778,
+        "chosen_builds": [
+          "small_1",
+          "small_2",
+          "small_3",
+          "subthz_0",
+          "subthz_1",
+          "subthz_2",
+          "subthz_3"
+        ]
+      },
+      {
+        "seed": 20261221,
+        "cash_fail": true,
+        "rate_fail": false,
+        "accepted_share": 0.010101010101010102,
+        "n_accepted": 8,
+        "n_candidates": 792,
+        "no_plan": false,
+        "chosen_cid": 772,
+        "chosen_builds": [
+          "small_1",
+          "small_2",
+          "small_3",
+          "subthz_0",
+          "subthz_1",
+          "subthz_2",
+          "subthz_3"
+        ]
+      },
+      {
+        "seed": 20261222,
+        "cash_fail": true,
+        "rate_fail": false,
+        "accepted_share": 0.008838383838383838,
+        "n_accepted": 7,
+        "n_candidates": 792,
+        "no_plan": false,
+        "chosen_cid": 778,
+        "chosen_builds": [
+          "small_1",
+          "small_2",
+          "small_3",
+          "subthz_0",
+          "subthz_1",
+          "subthz_2",
+          "subthz_3"
+        ]
+      },
+      {
+        "seed": 20261223,
+        "cash_fail": true,
+        "rate_fail": false,
+        "accepted_share": 0.010101010101010102,
+        "n_accepted": 8,
+        "n_candidates": 792,
+        "no_plan": false,
+        "chosen_cid": 772,
+        "chosen_builds": [
+          "small_1",
+          "small_2",
+          "small_3",
+          "subthz_0",
+          "subthz_1",
+          "subthz_2",
+          "subthz_3"
+        ]
+      },
+      {
+        "seed": 20261224,
+        "cash_fail": true,
+        "rate_fail": false,
+        "accepted_share": 0.008838383838383838,
+        "n_accepted": 7,
+        "n_candidates": 792,
+        "no_plan": false,
+        "chosen_cid": 772,
+        "chosen_builds": [
+          "small_1",
+          "small_2",
+          "small_3",
+          "subthz_0",
+          "subthz_1",
+          "subthz_2",
+          "subthz_3"
+        ]
+      },
+      {
+        "seed": 20261225,
+        "cash_fail": true,
+        "rate_fail": false,
+        "accepted_share": 0.013888888888888888,
+        "n_accepted": 11,
+        "n_candidates": 792,
+        "no_plan": false,
+        "chosen_cid": 772,
+        "chosen_builds": [
+          "small_1",
+          "small_2",
+          "small_3",
+          "subthz_0",
+          "subthz_1",
+          "subthz_2",
+          "subthz_3"
+        ]
+      },
+      {
+        "seed": 20261226,
+        "cash_fail": true,
+        "rate_fail": false,
+        "accepted_share": 0.008838383838383838,
+        "n_accepted": 7,
+        "n_candidates": 792,
+        "no_plan": false,
+        "chosen_cid": 778,
+        "chosen_builds": [
+          "small_1",
+          "small_2",
+          "small_3",
+          "subthz_0",
+          "subthz_1",
+          "subthz_2",
+          "subthz_3"
+        ]
+      },
+      {
+        "seed": 20261227,
+        "cash_fail": true,
+        "rate_fail": false,
+        "accepted_share": 0.010101010101010102,
+        "n_accepted": 8,
+        "n_candidates": 792,
+        "no_plan": false,
+        "chosen_cid": 775,
+        "chosen_builds": [
+          "small_1",
+          "small_2",
+          "small_3",
+          "subthz_0",
+          "subthz_1",
+          "subthz_2",
+          "subthz_3"
+        ]
+      },
+      {
+        "seed": 20261228,
+        "cash_fail": true,
+        "rate_fail": false,
+        "accepted_share": 0.011363636363636364,
+        "n_accepted": 9,
+        "n_candidates": 792,
+        "no_plan": false,
+        "chosen_cid": 769,
+        "chosen_builds": [
+          "small_1",
+          "small_2",
+          "small_3",
+          "subthz_0",
+          "subthz_1",
+          "subthz_2",
+          "subthz_3"
+        ]
+      },
+      {
+        "seed": 20261229,
+        "cash_fail": true,
+        "rate_fail": false,
+        "accepted_share": 0.007575757575757576,
+        "n_accepted": 6,
+        "n_candidates": 792,
+        "no_plan": false,
+        "chosen_cid": 775,
+        "chosen_builds": [
+          "small_1",
+          "small_2",
+          "small_3",
+          "subthz_0",
+          "subthz_1",
+          "subthz_2",
+          "subthz_3"
+        ]
+      },
+      {
+        "seed": 20261230,
+        "cash_fail": true,
+        "rate_fail": false,
+        "accepted_share": 0.012626262626262626,
+        "n_accepted": 10,
+        "n_candidates": 792,
+        "no_plan": false,
+        "chosen_cid": 769,
+        "chosen_builds": [
+          "small_1",
+          "small_2",
+          "small_3",
+          "subthz_0",
+          "subthz_1",
+          "subthz_2",
+          "subthz_3"
+        ]
+      },
+      {
+        "seed": 20261231,
+        "cash_fail": true,
+        "rate_fail": false,
+        "accepted_share": 0.011363636363636364,
+        "n_accepted": 9,
+        "n_candidates": 792,
+        "no_plan": false,
+        "chosen_cid": 775,
+        "chosen_builds": [
+          "small_1",
+          "small_2",
+          "small_3",
+          "subthz_0",
+          "subthz_1",
+          "subthz_2",
+          "subthz_3"
+        ]
+      },
+      {
+        "seed": 20261232,
+        "cash_fail": true,
+        "rate_fail": false,
+        "accepted_share": 0.011363636363636364,
+        "n_accepted": 9,
+        "n_candidates": 792,
+        "no_plan": false,
+        "chosen_cid": 775,
+        "chosen_builds": [
+          "small_1",
+          "small_2",
+          "small_3",
+          "subthz_0",
+          "subthz_1",
+          "subthz_2",
+          "subthz_3"
+        ]
+      },
+      {
+        "seed": 20261233,
+        "cash_fail": true,
+        "rate_fail": false,
+        "accepted_share": 0.012626262626262626,
+        "n_accepted": 10,
+        "n_candidates": 792,
+        "no_plan": false,
+        "chosen_cid": 769,
+        "chosen_builds": [
+          "small_1",
+          "small_2",
+          "small_3",
+          "subthz_0",
+          "subthz_1",
+          "subthz_2",
+          "subthz_3"
+        ]
+      },
+      {
+        "seed": 20261234,
+        "cash_fail": true,
+        "rate_fail": false,
+        "accepted_share": 0.010101010101010102,
+        "n_accepted": 8,
+        "n_candidates": 792,
+        "no_plan": false,
+        "chosen_cid": 778,
+        "chosen_builds": [
+          "small_1",
+          "small_2",
+          "small_3",
+          "subthz_0",
+          "subthz_1",
+          "subthz_2",
+          "subthz_3"
+        ]
+      },
+      {
+        "seed": 20261235,
+        "cash_fail": true,
+        "rate_fail": false,
+        "accepted_share": 0.008838383838383838,
+        "n_accepted": 7,
+        "n_candidates": 792,
+        "no_plan": false,
+        "chosen_cid": 772,
+        "chosen_builds": [
+          "small_1",
+          "small_2",
+          "small_3",
+          "subthz_0",
+          "subthz_1",
+          "subthz_2",
+          "subthz_3"
+        ]
+      },
+      {
+        "seed": 20261236,
+        "cash_fail": true,
+        "rate_fail": false,
+        "accepted_share": 0.012626262626262626,
+        "n_accepted": 10,
+        "n_candidates": 792,
+        "no_plan": false,
+        "chosen_cid": 772,
+        "chosen_builds": [
+          "small_1",
+          "small_2",
+          "small_3",
+          "subthz_0",
+          "subthz_1",
+          "subthz_2",
+          "subthz_3"
+        ]
+      },
+      {
+        "seed": 20261237,
+        "cash_fail": true,
+        "rate_fail": false,
+        "accepted_share": 0.015151515151515152,
+        "n_accepted": 12,
+        "n_candidates": 792,
+        "no_plan": false,
+        "chosen_cid": 769,
+        "chosen_builds": [
+          "small_1",
+          "small_2",
+          "small_3",
+          "subthz_0",
+          "subthz_1",
+          "subthz_2",
+          "subthz_3"
+        ]
+      },
+      {
+        "seed": 20261238,
+        "cash_fail": true,
+        "rate_fail": false,
+        "accepted_share": 0.011363636363636364,
+        "n_accepted": 9,
+        "n_candidates": 792,
+        "no_plan": false,
+        "chosen_cid": 772,
+        "chosen_builds": [
+          "small_1",
+          "small_2",
+          "small_3",
+          "subthz_0",
+          "subthz_1",
+          "subthz_2",
+          "subthz_3"
+        ]
+      },
+      {
+        "seed": 20261239,
+        "cash_fail": true,
+        "rate_fail": false,
+        "accepted_share": 0.013888888888888888,
+        "n_accepted": 11,
+        "n_candidates": 792,
+        "no_plan": false,
+        "chosen_cid": 778,
+        "chosen_builds": [
+          "small_1",
+          "small_2",
+          "small_3",
+          "subthz_0",
+          "subthz_1",
+          "subthz_2",
+          "subthz_3"
+        ]
+      },
+      {
+        "seed": 20261240,
+        "cash_fail": true,
+        "rate_fail": false,
+        "accepted_share": 0.011363636363636364,
+        "n_accepted": 9,
+        "n_candidates": 792,
+        "no_plan": false,
+        "chosen_cid": 775,
+        "chosen_builds": [
+          "small_1",
+          "small_2",
+          "small_3",
+          "subthz_0",
+          "subthz_1",
+          "subthz_2",
+          "subthz_3"
+        ]
+      },
+      {
+        "seed": 20261241,
+        "cash_fail": true,
+        "rate_fail": false,
+        "accepted_share": 0.013888888888888888,
+        "n_accepted": 11,
+        "n_candidates": 792,
+        "no_plan": false,
+        "chosen_cid": 769,
+        "chosen_builds": [
+          "small_1",
+          "small_2",
+          "small_3",
+          "subthz_0",
+          "subthz_1",
+          "subthz_2",
+          "subthz_3"
+        ]
+      },
+      {
+        "seed": 20261242,
+        "cash_fail": true,
+        "rate_fail": false,
+        "accepted_share": 0.008838383838383838,
+        "n_accepted": 7,
+        "n_candidates": 792,
+        "no_plan": false,
+        "chosen_cid": 775,
+        "chosen_builds": [
+          "small_1",
+          "small_2",
+          "small_3",
+          "subthz_0",
+          "subthz_1",
+          "subthz_2",
+          "subthz_3"
+        ]
+      },
+      {
+        "seed": 20261243,
+        "cash_fail": true,
+        "rate_fail": false,
+        "accepted_share": 0.011363636363636364,
+        "n_accepted": 9,
+        "n_candidates": 792,
+        "no_plan": false,
+        "chosen_cid": 775,
+        "chosen_builds": [
+          "small_1",
+          "small_2",
+          "small_3",
+          "subthz_0",
+          "subthz_1",
+          "subthz_2",
+          "subthz_3"
+        ]
+      },
+      {
+        "seed": 20261244,
+        "cash_fail": true,
+        "rate_fail": false,
+        "accepted_share": 0.010101010101010102,
+        "n_accepted": 8,
+        "n_candidates": 792,
+        "no_plan": false,
+        "chosen_cid": 775,
+        "chosen_builds": [
+          "small_1",
+          "small_2",
+          "small_3",
+          "subthz_0",
+          "subthz_1",
+          "subthz_2",
+          "subthz_3"
+        ]
+      },
+      {
+        "seed": 20261245,
+        "cash_fail": true,
+        "rate_fail": false,
+        "accepted_share": 0.013888888888888888,
+        "n_accepted": 11,
+        "n_candidates": 792,
+        "no_plan": false,
+        "chosen_cid": 772,
+        "chosen_builds": [
+          "small_1",
+          "small_2",
+          "small_3",
+          "subthz_0",
+          "subthz_1",
+          "subthz_2",
+          "subthz_3"
+        ]
+      },
+      {
+        "seed": 20261246,
+        "cash_fail": true,
+        "rate_fail": false,
+        "accepted_share": 0.011363636363636364,
+        "n_accepted": 9,
+        "n_candidates": 792,
+        "no_plan": false,
+        "chosen_cid": 772,
+        "chosen_builds": [
+          "small_1",
+          "small_2",
+          "small_3",
+          "subthz_0",
+          "subthz_1",
+          "subthz_2",
+          "subthz_3"
+        ]
+      },
+      {
+        "seed": 20261247,
+        "cash_fail": true,
+        "rate_fail": false,
+        "accepted_share": 0.012626262626262626,
+        "n_accepted": 10,
+        "n_candidates": 792,
+        "no_plan": false,
+        "chosen_cid": 775,
+        "chosen_builds": [
+          "small_1",
+          "small_2",
+          "small_3",
+          "subthz_0",
+          "subthz_1",
+          "subthz_2",
+          "subthz_3"
+        ]
+      },
+      {
+        "seed": 20261248,
+        "cash_fail": true,
+        "rate_fail": false,
+        "accepted_share": 0.013888888888888888,
+        "n_accepted": 11,
+        "n_candidates": 792,
+        "no_plan": false,
+        "chosen_cid": 769,
+        "chosen_builds": [
+          "small_1",
+          "small_2",
+          "small_3",
+          "subthz_0",
+          "subthz_1",
+          "subthz_2",
+          "subthz_3"
+        ]
+      },
+      {
+        "seed": 20261249,
+        "cash_fail": true,
+        "rate_fail": false,
+        "accepted_share": 0.011363636363636364,
+        "n_accepted": 9,
+        "n_candidates": 792,
+        "no_plan": false,
+        "chosen_cid": 775,
+        "chosen_builds": [
+          "small_1",
+          "small_2",
+          "small_3",
+          "subthz_0",
+          "subthz_1",
+          "subthz_2",
+          "subthz_3"
+        ]
+      },
+      {
+        "seed": 20261250,
+        "cash_fail": true,
+        "rate_fail": false,
+        "accepted_share": 0.010101010101010102,
+        "n_accepted": 8,
+        "n_candidates": 792,
+        "no_plan": false,
+        "chosen_cid": 769,
+        "chosen_builds": [
+          "small_1",
+          "small_2",
+          "small_3",
+          "subthz_0",
+          "subthz_1",
+          "subthz_2",
+          "subthz_3"
+        ]
+      },
+      {
+        "seed": 20261251,
+        "cash_fail": true,
+        "rate_fail": false,
+        "accepted_share": 0.011363636363636364,
+        "n_accepted": 9,
+        "n_candidates": 792,
+        "no_plan": false,
+        "chosen_cid": 778,
+        "chosen_builds": [
+          "small_1",
+          "small_2",
+          "small_3",
+          "subthz_0",
+          "subthz_1",
+          "subthz_2",
+          "subthz_3"
+        ]
+      },
+      {
+        "seed": 20261252,
+        "cash_fail": true,
+        "rate_fail": false,
+        "accepted_share": 0.012626262626262626,
+        "n_accepted": 10,
+        "n_candidates": 792,
+        "no_plan": false,
+        "chosen_cid": 775,
+        "chosen_builds": [
+          "small_1",
+          "small_2",
+          "small_3",
+          "subthz_0",
+          "subthz_1",
+          "subthz_2",
+          "subthz_3"
+        ]
+      },
+      {
+        "seed": 20261253,
+        "cash_fail": true,
+        "rate_fail": false,
+        "accepted_share": 0.011363636363636364,
+        "n_accepted": 9,
+        "n_candidates": 792,
+        "no_plan": false,
+        "chosen_cid": 778,
+        "chosen_builds": [
+          "small_1",
+          "small_2",
+          "small_3",
+          "subthz_0",
+          "subthz_1",
+          "subthz_2",
+          "subthz_3"
+        ]
+      },
+      {
+        "seed": 20261254,
+        "cash_fail": true,
+        "rate_fail": false,
+        "accepted_share": 0.012626262626262626,
+        "n_accepted": 10,
+        "n_candidates": 792,
+        "no_plan": false,
+        "chosen_cid": 775,
+        "chosen_builds": [
+          "small_1",
+          "small_2",
+          "small_3",
+          "subthz_0",
+          "subthz_1",
+          "subthz_2",
+          "subthz_3"
+        ]
+      },
+      {
+        "seed": 20261255,
+        "cash_fail": true,
+        "rate_fail": false,
+        "accepted_share": 0.013888888888888888,
+        "n_accepted": 11,
+        "n_candidates": 792,
+        "no_plan": false,
+        "chosen_cid": 775,
+        "chosen_builds": [
+          "small_1",
+          "small_2",
+          "small_3",
+          "subthz_0",
+          "subthz_1",
+          "subthz_2",
+          "subthz_3"
+        ]
+      },
+      {
+        "seed": 20261256,
+        "cash_fail": true,
+        "rate_fail": false,
+        "accepted_share": 0.008838383838383838,
+        "n_accepted": 7,
+        "n_candidates": 792,
+        "no_plan": false,
+        "chosen_cid": 778,
+        "chosen_builds": [
+          "small_1",
+          "small_2",
+          "small_3",
+          "subthz_0",
+          "subthz_1",
+          "subthz_2",
+          "subthz_3"
+        ]
+      },
+      {
+        "seed": 20261257,
+        "cash_fail": true,
+        "rate_fail": false,
+        "accepted_share": 0.016414141414141416,
+        "n_accepted": 13,
+        "n_candidates": 792,
+        "no_plan": false,
+        "chosen_cid": 778,
+        "chosen_builds": [
+          "small_1",
+          "small_2",
+          "small_3",
+          "subthz_0",
+          "subthz_1",
+          "subthz_2",
+          "subthz_3"
+        ]
+      },
+      {
+        "seed": 20261258,
+        "cash_fail": true,
+        "rate_fail": false,
+        "accepted_share": 0.012626262626262626,
+        "n_accepted": 10,
+        "n_candidates": 792,
+        "no_plan": false,
+        "chosen_cid": 769,
+        "chosen_builds": [
+          "small_1",
+          "small_2",
+          "small_3",
+          "subthz_0",
+          "subthz_1",
+          "subthz_2",
+          "subthz_3"
+        ]
+      },
+      {
+        "seed": 20261259,
+        "cash_fail": true,
+        "rate_fail": false,
+        "accepted_share": 0.011363636363636364,
+        "n_accepted": 9,
+        "n_candidates": 792,
+        "no_plan": false,
+        "chosen_cid": 772,
+        "chosen_builds": [
+          "small_1",
+          "small_2",
+          "small_3",
+          "subthz_0",
+          "subthz_1",
+          "subthz_2",
+          "subthz_3"
+        ]
+      },
+      {
+        "seed": 20261260,
+        "cash_fail": true,
+        "rate_fail": false,
+        "accepted_share": 0.007575757575757576,
+        "n_accepted": 6,
+        "n_candidates": 792,
+        "no_plan": false,
+        "chosen_cid": 772,
+        "chosen_builds": [
+          "small_1",
+          "small_2",
+          "small_3",
+          "subthz_0",
+          "subthz_1",
+          "subthz_2",
+          "subthz_3"
+        ]
+      },
+      {
+        "seed": 20261261,
+        "cash_fail": true,
+        "rate_fail": false,
+        "accepted_share": 0.008838383838383838,
+        "n_accepted": 7,
+        "n_candidates": 792,
+        "no_plan": false,
+        "chosen_cid": 775,
+        "chosen_builds": [
+          "small_1",
+          "small_2",
+          "small_3",
+          "subthz_0",
+          "subthz_1",
+          "subthz_2",
+          "subthz_3"
+        ]
+      },
+      {
+        "seed": 20261262,
+        "cash_fail": true,
+        "rate_fail": false,
+        "accepted_share": 0.007575757575757576,
+        "n_accepted": 6,
+        "n_candidates": 792,
+        "no_plan": false,
+        "chosen_cid": 775,
+        "chosen_builds": [
+          "small_1",
+          "small_2",
+          "small_3",
+          "subthz_0",
+          "subthz_1",
+          "subthz_2",
+          "subthz_3"
+        ]
+      },
+      {
+        "seed": 20261263,
+        "cash_fail": true,
+        "rate_fail": false,
+        "accepted_share": 0.013888888888888888,
+        "n_accepted": 11,
+        "n_candidates": 792,
+        "no_plan": false,
+        "chosen_cid": 769,
+        "chosen_builds": [
+          "small_1",
+          "small_2",
+          "small_3",
+          "subthz_0",
+          "subthz_1",
+          "subthz_2",
+          "subthz_3"
+        ]
+      },
+      {
+        "seed": 20261264,
+        "cash_fail": true,
+        "rate_fail": false,
+        "accepted_share": 0.011363636363636364,
+        "n_accepted": 9,
+        "n_candidates": 792,
+        "no_plan": false,
+        "chosen_cid": 769,
+        "chosen_builds": [
+          "small_1",
+          "small_2",
+          "small_3",
+          "subthz_0",
+          "subthz_1",
+          "subthz_2",
+          "subthz_3"
+        ]
+      },
+      {
+        "seed": 20261265,
+        "cash_fail": true,
+        "rate_fail": false,
+        "accepted_share": 0.008838383838383838,
+        "n_accepted": 7,
+        "n_candidates": 792,
+        "no_plan": false,
+        "chosen_cid": 769,
+        "chosen_builds": [
+          "small_1",
+          "small_2",
+          "small_3",
+          "subthz_0",
+          "subthz_1",
+          "subthz_2",
+          "subthz_3"
+        ]
+      },
+      {
+        "seed": 20261266,
+        "cash_fail": true,
+        "rate_fail": false,
+        "accepted_share": 0.011363636363636364,
+        "n_accepted": 9,
+        "n_candidates": 792,
+        "no_plan": false,
+        "chosen_cid": 775,
+        "chosen_builds": [
+          "small_1",
+          "small_2",
+          "small_3",
+          "subthz_0",
+          "subthz_1",
+          "subthz_2",
+          "subthz_3"
+        ]
+      },
+      {
+        "seed": 20261267,
+        "cash_fail": true,
+        "rate_fail": false,
+        "accepted_share": 0.010101010101010102,
+        "n_accepted": 8,
+        "n_candidates": 792,
+        "no_plan": false,
+        "chosen_cid": 769,
+        "chosen_builds": [
+          "small_1",
+          "small_2",
+          "small_3",
+          "subthz_0",
+          "subthz_1",
+          "subthz_2",
+          "subthz_3"
+        ]
+      },
+      {
+        "seed": 20261268,
+        "cash_fail": true,
+        "rate_fail": false,
+        "accepted_share": 0.011363636363636364,
+        "n_accepted": 9,
+        "n_candidates": 792,
+        "no_plan": false,
+        "chosen_cid": 769,
+        "chosen_builds": [
+          "small_1",
+          "small_2",
+          "small_3",
+          "subthz_0",
+          "subthz_1",
+          "subthz_2",
+          "subthz_3"
+        ]
+      },
+      {
+        "seed": 20261269,
+        "cash_fail": true,
+        "rate_fail": false,
+        "accepted_share": 0.007575757575757576,
+        "n_accepted": 6,
+        "n_candidates": 792,
+        "no_plan": false,
+        "chosen_cid": 778,
+        "chosen_builds": [
+          "small_1",
+          "small_2",
+          "small_3",
+          "subthz_0",
+          "subthz_1",
+          "subthz_2",
+          "subthz_3"
+        ]
+      }
+    ],
+    "B": [
+      {
+        "seed": 20261220,
+        "cash_fail": false,
+        "rate_fail": true,
+        "accepted_share": 0.9848484848484849,
+        "n_accepted": 780,
+        "n_candidates": 792,
+        "no_plan": false,
+        "chosen_cid": 0,
+        "chosen_builds": []
+      },
+      {
+        "seed": 20261221,
+        "cash_fail": false,
+        "rate_fail": true,
+        "accepted_share": 0.9848484848484849,
+        "n_accepted": 780,
+        "n_candidates": 792,
+        "no_plan": false,
+        "chosen_cid": 0,
+        "chosen_builds": []
+      },
+      {
+        "seed": 20261222,
+        "cash_fail": false,
+        "rate_fail": true,
+        "accepted_share": 0.9848484848484849,
+        "n_accepted": 780,
+        "n_candidates": 792,
+        "no_plan": false,
+        "chosen_cid": 0,
+        "chosen_builds": []
+      },
+      {
+        "seed": 20261223,
+        "cash_fail": false,
+        "rate_fail": true,
+        "accepted_share": 0.9848484848484849,
+        "n_accepted": 780,
+        "n_candidates": 792,
+        "no_plan": false,
+        "chosen_cid": 0,
+        "chosen_builds": []
+      },
+      {
+        "seed": 20261224,
+        "cash_fail": false,
+        "rate_fail": true,
+        "accepted_share": 0.9848484848484849,
+        "n_accepted": 780,
+        "n_candidates": 792,
+        "no_plan": false,
+        "chosen_cid": 0,
+        "chosen_builds": []
+      },
+      {
+        "seed": 20261225,
+        "cash_fail": false,
+        "rate_fail": true,
+        "accepted_share": 0.9848484848484849,
+        "n_accepted": 780,
+        "n_candidates": 792,
+        "no_plan": false,
+        "chosen_cid": 0,
+        "chosen_builds": []
+      },
+      {
+        "seed": 20261226,
+        "cash_fail": false,
+        "rate_fail": true,
+        "accepted_share": 0.9848484848484849,
+        "n_accepted": 780,
+        "n_candidates": 792,
+        "no_plan": false,
+        "chosen_cid": 0,
+        "chosen_builds": []
+      },
+      {
+        "seed": 20261227,
+        "cash_fail": false,
+        "rate_fail": true,
+        "accepted_share": 0.9848484848484849,
+        "n_accepted": 780,
+        "n_candidates": 792,
+        "no_plan": false,
+        "chosen_cid": 0,
+        "chosen_builds": []
+      },
+      {
+        "seed": 20261228,
+        "cash_fail": false,
+        "rate_fail": true,
+        "accepted_share": 0.9848484848484849,
+        "n_accepted": 780,
+        "n_candidates": 792,
+        "no_plan": false,
+        "chosen_cid": 0,
+        "chosen_builds": []
+      },
+      {
+        "seed": 20261229,
+        "cash_fail": false,
+        "rate_fail": true,
+        "accepted_share": 0.9848484848484849,
+        "n_accepted": 780,
+        "n_candidates": 792,
+        "no_plan": false,
+        "chosen_cid": 0,
+        "chosen_builds": []
+      },
+      {
+        "seed": 20261230,
+        "cash_fail": false,
+        "rate_fail": true,
+        "accepted_share": 0.9848484848484849,
+        "n_accepted": 780,
+        "n_candidates": 792,
+        "no_plan": false,
+        "chosen_cid": 0,
+        "chosen_builds": []
+      },
+      {
+        "seed": 20261231,
+        "cash_fail": false,
+        "rate_fail": true,
+        "accepted_share": 0.9848484848484849,
+        "n_accepted": 780,
+        "n_candidates": 792,
+        "no_plan": false,
+        "chosen_cid": 0,
+        "chosen_builds": []
+      },
+      {
+        "seed": 20261232,
+        "cash_fail": false,
+        "rate_fail": true,
+        "accepted_share": 0.9848484848484849,
+        "n_accepted": 780,
+        "n_candidates": 792,
+        "no_plan": false,
+        "chosen_cid": 0,
+        "chosen_builds": []
+      },
+      {
+        "seed": 20261233,
+        "cash_fail": false,
+        "rate_fail": true,
+        "accepted_share": 0.9848484848484849,
+        "n_accepted": 780,
+        "n_candidates": 792,
+        "no_plan": false,
+        "chosen_cid": 0,
+        "chosen_builds": []
+      },
+      {
+        "seed": 20261234,
+        "cash_fail": false,
+        "rate_fail": true,
+        "accepted_share": 0.9848484848484849,
+        "n_accepted": 780,
+        "n_candidates": 792,
+        "no_plan": false,
+        "chosen_cid": 0,
+        "chosen_builds": []
+      },
+      {
+        "seed": 20261235,
+        "cash_fail": false,
+        "rate_fail": true,
+        "accepted_share": 0.9848484848484849,
+        "n_accepted": 780,
+        "n_candidates": 792,
+        "no_plan": false,
+        "chosen_cid": 0,
+        "chosen_builds": []
+      },
+      {
+        "seed": 20261236,
+        "cash_fail": false,
+        "rate_fail": true,
+        "accepted_share": 0.9848484848484849,
+        "n_accepted": 780,
+        "n_candidates": 792,
+        "no_plan": false,
+        "chosen_cid": 0,
+        "chosen_builds": []
+      },
+      {
+        "seed": 20261237,
+        "cash_fail": false,
+        "rate_fail": true,
+        "accepted_share": 0.9848484848484849,
+        "n_accepted": 780,
+        "n_candidates": 792,
+        "no_plan": false,
+        "chosen_cid": 0,
+        "chosen_builds": []
+      },
+      {
+        "seed": 20261238,
+        "cash_fail": false,
+        "rate_fail": true,
+        "accepted_share": 0.9848484848484849,
+        "n_accepted": 780,
+        "n_candidates": 792,
+        "no_plan": false,
+        "chosen_cid": 0,
+        "chosen_builds": []
+      },
+      {
+        "seed": 20261239,
+        "cash_fail": false,
+        "rate_fail": true,
+        "accepted_share": 0.9848484848484849,
+        "n_accepted": 780,
+        "n_candidates": 792,
+        "no_plan": false,
+        "chosen_cid": 0,
+        "chosen_builds": []
+      },
+      {
+        "seed": 20261240,
+        "cash_fail": false,
+        "rate_fail": true,
+        "accepted_share": 0.9848484848484849,
+        "n_accepted": 780,
+        "n_candidates": 792,
+        "no_plan": false,
+        "chosen_cid": 0,
+        "chosen_builds": []
+      },
+      {
+        "seed": 20261241,
+        "cash_fail": false,
+        "rate_fail": true,
+        "accepted_share": 0.9848484848484849,
+        "n_accepted": 780,
+        "n_candidates": 792,
+        "no_plan": false,
+        "chosen_cid": 0,
+        "chosen_builds": []
+      },
+      {
+        "seed": 20261242,
+        "cash_fail": false,
+        "rate_fail": true,
+        "accepted_share": 0.9848484848484849,
+        "n_accepted": 780,
+        "n_candidates": 792,
+        "no_plan": false,
+        "chosen_cid": 0,
+        "chosen_builds": []
+      },
+      {
+        "seed": 20261243,
+        "cash_fail": false,
+        "rate_fail": true,
+        "accepted_share": 0.9848484848484849,
+        "n_accepted": 780,
+        "n_candidates": 792,
+        "no_plan": false,
+        "chosen_cid": 0,
+        "chosen_builds": []
+      },
+      {
+        "seed": 20261244,
+        "cash_fail": false,
+        "rate_fail": true,
+        "accepted_share": 0.9848484848484849,
+        "n_accepted": 780,
+        "n_candidates": 792,
+        "no_plan": false,
+        "chosen_cid": 0,
+        "chosen_builds": []
+      },
+      {
+        "seed": 20261245,
+        "cash_fail": false,
+        "rate_fail": true,
+        "accepted_share": 0.9848484848484849,
+        "n_accepted": 780,
+        "n_candidates": 792,
+        "no_plan": false,
+        "chosen_cid": 0,
+        "chosen_builds": []
+      },
+      {
+        "seed": 20261246,
+        "cash_fail": false,
+        "rate_fail": true,
+        "accepted_share": 0.9848484848484849,
+        "n_accepted": 780,
+        "n_candidates": 792,
+        "no_plan": false,
+        "chosen_cid": 0,
+        "chosen_builds": []
+      },
+      {
+        "seed": 20261247,
+        "cash_fail": false,
+        "rate_fail": true,
+        "accepted_share": 0.9848484848484849,
+        "n_accepted": 780,
+        "n_candidates": 792,
+        "no_plan": false,
+        "chosen_cid": 0,
+        "chosen_builds": []
+      },
+      {
+        "seed": 20261248,
+        "cash_fail": false,
+        "rate_fail": true,
+        "accepted_share": 0.9848484848484849,
+        "n_accepted": 780,
+        "n_candidates": 792,
+        "no_plan": false,
+        "chosen_cid": 0,
+        "chosen_builds": []
+      },
+      {
+        "seed": 20261249,
+        "cash_fail": false,
+        "rate_fail": true,
+        "accepted_share": 0.9848484848484849,
+        "n_accepted": 780,
+        "n_candidates": 792,
+        "no_plan": false,
+        "chosen_cid": 0,
+        "chosen_builds": []
+      },
+      {
+        "seed": 20261250,
+        "cash_fail": false,
+        "rate_fail": true,
+        "accepted_share": 0.9848484848484849,
+        "n_accepted": 780,
+        "n_candidates": 792,
+        "no_plan": false,
+        "chosen_cid": 0,
+        "chosen_builds": []
+      },
+      {
+        "seed": 20261251,
+        "cash_fail": false,
+        "rate_fail": true,
+        "accepted_share": 0.9848484848484849,
+        "n_accepted": 780,
+        "n_candidates": 792,
+        "no_plan": false,
+        "chosen_cid": 0,
+        "chosen_builds": []
+      },
+      {
+        "seed": 20261252,
+        "cash_fail": false,
+        "rate_fail": true,
+        "accepted_share": 0.9848484848484849,
+        "n_accepted": 780,
+        "n_candidates": 792,
+        "no_plan": false,
+        "chosen_cid": 0,
+        "chosen_builds": []
+      },
+      {
+        "seed": 20261253,
+        "cash_fail": false,
+        "rate_fail": true,
+        "accepted_share": 0.9848484848484849,
+        "n_accepted": 780,
+        "n_candidates": 792,
+        "no_plan": false,
+        "chosen_cid": 0,
+        "chosen_builds": []
+      },
+      {
+        "seed": 20261254,
+        "cash_fail": false,
+        "rate_fail": true,
+        "accepted_share": 0.9848484848484849,
+        "n_accepted": 780,
+        "n_candidates": 792,
+        "no_plan": false,
+        "chosen_cid": 0,
+        "chosen_builds": []
+      },
+      {
+        "seed": 20261255,
+        "cash_fail": false,
+        "rate_fail": true,
+        "accepted_share": 0.9848484848484849,
+        "n_accepted": 780,
+        "n_candidates": 792,
+        "no_plan": false,
+        "chosen_cid": 0,
+        "chosen_builds": []
+      },
+      {
+        "seed": 20261256,
+        "cash_fail": false,
+        "rate_fail": true,
+        "accepted_share": 0.9848484848484849,
+        "n_accepted": 780,
+        "n_candidates": 792,
+        "no_plan": false,
+        "chosen_cid": 0,
+        "chosen_builds": []
+      },
+      {
+        "seed": 20261257,
+        "cash_fail": false,
+        "rate_fail": true,
+        "accepted_share": 0.9848484848484849,
+        "n_accepted": 780,
+        "n_candidates": 792,
+        "no_plan": false,
+        "chosen_cid": 0,
+        "chosen_builds": []
+      },
+      {
+        "seed": 20261258,
+        "cash_fail": false,
+        "rate_fail": true,
+        "accepted_share": 0.9848484848484849,
+        "n_accepted": 780,
+        "n_candidates": 792,
+        "no_plan": false,
+        "chosen_cid": 0,
+        "chosen_builds": []
+      },
+      {
+        "seed": 20261259,
+        "cash_fail": false,
+        "rate_fail": true,
+        "accepted_share": 0.9848484848484849,
+        "n_accepted": 780,
+        "n_candidates": 792,
+        "no_plan": false,
+        "chosen_cid": 0,
+        "chosen_builds": []
+      },
+      {
+        "seed": 20261260,
+        "cash_fail": false,
+        "rate_fail": true,
+        "accepted_share": 0.9848484848484849,
+        "n_accepted": 780,
+        "n_candidates": 792,
+        "no_plan": false,
+        "chosen_cid": 0,
+        "chosen_builds": []
+      },
+      {
+        "seed": 20261261,
+        "cash_fail": false,
+        "rate_fail": true,
+        "accepted_share": 0.9848484848484849,
+        "n_accepted": 780,
+        "n_candidates": 792,
+        "no_plan": false,
+        "chosen_cid": 0,
+        "chosen_builds": []
+      },
+      {
+        "seed": 20261262,
+        "cash_fail": false,
+        "rate_fail": true,
+        "accepted_share": 0.9848484848484849,
+        "n_accepted": 780,
+        "n_candidates": 792,
+        "no_plan": false,
+        "chosen_cid": 0,
+        "chosen_builds": []
+      },
+      {
+        "seed": 20261263,
+        "cash_fail": false,
+        "rate_fail": true,
+        "accepted_share": 0.9848484848484849,
+        "n_accepted": 780,
+        "n_candidates": 792,
+        "no_plan": false,
+        "chosen_cid": 0,
+        "chosen_builds": []
+      },
+      {
+        "seed": 20261264,
+        "cash_fail": false,
+        "rate_fail": true,
+        "accepted_share": 0.9848484848484849,
+        "n_accepted": 780,
+        "n_candidates": 792,
+        "no_plan": false,
+        "chosen_cid": 0,
+        "chosen_builds": []
+      },
+      {
+        "seed": 20261265,
+        "cash_fail": false,
+        "rate_fail": true,
+        "accepted_share": 0.9848484848484849,
+        "n_accepted": 780,
+        "n_candidates": 792,
+        "no_plan": false,
+        "chosen_cid": 0,
+        "chosen_builds": []
+      },
+      {
+        "seed": 20261266,
+        "cash_fail": false,
+        "rate_fail": true,
+        "accepted_share": 0.9848484848484849,
+        "n_accepted": 780,
+        "n_candidates": 792,
+        "no_plan": false,
+        "chosen_cid": 0,
+        "chosen_builds": []
+      },
+      {
+        "seed": 20261267,
+        "cash_fail": false,
+        "rate_fail": true,
+        "accepted_share": 0.9848484848484849,
+        "n_accepted": 780,
+        "n_candidates": 792,
+        "no_plan": false,
+        "chosen_cid": 0,
+        "chosen_builds": []
+      },
+      {
+        "seed": 20261268,
+        "cash_fail": false,
+        "rate_fail": true,
+        "accepted_share": 0.9848484848484849,
+        "n_accepted": 780,
+        "n_candidates": 792,
+        "no_plan": false,
+        "chosen_cid": 0,
+        "chosen_builds": []
+      },
+      {
+        "seed": 20261269,
+        "cash_fail": false,
+        "rate_fail": true,
+        "accepted_share": 0.9848484848484849,
+        "n_accepted": 780,
+        "n_candidates": 792,
+        "no_plan": false,
+        "chosen_cid": 0,
+        "chosen_builds": []
+      }
+    ],
+    "C": [
+      {
+        "seed": 20261220,
+        "cash_fail": false,
+        "rate_fail": false,
+        "accepted_share": 0.007575757575757576,
+        "n_accepted": 6,
+        "n_candidates": 792,
+        "no_plan": false,
+        "chosen_cid": 355,
+        "chosen_builds": [
+          "small_1",
+          "small_2",
+          "small_3"
+        ]
+      },
+      {
+        "seed": 20261221,
+        "cash_fail": false,
+        "rate_fail": false,
+        "accepted_share": 0.005050505050505051,
+        "n_accepted": 4,
+        "n_candidates": 792,
+        "no_plan": false,
+        "chosen_cid": 574,
+        "chosen_builds": [
+          "small_2",
+          "small_3",
+          "subthz_3"
+        ]
+      },
+      {
+        "seed": 20261222,
+        "cash_fail": false,
+        "rate_fail": false,
+        "accepted_share": 0.003787878787878788,
+        "n_accepted": 3,
+        "n_candidates": 792,
+        "no_plan": false,
+        "chosen_cid": 358,
+        "chosen_builds": [
+          "small_1",
+          "small_2",
+          "small_3"
+        ]
+      },
+      {
+        "seed": 20261223,
+        "cash_fail": false,
+        "rate_fail": false,
+        "accepted_share": 0.003787878787878788,
+        "n_accepted": 3,
+        "n_candidates": 792,
+        "no_plan": false,
+        "chosen_cid": 430,
+        "chosen_builds": [
+          "small_1",
+          "small_3",
+          "subthz_1"
+        ]
+      },
+      {
+        "seed": 20261224,
+        "cash_fail": false,
+        "rate_fail": false,
+        "accepted_share": 0.003787878787878788,
+        "n_accepted": 3,
+        "n_candidates": 792,
+        "no_plan": false,
+        "chosen_cid": 535,
+        "chosen_builds": [
+          "small_2",
+          "small_3",
+          "subthz_0"
+        ]
+      },
+      {
+        "seed": 20261225,
+        "cash_fail": false,
+        "rate_fail": false,
+        "accepted_share": 0.008838383838383838,
+        "n_accepted": 7,
+        "n_candidates": 792,
+        "no_plan": false,
+        "chosen_cid": 562,
+        "chosen_builds": [
+          "small_2",
+          "small_3",
+          "subthz_2"
+        ]
+      },
+      {
+        "seed": 20261226,
+        "cash_fail": false,
+        "rate_fail": false,
+        "accepted_share": 0.0025252525252525255,
+        "n_accepted": 2,
+        "n_candidates": 792,
+        "no_plan": false,
+        "chosen_cid": 568,
+        "chosen_builds": [
+          "small_2",
+          "small_3",
+          "subthz_3"
+        ]
+      },
+      {
+        "seed": 20261227,
+        "cash_fail": false,
+        "rate_fail": false,
+        "accepted_share": 0.005050505050505051,
+        "n_accepted": 4,
+        "n_candidates": 792,
+        "no_plan": false,
+        "chosen_cid": 355,
+        "chosen_builds": [
+          "small_1",
+          "small_2",
+          "small_3"
+        ]
+      },
+      {
+        "seed": 20261228,
+        "cash_fail": false,
+        "rate_fail": false,
+        "accepted_share": 0.006313131313131313,
+        "n_accepted": 5,
+        "n_candidates": 792,
+        "no_plan": false,
+        "chosen_cid": 427,
+        "chosen_builds": [
+          "small_1",
+          "small_3",
+          "subthz_1"
+        ]
+      },
+      {
+        "seed": 20261229,
+        "cash_fail": false,
+        "rate_fail": false,
+        "accepted_share": 0.0025252525252525255,
+        "n_accepted": 2,
+        "n_candidates": 792,
+        "no_plan": false,
+        "chosen_cid": 358,
+        "chosen_builds": [
+          "small_1",
+          "small_2",
+          "small_3"
+        ]
+      },
+      {
+        "seed": 20261230,
+        "cash_fail": false,
+        "rate_fail": false,
+        "accepted_share": 0.007575757575757576,
+        "n_accepted": 6,
+        "n_candidates": 792,
+        "no_plan": false,
+        "chosen_cid": 418,
+        "chosen_builds": [
+          "small_1",
+          "small_3",
+          "subthz_0"
+        ]
+      },
+      {
+        "seed": 20261231,
+        "cash_fail": false,
+        "rate_fail": false,
+        "accepted_share": 0.006313131313131313,
+        "n_accepted": 5,
+        "n_candidates": 792,
+        "no_plan": false,
+        "chosen_cid": 355,
+        "chosen_builds": [
+          "small_1",
+          "small_2",
+          "small_3"
+        ]
+      },
+      {
+        "seed": 20261232,
+        "cash_fail": false,
+        "rate_fail": false,
+        "accepted_share": 0.007575757575757576,
+        "n_accepted": 6,
+        "n_candidates": 792,
+        "no_plan": false,
+        "chosen_cid": 358,
+        "chosen_builds": [
+          "small_1",
+          "small_2",
+          "small_3"
+        ]
+      },
+      {
+        "seed": 20261233,
+        "cash_fail": false,
+        "rate_fail": false,
+        "accepted_share": 0.006313131313131313,
+        "n_accepted": 5,
+        "n_candidates": 792,
+        "no_plan": false,
+        "chosen_cid": 358,
+        "chosen_builds": [
+          "small_1",
+          "small_2",
+          "small_3"
+        ]
+      },
+      {
+        "seed": 20261234,
+        "cash_fail": false,
+        "rate_fail": false,
+        "accepted_share": 0.005050505050505051,
+        "n_accepted": 4,
+        "n_candidates": 792,
+        "no_plan": false,
+        "chosen_cid": 358,
+        "chosen_builds": [
+          "small_1",
+          "small_2",
+          "small_3"
+        ]
+      },
+      {
+        "seed": 20261235,
+        "cash_fail": false,
+        "rate_fail": false,
+        "accepted_share": 0.003787878787878788,
+        "n_accepted": 3,
+        "n_candidates": 792,
+        "no_plan": false,
+        "chosen_cid": 358,
+        "chosen_builds": [
+          "small_1",
+          "small_2",
+          "small_3"
+        ]
+      },
+      {
+        "seed": 20261236,
+        "cash_fail": false,
+        "rate_fail": false,
+        "accepted_share": 0.007575757575757576,
+        "n_accepted": 6,
+        "n_candidates": 792,
+        "no_plan": false,
+        "chosen_cid": 379,
+        "chosen_builds": [
+          "small_1",
+          "small_2",
+          "subthz_1"
+        ]
+      },
+      {
+        "seed": 20261237,
+        "cash_fail": false,
+        "rate_fail": false,
+        "accepted_share": 0.010101010101010102,
+        "n_accepted": 8,
+        "n_candidates": 792,
+        "no_plan": false,
+        "chosen_cid": 352,
+        "chosen_builds": [
+          "small_1",
+          "small_2",
+          "small_3"
+        ]
+      },
+      {
+        "seed": 20261238,
+        "cash_fail": false,
+        "rate_fail": false,
+        "accepted_share": 0.006313131313131313,
+        "n_accepted": 5,
+        "n_candidates": 792,
+        "no_plan": false,
+        "chosen_cid": 352,
+        "chosen_builds": [
+          "small_1",
+          "small_2",
+          "small_3"
+        ]
+      },
+      {
+        "seed": 20261239,
+        "cash_fail": false,
+        "rate_fail": false,
+        "accepted_share": 0.006313131313131313,
+        "n_accepted": 5,
+        "n_candidates": 792,
+        "no_plan": false,
+        "chosen_cid": 367,
+        "chosen_builds": [
+          "small_1",
+          "small_2",
+          "subthz_0"
+        ]
+      },
+      {
+        "seed": 20261240,
+        "cash_fail": false,
+        "rate_fail": false,
+        "accepted_share": 0.006313131313131313,
+        "n_accepted": 5,
+        "n_candidates": 792,
+        "no_plan": false,
+        "chosen_cid": 355,
+        "chosen_builds": [
+          "small_1",
+          "small_2",
+          "small_3"
+        ]
+      },
+      {
+        "seed": 20261241,
+        "cash_fail": false,
+        "rate_fail": false,
+        "accepted_share": 0.008838383838383838,
+        "n_accepted": 7,
+        "n_candidates": 792,
+        "no_plan": false,
+        "chosen_cid": 358,
+        "chosen_builds": [
+          "small_1",
+          "small_2",
+          "small_3"
+        ]
+      },
+      {
+        "seed": 20261242,
+        "cash_fail": false,
+        "rate_fail": false,
+        "accepted_share": 0.003787878787878788,
+        "n_accepted": 3,
+        "n_candidates": 792,
+        "no_plan": false,
+        "chosen_cid": 355,
+        "chosen_builds": [
+          "small_1",
+          "small_2",
+          "small_3"
+        ]
+      },
+      {
+        "seed": 20261243,
+        "cash_fail": false,
+        "rate_fail": false,
+        "accepted_share": 0.005050505050505051,
+        "n_accepted": 4,
+        "n_candidates": 792,
+        "no_plan": false,
+        "chosen_cid": 355,
+        "chosen_builds": [
+          "small_1",
+          "small_2",
+          "small_3"
+        ]
+      },
+      {
+        "seed": 20261244,
+        "cash_fail": false,
+        "rate_fail": false,
+        "accepted_share": 0.005050505050505051,
+        "n_accepted": 4,
+        "n_candidates": 792,
+        "no_plan": false,
+        "chosen_cid": 355,
+        "chosen_builds": [
+          "small_1",
+          "small_2",
+          "small_3"
+        ]
+      },
+      {
+        "seed": 20261245,
+        "cash_fail": false,
+        "rate_fail": false,
+        "accepted_share": 0.008838383838383838,
+        "n_accepted": 7,
+        "n_candidates": 792,
+        "no_plan": false,
+        "chosen_cid": 454,
+        "chosen_builds": [
+          "small_1",
+          "small_3",
+          "subthz_3"
+        ]
+      },
+      {
+        "seed": 20261246,
+        "cash_fail": false,
+        "rate_fail": false,
+        "accepted_share": 0.006313131313131313,
+        "n_accepted": 5,
+        "n_candidates": 792,
+        "no_plan": false,
+        "chosen_cid": 418,
+        "chosen_builds": [
+          "small_1",
+          "small_3",
+          "subthz_0"
+        ]
+      },
+      {
+        "seed": 20261247,
+        "cash_fail": false,
+        "rate_fail": false,
+        "accepted_share": 0.007575757575757576,
+        "n_accepted": 6,
+        "n_candidates": 792,
+        "no_plan": false,
+        "chosen_cid": 358,
+        "chosen_builds": [
+          "small_1",
+          "small_2",
+          "small_3"
+        ]
+      },
+      {
+        "seed": 20261248,
+        "cash_fail": false,
+        "rate_fail": false,
+        "accepted_share": 0.008838383838383838,
+        "n_accepted": 7,
+        "n_candidates": 792,
+        "no_plan": false,
+        "chosen_cid": 355,
+        "chosen_builds": [
+          "small_1",
+          "small_2",
+          "small_3"
+        ]
+      },
+      {
+        "seed": 20261249,
+        "cash_fail": false,
+        "rate_fail": false,
+        "accepted_share": 0.006313131313131313,
+        "n_accepted": 5,
+        "n_candidates": 792,
+        "no_plan": false,
+        "chosen_cid": 358,
+        "chosen_builds": [
+          "small_1",
+          "small_2",
+          "small_3"
+        ]
+      },
+      {
+        "seed": 20261250,
+        "cash_fail": false,
+        "rate_fail": false,
+        "accepted_share": 0.005050505050505051,
+        "n_accepted": 4,
+        "n_candidates": 792,
+        "no_plan": false,
+        "chosen_cid": 358,
+        "chosen_builds": [
+          "small_1",
+          "small_2",
+          "small_3"
+        ]
+      },
+      {
+        "seed": 20261251,
+        "cash_fail": false,
+        "rate_fail": false,
+        "accepted_share": 0.005050505050505051,
+        "n_accepted": 4,
+        "n_candidates": 792,
+        "no_plan": false,
+        "chosen_cid": 358,
+        "chosen_builds": [
+          "small_1",
+          "small_2",
+          "small_3"
+        ]
+      },
+      {
+        "seed": 20261252,
+        "cash_fail": false,
+        "rate_fail": false,
+        "accepted_share": 0.006313131313131313,
+        "n_accepted": 5,
+        "n_candidates": 792,
+        "no_plan": false,
+        "chosen_cid": 358,
+        "chosen_builds": [
+          "small_1",
+          "small_2",
+          "small_3"
+        ]
+      },
+      {
+        "seed": 20261253,
+        "cash_fail": false,
+        "rate_fail": false,
+        "accepted_share": 0.005050505050505051,
+        "n_accepted": 4,
+        "n_candidates": 792,
+        "no_plan": false,
+        "chosen_cid": 352,
+        "chosen_builds": [
+          "small_1",
+          "small_2",
+          "small_3"
+        ]
+      },
+      {
+        "seed": 20261254,
+        "cash_fail": false,
+        "rate_fail": false,
+        "accepted_share": 0.007575757575757576,
+        "n_accepted": 6,
+        "n_candidates": 792,
+        "no_plan": false,
+        "chosen_cid": 394,
+        "chosen_builds": [
+          "small_1",
+          "small_2",
+          "subthz_2"
+        ]
+      },
+      {
+        "seed": 20261255,
+        "cash_fail": false,
+        "rate_fail": false,
+        "accepted_share": 0.007575757575757576,
+        "n_accepted": 6,
+        "n_candidates": 792,
+        "no_plan": false,
+        "chosen_cid": 358,
+        "chosen_builds": [
+          "small_1",
+          "small_2",
+          "small_3"
+        ]
+      },
+      {
+        "seed": 20261256,
+        "cash_fail": false,
+        "rate_fail": false,
+        "accepted_share": 0.003787878787878788,
+        "n_accepted": 3,
+        "n_candidates": 792,
+        "no_plan": false,
+        "chosen_cid": 358,
+        "chosen_builds": [
+          "small_1",
+          "small_2",
+          "small_3"
+        ]
+      },
+      {
+        "seed": 20261257,
+        "cash_fail": false,
+        "rate_fail": false,
+        "accepted_share": 0.011363636363636364,
+        "n_accepted": 9,
+        "n_candidates": 792,
+        "no_plan": false,
+        "chosen_cid": 355,
+        "chosen_builds": [
+          "small_1",
+          "small_2",
+          "small_3"
+        ]
+      },
+      {
+        "seed": 20261258,
+        "cash_fail": false,
+        "rate_fail": false,
+        "accepted_share": 0.005050505050505051,
+        "n_accepted": 4,
+        "n_candidates": 792,
+        "no_plan": false,
+        "chosen_cid": 355,
+        "chosen_builds": [
+          "small_1",
+          "small_2",
+          "small_3"
+        ]
+      },
+      {
+        "seed": 20261259,
+        "cash_fail": false,
+        "rate_fail": false,
+        "accepted_share": 0.006313131313131313,
+        "n_accepted": 5,
+        "n_candidates": 792,
+        "no_plan": false,
+        "chosen_cid": 358,
+        "chosen_builds": [
+          "small_1",
+          "small_2",
+          "small_3"
+        ]
+      },
+      {
+        "seed": 20261260,
+        "cash_fail": false,
+        "rate_fail": false,
+        "accepted_share": 0.0025252525252525255,
+        "n_accepted": 2,
+        "n_candidates": 792,
+        "no_plan": false,
+        "chosen_cid": 352,
+        "chosen_builds": [
+          "small_1",
+          "small_2",
+          "small_3"
+        ]
+      },
+      {
+        "seed": 20261261,
+        "cash_fail": false,
+        "rate_fail": false,
+        "accepted_share": 0.003787878787878788,
+        "n_accepted": 3,
+        "n_candidates": 792,
+        "no_plan": false,
+        "chosen_cid": 538,
+        "chosen_builds": [
+          "small_2",
+          "small_3",
+          "subthz_0"
+        ]
+      },
+      {
+        "seed": 20261262,
+        "cash_fail": false,
+        "rate_fail": false,
+        "accepted_share": 0.0025252525252525255,
+        "n_accepted": 2,
+        "n_candidates": 792,
+        "no_plan": false,
+        "chosen_cid": 358,
+        "chosen_builds": [
+          "small_1",
+          "small_2",
+          "small_3"
+        ]
+      },
+      {
+        "seed": 20261263,
+        "cash_fail": false,
+        "rate_fail": false,
+        "accepted_share": 0.008838383838383838,
+        "n_accepted": 7,
+        "n_candidates": 792,
+        "no_plan": false,
+        "chosen_cid": 406,
+        "chosen_builds": [
+          "small_1",
+          "small_2",
+          "subthz_3"
+        ]
+      },
+      {
+        "seed": 20261264,
+        "cash_fail": false,
+        "rate_fail": false,
+        "accepted_share": 0.006313131313131313,
+        "n_accepted": 5,
+        "n_candidates": 792,
+        "no_plan": false,
+        "chosen_cid": 358,
+        "chosen_builds": [
+          "small_1",
+          "small_2",
+          "small_3"
+        ]
+      },
+      {
+        "seed": 20261265,
+        "cash_fail": false,
+        "rate_fail": false,
+        "accepted_share": 0.003787878787878788,
+        "n_accepted": 3,
+        "n_candidates": 792,
+        "no_plan": false,
+        "chosen_cid": 352,
+        "chosen_builds": [
+          "small_1",
+          "small_2",
+          "small_3"
+        ]
+      },
+      {
+        "seed": 20261266,
+        "cash_fail": false,
+        "rate_fail": false,
+        "accepted_share": 0.005050505050505051,
+        "n_accepted": 4,
+        "n_candidates": 792,
+        "no_plan": false,
+        "chosen_cid": 574,
+        "chosen_builds": [
+          "small_2",
+          "small_3",
+          "subthz_3"
+        ]
+      },
+      {
+        "seed": 20261267,
+        "cash_fail": false,
+        "rate_fail": false,
+        "accepted_share": 0.005050505050505051,
+        "n_accepted": 4,
+        "n_candidates": 792,
+        "no_plan": false,
+        "chosen_cid": 400,
+        "chosen_builds": [
+          "small_1",
+          "small_2",
+          "subthz_3"
+        ]
+      },
+      {
+        "seed": 20261268,
+        "cash_fail": false,
+        "rate_fail": false,
+        "accepted_share": 0.006313131313131313,
+        "n_accepted": 5,
+        "n_candidates": 792,
+        "no_plan": false,
+        "chosen_cid": 418,
+        "chosen_builds": [
+          "small_1",
+          "small_3",
+          "subthz_0"
+        ]
+      },
+      {
+        "seed": 20261269,
+        "cash_fail": false,
+        "rate_fail": false,
+        "accepted_share": 0.0025252525252525255,
+        "n_accepted": 2,
+        "n_candidates": 792,
+        "no_plan": false,
+        "chosen_cid": 355,
+        "chosen_builds": [
+          "small_1",
+          "small_2",
+          "small_3"
+        ]
+      }
+    ]
+  }
+}
