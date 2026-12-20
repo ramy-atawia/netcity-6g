@@ -1,0 +1,72 @@
+{
+  "campaign_id": "paper2-te-ndt-abc-v1",
+  "n_runs": 50,
+  "seed_base": 20261220,
+  "mean_band": 0.01,
+  "horizon_days": 14,
+  "slots_per_day": 8,
+  "geometry": {
+    "n_blocks": 9,
+    "block_spacing_m": 100.0,
+    "population_per_block": 120
+  },
+  "candidates": {
+    "macro": {"n": 1, "freq_ghz": 3.5, "build_cost": 80000, "fixed_opex": 400, "p_max_w": 40.0, "bw_mhz": 100},
+    "small": {"n": 4, "freq_ghz": 28.0, "build_cost": 25000, "fixed_opex": 120, "p_max_w": 5.0, "bw_mhz": 200},
+    "subthz": {"n": 4, "freq_ghz": 140.0, "build_cost": 35000, "fixed_opex": 150, "p_max_w": 1.0, "bw_mhz": 400}
+  },
+  "initial": {
+    "cash": 200000,
+    "subscribers": 800,
+    "installed": ["macro_0", "small_0"]
+  },
+  "caps": {
+    "q_min": 0.85,
+    "e_max_j": 1.2e9,
+    "r_ho_max": 0.15,
+    "latency_ms": 20.0,
+    "rate_urllc_mbps": 1.0
+  },
+  "prices": {
+    "rho": 0.02,
+    "eta_per_j": 5.0e-8,
+    "salvage_alpha": 0.4
+  },
+  "churn": {
+    "delta_m_scale": 25.0,
+    "logistic_steepness": 8.0,
+    "new_market_per_day": 5.0,
+    "exit_per_day": 2.0
+  },
+  "rival": {
+    "q_riv_start": 0.80,
+    "q_riv_end": 0.92
+  },
+  "demand": {
+    "bytes_per_sub_day_start": 2.0e9,
+    "bytes_per_sub_day_end": 3.2e9
+  },
+  "power_levels": [0.25, 0.5, 0.75, 1.0],
+  "spectrum_splits": [[0.5, 0.5], [0.7, 0.3], [0.3, 0.7]],
+  "conditions": ["A", "B", "C"],
+  "metrics": ["cash_fail_share", "rate_fail_share", "accepted_share"],
+  "scenarios": ["S1_short_list", "S2_long_horizon", "S3_more_blocks"],
+  "scenario_overrides": {
+    "S1_short_list": {},
+    "S2_long_horizon": {"horizon_days": 30},
+    "S3_more_blocks": {"geometry": {"n_blocks": 16, "block_spacing_m": 100.0, "population_per_block": 120}}
+  },
+  "do_not_fill_letter_tables": true,
+  "output_schema": {
+    "alt": "string",
+    "scenario": "string",
+    "n_runs": "int",
+    "conditions": {
+      "A": {"cash_fail_share": "float", "rate_fail_share": "float", "accepted_share": "float"},
+      "B": {"cash_fail_share": "float", "rate_fail_share": "float", "accepted_share": "float"},
+      "C": {"cash_fail_share": "float", "rate_fail_share": "float", "accepted_share": "float"}
+    },
+    "within_1pct_band": "bool",
+    "notes": "string"
+  }
+}
