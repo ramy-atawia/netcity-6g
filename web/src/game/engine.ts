@@ -253,9 +253,9 @@ export function evaluate(g: GameState): Evaluation {
   let traffic = 0;
   const tiles: TileEval[] = g.tiles.map((t, i) => {
     if (!isLand(t.zone)) return { served: 0, demand: 0, income: 0 };
-    let unserved = 1;
-    for (const s of covering[i]) unserved *= 1 - (serveFrac.get(s.id) ?? 0);
-    const served = covering[i].length ? 1 - unserved : 0;
+    const served = covering[i].length
+      ? covering[i].reduce((sum, s) => sum + (serveFrac.get(s.id) ?? 0), 0) / covering[i].length
+      : 0;
     const inc = ((t.pop * TAX_PER_PERSON[t.zone] * params.taxScale) / 24) * mult[i] * served * served;
     income += inc;
     population += t.pop;

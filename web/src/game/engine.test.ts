@@ -125,3 +125,22 @@ test("overlapping sites share a tile's demand instead of double-counting it", ()
   assert.ok(Math.abs(a - b) < 1e-6, `one=${a} sum=${b}`);
   assert.ok(two.sites.get(1)!.load < a * 0.75);
 });
+
+test("overlapping capacity-limited sites serve only their allocated share of demand", () => {
+  const g = newGame();
+  const target = idx(7, 4);
+  const tiles = g.tiles.map((t, i) => ({ ...t, pop: i === target ? 2_000 : 0 }));
+  const crowded = {
+    ...g,
+    tiles,
+    sites: [
+      { id: 1, type: "small" as const, x: 7, y: 4, wear: 0 },
+      { id: 2, type: "small" as const, x: 7, y: 4, wear: 0 },
+    ],
+  };
+  const ev = evaluate(crowded);
+  const demand = ev.tiles[target].demand;
+  const expectedServed = Math.min(1, (2 * SITES.small.capacity) / demand);
+  assert.ok(Math.abs(ev.tiles[target].served - expectedServed) < 1e-6,
+    `served=${ev.tiles[target].served} expected=${expectedServed}`);
+});
