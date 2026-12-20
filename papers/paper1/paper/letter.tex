@@ -1,0 +1,572 @@
+\documentclass[journal]{IEEEtran}
+\usepackage{amsmath,amsfonts,graphicx}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,fit,calc}
+
+\newcommand{\tbd}[1]{\textit{[TBD: #1]}}
+\newcommand{\gap}{\textit{TBD}}
+
+\begin{document}
+
+\title{Multi-Timescale Agentic Experimentation\\
+for Scalable Network Digital-Twin Decisions}
+
+\author{Ramy~Atawia%
+\thanks{Draft. Every quantity marked TBD is unfilled on purpose.
+The measurement rules are fixed in Section~\ref{sec:eval}.
+The campaign that fills them is specified in the companion validation plan.}}
+
+\markboth{IEEE Communications Letters (draft)}%
+{Atawia: Multi-Timescale Agentic Experimentation}
+
+\maketitle
+
+\begin{abstract}
+Network digital twin (NDT) studies have promised that a resource allocation can be tested before it is applied on the operating network.
+These gains were attained while presuming one time horizon and one network digital twin (NDT) fidelity for every candidate.
+A formulation that chooses both is of paramount importance, because the candidate count grows with the cells, the users, and the radio parameters.
+However, one detailed model cannot serve a time slot and a plan whose horizon covers years.
+For instance, ten thousand candidates at thirty seconds each require about eighty-three hours.
+In this letter, we tackle this problem and define an operator agent, a closed-loop NDT controller, for dual-timescale resource allocation.
+The agent collects the network state, and a language model proposes the next allocation without applying it.
+Each candidate is then tested on the NDT, where a numerical solver checks feasibility against the declared constraints.
+Only the allocation selected by that joint evaluation is applied on the network.
+Three conditions share one objective and one budget: exhaustive search, a language model with no solver, and the proposed framework.
+A fourth condition locks the NDT fidelity, so the gain of choosing the time horizon can be separated.
+The campaign has not been run, so every measured value in this letter is left blank on purpose.
+\end{abstract}
+
+\begin{IEEEkeywords}
+6G, network digital twins, language models, numerical optimization, multi-timescale decisions, heterogeneous networks.
+\end{IEEEkeywords}
+
+\section{Introduction}
+\label{sec:intro}
+
+\IEEEPARstart{N}{etwork} digital twins (NDTs) have been proposed so that a resource allocation can be tested on a copy of the network before that allocation is applied.
+The scheduler updates the radio resources on a time slot of a few milliseconds, while handover margins are held over seconds.
+Spectrum shares are planned over hours and days, and the number and the locations of the base stations are planned over months and years.
+An NDT that uses one fidelity for every one of these decisions has been reported to protect quality of service before the allocation reaches the operating network.
+Such a test is of paramount importance, because a model that is detailed enough for the scheduler is too costly for a time horizon that covers years.
+An exhaustive search of that model does not finish inside the time available to the operator.
+For instance, ten thousand candidate allocations at thirty seconds each require about eighty-three hours, and this count covers one traffic and mobility scenario only.
+The number of candidates also grows with the number of cells, the number of users, and the radio parameters, including transmit power, association, and handover parameters (hysteresis, time-to-trigger, and A3 offset).
+Simulating every packet over a five-year plan does not produce a better site plan, yet one search grid still treats the next handover and the next spectrum plan as the same experiment.
+However, these reported gains assume one time horizon and one NDT fidelity for every candidate.
+
+With that assumption, a quality-of-service guarantee is not available once the horizon and the model are allowed to change.
+A language model that is asked to return the resource allocation can read the objective and can propose a new allocation after each NDT result.
+It does not check the constraints, and it does not establish that the returned allocation is feasible or optimal.
+A numerical solver searches only the feasible set of the problem it is given, so it cannot choose the time horizon or the NDT fidelity on its own.
+Prior predictive resource allocation already separated a stochastic formulation from the numerical solver under uncertainty in the predicted rates~\cite{atawia2018robust}.
+Other systems ask a language model to write a mixed-integer formulation and then call a solver, yet that formulation and the NDT fidelity are fixed in advance~\cite{ahmaditeshnizi2023optimus}.
+Surveys report models that output network actions or optimization code, and they do not decide how many runs to spend on each time horizon~\cite{guo2025llmdt,wei2025llmwireless}.
+Sequential design allocates a limited number of costly evaluations only after the decision variables have already been fixed~\cite{jones1998ego,shahriari2016bo}.
+For instance, the open choice is which variables and which NDT fidelity those evaluations should use.
+In this letter, we tackle this problem and define an operator agent.
+The contributions are summarized as follows:
+\begin{enumerate}
+\item We formulate the cost of an NDT decision as the joint cost of computation, the number of candidates, and the time horizon. The experiment specification chooses the decision set, the horizon, and the NDT fidelity together, and a campaign budget is the sum of those costs. This is unlike a fixed grid, which spends the same fidelity on every question.
+\item We define the operator agent. The language model reads the collected state and proposes the next resource allocation. Before any allocation is applied, the NDT tests the candidates, and the language model and the numerical solver evaluate that test together. Only the selected feasible allocation is applied on the network.
+\item We define three conditions and three hypotheses under one objective and one budget. Exhaustive search, a language model with no solver, and the proposed agent are the primary conditions. A fourth condition locks the NDT fidelity. Measured values stay blank until the campaign is run.
+\end{enumerate}
+The letter is organized as follows.
+Section~\ref{sec:framework} presents the system model and the operator-agent framework.
+Section~\ref{sec:hierarchy} places one objective on three time horizons.
+Section~\ref{sec:scale} counts the fast and slow candidates and compares published benchmark accuracy.
+Section~\ref{sec:protocol} states the three conditions and the hypotheses.
+Section~\ref{sec:eval} states the performance measures that the campaign will fill.
+Section~\ref{sec:conclusion} concludes.
+
+\section{Framework}
+\label{sec:framework}
+
+\subsection{Operator agent}
+In this section, the operator agent is the closed-loop NDT process that collects state and returns one feasible allocation.
+The collected data are the network state, the users, the radio resources, and the measured performance on the operating network.
+A language model uses these data to propose the next resource-allocation candidates, and it does not apply those candidates.
+Before a decision is applied, each candidate is tested on the NDT at the fidelity named in the specification.
+The language model reads the objective, the constraints, and the NDT results, and it proposes the next candidate from that record.
+The numerical solver searches the feasible set of the candidate and checks the constraints that the specification declared.
+The allocation selected by this joint evaluation is the only allocation applied on the network.
+Fig.~\ref{fig:agent} shows this loop.
+
+\begin{figure*}[!t]
+\centering
+\begin{tikzpicture}[
+    font=\footnotesize,
+    block/.style={draw, thick, align=center, minimum height=11mm, inner sep=3pt, text width=28mm},
+    inner/.style={draw, align=center, minimum height=9mm, inner sep=2pt, text width=34mm},
+    flow/.style={-{Stealth[length=2.2mm]}, thick}
+  ]
+  \node[block] (net) at (0,0) {Operating\\ network};
+  \node[block] (col) at (4.3,0) {Collect\\ data};
+  \node[block, text width=34mm] (llm) at (8.9,0) {Language model\\ reasons on the\\ next decision};
+  \node[inner] (ndt) at (14.2,0.72) {NDT\\ tests each decision};
+  \node[inner] (mix) at (14.2,-0.72) {Language model\\ and numerical solver};
+  \node[draw, thick, inner sep=2.6mm, fit=(ndt)(mix)] (box) {};
+  \node[anchor=south, inner sep=2pt] at (box.north) {Evaluate before apply};
+  \node[block, text width=32mm] (app) at (4.3,-3.15) {Apply the selected\\ allocation};
+
+  \draw[flow] (net) -- node[above, font=\scriptsize] {measurements} (col);
+  \draw[flow] (col) -- node[above, font=\scriptsize] {data} (llm);
+  \draw[flow] (llm.east) -- node[above, font=\scriptsize, align=center] {candidate\\ decisions} (box.west);
+  \draw[flow] (ndt) -- (mix);
+  \draw[flow] (box.south) -- ++(0,-0.55) -| node[pos=0.25, above, font=\scriptsize] {selected allocation} (app.east);
+  \draw[flow] (app.west) -- node[above, font=\scriptsize] {applied allocation} (app.west -| net.south) -- (net.south);
+\end{tikzpicture}
+\caption{The operator agent. Data are collected from the network. The language model reasons on the next decision. Each candidate is tested on the NDT before it is applied. The evaluation uses the language model and the numerical solver together.}
+\label{fig:agent}
+\end{figure*}
+
+\subsection{Loop}
+The operator agent follows
+\begin{equation}
+\begin{aligned}
+&\text{collect data}
+\rightarrow
+\text{reason}
+\rightarrow
+\text{test on the NDT}\\
+&\rightarrow
+\text{evaluate}
+\rightarrow
+\text{apply or repeat.}
+\end{aligned}
+\label{eq:loop}
+\end{equation}
+The language model proposes the candidate decisions, and the numerical solver evaluates the NDT tests against the constraints.
+The selected allocation is applied on the network only after that evaluation has accepted it.
+
+\subsection{State and experiment specification}
+The world state at time \(t\) is
+\begin{equation}
+S_t = \{N_t, U_t, C_t, E_t, A_t, R_t\},
+\label{eq:state}
+\end{equation}
+Here \(N_t\) is the network state, \(U_t\) is the users and their mobility, and \(C_t\) is the radio resources.
+\(E_t\) is the computing capacity at the base station and in the core, \(A_t\) is the service targets, and \(R_t\) is the measured indicators.
+An allocation \(x\) is scored by the NDT
+\begin{equation}
+y = F_{\phi}(S_t, x, \xi),
+\label{eq:ndtmap}
+\end{equation}
+where \(\phi\) is the fidelity and \(\xi\) is the exogenous uncertainty.
+The agent does not replace \(F_{\phi}\) by a learned surrogate.
+
+An experiment specification is
+\begin{equation}
+\mathcal{E} = (\mathcal{X}, \mathcal{T}, \phi, \mathcal{O}, \mathcal{U}),
+\label{eq:spec}
+\end{equation}
+\(\mathcal{X}\) is the decision set, \(\mathcal{T}\) is the time horizon and its resolution, and \(\phi\) is the fidelity.
+\(\mathcal{O}\) is the optimizer class, and \(\mathcal{U}\) is a scenario set, a robust set, or no uncertainty model.
+The normalized cost of one specification is
+\begin{equation}
+C(\mathcal{E}) = w(\phi)\,\tau(\mathcal{T}),
+\label{eq:cost}
+\end{equation}
+where the weights \(w\) and the durations \(\tau\) are measured once and then frozen before any method is compared.
+A campaign budget \(B\) is the sum of \(C(\mathcal{E})\) over the specifications that the agent issues.
+Elapsed time on one machine is reported beside \(C\), so those frozen weights can be checked.
+
+\subsection{Division of labor}
+Table~\ref{tab:roles} assigns each function to the component that can be checked on the experiment ledger.
+The language model may recommend the optimizer class \(\mathcal{O}\), and the numerical solver computes the point inside the declared feasible set.
+A typed schema rejects a specification that omits a named constraint or names a variable the NDT cannot set.
+A rejected specification consumes no NDT budget, and it counts against the agent in the formulation audit.
+
+\begin{table}[!t]
+\caption{Division of labor inside the operator agent. The applied allocation is the one selected after the NDT test.}
+\label{tab:roles}
+\centering
+\footnotesize
+\begin{tabular}{p{0.44\columnwidth}p{0.44\columnwidth}}
+\hline
+Function & Component \\
+\hline
+Read the objective, state hypotheses, choose the next specification, stop & Language model \\
+Declare variables, objective, constraints, and \(\mathcal{O}\) & Language model, schema-checked \\
+Search the declared feasible set & Numerical solver \\
+Apply dynamics at fidelity \(\phi\) & NDT \\
+Quantify uncertainty & Scenario or robust model, plus NDT seeds \\
+Store formulation, seed, solver status, indicators, violations & Experiment ledger \\
+\hline
+\end{tabular}
+\end{table}
+
+\subsection{Search when the objective depends on the NDT}
+Collect the simulation-dependent evaluations spent so far as \(D_k = \{(x_i, y_i)\}_{i=1}^{k}\).
+The next specification solves
+\begin{equation}
+\mathcal{E}_{k+1}
+=
+\arg\max_{\mathcal{E}}
+\mathcal{A}(\mathcal{E}\mid D_k)
+\quad
+\text{s.t.}
+\quad
+C(\mathcal{E}) \le B - \sum_{i=1}^{k} C(\mathcal{E}_i),
+\label{eq:acq}
+\end{equation}
+\(\mathcal{A}\) scores expected improvement of the scalarized objective, fewer constraint violations, or disagreement across fidelities.
+This letter does not select one acquisition rule, and the validation plan freezes the rule per experiment so the comparison can be rerun.
+The agent decides whether a sequential design is the right spend of the remaining budget.
+The acquisition rule only ranks candidates inside the spend the agent has already chosen.
+
+From one state the agent may test spectrum, handover, a service move between base stations, or their combination.
+Each fork is optimized by the numerical solver and then scored on the NDT.
+The ledger stores the initial state, the specification, the solver status, the seed, the fidelity, the indicators, the violations, and the stop-or-continue decision.
+A recommendation is one ledger entry, not a free-text proposal.
+
+\section{Multi-Timescale Hierarchy}
+\label{sec:hierarchy}
+
+This section places one congestion objective on three time horizons and three NDT fidelity levels, following a dual-timescale resource-management split~\cite{dualtimescale2016}.
+\(S^{\mathrm{fast}}\) is the physical-layer, medium-access, and radio-access state over milliseconds to seconds, scored at high fidelity.
+\(S^{\mathrm{mid}}\) is load, spectrum, and server placement over minutes to days, scored at medium fidelity.
+\(S^{\mathrm{slow}}\) is demand growth, base-station locations, and CAPEX over months to years, scored on a planning surrogate.
+A slow decision writes topology and budget constraints into the mid-horizon problem.
+A mid-horizon decision writes the configuration that the fast problem is then allowed to tune.
+The agent does not resimulate the slow model at packet resolution in order to justify one fast action.
+
+The optimizer class follows the time horizon rather than a single numerical method.
+Milliseconds to seconds use model-predictive control or a small nonlinear program over power, association, and handover.
+Minutes to hours use a stochastic program or a mixed-integer linear program over spectrum, slices, and service moves between base stations.
+Days use robust optimization of the configuration under a scenario set.
+Months to years use mixed-integer planning on a capacity and cost surrogate.
+The language model's step is to select that class: tomorrow's spectrum under uncertain traffic is a stochastic program on a coarse model, which is unlike another packet-level sweep.
+
+One downtown objective shows why the split changes the experiment the budget should buy.
+A ten-second question on handover parameters uses a radio-access simulator.
+A thirty-minute question on moving a service from one base station to another uses a network and computing model.
+A next-day question on rush-hour spectrum uses a demand forecast and a coarser network model.
+A six-month question on an additional server at a base station uses a capacity and location model.
+A five-year question on new base stations uses coverage, growth, and CAPEX.
+Packet simulation across those five years is not required.
+
+\section{Fast and Slow Time Scales}
+\label{sec:scale}
+
+This section fixes the combinatorial cost before any NDT run, so the count is not simulator elapsed time.
+Take \(N\) cells, ten users per cell, two slices, and a tree of links between neighboring cells.
+Transmit power is replaced by five levels in \([0.1, 1]\)~W, and spectrum is the pool-feasible allocation of four quanta, with cardinality \(\binom{4+2N}{2N}\).
+Hysteresis, time-to-trigger, and the A3 offset each have three levels on every link between neighboring cells.
+Association and the handover margins are the slow decision, and they are held while many time slots are served.
+Power and the spectrum split are the fast decision, and they are recomputed with association held fixed.
+The slow count is \(N^{10N}\times 3^{3(N-1)}\) for \(N\ge 2\), and it is one assignment at a single cell.
+The fast count is \(5^{N}\times\binom{4+2N}{2N}\).
+One cell therefore costs one slow evaluation and \(75\) fast evaluations.
+Two cells cost \(2^{20}\times 27 = 28\,311\,552\) slow evaluations and \(1\,750\) fast evaluations.
+The product, \(4.95\times 10^{10}\), is the bill for crossing every fast candidate with every slow candidate.
+A budget of \(10^{8}\) high-fidelity evaluations finishes the slow grid on two cells and the fast grid on six.
+This is unlike the product on two cells, which that budget does not finish.
+Fig.~\ref{fig:gridsize} is this count.
+
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=0.98\textwidth]{../analysis/figures/grid_vs_cells.pdf}
+\caption{Domain-feasible grid size against the number of cells.
+Left: association, handover on the tree, and the slow grid.
+Right: power, pool-feasible spectrum, and the fast grid.
+The dashed curve is the product of the fast and the slow grids.
+Ten users per cell.}
+\label{fig:gridsize}
+\end{figure*}
+
+Published accuracy of the three conditions is compared on one benchmark so that the instances match.
+NLCO builds each combinatorial problem in a small, a medium, and a large size, with 50 instances per size~\cite{jiang2026nlco}.
+A traveling-salesman instance has 5--10 cities, then 11--15, then 16--25, and knapsack, scheduling, and graph problems use the same three tiers.
+Exact accuracy is the fraction of instances whose decision matches the reference objective.
+That reference is Gurobi, LKH3, or CP-SAT, so the reference line in Fig.~\ref{fig:nlco} is 100\% by construction.
+Models that write the decision themselves fall from about 90\% on the small tier to 53--61\% on the large tier, and DeepSeek-V3.2 falls to 31\%.
+Asking the model to write solver code, published only for the large tier, lifts Gemini~3 Flash to 83.8\%, Claude Sonnet~4.5 to 80.9\%, and GPT-5.1 to 76.9\%.
+o4-mini stays at 56.5\% on that same large tier.
+These runs are not the wireless grid.
+Tables in Section~\ref{sec:eval} stay blank until the campaign executes the protocol on that grid.
+
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=0.86\textwidth]{../analysis/figures/three_options.pdf}
+\caption{Exact accuracy on the same NLCO instances.
+Circles: the model writes the decision.
+Squares: the model writes solver code, reported for the large tier only.
+The black line is the reference solver those answers are graded against.}
+\label{fig:nlco}
+\end{figure*}
+
+\section{Evaluation Protocol}
+\label{sec:protocol}
+
+This section states the shared 6G scenario, the three conditions, and the hypotheses the campaign can support or reject.
+The first domain is a 6G heterogeneous network.
+The tunable quantities are transmit power, user association, handover parameters, network-slice spectrum shares and, on slower time horizons, compute placement at the base station and candidate base stations.
+Every method minimizes the same scalar
+\begin{equation}
+J(x) = \alpha L_{\mathrm{P95}}(x) + \beta E(x) + \gamma P_{\mathrm{loss}}(x)
+\label{eq:obj}
+\end{equation}
+subject to caps on the 95th-percentile latency, packet loss, per-cell power, allocated bandwidth, and handover rate.
+The weights and the caps are fixed before any run, and they are shared by every condition.
+
+The three conditions share one NDT, one set of traces, and the objective in \eqref{eq:obj}.
+The radio parameters follow a published 6G heterogeneous-network scenario~\cite{fu2024hetnet}.
+Each base station has 100~MHz of bandwidth, a subcarrier spacing of 30~kHz, and 273 resource blocks, and the fast allocation is updated every 0.5~ms time slot.
+Association is held across those slots.
+A pico base station uses a 60~GHz carrier, a coverage of 100~m, and five power levels from 0.1~W to 1~W.
+Path loss follows the pico model in that scenario, and the small-scale fading is Rayleigh.
+The first scenario is one pico base station serving 4 users and then 8.
+The users request the uRLLC flow from that scenario: 1~Mb/s, a latency cap of 20~ms, a bit-error cap of \(10^{-6}\), and packets of 1000~bits.
+Users move on fixed urban paths at 25--40~km/h, so the received power changes along the trace.
+The decision uses the predicted rate, and the NDT scores the allocation with the measured rate.
+With one pico base station, association is fixed and there is no handover link, so the free decisions are the transmit power and the spectrum split.
+That grid has 75 candidates.
+Every figure is the average of 50 runs.
+The runs lie within 1\% of the displayed mean, so the interval is not plotted.
+Only the source of the allocation changes.
+
+\textit{A, exhaustive NDT evaluation.}
+Condition A uses no language model and no numerical solver.
+All 75 candidates are scored on the high-fidelity NDT, and the best feasible value is \(J^{\star}\).
+When a later scenario adds cells and the grid no longer fits in the budget, A scores \(B\) points from a fixed sample and does not adapt.
+
+\textit{B, language model only.}
+The model sees the state, the objective, the constraints, and the predicted rates, and it returns the power and the spectrum split.
+There is no numerical solver.
+The NDT scores every proposal at high fidelity, and a proposal that breaks a cap is a constraint violation.
+The 50 traces are the same traces used for A.
+
+\textit{C, operator agent.}
+The agent collects the measurements, and the language model writes the decision variables, the time horizon, the NDT fidelity, and the numerical method.
+The numerical solver searches that problem.
+When the solver is Gurobi, the duality gap is 0.01\%.
+The NDT tests each returned candidate before the allocation is applied, and the language model and the solver evaluate those tests together.
+The selected allocation is confirmed on the high-fidelity NDT in a pre-deployment verification step.
+The same problem is also solved by a guided heuristic, and the two execution times are recorded.
+
+\textit{C-flat.}
+The agent and the numerical solver are unchanged, and the NDT fidelity is locked to the high-fidelity NDT.
+C-flat is the control for the time-horizon comparison.
+It is not a fourth primary option.
+
+Every method must finish by paying for one high-fidelity confirmation of its recommended vector, and that confirmation is charged to \(B\).
+The reported objective is the confirmation outcome.
+A method that cannot afford confirmation has no feasible recommendation.
+A surrogate search helps only when it leaves budget for a confirmation that still holds.
+
+Let \(J^{\star}\) be the best feasible objective found by exhaustive high-fidelity evaluation on the small instance.
+Let \(B_{\delta}(M)\) be the normalized cost for method \(M\) to reach a feasible confirmed objective within relative gap \(\delta\) of \(J^{\star}\).
+
+\begin{itemize}
+\item \textbf{H1, efficiency.}
+On the small instance, \(B_{\delta}(C) < B_{\delta}(A)\) at \(\delta \in \{0.10, 0.05, 0.01\}\).
+On larger instances, where \(J^{\star}\) is unavailable, \(C\) dominates \(A\) on the curve of confirmed objective versus cost.
+\item \textbf{H2, reliability.}
+At equal cost, \(C\) has a lower constraint-violation rate than \(B\) and a better confirmed feasible objective.
+\item \textbf{H3, temporal scalability.}
+As the horizon moves from seconds to years, the extra cost \(C\) spends to hold a fixed gap grows more slowly than the extra cost \(C\textrm{-flat}\) spends.
+\end{itemize}
+
+Exhaustive search is expected to win if the budget covers the grid.
+The claim is about the budget at which a target quality first appears.
+
+\section{Performance Evaluation}
+\label{sec:eval}
+
+This section states what will be measured and leaves every number blank.
+No illustrative digits are inserted.
+
+\subsection{Instance ladder}
+The first scenario, S0, is the one-cell setup above, with 4 users and then 8, over 50 runs.
+Its 75-point grid is exhausted by A and supplies \(J^{\star}\).
+The next scenario, S1, keeps one cell and increases the number of users.
+A second sweep increases the variance of the Rayleigh fading, with 8 ultra-reliable users.
+Scenarios with more than one cell are not exhausted.
+At two cells the slow grid already has \(2.83\times 10^{7}\) candidates, so A scores only the budgeted sample.
+Tables report the average over the 50 runs.
+
+\subsection{Efficiency}
+Fig.~\ref{fig:budget} will show the average confirmed objective against normalized cost on S0 and on the user sweep for A, B, and C.
+Table~\ref{tab:h1} will list \(B_{\delta}\) and the confirmed objective at the full budget.
+H1 is supported on S0 only if the average \(B_{0.05}(C)\) lies below the average \(B_{0.05}(A)\) by more than the 1\% band of the runs.
+A smaller difference is reported as no efficiency gain.
+
+\begin{figure}[!t]
+\centering
+\fbox{\begin{minipage}{0.92\linewidth}
+\vspace{1.15cm}
+\centering
+\tbd{curves of confirmed objective versus normalized cost on S0 and S1}
+\vspace{1.15cm}
+\end{minipage}}
+\caption{Confirmed objective versus NDT evaluation budget. Unfilled until the campaign runs.}
+\label{fig:budget}
+\end{figure}
+
+\begin{table}[!t]
+\caption{H1. Cost to a relative gap of \(J^{\star}\), and confirmed objective at full budget. S0.}
+\label{tab:h1}
+\centering
+\footnotesize
+\begin{tabular}{lcccc}
+\hline
+Method & \(B_{0.10}\) & \(B_{0.05}\) & \(B_{0.01}\) & \(J(B)\) \\
+\hline
+A, exhaustive & \gap & \gap & \gap & \gap \\
+B, language model & \gap & \gap & \gap & \gap \\
+C, proposed & \gap & \gap & \gap & \gap \\
+\hline
+\end{tabular}
+\end{table}
+
+\subsection{Reliability}
+Fig.~\ref{fig:viol} will show the constraint-violation rate and the confirmed feasible objective at matched cost.
+Table~\ref{tab:h2} splits violations of intermediate proposals from violations of the final recommendation.
+H2 is supported if, at every budget in the predeclared grid, the average final violation rate of C is below that of B and the confirmed feasible objective of C is better.
+Condition A can be feasible by construction on its own grid.
+This is unlike B, which is the reliability baseline.
+
+\begin{figure}[!t]
+\centering
+\fbox{\begin{minipage}{0.92\linewidth}
+\vspace{1.05cm}
+\centering
+\tbd{violation rate and confirmed objective at equal cost, B against C}
+\vspace{1.05cm}
+\end{minipage}}
+\caption{Constraint reliability at matched budget. Unfilled until the campaign runs.}
+\label{fig:viol}
+\end{figure}
+
+\begin{table}[!t]
+\caption{H2. Violation rates and confirmed feasible objective at the full S0 budget.}
+\label{tab:h2}
+\centering
+\footnotesize
+\begin{tabular}{lccc}
+\hline
+Method & Proposal viol. & Final viol. & Feasible \(J\) \\
+\hline
+B, language model & \gap & \gap & \gap \\
+C, proposed & \gap & \gap & \gap \\
+\hline
+\end{tabular}
+\end{table}
+
+\subsection{Temporal scalability}
+The time horizons are handover over 10\,s, a service move between base stations over 30\,min, a spectrum plan over 24\,h, a server plan over 6\,months, and base-station deployment over 5\,years.
+The objective statement is shared, and the NDT fidelity follows Section~\ref{sec:hierarchy}.
+Fig.~\ref{fig:time} will plot the normalized cost of a fixed gap against the time horizon for C and for C-flat.
+Table~\ref{tab:h3} will list that cost ratio.
+H3 is supported if the average ratio of C-flat cost to C cost exceeds one at the two slowest horizons while the confirmation gap stays inside \(\delta\).
+A ratio near one means that choosing the time horizon did not reduce cost.
+
+\begin{figure}[!t]
+\centering
+\fbox{\begin{minipage}{0.92\linewidth}
+\vspace{1.05cm}
+\centering
+\tbd{cost to a fixed quality gap versus horizon, C against C-flat}
+\vspace{1.05cm}
+\end{minipage}}
+\caption{Temporal scalability. Unfilled until the campaign runs.}
+\label{fig:time}
+\end{figure}
+
+\begin{table}[!t]
+\caption{H3. Average ratio of C-flat cost to C cost. A ratio above one favors timescale selection.}
+\label{tab:h3}
+\centering
+\footnotesize
+\begin{tabular}{lc}
+\hline
+Horizon & Cost ratio \\
+\hline
+10\,s handover & \gap \\
+30\,min service move & \gap \\
+24\,h spectrum & \gap \\
+6\,month server plan & \gap \\
+5\,year deployment & \gap \\
+\hline
+\end{tabular}
+\end{table}
+
+\subsection{Claims this section will not make}
+Elapsed time on one machine is not the primary axis, because the fidelity weights would otherwise depend on the hardware.
+No city-scale deployment claim follows from S0 or from the user sweep.
+If the formulation audit finds that specifications often drop a constraint the objective named, the letter will cap its claim at the cases where the specification is valid.
+Those invalid specifications are reported, and they are not repaired after the curves are drawn.
+
+\section{Conclusion}
+\label{sec:conclusion}
+
+We defined an operator agent that collects the network state and proposes the next resource allocation with a language model.
+Before a decision is applied, each candidate is tested on the NDT, and a numerical solver checks the constraints of that candidate.
+The selected allocation is the only one applied on the operating network.
+The cost of a decision was formulated as the joint cost of computation, the number of candidates, and the time horizon.
+One cell costs 75 fast evaluations, while two cells cost \(2.83\times 10^{7}\) slow evaluations, and the product of the fast and slow grids at two cells is \(4.95\times 10^{10}\).
+A budget of \(10^{8}\) high-fidelity evaluations finishes the slow grid on two cells and does not finish that product.
+This is unlike a language model that returns the allocation directly, which does not check feasibility, and unlike a numerical solver that cannot choose the time horizon it was not given.
+On a published combinatorial benchmark, models that write the decision fall from about 90\% exact accuracy on the small tier to 53--61\% on the large tier.
+Asking the model to write solver code, reported for the large tier only, raises three of those models above 76\%.
+Those figures are not the wireless campaign.
+The wireless comparison that can support or reject the claim uses one 6G pico base station, 4 then 8 users, a 75-point grid, and the average of 50 runs within 1\% of the displayed mean.
+Conditions A, B, and C share that NDT, those traces, and the objective, and C-flat locks the NDT fidelity for the temporal claim.
+The result tables remain blank until that protocol is executed.
+Our future work on this letter is the campaign itself:
+\begin{enumerate}
+\item Run S0, the one-cell grid of 75 candidates, for 50 urban traces at 25--40~km/h, and fill the efficiency and reliability tables from the average.
+\item On two cells, where the slow grid has \(2.83\times 10^{7}\) candidates, score only the budgeted sample for A and record whether C reaches a confirmed feasible objective at lower cost.
+\item Repeat the slow horizons, from a 30-minute service move to a 5-year deployment, with C-flat locked to the high-fidelity NDT, and report the cost ratio.
+\end{enumerate}
+
+\begin{thebibliography}{9}
+
+\bibitem{atawia2018robust}
+R.~Atawia, H.~S. Hassanein, and A.~Noureldin,
+``Robust long-term predictive adaptive video streaming under wireless network uncertainties,''
+\emph{IEEE Trans. Wireless Commun.}, vol.~17, no.~2, pp.~1374--1388, Feb. 2018.
+
+\bibitem{ahmaditeshnizi2023optimus}
+A.~AhmadiTeshnizi, W.~Gao, and M.~Udell,
+``OptiMUS: Optimization modeling using MIP solvers and large language models,''
+arXiv:2310.06116, 2023.
+
+\bibitem{guo2025llmdt}
+Z.~Guo, F.~Tang, L.~Luo, M.~Zhao, and N.~Kato,
+``A survey on applications of large language model-driven digital twins for intelligent network optimization,''
+\emph{IEEE Commun. Surveys Tuts.}, 2025, doi: 10.1109/COMST.2025.3568637.
+
+\bibitem{wei2025llmwireless}
+B.~Wei \emph{et al.},
+``Large language models for next-generation wireless network management: A survey and tutorial,''
+arXiv:2509.05946, 2025.
+
+\bibitem{jones1998ego}
+D.~R. Jones, M.~Schonlau, and W.~J. Welch,
+``Efficient global optimization of expensive black-box functions,''
+\emph{J. Global Optim.}, vol.~13, no.~4, pp.~455--492, 1998.
+
+\bibitem{shahriari2016bo}
+B.~Shahriari, K.~Swersky, Z.~Wang, R.~P. Adams, and N.~de Freitas,
+``Taking the human out of the loop: A review of Bayesian optimization,''
+\emph{Proc. IEEE}, vol.~104, no.~1, pp.~148--175, Jan. 2016.
+
+\bibitem{fu2024hetnet}
+Y.~Fu and X.~Wang,
+``Joint user association and resource allocation for tailored {QoS} provisioning in {6G} {HetNets},''
+arXiv:2403.03492, 2024.
+
+\bibitem{jiang2026nlco}
+X.~Jiang, J.~Chen, C.~Zhang, J.~Gao, C.~Hu, C.~Zhang, Y.~Wu, and Y.~Zhang,
+``Reasoning in a combinatorial and constrained world: Benchmarking LLMs on natural-language combinatorial optimization,''
+arXiv:2602.02188, 2026.
+
+\bibitem{dualtimescale2016}
+L.~Du, E.~Bj\"ornson, and E.~G. Larsson,
+``Dual-timescale spectrum management in small-cell wireless networks,''
+arXiv:1604.02781, 2016.
+
+\end{thebibliography}
+
+\end{document}

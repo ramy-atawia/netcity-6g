@@ -1,0 +1,190 @@
+{
+  "scenario": {
+    "cell": "one 6G pico, 60 GHz, 100 m",
+    "bandwidth_mhz": 100,
+    "subcarrier_khz": 30,
+    "resource_blocks": 273,
+    "users": 4,
+    "trace_seed": 0,
+    "times_s": [
+      0.0,
+      0.5,
+      1.0,
+      1.5,
+      2.0
+    ],
+    "start_distance_m": [
+      15.0,
+      25.0,
+      40.0,
+      55.0
+    ],
+    "note": "One trace. Not the 50-run campaign."
+  },
+  "A": {
+    "ndt_calls": 75,
+    "n_feasible": 0,
+    "best_feasible": null,
+    "least_loss": {
+      "power_w": 0.55,
+      "k0": 1.0,
+      "k1": 3.0,
+      "feasible": false,
+      "p_loss": 0.1,
+      "l_p95_s": 0.0021790318531371283,
+      "energy_w": 0.55,
+      "J": 20.175370955594115,
+      "min_rate_bps": 396047.9897416725,
+      "option": "A"
+    }
+  },
+  "B": {
+    "ndt_calls": 5,
+    "a_priori_pick": "B5 reasoned pick",
+    "proposals": [
+      {
+        "power_w": 0.1,
+        "k0": 2.0,
+        "k1": 2.0,
+        "feasible": false,
+        "p_loss": 0.1,
+        "l_p95_s": 0.011947773920712626,
+        "energy_w": 0.1,
+        "J": 20.378433217621378,
+        "min_rate_bps": 72200.62564225729,
+        "option": "B",
+        "name": "B1 low power, equal split"
+      },
+      {
+        "power_w": 1.0,
+        "k0": 2.0,
+        "k1": 2.0,
+        "feasible": false,
+        "p_loss": 0.1,
+        "l_p95_s": 0.001207201452941528,
+        "energy_w": 1.0,
+        "J": 20.236216043588247,
+        "min_rate_bps": 715583.5677403786,
+        "option": "B",
+        "name": "B2 max power, equal split"
+      },
+      {
+        "power_w": 0.55,
+        "k0": 1.0,
+        "k1": 3.0,
+        "feasible": false,
+        "p_loss": 0.1,
+        "l_p95_s": 0.0021790318531371283,
+        "energy_w": 0.55,
+        "J": 20.175370955594115,
+        "min_rate_bps": 396047.9897416725,
+        "option": "B",
+        "name": "B3 mid power, far slice favored"
+      },
+      {
+        "power_w": 0.3,
+        "k0": 0.0,
+        "k1": 4.0,
+        "feasible": false,
+        "p_loss": 0.6,
+        "l_p95_s": 0.004318675440387471,
+        "energy_w": 0.3,
+        "J": 120.18956026321162,
+        "min_rate_bps": 0.0,
+        "option": "B",
+        "name": "B4 starved near slice"
+      },
+      {
+        "power_w": 0.8,
+        "k0": 1.0,
+        "k1": 3.0,
+        "feasible": false,
+        "p_loss": 0.1,
+        "l_p95_s": 0.001500962515079095,
+        "energy_w": 0.8,
+        "J": 20.205028875452374,
+        "min_rate_bps": 575115.8080885943,
+        "option": "B",
+        "name": "B5 reasoned pick"
+      }
+    ],
+    "chosen_after_scores": {
+      "power_w": 0.55,
+      "k0": 1.0,
+      "k1": 3.0,
+      "feasible": false,
+      "p_loss": 0.1,
+      "l_p95_s": 0.0021790318531371283,
+      "energy_w": 0.55,
+      "J": 20.175370955594115,
+      "min_rate_bps": 396047.9897416725,
+      "option": "B",
+      "name": "B3 mid power, far slice favored",
+      "chosen": true
+    }
+  },
+  "C": {
+    "ndt_calls": 1586,
+    "confirmed": {
+      "power_w": 0.4230936522833443,
+      "k0": 0.0051493752650544344,
+      "k1": 3.9948506247349456,
+      "feasible": false,
+      "p_loss": 0.1,
+      "l_p95_s": 0.002827567051995942,
+      "energy_w": 0.4230936522833443,
+      "J": 20.169445742016546,
+      "min_rate_bps": 305135.1066137238,
+      "option": "C",
+      "ndt_calls": 1586,
+      "name": "C solver confirmation"
+    }
+  },
+  "full_band_at_1w": [
+    {
+      "user": 0,
+      "min_rate_bps": 883671009.59849,
+      "rates_bps": [
+        883671009.59849,
+        1059515984.43076,
+        1345810218.8809052,
+        1314619997.8559468,
+        1361934867.095078
+      ]
+    },
+    {
+      "user": 1,
+      "min_rate_bps": 619526375.0690016,
+      "rates_bps": [
+        619526375.0690016,
+        801519832.0708625,
+        1132062236.6496007,
+        677475527.2637893,
+        1046680600.2201215
+      ]
+    },
+    {
+      "user": 2,
+      "min_rate_bps": 23575159.018268775,
+      "rates_bps": [
+        23575159.018268775,
+        343236043.9077561,
+        638081559.7606989,
+        566788696.6709346,
+        493033795.65808356
+      ]
+    },
+    {
+      "user": 3,
+      "min_rate_bps": 720925.1428535436,
+      "rates_bps": [
+        720925.1428535436,
+        174765511.98855233,
+        842573.0388451924,
+        277130029.5185849,
+        409833232.26823163
+      ]
+    }
+  ],
+  "session_model_after_scores": "User 3 stays under 1 Mb/s at two times even with the whole carrier at 1 W. No allocation is feasible. A proves that in 75 calls. B's first pick was 0.80 W with quanta (1, 3). After the five scores, B keeps 0.55 W with quanta (1, 3). C spent 1586 calls and lowered power by starving the near slice. Stop. Do not prefer that point."
+}

@@ -1,0 +1,8 @@
+paper/*.aux
+paper/*.log
+paper/*.out
+paper/*.synctex.gz
+analysis/*.aux
+analysis/*.log
+analysis/*.out
+analysis/*.synctex.gz

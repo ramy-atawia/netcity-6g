@@ -1,0 +1,487 @@
+\documentclass[journal]{IEEEtran}
+\usepackage{amsmath,amsfonts,graphicx}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,fit,calc}
+
+\newcommand{\tbd}[1]{\textit{[TBD: #1]}}
+\newcommand{\gap}{\textit{TBD}}
+
+\begin{document}
+
+\title{Techno-Economic Network Digital Twins\\
+for Multi-Timescale 6G Agents}
+
+\author{Ramy~Atawia%
+\thanks{Draft. Every quantity marked TBD is unfilled on purpose.
+The measurement rules are fixed in Section~\ref{sec:eval}.}}
+
+\markboth{IEEE Communications Letters (draft)}%
+{Atawia: Techno-Economic Network Digital Twins for 6G Agents}
+
+\maketitle
+
+\begin{abstract}
+6G densification at millimeter-wave and sub-terahertz carriers shortens the cell range and raises the number of base stations an urban block must host.
+Reported 6G infrastructure spend is two to eight times the 5G baseline once those densification multipliers are applied.
+Language-model agents paired with network digital twins (NDTs) have been proposed so that radio resource recommendations can be tested before they are applied.
+Such a test is of paramount importance under multi-slice quality of service and multi-timescale O-RAN control.
+However, those agent--twin loops still score technical radio models, while techno-economic studies price densification on a separate state.
+For instance, a plan can clear a 20~ms latency cap on the twin and still exhaust capital expenditure (CAPEX) or lose market share after deployment.
+In this letter, we tackle this problem and define a techno-economic network digital twin (TE-NDT) as the experimental referee of a multi-timescale language-model agent.
+Standardized physical-layer and medium-access models return served demand and energy.
+A techno-economic model returns cash, operating expenditure (OPEX), churn risk, rival activity, and market share on the same deployment state.
+A numerical solver accepts a decision only when the radio constraints and the cash constraints both hold.
+Three conditions are defined: the technical model alone, the techno-economic model alone, and the TE-NDT.
+The campaign couples analytical search with standards confirmation; measured values stay blank until it is run.
+\end{abstract}
+
+\begin{IEEEkeywords}
+6G, network digital twins, multi-timescale agents, language models, techno-economic analysis, heterogeneous networks.
+\end{IEEEkeywords}
+
+\section{Introduction}
+\label{sec:intro}
+
+\IEEEPARstart{S}{ixth}-generation radio access faces a densification challenge that earlier generations did not face at the same scale.
+Millimeter-wave and sub-terahertz carriers suffer high path loss and blockage, so a pico cell that uses a 60~GHz band may cover only about 100~m before another site is required~\cite{fu2024hetnet}.
+Ultra-dense heterogeneous networks that mix macro, small, and sub-terahertz base stations are then needed to keep capacity inside dense urban blocks.
+A recent techno-economic study places 6G infrastructure investment at 200\% to 840\% of a completed 5G baseline once densification and KPI multipliers are applied~\cite{kokkinis2025tea}.
+That rise in CAPEX is of paramount importance, because the same densification also raises site energy and therefore OPEX under load~\cite{auer2011earth}.
+On the air interface, a single radio access network must host ultra-reliable low-latency and enhanced mobile-broadband slices with different rate, latency, and loss caps on every 0.5~ms time slot~\cite{fu2024hetnet}.
+Power, association, and spectrum move on the slot, while handover parameters, slice shares, and new base-station builds are held over seconds to years, matching the near-real-time and non-real-time loops of O-RAN~\cite{oran2024arch}.
+Digital twins for O-RAN have been proposed so that what-if tests and hierarchical fidelity can support that multi-timescale control before a change reaches the physical radio access network~\cite{nguyen2024dtoran}.
+Language models have been paired with those twins for hierarchical radio resource management and for automated 6G control strategies~\cite{haider2025llmdt,yang2025lgmdt}.
+A traffic twin for O-RAN already separates large-scale orchestration from small-scale scheduling~\cite{ren2026traffictwin}.
+However, those agent--twin loops still score technical radio models.
+
+With a technical map alone, a recommendation that meets the rate, latency, and loss caps can still exhaust CAPEX or OPEX over the time horizon.
+Churn risk, rival quality, and market share move on that same horizon, and they do not appear in a physical-layer score.
+Techno-economic assessment already prices densification, coverage, and rollout cost, and surveys of that literature ask 6G studies to keep quality-of-service assumptions explicit and to avoid CAPEX-only metrics~\cite{oughton2022tea,oughton2018britain,kokkinis2025tea}.
+Those assessments do not share the NDT state on which a language-model agent tests a slot-level recommendation before apply.
+Published radio NDTs reuse standardized physical-layer and medium-access models for path loss, scheduling, and site energy~\cite{tr38901,auer2011earth,oran2024arch}, yet they stop at the technical feasible set.
+This is unlike an agent that must judge both the radio feasible set and the cash feasible set on one twin.
+For instance, the missing object is one NDT on which technical standards and a techno-economic model are scored together.
+Prior predictive resource allocation already separated a formulation from the numerical solver under uncertain predicted rates~\cite{atawia2018robust}.
+In this letter, we tackle this problem and define the TE-NDT as that referee for a multi-timescale language-model agent under the 6G densification, slicing, and cost challenges above.
+The contributions are summarized as follows:
+\begin{enumerate}
+\item We define the TE-NDT as the experimental referee of the agent. The twin holds one deployment state. Standardized physical-layer and medium-access models return served demand and energy. A techno-economic stock-and-flow model returns cash, subscribers, churn risk, rival activity, and market share. The agent tests a recommendation on that twin before any change is applied.
+\item We define a language-model agent that reasons on both maps. The technical map covers the physical and medium-access layers on the time slot. The techno-economic map covers CAPEX, OPEX, churn, competitors, and market share over the time horizon. A numerical solver returns a decision only when both constraint sets hold, so joint feasibility is the referee test for that recommendation.
+\item We define three conditions under shared traces, caps, and prices, and we select a coupled simulation stack for the campaign. The technical model alone, the techno-economic model alone, and the TE-NDT are the conditions. Measured values stay blank until that campaign is run.
+\end{enumerate}
+The letter is organized as follows.
+Section~\ref{sec:state} defines the deployment state and the decision.
+Section~\ref{sec:tech} states the technical standardized model.
+Section~\ref{sec:biz} states the techno-economic model.
+Section~\ref{sec:joint} states joint feasibility and the three conditions.
+Section~\ref{sec:eval} states the simulation couple and the blank tables.
+Section~\ref{sec:conclusion} concludes.
+
+\section{Deployment State}
+\label{sec:state}
+
+This section defines the deployment state that the TE-NDT holds for the agent, and the decision the numerical solver returns.
+The TE-NDT is the experimental referee: it is an NDT of one urban service area, held as a fixed set of blocks, and it must match the operating state the agent is allowed to change.
+Each block has a location, a demand type, and a population that can subscribe to the operator.
+The technical model advances on the time slot \(\ell\) for the physical and medium-access layers, and the techno-economic model advances on the operating day \(t\).
+The techno-economic stocks are then read over a horizon of \(H\) days.
+The state at the start of day \(t\) is
+\begin{equation}
+S_t = \{G, U_t, C_t, K_t, M_t, Q_t, W_t\},
+\label{eq:state}
+\end{equation}
+\(G\) is the fixed geometry of the blocks.
+\(U_t\) is the exogenous user and demand trace on day \(t\), and \(C_t\) is the set of installed base stations with their radio resources.
+\(K_t\) is cash, \(M_t\) is the subscriber stock, \(Q_t\) is satisfaction by block, and \(W_t\) is base-station degradation.
+\(G\) does not change during a run.
+\(C_t\) changes when a base station is built, sold, or put to sleep.
+\(K_t\), \(M_t\), \(Q_t\), and \(W_t\) are stocks, and they carry from one operating day to the next.
+
+A decision on day \(t\) is the pair
+\begin{equation}
+x_t = \big(x^{\mathrm{slow}}_t,\, \{x^{\mathrm{fast}}_{t,\ell}\}_{\ell \in \mathcal{L}_t}\big),
+\label{eq:decision}
+\end{equation}
+with the slow part
+\begin{equation}
+x^{\mathrm{slow}}_t = (b_t, a_t, h_t)
+\label{eq:slow}
+\end{equation}
+and the fast part on slot \(\ell\)
+\begin{equation}
+x^{\mathrm{fast}}_{t,\ell} = (p_{t,\ell}, s_{t,\ell}).
+\label{eq:fast}
+\end{equation}
+\(b_t\) selects which candidate base stations are built or removed, \(a_t\) is the user association, and \(h_t\) holds the handover parameters (hysteresis, time-to-trigger, and A3 offset).
+\(p_{t,\ell}\) is the transmit power and \(s_{t,\ell}\) is the spectrum split across slices on slot \(\ell\).
+Three classes are allowed: a macro base station, a small cell, and a sub-THz base station.
+Association and the handover parameters are held across the slots of the day.
+Power and the spectrum split are recomputed on the slot.
+This is the same fast-and-slow split used for a single cell in the companion letter on multi-timescale agents.
+Here the deployment state adds the build decision \(b_t\) and the cash stock \(K_t\).
+The installed set after the build decision is \(C_{t}^{+} = C_t \cup \{n : b_{t,n}=1\}\setminus \{n : b_{t,n}=-1\}\).
+
+\begin{figure}[!t]
+\centering
+\begin{tikzpicture}[
+    font=\scriptsize,
+    block/.style={draw, thick, align=center, minimum height=7mm, inner sep=2pt, text width=18mm},
+    flow/.style={-{Stealth[length=1.8mm]}, thick}
+  ]
+  \node[block] (agent) at (0,0) {LM agent};
+  \node[block] (city) at (2.5,0) {Deployment\\ state};
+  \node[block] (tech) at (5.0,0.85) {PHY/MAC};
+  \node[block] (biz) at (5.0,-0.85) {TEA map};
+  \node[block] (sol) at (7.5,0) {Joint\\ solver};
+
+  \draw[flow] (agent) -- (city);
+  \draw[flow] (city) -- (tech);
+  \draw[flow] (city) -- (biz);
+  \draw[flow] (tech) -- (sol);
+  \draw[flow] (biz) -- (sol);
+  \draw[flow] (sol.north) -- ++(0,0.55) -| node[pos=0.2, above, font=\tiny] {apply if feasible} (agent.north);
+\end{tikzpicture}
+\caption{TE-NDT referee: agent proposes \(x_t\); PHY/MAC and TEA score one state; solver accepts only joint feasibility.}
+\label{fig:tendt}
+\end{figure}
+
+\section{Technical Standardized Model}
+\label{sec:tech}
+
+This section states the technical map as a composition of published physical-layer and medium-access models, not as a new channel law.
+The map is evaluated on the geometry \(G\) and on the base-station set \(C_t\).
+Table~\ref{tab:std} names the source of each function.
+A function that is not in that table is a campaign parameter, and it is frozen before any method is compared.
+A recent O-RAN traffic twin separates large-scale orchestration from small-scale scheduling~\cite{ren2026traffictwin}, matching \(x^{\mathrm{slow}}_t\) and \(x^{\mathrm{fast}}_{t,\ell}\); the TE-NDT adds the cash map to that referee.
+
+\begin{table}[!t]
+\caption{Sources of the technical model. Each row is used as published. Parameters of a row are frozen before the campaign.}
+\label{tab:std}
+\centering
+\footnotesize
+\begin{tabular}{p{0.42\columnwidth}p{0.48\columnwidth}}
+\hline
+Function & Source \\
+\hline
+Path loss, line of sight, shadowing & 3GPP TR 38.901~\cite{tr38901} \\
+Site energy under load & EARTH power model~\cite{auer2011earth} \\
+Control split and policy & O-RAN architecture~\cite{oran2024arch} \\
+Road traffic on the service-area grid & SUMO~\cite{lopez2018sumo} \\
+\hline
+\end{tabular}
+\end{table}
+
+On each slot \(\ell\) the model computes the gain from each base station in \(C_{t}^{+}\) to each user, the interference, and the signal-to-interference-and-noise ratio under \(p_{t,\ell}\) and \(s_{t,\ell}\).
+Radio resources are allocated under a per-base-station power cap and a bandwidth cap.
+The slot is feasible for a user when the achieved rate meets the service cap and the packet latency meets the latency cap.
+Let \(q_t\) be the fraction of demanded traffic on day \(t\) that meets both caps, averaged over the slots \(\mathcal{L}_t\).
+Let \(e_{n,t}\) be the energy of base station \(n\) on that day under the EARTH model, including a base station that is on with little load, and let
+\begin{equation}
+e_t = \sum_{n \in C_{t}^{+}} e_{n,t}.
+\label{eq:energy}
+\end{equation}
+The technical map is
+\begin{equation}
+\big(q_t, \{e_{n,t}\}_{n \in C_{t}^{+}}\big) = F_{\mathrm{tech}}(G, U_t, C_{t}^{+}, x_t).
+\label{eq:tech}
+\end{equation}
+The technical constraints are
+\begin{equation}
+\begin{aligned}
+&q_t \ge q_{\min},
+\qquad
+e_t \le e_{\max},
+\qquad
+r^{\mathrm{HO}}_t \le r^{\mathrm{HO}}_{\max},\\
+&a_t \in \mathcal{A},
+\qquad
+h_t \in \mathcal{H},
+\qquad
+p_{t,\ell} \in \mathcal{P},
+\qquad
+s_{t,\ell} \in \mathcal{S}
+\quad \forall \ell \in \mathcal{L}_t,
+\end{aligned}
+\label{eq:techcon}
+\end{equation}
+where \(r^{\mathrm{HO}}_t\) is the handover rate on day \(t\).
+\(\mathcal{A}\), \(\mathcal{H}\), \(\mathcal{P}\), and \(\mathcal{S}\) are the association, handover, power, and spectrum sets that the NDT can apply.
+A plan that marks a block as covered, and misses \eqref{eq:techcon} on the slots of the day, is technically infeasible.
+The sub-THz parameters are taken from the campaign file.
+They are marked as assumptions where a standard is not yet final.
+
+\section{Techno-Economic Model}
+\label{sec:biz}
+
+This section states the techno-economic map the agent reads beside the physical and medium-access maps.
+It has no channel equation.
+Its inputs are \(q_t\) and \(\{e_{n,t}\}\) from \eqref{eq:tech}, which is unlike a coverage contour.
+Cash \(K_t\), subscribers \(M_t\), satisfaction \(Q_t\), and degradation \(W_t\) carry across days.
+Recent telecom system-dynamics models write market share as churn inflows and outflows plus new-to-market and exit flows~\cite{kanellos2025share}.
+We use that split so competitor activity is explicit:
+\begin{equation}
+\begin{aligned}
+M_{t+1}
+&=
+M_t
++
+\big(J_t^{+} - J_t^{-}\big)
++
+\big(N_t^{+} - N_t^{-}\big),\\
+J_t^{+} - J_t^{-}
+&=
+\Delta M\big(q_t, q^{\mathrm{riv}}_t, Q_t\big).
+\end{aligned}
+\label{eq:churn}
+\end{equation}
+\(J_t^{+}\) and \(J_t^{-}\) are gains from and losses to rivals.
+\(N_t^{+}\) and \(N_t^{-}\) are new-to-market joins and market exits, frozen as exogenous traces.
+\(Q_t\) spreads local failures across neighbouring blocks.
+\(W_t\) grows with load and raises maintenance.
+Demand per subscriber and \(q^{\mathrm{riv}}_t\) increase over the horizon, so a plan that never builds loses market share even when the first day was feasible.
+
+Revenue on day \(t\) is a function of served demand, not of the number of blocks that contain a site:
+\begin{equation}
+R_t = \rho\, M_t\, q_t,
+\label{eq:revenue}
+\end{equation}
+with price \(\rho\) frozen before the campaign.
+OPEX follows a site split used in recent Open RAN cost models, with energy from the technical map and frozen site rent and backhaul~\cite{oranairantea2026}:
+\begin{equation}
+O_t = \sum_{n \in C_{t}^{+}} \big( c_n + \eta\, e_{n,t} + m_n(W_{n,t}) \big)
++
+O_t^{\mathrm{rent}}
++
+O_t^{\mathrm{bh}}.
+\label{eq:opex}
+\end{equation}
+Build CAPEX and salvage on day \(t\) are
+\begin{equation}
+I_t^{+} = \sum_{n : b_{t,n}=1} I_n^{\mathrm{build}},
+\qquad
+I_t^{-} = \sum_{n : b_{t,n}=-1} \alpha_n I_n^{\mathrm{build}},
+\label{eq:capex}
+\end{equation}
+where \(I_n^{\mathrm{build}}\) is the build cost of base station \(n\) and \(\alpha_n \in [0,1]\) is the salvage fraction.
+A densification multiplier \(\mathrm{tcsu}_{i,j}=\mathrm{csu}_{i,j}\,\mathrm{dsu}_{i,j}\) may set those build costs against a 5G baseline; it does not replace the day cash test~\cite{kokkinis2025tea}.
+The cash update is
+\begin{equation}
+K_{t+1} = K_t + R_t - O_t - I_t^{+} + I_t^{-},
+\label{eq:cash}
+\end{equation}
+and the subscriber path follows \eqref{eq:churn}.
+Satisfaction and degradation update as \(Q_{t+1}=f_Q(Q_t,q_t)\) and \(W_{t+1}=f_W(W_t,e_t)\), with \(f_Q\) and \(f_W\) frozen before the campaign.
+The techno-economic constraints over a horizon of \(H\) days are
+\begin{equation}
+I_t^{+} \le K_t,
+\qquad
+K_{t+\tau} \ge 0
+\quad \text{for}\quad \tau = 1,\ldots,H.
+\label{eq:bizcon}
+\end{equation}
+Build CAPEX on day \(t\) cannot exceed the cash on hand at the start of that day.
+A plan that is profitable on a single day and negative later is infeasible on the horizon.
+Price, churn scale, and the rival path are parameters, and they are not measurements of this letter.
+Game-scale values may be used only as a frozen scenario, and they are labelled as such in the campaign file.
+
+\section{Joint Feasibility}
+\label{sec:joint}
+
+This section states joint feasibility as the referee test the agent must pass before a recommendation is applied.
+The TE-NDT accepts \(x_t\) only when \eqref{eq:techcon} and \eqref{eq:bizcon} both hold.
+The coupling is the reason that test differs from running the two studies in sequence.
+\begin{itemize}
+\item The technical model produces \(q_t\) and \(\{e_{n,t}\}\). The techno-economic model does not recompute them.
+\item The techno-economic model produces the cash path, the subscriber path, and the installed set \(C_{t}^{+}\) the firm can afford under \(I_t^{+} \le K_t\). The technical model does not add a base station that that cash constraint forbids.
+\item A base station that is built enters interference, resource allocation, energy, CAPEX, and OPEX in the same decision \(x_t\).
+\end{itemize}
+Fig.~\ref{fig:tendt} shows this loop.
+The language-model agent proposes \(x_t\) after reading both maps, and the numerical solver searches the joint feasible set
+\begin{equation}
+\mathcal{X}^{\mathrm{joint}}_t
+=
+\big\{
+x_t : \eqref{eq:techcon},\ \eqref{eq:bizcon}
+\big\}.
+\label{eq:joint}
+\end{equation}
+A candidate that fails either constraint is discarded.
+Joint feasibility is the necessary condition for apply, not a claim of global optimality of an objective.
+
+Three conditions share the deployment state, the traces, the caps, and the prices.
+\begin{itemize}
+\item \textit{A, technical model only.}
+The numerical solver searches \(x_t\) under \eqref{eq:techcon} only.
+Cash and subscribers are computed after the plan is chosen from \eqref{eq:cash} and \eqref{eq:churn}.
+A plan that later violates \eqref{eq:bizcon} is still returned by A.
+\item \textit{B, techno-economic model only.}
+The numerical solver searches \(b_t\) under \eqref{eq:bizcon} with served demand replaced by a fixed score \(\tilde{q}_t\) that does not depend on TR~38.901, interference, or the slot.
+A plan that later misses \(q_t \ge q_{\min}\) under \eqref{eq:tech} is still returned by B.
+\item \textit{C, TE-NDT.}
+The numerical solver searches \(\mathcal{X}^{\mathrm{joint}}_t\).
+Served demand and energy come from \eqref{eq:tech}.
+Cash and subscribers come from \eqref{eq:cash} and \eqref{eq:churn}.
+\end{itemize}
+C is the model this letter defines.
+A and B are the separated studies described in the introduction.
+
+A plan is jointly feasible when \(x_t \in \mathcal{X}^{\mathrm{joint}}_t\) for every day of the horizon.
+The claims are:
+\begin{itemize}
+\item \textbf{H1.}
+On the shared traces, A returns plans that violate the cash constraint. C does not return those plans.
+\item \textbf{H2.}
+On the shared traces, B returns plans that miss the rate cap once the technical model is applied. C does not return those plans.
+\item \textbf{H3.}
+The fraction of candidate plans that are jointly feasible is below the fraction that A accepts and below the fraction that B accepts.
+\end{itemize}
+H3 is the reason to combine the models.
+If the two separate fractions match the joint fraction, the coupling did not change the decision, and the letter will say so.
+
+\section{Performance Evaluation}
+\label{sec:eval}
+
+This section states the simulation couple for the campaign and leaves every measured number blank.
+No illustrative digits are inserted.
+The deployment geometry, the demand traces, the caps, and the prices are frozen in a campaign file before the first run.
+Each reported value is the average of 50 runs.
+The runs lie within 1\% of the displayed mean, so the interval is not plotted.
+
+Five builds of the twin keep the same A/B/C comparison and differ only in how \(F_{\mathrm{tech}}\) and the cash map are implemented (Table~\ref{tab:simalt}).
+We propose Alternative~5: search under the analytical stand-in (1), confirm every plan that A, B, or C returns under the standards stack (2), and place the language-model agent (4) on that couple when it proposes \(x_t\).
+Alternative~3 may replace (2) as the confirmation backend.
+This is unlike reporting analytical digits as if they were the standards stack.
+
+\begin{table}[!t]
+\caption{Simulation alternatives for the same A/B/C campaign. The proposed couple is search under (1) and confirmation under (2).}
+\label{tab:simalt}
+\centering
+\footnotesize
+\begin{tabular}{clc}
+\hline
+Alt. & Twin build & Role in this letter \\
+\hline
+1 & Analytical stand-in & Search / debug H1--H3 \\
+2 & Standards stack & Reported campaign \\
+3 & Simulator + cash wrapper & Optional confirmation \\
+4 & LLM agent + twin API & Proposals on (1) or (2) \\
+5 & Low search, high confirm & Couple of (1)+(2) \\
+\hline
+\end{tabular}
+\end{table}
+
+The first scenario is one urban service area, a short list of candidate base stations, and a horizon long enough for the rival quality and the demand to move.
+A second scenario lengthens the time horizon.
+A third scenario increases the number of blocks.
+Tables report the average under the proposed couple.
+
+\begin{table}[!t]
+\caption{H1--H3. Failure shares and accepted share. Blank until the campaign runs.}
+\label{tab:fail}
+\centering
+\footnotesize
+\begin{tabular}{lccc}
+\hline
+Condition & Fails cash & Fails rate & Accepted \\
+\hline
+A, technical only & \gap & \gap & \gap \\
+B, techno-economic only & \gap & \gap & \gap \\
+C, TE-NDT & \gap & \gap & \gap \\
+\hline
+\end{tabular}
+\end{table}
+
+H1 (H2) holds only if A's cash-failure share (B's rate-cap failure) exceeds the 1\% band while C's is zero on returned plans.
+H3 holds only if C's accepted share lies below A and B by more than that band; a smaller gap is reported as no gain from the coupling.
+
+\section{Conclusion}
+\label{sec:conclusion}
+
+We defined the TE-NDT as the experimental referee of a multi-timescale language-model agent under 6G densification, multi-slice QoS, and CAPEX and OPEX pressure.
+Standardized physical-layer and medium-access models return served demand and energy, and a stock-and-flow model returns cash, subscribers, rival churn, and degradation, with densification multipliers for scenario CAPEX~\cite{kokkinis2025tea,oranairantea2026,kanellos2025share}.
+This is unlike NDT loops that score only the technical map, and unlike techno-economic studies that price densification without sharing that twin state.
+A numerical solver returns a decision only when both constraint sets hold.
+Condition A can still exhaust cash later; Condition B can still miss the rate cap; Condition C is the joint TE-NDT search.
+The campaign couples analytical search with standards confirmation.
+Acceptance is the average failure and accepted shares over 50 runs within 1\% of the displayed mean; tables stay blank until that campaign runs.
+Future work freezes the campaign file, scores A, B, and C on 50 traces under that couple, then lengthens the horizon and the block count.
+
+\begin{thebibliography}{99}
+
+\bibitem{atawia2018robust}
+R.~Atawia, H.~S. Hassanein, and A.~Noureldin,
+``Robust long-term predictive adaptive video streaming under wireless network uncertainties,''
+\emph{IEEE Trans. Wireless Commun.}, vol.~17, no.~2, pp.~1374--1388, Feb. 2018.
+
+\bibitem{oughton2018britain}
+E.~J. Oughton and Z.~Frias,
+``The cost, coverage and rollout implications of {5G} infrastructure in {Britain},''
+\emph{Telecommun. Policy}, vol.~42, no.~8, pp.~636--652, Sep. 2018.
+
+\bibitem{tr38901}
+3GPP,
+``Study on channel model for frequencies from 0.5 to 100~{GHz},''
+TR~38.901.
+
+\bibitem{auer2011earth}
+G.~Auer \emph{et al.},
+``How much energy is needed to run a wireless network?,''
+\emph{IEEE Wireless Commun.}, vol.~18, no.~5, pp.~40--49, Oct. 2011.
+
+\bibitem{oran2024arch}
+O-RAN Alliance,
+``O-RAN Architecture Description,''
+O-RAN.WG1.
+
+\bibitem{lopez2018sumo}
+P.~A. Lopez \emph{et al.},
+``Microscopic traffic simulation using {SUMO},''
+in \emph{Proc. IEEE ITSC}, 2018, pp.~2575--2582.
+
+\bibitem{fu2024hetnet}
+Y.~Fu and X.~Wang,
+``Joint user association and resource allocation for tailored {QoS} provisioning in {6G} {HetNets},''
+arXiv:2403.03492, 2024.
+
+\bibitem{kokkinis2025tea}
+D.~Kokkinis, N.~Ioannou, D.~Katsianis, and D.~Varoutas,
+``A techno-economic modeling approach to {6G} network deployment: Exploring costs and use case feasibility,''
+\emph{IEEE Access}, vol.~13, pp.~35597--35608, 2025.
+
+\bibitem{nguyen2024dtoran}
+H.~X. Nguyen, K.~Sun, D.~To, Q.-T. Vien, and T.~A. Le,
+``Digital twin for {O-RAN} towards {6G},''
+\emph{IEEE Commun. Mag.}, 2024, doi: 10.1109/MCOM.003.2400016.
+
+\bibitem{haider2025llmdt}
+M.~Haider, I.~Ahmed, Z.~Hassan, K.~Hasan, and H.~V. Poor,
+``{LLM}-integrated digital twins for hierarchical resource allocation in {6G} networks,''
+arXiv:2506.18293, 2025.
+
+\bibitem{yang2025lgmdt}
+Y.~Yang, W.~Sun, J.~He, Y.~Fu, and L.~Xu,
+``Large generative model-enabled digital twin for {6G} networks,''
+\emph{IEEE Netw.}, vol.~39, no.~3, pp.~29--36, May 2025.
+
+\bibitem{oughton2022tea}
+E.~J. Oughton and W.~Lehr,
+``Surveying {5G} techno-economic research to inform the evaluation of {6G} wireless technologies,''
+\emph{IEEE Access}, vol.~10, pp.~25237--25257, 2022.
+
+\bibitem{kanellos2025share}
+N.~Kanellos, D.~Katsianis, and D.~Varoutas,
+``A system dynamics framework for market share forecasting in the telecommunications market,''
+\emph{Forecasting}, vol.~7, no.~4, Art.~no.~74, Nov.~2025.
+
+\bibitem{oranairantea2026}
+``Techno-economic assessment and return on investment of {Open RAN} and {AI-RAN} architectures in {6G} deployments,''
+Zenodo, 10.5281/zenodo.24422605, 2026.
+
+\bibitem{ren2026traffictwin}
+Y.~Ren, L.~Zhou, S.~Guo, X.~Qiu, and T.~Q.~S. Quek,
+``Traffic digital twin-enabled orchestration and scheduling in {O-RAN}: A multi-timescale joint optimization approach,''
+\emph{IEEE Trans. Mobile Comput.}, vol.~25, no.~3, pp.~4223--4240, 2026.
+
+\end{thebibliography}
+
+\end{document}

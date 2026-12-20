@@ -1,0 +1,421 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,booktabs,graphicx}
+\usepackage[margin=1in]{geometry}
+
+\title{Formulation, feasibility checks, and the scalability curve\\
+\large Multi-timescale agentic experimentation}
+\author{Ramy Atawia}
+\date{Draft note. Counts below are exact grid cardinalities, not simulator outputs.}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+This note freezes the decision vector, the constraints, and the two feasibility checks an optimality or feasibility claim is allowed to use.
+It then sweeps the network size, the evaluation budget, the user load, and the chance-constraint risk.
+Decisions are split by the timescale on which they move.
+Association and handover are the slow grid: they are held across many slots.
+Power and spectrum are the fast grid: they are re-solved with the slow decision held fixed.
+The resulting curves are the lack of scalability of exhaustive high-fidelity feasibility evaluation on each timescale.
+With ten users per cell, a budget of $10^{8}$ evaluations finishes the slow grid on two cells and does not finish it on three.
+The same budget finishes the fast grid on six cells.
+The product of the two grids is the count paid when every fast candidate is crossed with every slow candidate.
+That product does not fit two cells inside $10^{8}$ evaluations.
+A solver inherits a global feasibility check only on a restriction whose optimality conditions can be checked.
+The interference-coupled joint problem is not such a restriction, so the letter's simulation tables stay empty.
+One figure scores the reference solver, a model writing the decision, and a model writing solver code on the same instances.
+The horizontal axis is the small, medium, and large size of those instances.
+\end{abstract}
+
+\section{Formulation}
+\label{sec:formulation}
+
+The primary sweep uses $N$ cells and $U=\rho N$ users, with $\rho=10$ unless a figure says otherwise.
+Two slices, $s\in\{1,2\}$.
+Neighbor edges $e$ form either a tree, $|E|=N-1$ for $N\ge 2$, or a maximal planar graph, $|E|=3N-6$ for $N\ge 3$.
+The tree is the smallest connected cluster.
+Every claim that enumeration fails on the tree also fails on any denser connected cluster.
+
+\subsection{Decisions and domains}
+
+\begin{align}
+p_b &\in [p_{\min}, p_{\max}] = [0.1,\, 10]\ \mathrm{W},
+& b&=1,\ldots,N, \label{eq:power}\\
+a_{ub} &\in \{0,1\},
+& \sum_{b=1}^{N} a_{ub} &= 1,
+& u&=1,\ldots,U, \label{eq:assoc}\\
+z_{bs} &\ge 0,
+& \sum_{b,s} z_{bs} &\le Z = 100\ \mathrm{MHz}, \label{eq:pool}\\
+(h_e, t_e, o_e) &\in \mathcal{H}\times\mathcal{T}\times\mathcal{O}. \label{eq:ho}
+\end{align}
+
+The exhaustive grid replaces each continuous box by a uniform level set.
+Power uses $L=5$ levels in \eqref{eq:power}.
+Each handover coordinate uses $3$ levels.
+Spectrum is not gridded as a box.
+A tuple that violates \eqref{eq:pool} or the assignment equalities in \eqref{eq:assoc} fails before any NDT evaluation and is not counted.
+The pool-feasible spectrum grid is the integer set
+\begin{equation}
+\sum_{b=1}^{N}\sum_{s=1}^{2} k_{bs} \le 4,
+\qquad k_{bs}\in\{0,1,2,\ldots\},
+\qquad z_{bs} = k_{bs}\, Z/4.
+\label{eq:quanta}
+\end{equation}
+Its cardinality is $\binom{4+2N}{2N}$.
+Association cardinality is $N^{U}$, which already satisfies the simplex.
+Power cardinality inside the box is $L^{N}$.
+Handover cardinality is $3^{3|E|}$.
+The joint grid $G(N)$ is the Cartesian product of these four sets.
+It is reported below as the product of two smaller grids, not as the object that is searched in one pass.
+
+\subsection{Two timescales}
+
+Association \eqref{eq:assoc} and the handover margins \eqref{eq:ho} change when a user moves or the load shifts.
+They are the slow decision, held fixed while many slots are served.
+Power \eqref{eq:power} and the pool-feasible spectrum \eqref{eq:quanta} are recomputed with that slow decision frozen.
+They are the fast decision.
+The same cut is the one used by 6G studies that put user association outside and power and resource blocks inside.
+The cardinalities here stay on the declared levels, not on a 273-block carrier.
+\begin{align}
+|G_{\mathrm{slow}}(N)|
+&=
+N^{\rho N}\times 3^{3|E|},
+\label{eq:slow}\\
+|G_{\mathrm{fast}}(N)|
+&=
+5^{N}\times\binom{4+2N}{2N}.
+\label{eq:fast}
+\end{align}
+On the tree, one cell has $|G_{\mathrm{slow}}|=1$ and $|G_{\mathrm{fast}}|=75$.
+Two cells have
+\[
+|G_{\mathrm{slow}}(2)| = 2^{20}\times 3^{3} = 28\,311\,552,
+\qquad
+|G_{\mathrm{fast}}(2)| = 5^{2}\times\binom{8}{4} = 1\,750.
+\]
+The joint count $49\,545\,216\,000$ is the product of these two numbers.
+It is what exhaustive search pays if it refuses the split.
+
+\subsection{Maps}
+
+Let $b(u)$ be the unique cell with $a_{ub(u)}=1$, and let $g_{ub}>0$ be the path gain in the scenario file.
+\begin{equation}
+\mathrm{SINR}_u(p,a)
+=
+\frac{p_{b(u)} g_{u,b(u)}}
+{\displaystyle\sum_{b\neq b(u)} p_b g_{ub} + \sigma^2}.
+\label{eq:sinr}
+\end{equation}
+With $n_{bs}$ the number of users of slice $s$ on cell $b$,
+\begin{equation}
+R_u
+=
+\frac{z_{b(u),s(u)}}{n_{b(u),s(u)}}
+\log_2\bigl(1+\mathrm{SINR}_u(p,a)\bigr).
+\label{eq:rate}
+\end{equation}
+Latency of a $1500$-byte packet is $L_u = 12000 / R_u$ seconds, and $L_{\mathrm{P95}}$ is the $0.95$ quantile of $\{L_u\}$.
+Energy is mean transmit power, $E(p)=\sum_b p_b$.
+Loss is the fraction of users with $R_u < R_{\min}$, $R_{\min}=1\ \mathrm{Mb/s}$.
+Handover rate $H(h,t,o;p,a,\xi)$ is the number of A3 events per user per second on trace $\xi$: a neighbor exceeds the serving cell by the offset $o_e$ for duration $t_e$, with hysteresis $h_e$.
+No closed form is claimed for $H$.
+
+\subsection{Objective and constraints}
+
+References make the weights dimensionless: $L_{\mathrm{ref}}=L_{\max}=10\ \mathrm{ms}$, $E_{\mathrm{ref}}=N p_{\max}$, $P_{\mathrm{ref}}=10^{-3}$.
+\begin{equation}
+J(x)
+=
+0.6\,\frac{L_{\mathrm{P95}}(x)}{L_{\mathrm{ref}}}
++
+0.2\,\frac{E(x)}{E_{\mathrm{ref}}}
++
+0.2\,\frac{P_{\mathrm{loss}}(x)}{P_{\mathrm{ref}}}.
+\label{eq:J}
+\end{equation}
+Hard constraints, all required of a point that is allowed to enter a curve:
+\begin{align}
+L_{\mathrm{P95}}(x) &\le 10\ \mathrm{ms}, \label{eq:c1}\\
+P_{\mathrm{loss}}(x) &\le 10^{-3}, \label{eq:c2}\\
+H(x,\xi) &\le H_{\max} = 0.1\ \text{per user per second}, \label{eq:c5}
+\end{align}
+together with the domain constraints \eqref{eq:power}--\eqref{eq:assoc}.
+The chance-constraint form used in the sample-size sweep replaces \eqref{eq:c1} by
+\begin{equation}
+\mathbb{P}_{\xi}\bigl(L_{\mathrm{P95}}(x,\xi) > 10\ \mathrm{ms}\bigr) \le \varepsilon.
+\label{eq:chance}
+\end{equation}
+
+Coupling runs in one direction.
+Association selects $b(u)$ and the load $n_{bs}$.
+Power and association enter \eqref{eq:sinr}.
+SINR, spectrum, and load enter \eqref{eq:rate}, hence latency and loss.
+Power also changes cell range, so it enters $H$ together with the handover margins.
+A spectrum coordinate does not appear in \eqref{eq:sinr}.
+A handover margin does not appear in \eqref{eq:rate} except through the cell a user is on after an A3 event.
+
+\section{Feasibility feasibility check}
+\label{sec:feas}
+
+Normalize a $\le$ constraint $g(x)\le c$ as $g(x)/c - 1$, with $c>0$.
+Tolerance $\tau_f = 10^{-6}$.
+
+A point is \emph{model-feasible} when every constraint that was handed to the solver satisfies the normalized inequality to $\tau_f$, and the solver status is feasible.
+A point is \emph{NDT-feasible} when \eqref{eq:c1}--\eqref{eq:c5} hold to $\tau_f$ on one high-fidelity confirmation.
+Domain constraints \eqref{eq:power}--\eqref{eq:assoc} are checked before that call.
+A violation of the pool, the simplex, or the power box spends no NDT evaluation and is a formulation or solver failure.
+A point that is model-feasible and NDT-infeasible is a fidelity error.
+Report the infinity-norm of the normalized violations and the number of broken constraints, separately for the two layers.
+
+For \eqref{eq:chance}, feasibility is the empirical violation on a held-out trace set.
+Scenarios that the solver saw do not count toward that rate.
+
+\section{Optimality feasibility check}
+\label{sec:opt}
+
+The word ``optimal'' is used only with one of the following.
+Relative gap tolerance $\tau_o = 10^{-4}$.
+The letter's quality gap is $\delta=0.05$.
+
+\begin{itemize}
+\item \textbf{Grid.}
+The point matches the best NDT-feasible member of $G(N)$.
+The feasibility check covers that grid and no continuous relaxation of it.
+\item \textbf{Convex or linear program.}
+Duality gap at most $\tau_o$, or a KKT residual at most $\tau_o$ in the normalized constraints.
+\item \textbf{Mixed-integer linear program.}
+Relative gap at most $\tau_o$, or a solver declaration that the incumbent is optimal.
+\item \textbf{Nonconvex program.}
+A stationary point is recorded as stationary.
+It is not a feasibility check and it does not enter the curve below.
+Multi-start does not change that rule.
+\end{itemize}
+
+One restriction has a global feasibility check.
+Freeze $\mathrm{SINR}_u=\gamma_u$, freeze the cell of each user, and allocate scheduling fractions $f_u\ge 0$ with $\sum f_u \le 1$ inside each cell and slice.
+Then $R_u = f_u\, c_u$ with $c_u$ constant, and $R_u \ge R_{\min}$ is linear.
+A bisection on the latency level is a linear program.
+Its dual feasibility check is valid for that frozen-SINR model.
+The NDT confirmation recomputes \eqref{eq:sinr} at the powers actually used and can reject the point.
+The interference-coupled map \eqref{eq:sinr}--\eqref{eq:rate}, with free power, free association, and free handover margins, is not this linear program.
+No global solver feasibility check is claimed for it in this note.
+
+\section{Certified budget}
+\label{sec:bfeas}
+
+For an enumerative method, $B_{\mathrm{feas}}(N)$ is the number of domain-feasible grid points, because each of them requires a high-fidelity evaluation before the grid feasibility check exists.
+If that number exceeds a budget $B$, the feasibility check fails at $B$.
+Failures are not plotted as if a finite optimum had been found.
+The curves in Section~\ref{sec:curves} are this count and its inverse.
+They are not measurements from a packet simulator.
+
+A solver method may report a smaller $B_{\mathrm{feas}}$ only when it returns a NDT-feasible point and one of the feasibility checks in Section~\ref{sec:opt}.
+On the joint map, this note does not have that feasibility check, so no solver curve is drawn.
+Drawing one would be an assumption about branch-and-bound nodes, not a count.
+
+\section{Scalability curves}
+\label{sec:curves}
+
+Figure~\ref{fig:grid} sweeps $N$ separately on the two timescales.
+The vertical axis is $\log_{10}$ of the domain-feasible count.
+The dotted lines are the budgets $10^{4}$ and $10^{8}$.
+On the slow panel, association and the slow total leave the frame by $N=5$.
+Handover on the tree stays inside longer.
+On the fast panel, power, spectrum, and their product stay inside the frame through $N=20$.
+The fast total crosses $10^{8}$ between six and seven cells.
+The dashed curve on both panels is the product of the two timescales.
+Same data, inverted, in Figure~\ref{fig:budget}: the largest $N$ whose grid fits in a swept budget.
+The fast grid keeps gaining cells as the budget grows.
+The slow grid and the product stay at a few cells.
+The right panel sweeps the load $\rho$ on association, which is the term that drives the slow grid.
+Adding users per cell removes cells the budget can feasibly enumerate.
+At $\rho=10$, a budget of $10^{12}$ still finishes only two cells of the association grid.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/grid_vs_cells.pdf}
+\caption{Domain-feasible grid size against the number of cells, split by timescale.
+Left: association, handover on the tree, and their product, the slow grid.
+Right: power, pool-feasible spectrum, and their product, the fast grid.
+The dashed curve is the product of the slow grid and the fast grid.
+Association uses ten users per cell.
+Curves that exit the frame keep growing.}
+\label{fig:grid}
+\end{figure}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/cells_vs_budget.pdf}
+\caption{Left: largest $N$ for which the fast grid, the slow grid, and their product fit in the budget.
+Right: association only, the driver of the slow grid, sweeping users per cell.
+Both panels are exact cardinalities.}
+\label{fig:budget}
+\end{figure}
+
+\begin{table}[t]
+\centering
+\caption{Grid size and the largest $N$ that fits in each budget.
+$N(B)$ is that largest cell count.}
+\label{tab:grid}
+\footnotesize
+\input{grid_table.tex}
+\end{table}
+
+Reading the table at the operating point of the letter.
+The fast grid at one cell has $75$ points and at two cells has $1\,750$.
+It fits four cells in $10^{6}$ evaluations and six cells in $10^{8}$.
+The slow grid at one cell has one assignment, because every user is on the only station and there is no neighbor.
+At two cells it has $28\,311\,552$ points, which misses $10^{6}$ and fits in $10^{8}$.
+At three cells its base-10 log is $17.18$, so $10^{8}$ evaluations do not finish it.
+The product of the two grids is $75$ at one cell and $49\,545\,216\,000$ at two cells.
+Under $10^{8}$ evaluations that product does not exist for two cells.
+Splitting the timescales is what makes two cells searchable: the slow grid once, then the fast grid with the association held fixed.
+Refusing the split is the scalability failure.
+It is a count, and it does not depend on path loss, on the latency cap, or on the weights in \eqref{eq:J}.
+Those parameters change which grid points are NDT-feasible.
+They do not change how many points the feasibility check has to score.
+A sweep of $L_{\max}$ belongs to the simulator, where the feasible fraction can actually move.
+It is not drawn here.
+
+Handover on the tree, the easiest connected graph, fits three cells in $10^{4}$ evaluations and six cells in $10^{8}$.
+The planar upper bound fits only three cells in $10^{8}$.
+Spectrum is the block that does not fail this way: the pool-feasible count is $\binom{2N+4}{4}$, polynomial of degree $4$, and $109$ cells still fit in $10^{8}$ evaluations.
+
+\section{Scenario sample size}
+\label{sec:scenario}
+
+For a convex program in $n$ variables, $N_{s}$ i.i.d.\ scenarios, and violation level $\varepsilon$, Campi and Garatti give
+\begin{equation}
+\mathbb{P}^{N_s}\bigl\{ V(x^{\star}_{N_s}) > \varepsilon \bigr\}
+\le
+\sum_{i=0}^{n-1}
+\binom{N_s}{i}
+\varepsilon^{i} (1-\varepsilon)^{N_s-i}.
+\label{eq:tail}
+\end{equation}
+The plotted sample size is the smallest $N_s$ for which the right-hand side is at most $\beta=10^{-2}$.
+It is computed by binary search on \eqref{eq:tail}, not by a looser closed form.
+The check used in the code is the $n=1$ case: $(1-\varepsilon)^{N_s}\le \beta$, which is solvable by hand.
+
+Figure~\ref{fig:scen} sweeps $N$ and $\varepsilon$ on the fast free-variable count.
+That count is $3N$: $N$ powers and $2N$ spectrum coordinates, which is the dimension of the convex restriction in Section~\ref{sec:opt} once association is frozen.
+The sample size is a few hundred scenarios at $\varepsilon=0.05$ (Table~\ref{tab:scen}).
+The slow coordinates are integer.
+They do not inherit \eqref{eq:tail}.
+Tightening $\varepsilon$ moves the curves up by roughly $1/\varepsilon$.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/scenario_samples.pdf}
+\caption{Smallest scenario count whose Campi--Garatti tail is at most $10^{-2}$, on the fast free-variable count $3N$.
+Left: three risk levels against the number of cells.
+Right: three network sizes against the violation level.
+The slow integer coordinates are not in this bound.}
+\label{fig:scen}
+\end{figure}
+
+\begin{table}[t]
+\centering
+\caption{Free variables after the assignment equalities are removed, split by timescale, and the scenario count for the fast variables at $\varepsilon=0.05$, $\beta=10^{-2}$.
+The scenario count is a feasibility check only for a convex restriction of the fast dimension.}
+\label{tab:scen}
+\footnotesize
+\input{scenario_table.tex}
+\end{table}
+
+Free variables at $N$ cells and $\rho=10$ split as $3N$ fast coordinates and $10N(N-1)+3(N-1)$ slow coordinates on the tree.
+That is $9$ fast and $66$ slow at three cells, $21$ fast and $438$ slow at seven, and $57$ fast and $3474$ slow at nineteen.
+
+\section{Exact accuracy against steps}
+\label{sec:three}
+
+A cell is one base station.
+One cell means ten users, all attached to that station.
+Two cells means twenty users and one neighbor link between the stations.
+The numbers in Figure~\ref{fig:three} are not seconds.
+They are grid points on one timescale.
+
+The slow timescale is association and handover.
+One cell has a single assignment.
+Two cells have $2^{20}\times 27 = 2.83\times 10^{7}$ points.
+Three cells have about $1.5\times 10^{17}$, and four cells about $2.4\times 10^{28}$.
+The fast timescale is power and spectrum with that assignment held fixed.
+One cell has $75$ points, two cells have $1\,750$, three cells have $26\,250$, five cells have about $3.1\times 10^{6}$, and seven cells have about $2.4\times 10^{8}$.
+Crossing the two timescales at two cells returns the product $4.95\times 10^{10}$.
+Path loss and the latency cap do not change these counts.
+They change which of the points meet the constraints.
+
+Figure~\ref{fig:three} scores the three options on the same instances.
+The instances are NLCO \cite{jiang2026nlco}.
+Small, medium, and large are three sizes of each combinatorial problem, not three cell counts.
+A traveling-salesman instance has 5--10 cities, then 11--15, then 16--25.
+A knapsack has 5--10 items, then 11--20, then 21--30.
+A graph problem has 8--12 vertices, then 13--18, then 19--25.
+Each tier has 50 instances of each problem.
+Exact accuracy is the fraction of those instances on which the decision matches the reference objective.
+
+The black line is that reference.
+It is Gurobi, LKH3, or CP-SAT, depending on the problem, and it scores 100\% because the other answers are graded against it.
+The colored lines are the model writing the decision itself.
+On the small tier the frontier models are near 90\%.
+On the large tier GPT-5.1 is at 57.2\%, Gemini 3 Flash at 60.9\%, Claude Sonnet 4.5 and o4-mini near 53\%, and DeepSeek-V3.2 at 31.1\%.
+The open squares are the same models writing solver code instead of the decision.
+That comparison was published only for the large tier.
+There GPT-5.1 reaches 76.9\%, Claude Sonnet 4.5 reaches 80.9\%, Gemini 3 Flash reaches 83.8\%, and o4-mini stays at 56.5\%.
+The wireless grids in the earlier figures were not given to these models.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/three_options.pdf}
+\caption{Exact accuracy on the same NLCO instances \cite{jiang2026nlco}.
+The horizontal axis is the problem size.
+The city counts are the traveling-salesman tier.
+The other problems use the matching tier.
+Circles: the model writes the decision.
+Squares: the model writes solver code, published for the large tier only.
+The black line is the reference solver those answers are graded against.}
+\label{fig:three}
+\end{figure}
+
+\section{What this note does not put in the letter}
+\label{sec:not}
+
+The letter compares exhaustive search, direct language-model proposals, and the multi-timescale loop on an NDT.
+Figure~\ref{fig:three} scatters exact accuracy against problem size on one published benchmark, with all three options on those same instances.
+It is not an NDT-feasible objective, a violation rate, or a solver search-tree size on this formulation.
+Those remain blank until a run returns a checked point of the kind in Section~\ref{sec:opt}.
+The script that writes the figures and the tables is \texttt{analysis/scalability\_curve.py}.
+
+\begin{thebibliography}{1}
+\bibitem{campi2008}
+M.~C. Campi and S.~Garatti,
+``The exact feasibility of randomized solutions of uncertain convex programs,''
+\emph{SIAM J.\ Optim.}, vol.~19, no.~3, pp.~1211--1230, 2008.
+
+\bibitem{jiang2026nlco}
+X.~Jiang, J.~Chen, C.~Zhang, J.~Gao, C.~Hu, C.~Zhang, Y.~Wu, and Y.~Zhang,
+``Reasoning in a combinatorial and constrained world: Benchmarking LLMs on natural-language combinatorial optimization,''
+arXiv:2602.02188, 2026.
+
+\bibitem{tso2026constraintbench}
+J.~Tso, P.~Schmittou, Q.~Huynh, and J.~Hutchins,
+``ConstraintBench: Benchmarking LLM constraint reasoning on direct optimization,''
+arXiv:2602.22465, 2026.
+
+\bibitem{zhang2026optiverse}
+X.~Zhang, B.~Zhang, Y.~Wan, L.~Zhang, Y.~Yao, B.~Wei, Y.~Wu, and J.~Liu,
+``OptiVerse: A comprehensive benchmark towards optimization problem solving,''
+in \emph{Findings of the Association for Computational Linguistics: ACL}, 2026.
+
+\bibitem{jiang2025e2e}
+X.~Jiang, Y.~Wu, M.~Li, Z.~Cao, and Y.~Zhang,
+``Large language models as end-to-end combinatorial optimization solvers,''
+arXiv:2509.16865, 2025.
+
+\bibitem{refai2025}
+D.~Refai and M.~Ahmed,
+``Peering inside the black box: Uncovering LLM errors in optimization modelling through component-level evaluation,''
+arXiv:2510.16943, 2025.
+\end{thebibliography}
+
+\end{document}
