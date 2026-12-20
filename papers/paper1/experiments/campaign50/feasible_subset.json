@@ -1,0 +1,54 @@
+{
+  "source": "origin/cursor/paper1-campaign50-54b5 results.json",
+  "note": "Feasible subset drops seed 0, the only infeasible run. Relative SEM is still above 1%, so the letter 1% sentence is not met.",
+  "conditions": {
+    "A": {
+      "all_seeds": {
+        "n": 50,
+        "mean_J": 0.43317640310775923,
+        "sem": 0.4029111936396669,
+        "rel_sem": 0.9301319064220508,
+        "within_1pct": false
+      },
+      "feasible_seeds": {
+        "n": 49,
+        "mean_J": 0.03027447346518052,
+        "sem": 0.0027885648989372886,
+        "rel_sem": 0.0921094433614012,
+        "within_1pct": false
+      }
+    },
+    "B": {
+      "all_seeds": {
+        "n": 50,
+        "mean_J": 0.4892920895098702,
+        "sem": 0.40178892961533114,
+        "rel_sem": 0.8211637552076674,
+        "within_1pct": false
+      },
+      "feasible_seeds": {
+        "n": 49,
+        "mean_J": 0.08753537795713053,
+        "sem": 0.005193012509040132,
+        "rel_sem": 0.05932472824397185,
+        "within_1pct": false
+      }
+    },
+    "C": {
+      "all_seeds": {
+        "n": 50,
+        "mean_J": 0.4287366649725616,
+        "sem": 0.40287511740832976,
+        "rel_sem": 0.9396796456260933,
+        "within_1pct": false
+      },
+      "feasible_seeds": {
+        "n": 49,
+        "mean_J": 0.02586505115533742,
+        "sem": 0.0017148272146038045,
+        "rel_sem": 0.0662990072706637,
+        "within_1pct": false
+      }
+    }
+  }
+}
