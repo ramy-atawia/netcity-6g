@@ -1,0 +1,7734 @@
+{
+  "alt": "alt5_couple",
+  "scenario": "S1_short_list",
+  "n_runs": 50,
+  "conditions": {
+    "A": {
+      "cash_fail_share": 1.0,
+      "rate_fail_share": 1.0,
+      "accepted_share": 0.0
+    },
+    "B": {
+      "cash_fail_share": 0.0,
+      "rate_fail_share": 0.98,
+      "accepted_share": 0.02
+    },
+    "C": {
+      "cash_fail_share": 0.0,
+      "rate_fail_share": 0.12,
+      "accepted_share": 0.88
+    }
+  },
+  "confirm_flip_share": 0.04,
+  "confirm_flip_share_by_condition": {
+    "A": 0.0,
+    "B": 0.0,
+    "C": 0.12
+  },
+  "within_1pct_band": false,
+  "notes": "Search on analytical twin (closed-form PL, Shannon, EARTH-style); confirm every returned plan on denser TR 38.901-style map with LOS/NLOS probability, shadowing, and interference. Metrics are high-fidelity post-checks. confirm_flip_share = accepted on low but fail on high. No SUMO mobility; fidelity gap vs letter Alt2 documented in NOTES.md.",
+  "runtime_s": 111.46095943450928,
+  "seed_base": 20261220,
+  "runs": [
+    {
+      "run": 0,
+      "seed": 20261220,
+      "condition": "A",
+      "plan": {
+        "builds": [
+          [
+            "small_1"
+          ],
+          [
+            "small_2"
+          ],
+          [
+            "small_3"
+          ],
+          [
+            "subthz_0"
+          ],
+          [
+            "subthz_1"
+          ],
+          [
+            "subthz_2"
+          ],
+          [
+            "subthz_3"
+          ],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          []
+        ],
+        "power_frac": 1.0,
+        "spectrum": [
+          0.7,
+          0.3
+        ]
+      },
+      "low": {
+        "cash_fail": true,
+        "rate_fail": false,
+        "accepted_joint": false,
+        "accepted_condition": true,
+        "final_cash": -36806.058348833314,
+        "final_subscribers": 999.8022407207626,
+        "search_cash_fail": true,
+        "search_rate_fail": false
+      },
+      "high": {
+        "cash_fail": true,
+        "rate_fail": true,
+        "accepted": false,
+        "final_cash": -36943.56516024208,
+        "final_subscribers": 913.4941522885073
+      },
+      "confirm_flip": false
+    },
+    {
+      "run": 0,
+      "seed": 20261220,
+      "condition": "B",
+      "plan": {
+        "builds": [
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          []
+        ],
+        "power_frac": 0.25,
+        "spectrum": [
+          0.5,
+          0.5
+        ]
+      },
+      "low": {
+        "cash_fail": false,
+        "rate_fail": true,
+        "accepted_joint": false,
+        "accepted_condition": true,
+        "final_cash": 191732.1679597092,
+        "final_subscribers": 816.0959147907298,
+        "search_cash_fail": false,
+        "search_rate_fail": true
+      },
+      "high": {
+        "cash_fail": false,
+        "rate_fail": true,
+        "accepted": false,
+        "final_cash": 191696.26827050053,
+        "final_subscribers": 850.2391947485959
+      },
+      "confirm_flip": false
+    },
+    {
+      "run": 0,
+      "seed": 20261220,
+      "condition": "C",
+      "plan": {
+        "builds": [
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [
+            "small_1"
+          ],
+          []
+        ],
+        "power_frac": 1.0,
+        "spectrum": [
+          0.7,
+          0.3
+        ]
+      },
+      "low": {
+        "cash_fail": false,
+        "rate_fail": false,
+        "accepted_joint": true,
+        "accepted_condition": true,
+        "final_cash": 166338.1015933344,
+        "final_subscribers": 945.2510287338282,
+        "search_cash_fail": false,
+        "search_rate_fail": false
+      },
+      "high": {
+        "cash_fail": false,
+        "rate_fail": false,
+        "accepted": true,
+        "final_cash": 166174.34250857722,
+        "final_subscribers": 920.2910848185828
+      },
+      "confirm_flip": false
+    },
+    {
+      "run": 1,
+      "seed": 20261221,
+      "condition": "A",
+      "plan": {
+        "builds": [
+          [
+            "small_1"
+          ],
+          [
+            "small_2"
+          ],
+          [
+            "small_3"
+          ],
+          [
+            "subthz_0"
+          ],
+          [
+            "subthz_1"
+          ],
+          [
+            "subthz_2"
+          ],
+          [
+            "subthz_3"
+          ],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          []
+        ],
+        "power_frac": 1.0,
+        "spectrum": [
+          0.7,
+          0.3
+        ]
+      },
+      "low": {
+        "cash_fail": true,
+        "rate_fail": false,
+        "accepted_joint": false,
+        "accepted_condition": true,
+        "final_cash": -36806.058348833314,
+        "final_subscribers": 999.8022407207626,
+        "search_cash_fail": true,
+        "search_rate_fail": false
+      },
+      "high": {
+        "cash_fail": true,
+        "rate_fail": true,
+        "accepted": false,
+        "final_cash": -36945.782411132364,
+        "final_subscribers": 916.4808889913437
+      },
+      "confirm_flip": false
+    },
+    {
+      "run": 1,
+      "seed": 20261221,
+      "condition": "B",
+      "plan": {
+        "builds": [
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          []
+        ],
+        "power_frac": 0.25,
+        "spectrum": [
+          0.5,
+          0.5
+        ]
+      },
+      "low": {
+        "cash_fail": false,
+        "rate_fail": true,
+        "accepted_joint": false,
+        "accepted_condition": true,
+        "final_cash": 191732.15724215846,
+        "final_subscribers": 816.0488853186757,
+        "search_cash_fail": false,
+        "search_rate_fail": true
+      },
+      "high": {
+        "cash_fail": false,
+        "rate_fail": true,
+        "accepted": false,
+        "final_cash": 191697.39284903582,
+        "final_subscribers": 855.5766047056411
+      },
+      "confirm_flip": false
+    },
+    {
+      "run": 1,
+      "seed": 20261221,
+      "condition": "C",
+      "plan": {
+        "builds": [
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [
+            "small_1"
+          ],
+          []
+        ],
+        "power_frac": 1.0,
+        "spectrum": [
+          0.7,
+          0.3
+        ]
+      },
+      "low": {
+        "cash_fail": false,
+        "rate_fail": false,
+        "accepted_joint": true,
+        "accepted_condition": true,
+        "final_cash": 166338.1015933344,
+        "final_subscribers": 945.2510287338282,
+        "search_cash_fail": false,
+        "search_rate_fail": false
+      },
+      "high": {
+        "cash_fail": false,
+        "rate_fail": true,
+        "accepted": false,
+        "final_cash": 166173.12696533877,
+        "final_subscribers": 916.4587213450802
+      },
+      "confirm_flip": true
+    },
+    {
+      "run": 2,
+      "seed": 20261222,
+      "condition": "A",
+      "plan": {
+        "builds": [
+          [
+            "small_1"
+          ],
+          [
+            "small_2"
+          ],
+          [
+            "small_3"
+          ],
+          [
+            "subthz_0"
+          ],
+          [
+            "subthz_1"
+          ],
+          [
+            "subthz_2"
+          ],
+          [
+            "subthz_3"
+          ],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          []
+        ],
+        "power_frac": 1.0,
+        "spectrum": [
+          0.7,
+          0.3
+        ]
+      },
+      "low": {
+        "cash_fail": true,
+        "rate_fail": false,
+        "accepted_joint": false,
+        "accepted_condition": true,
+        "final_cash": -36806.058348833314,
+        "final_subscribers": 999.8022407207626,
+        "search_cash_fail": true,
+        "search_rate_fail": false
+      },
+      "high": {
+        "cash_fail": true,
+        "rate_fail": true,
+        "accepted": false,
+        "final_cash": -36945.941615523494,
+        "final_subscribers": 915.862066111913
+      },
+      "confirm_flip": false
+    },
+    {
+      "run": 2,
+      "seed": 20261222,
+      "condition": "B",
+      "plan": {
+        "builds": [
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          []
+        ],
+        "power_frac": 0.25,
+        "spectrum": [
+          0.5,
+          0.5
+        ]
+      },
+      "low": {
+        "cash_fail": false,
+        "rate_fail": true,
+        "accepted_joint": false,
+        "accepted_condition": true,
+        "final_cash": 191732.1852130043,
+        "final_subscribers": 816.1534516949057,
+        "search_cash_fail": false,
+        "search_rate_fail": true
+      },
+      "high": {
+        "cash_fail": false,
+        "rate_fail": true,
+        "accepted": false,
+        "final_cash": 191698.3219257527,
+        "final_subscribers": 857.3424199787094
+      },
+      "confirm_flip": false
+    },
+    {
+      "run": 2,
+      "seed": 20261222,
+      "condition": "C",
+      "plan": {
+        "builds": [
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [
+            "small_1"
+          ],
+          []
+        ],
+        "power_frac": 1.0,
+        "spectrum": [
+          0.7,
+          0.3
+        ]
+      },
+      "low": {
+        "cash_fail": false,
+        "rate_fail": false,
+        "accepted_joint": true,
+        "accepted_condition": true,
+        "final_cash": 166338.1015933344,
+        "final_subscribers": 945.2510287338282,
+        "search_cash_fail": false,
+        "search_rate_fail": false
+      },
+      "high": {
+        "cash_fail": false,
+        "rate_fail": false,
+        "accepted": true,
+        "final_cash": 166177.7090545559,
+        "final_subscribers": 922.6894193076298
+      },
+      "confirm_flip": false
+    },
+    {
+      "run": 3,
+      "seed": 20261223,
+      "condition": "A",
+      "plan": {
+        "builds": [
+          [
+            "small_1"
+          ],
+          [
+            "small_2"
+          ],
+          [
+            "small_3"
+          ],
+          [
+            "subthz_0"
+          ],
+          [
+            "subthz_1"
+          ],
+          [
+            "subthz_2"
+          ],
+          [
+            "subthz_3"
+          ],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          []
+        ],
+        "power_frac": 1.0,
+        "spectrum": [
+          0.7,
+          0.3
+        ]
+      },
+      "low": {
+        "cash_fail": true,
+        "rate_fail": false,
+        "accepted_joint": false,
+        "accepted_condition": true,
+        "final_cash": -36806.058348833314,
+        "final_subscribers": 999.8022407207626,
+        "search_cash_fail": true,
+        "search_rate_fail": false
+      },
+      "high": {
+        "cash_fail": true,
+        "rate_fail": true,
+        "accepted": false,
+        "final_cash": -36914.10988874612,
+        "final_subscribers": 932.3684629430354
+      },
+      "confirm_flip": false
+    },
+    {
+      "run": 3,
+      "seed": 20261223,
+      "condition": "B",
+      "plan": {
+        "builds": [
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          []
+        ],
+        "power_frac": 0.25,
+        "spectrum": [
+          0.5,
+          0.5
+        ]
+      },
+      "low": {
+        "cash_fail": false,
+        "rate_fail": true,
+        "accepted_joint": false,
+        "accepted_condition": true,
+        "final_cash": 191732.17935498626,
+        "final_subscribers": 816.131809867784,
+        "search_cash_fail": false,
+        "search_rate_fail": true
+      },
+      "high": {
+        "cash_fail": false,
+        "rate_fail": true,
+        "accepted": false,
+        "final_cash": 191698.05542051382,
+        "final_subscribers": 852.1073428372032
+      },
+      "confirm_flip": false
+    },
+    {
+      "run": 3,
+      "seed": 20261223,
+      "condition": "C",
+      "plan": {
+        "builds": [
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [
+            "small_1"
+          ],
+          []
+        ],
+        "power_frac": 1.0,
+        "spectrum": [
+          0.7,
+          0.3
+        ]
+      },
+      "low": {
+        "cash_fail": false,
+        "rate_fail": false,
+        "accepted_joint": true,
+        "accepted_condition": true,
+        "final_cash": 166338.1015933344,
+        "final_subscribers": 945.2510287338282,
+        "search_cash_fail": false,
+        "search_rate_fail": false
+      },
+      "high": {
+        "cash_fail": false,
+        "rate_fail": false,
+        "accepted": true,
+        "final_cash": 166175.67424767735,
+        "final_subscribers": 918.8118753072234
+      },
+      "confirm_flip": false
+    },
+    {
+      "run": 4,
+      "seed": 20261224,
+      "condition": "A",
+      "plan": {
+        "builds": [
+          [
+            "small_1"
+          ],
+          [
+            "small_2"
+          ],
+          [
+            "small_3"
+          ],
+          [
+            "subthz_0"
+          ],
+          [
+            "subthz_1"
+          ],
+          [
+            "subthz_2"
+          ],
+          [
+            "subthz_3"
+          ],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          []
+        ],
+        "power_frac": 1.0,
+        "spectrum": [
+          0.7,
+          0.3
+        ]
+      },
+      "low": {
+        "cash_fail": true,
+        "rate_fail": false,
+        "accepted_joint": false,
+        "accepted_condition": true,
+        "final_cash": -36806.058348833314,
+        "final_subscribers": 999.8022407207626,
+        "search_cash_fail": true,
+        "search_rate_fail": false
+      },
+      "high": {
+        "cash_fail": true,
+        "rate_fail": true,
+        "accepted": false,
+        "final_cash": -36929.34446295173,
+        "final_subscribers": 922.1615103421572
+      },
+      "confirm_flip": false
+    },
+    {
+      "run": 4,
+      "seed": 20261224,
+      "condition": "B",
+      "plan": {
+        "builds": [
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          []
+        ],
+        "power_frac": 0.25,
+        "spectrum": [
+          0.5,
+          0.5
+        ]
+      },
+      "low": {
+        "cash_fail": false,
+        "rate_fail": true,
+        "accepted_joint": false,
+        "accepted_condition": true,
+        "final_cash": 191732.1884078544,
+        "final_subscribers": 816.1629716704936,
+        "search_cash_fail": false,
+        "search_rate_fail": true
+      },
+      "high": {
+        "cash_fail": false,
+        "rate_fail": true,
+        "accepted": false,
+        "final_cash": 191693.37447789594,
+        "final_subscribers": 843.4837183510195
+      },
+      "confirm_flip": false
+    },
+    {
+      "run": 4,
+      "seed": 20261224,
+      "condition": "C",
+      "plan": {
+        "builds": [
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [
+            "small_1"
+          ],
+          []
+        ],
+        "power_frac": 1.0,
+        "spectrum": [
+          0.7,
+          0.3
+        ]
+      },
+      "low": {
+        "cash_fail": false,
+        "rate_fail": false,
+        "accepted_joint": true,
+        "accepted_condition": true,
+        "final_cash": 166338.1015933344,
+        "final_subscribers": 945.2510287338282,
+        "search_cash_fail": false,
+        "search_rate_fail": false
+      },
+      "high": {
+        "cash_fail": false,
+        "rate_fail": false,
+        "accepted": true,
+        "final_cash": 166175.58962728688,
+        "final_subscribers": 916.8136677015523
+      },
+      "confirm_flip": false
+    },
+    {
+      "run": 5,
+      "seed": 20261225,
+      "condition": "A",
+      "plan": {
+        "builds": [
+          [
+            "small_1"
+          ],
+          [
+            "small_2"
+          ],
+          [
+            "small_3"
+          ],
+          [
+            "subthz_0"
+          ],
+          [
+            "subthz_1"
+          ],
+          [
+            "subthz_2"
+          ],
+          [
+            "subthz_3"
+          ],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          []
+        ],
+        "power_frac": 1.0,
+        "spectrum": [
+          0.7,
+          0.3
+        ]
+      },
+      "low": {
+        "cash_fail": true,
+        "rate_fail": false,
+        "accepted_joint": false,
+        "accepted_condition": true,
+        "final_cash": -36806.058348833314,
+        "final_subscribers": 999.8022407207626,
+        "search_cash_fail": true,
+        "search_rate_fail": false
+      },
+      "high": {
+        "cash_fail": true,
+        "rate_fail": true,
+        "accepted": false,
+        "final_cash": -36932.754112206705,
+        "final_subscribers": 920.5194988898834
+      },
+      "confirm_flip": false
+    },
+    {
+      "run": 5,
+      "seed": 20261225,
+      "condition": "B",
+      "plan": {
+        "builds": [
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          []
+        ],
+        "power_frac": 0.25,
+        "spectrum": [
+          0.5,
+          0.5
+        ]
+      },
+      "low": {
+        "cash_fail": false,
+        "rate_fail": true,
+        "accepted_joint": false,
+        "accepted_condition": true,
+        "final_cash": 191732.18460101704,
+        "final_subscribers": 816.1504258952646,
+        "search_cash_fail": false,
+        "search_rate_fail": true
+      },
+      "high": {
+        "cash_fail": false,
+        "rate_fail": true,
+        "accepted": false,
+        "final_cash": 191698.43889561985,
+        "final_subscribers": 856.5160473404651
+      },
+      "confirm_flip": false
+    },
+    {
+      "run": 5,
+      "seed": 20261225,
+      "condition": "C",
+      "plan": {
+        "builds": [
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [
+            "small_1"
+          ],
+          []
+        ],
+        "power_frac": 1.0,
+        "spectrum": [
+          0.7,
+          0.3
+        ]
+      },
+      "low": {
+        "cash_fail": false,
+        "rate_fail": false,
+        "accepted_joint": true,
+        "accepted_condition": true,
+        "final_cash": 166338.1015933344,
+        "final_subscribers": 945.2510287338282,
+        "search_cash_fail": false,
+        "search_rate_fail": false
+      },
+      "high": {
+        "cash_fail": false,
+        "rate_fail": true,
+        "accepted": false,
+        "final_cash": 166172.79635093902,
+        "final_subscribers": 921.1431918903545
+      },
+      "confirm_flip": true
+    },
+    {
+      "run": 6,
+      "seed": 20261226,
+      "condition": "A",
+      "plan": {
+        "builds": [
+          [
+            "small_1"
+          ],
+          [
+            "small_2"
+          ],
+          [
+            "small_3"
+          ],
+          [
+            "subthz_0"
+          ],
+          [
+            "subthz_1"
+          ],
+          [
+            "subthz_2"
+          ],
+          [
+            "subthz_3"
+          ],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          []
+        ],
+        "power_frac": 1.0,
+        "spectrum": [
+          0.7,
+          0.3
+        ]
+      },
+      "low": {
+        "cash_fail": true,
+        "rate_fail": false,
+        "accepted_joint": false,
+        "accepted_condition": true,
+        "final_cash": -36806.058348833314,
+        "final_subscribers": 999.8022407207626,
+        "search_cash_fail": true,
+        "search_rate_fail": false
+      },
+      "high": {
+        "cash_fail": true,
+        "rate_fail": true,
+        "accepted": false,
+        "final_cash": -36915.85127948114,
+        "final_subscribers": 935.416287800086
+      },
+      "confirm_flip": false
+    },
+    {
+      "run": 6,
+      "seed": 20261226,
+      "condition": "B",
+      "plan": {
+        "builds": [
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          []
+        ],
+        "power_frac": 0.25,
+        "spectrum": [
+          0.5,
+          0.5
+        ]
+      },
+      "low": {
+        "cash_fail": false,
+        "rate_fail": true,
+        "accepted_joint": false,
+        "accepted_condition": true,
+        "final_cash": 191732.18291892754,
+        "final_subscribers": 816.1576709420665,
+        "search_cash_fail": false,
+        "search_rate_fail": true
+      },
+      "high": {
+        "cash_fail": false,
+        "rate_fail": true,
+        "accepted": false,
+        "final_cash": 191695.47859580978,
+        "final_subscribers": 848.5781044709045
+      },
+      "confirm_flip": false
+    },
+    {
+      "run": 6,
+      "seed": 20261226,
+      "condition": "C",
+      "plan": {
+        "builds": [
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [
+            "small_1"
+          ],
+          []
+        ],
+        "power_frac": 1.0,
+        "spectrum": [
+          0.7,
+          0.3
+        ]
+      },
+      "low": {
+        "cash_fail": false,
+        "rate_fail": false,
+        "accepted_joint": true,
+        "accepted_condition": true,
+        "final_cash": 166338.1015933344,
+        "final_subscribers": 945.2510287338282,
+        "search_cash_fail": false,
+        "search_rate_fail": false
+      },
+      "high": {
+        "cash_fail": false,
+        "rate_fail": false,
+        "accepted": true,
+        "final_cash": 166169.91517417948,
+        "final_subscribers": 911.0296168929704
+      },
+      "confirm_flip": false
+    },
+    {
+      "run": 7,
+      "seed": 20261227,
+      "condition": "A",
+      "plan": {
+        "builds": [
+          [
+            "small_1"
+          ],
+          [
+            "small_2"
+          ],
+          [
+            "small_3"
+          ],
+          [
+            "subthz_0"
+          ],
+          [
+            "subthz_1"
+          ],
+          [
+            "subthz_2"
+          ],
+          [
+            "subthz_3"
+          ],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          []
+        ],
+        "power_frac": 1.0,
+        "spectrum": [
+          0.7,
+          0.3
+        ]
+      },
+      "low": {
+        "cash_fail": true,
+        "rate_fail": false,
+        "accepted_joint": false,
+        "accepted_condition": true,
+        "final_cash": -36806.058348833314,
+        "final_subscribers": 999.8022407207626,
+        "search_cash_fail": true,
+        "search_rate_fail": false
+      },
+      "high": {
+        "cash_fail": true,
+        "rate_fail": true,
+        "accepted": false,
+        "final_cash": -36928.35006180533,
+        "final_subscribers": 920.5291082704656
+      },
+      "confirm_flip": false
+    },
+    {
+      "run": 7,
+      "seed": 20261227,
+      "condition": "B",
+      "plan": {
+        "builds": [
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          []
+        ],
+        "power_frac": 0.25,
+        "spectrum": [
+          0.5,
+          0.5
+        ]
+      },
+      "low": {
+        "cash_fail": false,
+        "rate_fail": true,
+        "accepted_joint": false,
+        "accepted_condition": true,
+        "final_cash": 191732.18352749318,
+        "final_subscribers": 816.1573847925525,
+        "search_cash_fail": false,
+        "search_rate_fail": true
+      },
+      "high": {
+        "cash_fail": false,
+        "rate_fail": true,
+        "accepted": false,
+        "final_cash": 191696.4126716906,
+        "final_subscribers": 851.9573516253313
+      },
+      "confirm_flip": false
+    },
+    {
+      "run": 7,
+      "seed": 20261227,
+      "condition": "C",
+      "plan": {
+        "builds": [
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [
+            "small_1"
+          ],
+          []
+        ],
+        "power_frac": 1.0,
+        "spectrum": [
+          0.7,
+          0.3
+        ]
+      },
+      "low": {
+        "cash_fail": false,
+        "rate_fail": false,
+        "accepted_joint": true,
+        "accepted_condition": true,
+        "final_cash": 166338.1015933344,
+        "final_subscribers": 945.2510287338282,
+        "search_cash_fail": false,
+        "search_rate_fail": false
+      },
+      "high": {
+        "cash_fail": false,
+        "rate_fail": false,
+        "accepted": true,
+        "final_cash": 166173.9276883456,
+        "final_subscribers": 922.438303928328
+      },
+      "confirm_flip": false
+    },
+    {
+      "run": 8,
+      "seed": 20261228,
+      "condition": "A",
+      "plan": {
+        "builds": [
+          [
+            "small_1"
+          ],
+          [
+            "small_2"
+          ],
+          [
+            "small_3"
+          ],
+          [
+            "subthz_0"
+          ],
+          [
+            "subthz_1"
+          ],
+          [
+            "subthz_2"
+          ],
+          [
+            "subthz_3"
+          ],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          []
+        ],
+        "power_frac": 1.0,
+        "spectrum": [
+          0.7,
+          0.3
+        ]
+      },
+      "low": {
+        "cash_fail": true,
+        "rate_fail": false,
+        "accepted_joint": false,
+        "accepted_condition": true,
+        "final_cash": -36806.058348833314,
+        "final_subscribers": 999.8022407207626,
+        "search_cash_fail": true,
+        "search_rate_fail": false
+      },
+      "high": {
+        "cash_fail": true,
+        "rate_fail": true,
+        "accepted": false,
+        "final_cash": -36928.87457465394,
+        "final_subscribers": 926.2565300028612
+      },
+      "confirm_flip": false
+    },
+    {
+      "run": 8,
+      "seed": 20261228,
+      "condition": "B",
+      "plan": {
+        "builds": [
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          []
+        ],
+        "power_frac": 0.25,
+        "spectrum": [
+          0.5,
+          0.5
+        ]
+      },
+      "low": {
+        "cash_fail": false,
+        "rate_fail": true,
+        "accepted_joint": false,
+        "accepted_condition": true,
+        "final_cash": 191732.16930273952,
+        "final_subscribers": 816.0927401966658,
+        "search_cash_fail": false,
+        "search_rate_fail": true
+      },
+      "high": {
+        "cash_fail": false,
+        "rate_fail": true,
+        "accepted": false,
+        "final_cash": 191693.96151697467,
+        "final_subscribers": 846.0974403488087
+      },
+      "confirm_flip": false
+    },
+    {
+      "run": 8,
+      "seed": 20261228,
+      "condition": "C",
+      "plan": {
+        "builds": [
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [
+            "small_1"
+          ],
+          []
+        ],
+        "power_frac": 1.0,
+        "spectrum": [
+          0.7,
+          0.3
+        ]
+      },
+      "low": {
+        "cash_fail": false,
+        "rate_fail": false,
+        "accepted_joint": true,
+        "accepted_condition": true,
+        "final_cash": 166338.1015933344,
+        "final_subscribers": 945.2510287338282,
+        "search_cash_fail": false,
+        "search_rate_fail": false
+      },
+      "high": {
+        "cash_fail": false,
+        "rate_fail": false,
+        "accepted": true,
+        "final_cash": 166174.26982057653,
+        "final_subscribers": 921.4426919027892
+      },
+      "confirm_flip": false
+    },
+    {
+      "run": 9,
+      "seed": 20261229,
+      "condition": "A",
+      "plan": {
+        "builds": [
+          [
+            "small_1"
+          ],
+          [
+            "small_2"
+          ],
+          [
+            "small_3"
+          ],
+          [
+            "subthz_0"
+          ],
+          [
+            "subthz_1"
+          ],
+          [
+            "subthz_2"
+          ],
+          [
+            "subthz_3"
+          ],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          []
+        ],
+        "power_frac": 1.0,
+        "spectrum": [
+          0.7,
+          0.3
+        ]
+      },
+      "low": {
+        "cash_fail": true,
+        "rate_fail": false,
+        "accepted_joint": false,
+        "accepted_condition": true,
+        "final_cash": -36806.058348833314,
+        "final_subscribers": 999.8022407207626,
+        "search_cash_fail": true,
+        "search_rate_fail": false
+      },
+      "high": {
+        "cash_fail": true,
+        "rate_fail": true,
+        "accepted": false,
+        "final_cash": -36929.915892874895,
+        "final_subscribers": 933.4122692310971
+      },
+      "confirm_flip": false
+    },
+    {
+      "run": 9,
+      "seed": 20261229,
+      "condition": "B",
+      "plan": {
+        "builds": [
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          []
+        ],
+        "power_frac": 0.25,
+        "spectrum": [
+          0.5,
+          0.5
+        ]
+      },
+      "low": {
+        "cash_fail": false,
+        "rate_fail": true,
+        "accepted_joint": false,
+        "accepted_condition": true,
+        "final_cash": 191732.17669173732,
+        "final_subscribers": 816.1232917955646,
+        "search_cash_fail": false,
+        "search_rate_fail": true
+      },
+      "high": {
+        "cash_fail": false,
+        "rate_fail": true,
+        "accepted": false,
+        "final_cash": 191699.75702554485,
+        "final_subscribers": 859.0777103366329
+      },
+      "confirm_flip": false
+    },
+    {
+      "run": 9,
+      "seed": 20261229,
+      "condition": "C",
+      "plan": {
+        "builds": [
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [
+            "small_1"
+          ],
+          []
+        ],
+        "power_frac": 1.0,
+        "spectrum": [
+          0.7,
+          0.3
+        ]
+      },
+      "low": {
+        "cash_fail": false,
+        "rate_fail": false,
+        "accepted_joint": true,
+        "accepted_condition": true,
+        "final_cash": 166338.1015933344,
+        "final_subscribers": 945.2510287338282,
+        "search_cash_fail": false,
+        "search_rate_fail": false
+      },
+      "high": {
+        "cash_fail": false,
+        "rate_fail": true,
+        "accepted": false,
+        "final_cash": 166175.32700291224,
+        "final_subscribers": 922.1254871507875
+      },
+      "confirm_flip": true
+    },
+    {
+      "run": 10,
+      "seed": 20261230,
+      "condition": "A",
+      "plan": {
+        "builds": [
+          [
+            "small_1"
+          ],
+          [
+            "small_2"
+          ],
+          [
+            "small_3"
+          ],
+          [
+            "subthz_0"
+          ],
+          [
+            "subthz_1"
+          ],
+          [
+            "subthz_2"
+          ],
+          [
+            "subthz_3"
+          ],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          []
+        ],
+        "power_frac": 1.0,
+        "spectrum": [
+          0.7,
+          0.3
+        ]
+      },
+      "low": {
+        "cash_fail": true,
+        "rate_fail": false,
+        "accepted_joint": false,
+        "accepted_condition": true,
+        "final_cash": -36806.058348833314,
+        "final_subscribers": 999.8022407207626,
+        "search_cash_fail": true,
+        "search_rate_fail": false
+      },
+      "high": {
+        "cash_fail": true,
+        "rate_fail": true,
+        "accepted": false,
+        "final_cash": -36922.002546348864,
+        "final_subscribers": 927.6568401704884
+      },
+      "confirm_flip": false
+    },
+    {
+      "run": 10,
+      "seed": 20261230,
+      "condition": "B",
+      "plan": {
+        "builds": [
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          []
+        ],
+        "power_frac": 0.25,
+        "spectrum": [
+          0.5,
+          0.5
+        ]
+      },
+      "low": {
+        "cash_fail": false,
+        "rate_fail": true,
+        "accepted_joint": false,
+        "accepted_condition": true,
+        "final_cash": 191732.16928561183,
+        "final_subscribers": 816.1045997979038,
+        "search_cash_fail": false,
+        "search_rate_fail": true
+      },
+      "high": {
+        "cash_fail": false,
+        "rate_fail": true,
+        "accepted": false,
+        "final_cash": 191695.19316023972,
+        "final_subscribers": 846.8462713549925
+      },
+      "confirm_flip": false
+    },
+    {
+      "run": 10,
+      "seed": 20261230,
+      "condition": "C",
+      "plan": {
+        "builds": [
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [
+            "small_1"
+          ],
+          []
+        ],
+        "power_frac": 1.0,
+        "spectrum": [
+          0.7,
+          0.3
+        ]
+      },
+      "low": {
+        "cash_fail": false,
+        "rate_fail": false,
+        "accepted_joint": true,
+        "accepted_condition": true,
+        "final_cash": 166338.1015933344,
+        "final_subscribers": 945.2510287338282,
+        "search_cash_fail": false,
+        "search_rate_fail": false
+      },
+      "high": {
+        "cash_fail": false,
+        "rate_fail": true,
+        "accepted": false,
+        "final_cash": 166171.9581770315,
+        "final_subscribers": 912.7836258193961
+      },
+      "confirm_flip": true
+    },
+    {
+      "run": 11,
+      "seed": 20261231,
+      "condition": "A",
+      "plan": {
+        "builds": [
+          [
+            "small_1"
+          ],
+          [
+            "small_2"
+          ],
+          [
+            "small_3"
+          ],
+          [
+            "subthz_0"
+          ],
+          [
+            "subthz_1"
+          ],
+          [
+            "subthz_2"
+          ],
+          [
+            "subthz_3"
+          ],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          []
+        ],
+        "power_frac": 1.0,
+        "spectrum": [
+          0.7,
+          0.3
+        ]
+      },
+      "low": {
+        "cash_fail": true,
+        "rate_fail": false,
+        "accepted_joint": false,
+        "accepted_condition": true,
+        "final_cash": -36806.058348833314,
+        "final_subscribers": 999.8022407207626,
+        "search_cash_fail": true,
+        "search_rate_fail": false
+      },
+      "high": {
+        "cash_fail": true,
+        "rate_fail": true,
+        "accepted": false,
+        "final_cash": -36926.7170775341,
+        "final_subscribers": 931.29722743348
+      },
+      "confirm_flip": false
+    },
+    {
+      "run": 11,
+      "seed": 20261231,
+      "condition": "B",
+      "plan": {
+        "builds": [
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          []
+        ],
+        "power_frac": 0.25,
+        "spectrum": [
+          0.5,
+          0.5
+        ]
+      },
+      "low": {
+        "cash_fail": false,
+        "rate_fail": true,
+        "accepted_joint": false,
+        "accepted_condition": true,
+        "final_cash": 191732.16756289848,
+        "final_subscribers": 816.1094696452113,
+        "search_cash_fail": false,
+        "search_rate_fail": true
+      },
+      "high": {
+        "cash_fail": false,
+        "rate_fail": true,
+        "accepted": false,
+        "final_cash": 191701.9680619814,
+        "final_subscribers": 865.6840319441611
+      },
+      "confirm_flip": false
+    },
+    {
+      "run": 11,
+      "seed": 20261231,
+      "condition": "C",
+      "plan": {
+        "builds": [
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [
+            "small_1"
+          ],
+          []
+        ],
+        "power_frac": 1.0,
+        "spectrum": [
+          0.7,
+          0.3
+        ]
+      },
+      "low": {
+        "cash_fail": false,
+        "rate_fail": false,
+        "accepted_joint": true,
+        "accepted_condition": true,
+        "final_cash": 166338.1015933344,
+        "final_subscribers": 945.2510287338282,
+        "search_cash_fail": false,
+        "search_rate_fail": false
+      },
+      "high": {
+        "cash_fail": false,
+        "rate_fail": false,
+        "accepted": true,
+        "final_cash": 166183.80525603835,
+        "final_subscribers": 927.0151932429957
+      },
+      "confirm_flip": false
+    },
+    {
+      "run": 12,
+      "seed": 20261232,
+      "condition": "A",
+      "plan": {
+        "builds": [
+          [
+            "small_1"
+          ],
+          [
+            "small_2"
+          ],
+          [
+            "small_3"
+          ],
+          [
+            "subthz_0"
+          ],
+          [
+            "subthz_1"
+          ],
+          [
+            "subthz_2"
+          ],
+          [
+            "subthz_3"
+          ],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          []
+        ],
+        "power_frac": 1.0,
+        "spectrum": [
+          0.7,
+          0.3
+        ]
+      },
+      "low": {
+        "cash_fail": true,
+        "rate_fail": false,
+        "accepted_joint": false,
+        "accepted_condition": true,
+        "final_cash": -36806.058348833314,
+        "final_subscribers": 999.8022407207626,
+        "search_cash_fail": true,
+        "search_rate_fail": false
+      },
+      "high": {
+        "cash_fail": true,
+        "rate_fail": true,
+        "accepted": false,
+        "final_cash": -36934.08051224983,
+        "final_subscribers": 928.1708992917537
+      },
+      "confirm_flip": false
+    },
+    {
+      "run": 12,
+      "seed": 20261232,
+      "condition": "B",
+      "plan": {
+        "builds": [
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          []
+        ],
+        "power_frac": 0.25,
+        "spectrum": [
+          0.5,
+          0.5
+        ]
+      },
+      "low": {
+        "cash_fail": false,
+        "rate_fail": true,
+        "accepted_joint": false,
+        "accepted_condition": true,
+        "final_cash": 191732.1917288495,
+        "final_subscribers": 816.1890398457003,
+        "search_cash_fail": false,
+        "search_rate_fail": true
+      },
+      "high": {
+        "cash_fail": false,
+        "rate_fail": true,
+        "accepted": false,
+        "final_cash": 191693.10985924237,
+        "final_subscribers": 845.271904589281
+      },
+      "confirm_flip": false
+    },
+    {
+      "run": 12,
+      "seed": 20261232,
+      "condition": "C",
+      "plan": {
+        "builds": [
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [
+            "small_1"
+          ],
+          []
+        ],
+        "power_frac": 1.0,
+        "spectrum": [
+          0.7,
+          0.3
+        ]
+      },
+      "low": {
+        "cash_fail": false,
+        "rate_fail": false,
+        "accepted_joint": true,
+        "accepted_condition": true,
+        "final_cash": 166338.1015933344,
+        "final_subscribers": 945.2510287338282,
+        "search_cash_fail": false,
+        "search_rate_fail": false
+      },
+      "high": {
+        "cash_fail": false,
+        "rate_fail": false,
+        "accepted": true,
+        "final_cash": 166167.95455648878,
+        "final_subscribers": 918.6638248459836
+      },
+      "confirm_flip": false
+    },
+    {
+      "run": 13,
+      "seed": 20261233,
+      "condition": "A",
+      "plan": {
+        "builds": [
+          [
+            "small_1"
+          ],
+          [
+            "small_2"
+          ],
+          [
+            "small_3"
+          ],
+          [
+            "subthz_0"
+          ],
+          [
+            "subthz_1"
+          ],
+          [
+            "subthz_2"
+          ],
+          [
+            "subthz_3"
+          ],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          []
+        ],
+        "power_frac": 1.0,
+        "spectrum": [
+          0.7,
+          0.3
+        ]
+      },
+      "low": {
+        "cash_fail": true,
+        "rate_fail": false,
+        "accepted_joint": false,
+        "accepted_condition": true,
+        "final_cash": -36806.058348833314,
+        "final_subscribers": 999.8022407207626,
+        "search_cash_fail": true,
+        "search_rate_fail": false
+      },
+      "high": {
+        "cash_fail": true,
+        "rate_fail": true,
+        "accepted": false,
+        "final_cash": -36940.22019998418,
+        "final_subscribers": 917.9923446497231
+      },
+      "confirm_flip": false
+    },
+    {
+      "run": 13,
+      "seed": 20261233,
+      "condition": "B",
+      "plan": {
+        "builds": [
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          []
+        ],
+        "power_frac": 0.25,
+        "spectrum": [
+          0.5,
+          0.5
+        ]
+      },
+      "low": {
+        "cash_fail": false,
+        "rate_fail": true,
+        "accepted_joint": false,
+        "accepted_condition": true,
+        "final_cash": 191732.18795375063,
+        "final_subscribers": 816.1640551049246,
+        "search_cash_fail": false,
+        "search_rate_fail": true
+      },
+      "high": {
+        "cash_fail": false,
+        "rate_fail": true,
+        "accepted": false,
+        "final_cash": 191697.46104061216,
+        "final_subscribers": 859.3420518653397
+      },
+      "confirm_flip": false
+    },
+    {
+      "run": 13,
+      "seed": 20261233,
+      "condition": "C",
+      "plan": {
+        "builds": [
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [
+            "small_1"
+          ],
+          []
+        ],
+        "power_frac": 1.0,
+        "spectrum": [
+          0.7,
+          0.3
+        ]
+      },
+      "low": {
+        "cash_fail": false,
+        "rate_fail": false,
+        "accepted_joint": true,
+        "accepted_condition": true,
+        "final_cash": 166338.1015933344,
+        "final_subscribers": 945.2510287338282,
+        "search_cash_fail": false,
+        "search_rate_fail": false
+      },
+      "high": {
+        "cash_fail": false,
+        "rate_fail": false,
+        "accepted": true,
+        "final_cash": 166171.25378597592,
+        "final_subscribers": 921.9977383427664
+      },
+      "confirm_flip": false
+    },
+    {
+      "run": 14,
+      "seed": 20261234,
+      "condition": "A",
+      "plan": {
+        "builds": [
+          [
+            "small_1"
+          ],
+          [
+            "small_2"
+          ],
+          [
+            "small_3"
+          ],
+          [
+            "subthz_0"
+          ],
+          [
+            "subthz_1"
+          ],
+          [
+            "subthz_2"
+          ],
+          [
+            "subthz_3"
+          ],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          []
+        ],
+        "power_frac": 1.0,
+        "spectrum": [
+          0.7,
+          0.3
+        ]
+      },
+      "low": {
+        "cash_fail": true,
+        "rate_fail": false,
+        "accepted_joint": false,
+        "accepted_condition": true,
+        "final_cash": -36806.058348833314,
+        "final_subscribers": 999.8022407207626,
+        "search_cash_fail": true,
+        "search_rate_fail": false
+      },
+      "high": {
+        "cash_fail": true,
+        "rate_fail": true,
+        "accepted": false,
+        "final_cash": -36937.43835763001,
+        "final_subscribers": 917.7833698128613
+      },
+      "confirm_flip": false
+    },
+    {
+      "run": 14,
+      "seed": 20261234,
+      "condition": "B",
+      "plan": {
+        "builds": [
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          []
+        ],
+        "power_frac": 0.25,
+        "spectrum": [
+          0.5,
+          0.5
+        ]
+      },
+      "low": {
+        "cash_fail": false,
+        "rate_fail": true,
+        "accepted_joint": false,
+        "accepted_condition": true,
+        "final_cash": 191732.18904306446,
+        "final_subscribers": 816.1740988308567,
+        "search_cash_fail": false,
+        "search_rate_fail": true
+      },
+      "high": {
+        "cash_fail": false,
+        "rate_fail": true,
+        "accepted": false,
+        "final_cash": 191695.8589310047,
+        "final_subscribers": 849.4102091060888
+      },
+      "confirm_flip": false
+    },
+    {
+      "run": 14,
+      "seed": 20261234,
+      "condition": "C",
+      "plan": {
+        "builds": [
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [
+            "small_1"
+          ],
+          []
+        ],
+        "power_frac": 1.0,
+        "spectrum": [
+          0.7,
+          0.3
+        ]
+      },
+      "low": {
+        "cash_fail": false,
+        "rate_fail": false,
+        "accepted_joint": true,
+        "accepted_condition": true,
+        "final_cash": 166338.1015933344,
+        "final_subscribers": 945.2510287338282,
+        "search_cash_fail": false,
+        "search_rate_fail": false
+      },
+      "high": {
+        "cash_fail": false,
+        "rate_fail": false,
+        "accepted": true,
+        "final_cash": 166177.57477862493,
+        "final_subscribers": 922.4295800553119
+      },
+      "confirm_flip": false
+    },
+    {
+      "run": 15,
+      "seed": 20261235,
+      "condition": "A",
+      "plan": {
+        "builds": [
+          [
+            "small_1"
+          ],
+          [
+            "small_2"
+          ],
+          [
+            "small_3"
+          ],
+          [
+            "subthz_0"
+          ],
+          [
+            "subthz_1"
+          ],
+          [
+            "subthz_2"
+          ],
+          [
+            "subthz_3"
+          ],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          []
+        ],
+        "power_frac": 1.0,
+        "spectrum": [
+          0.7,
+          0.3
+        ]
+      },
+      "low": {
+        "cash_fail": true,
+        "rate_fail": false,
+        "accepted_joint": false,
+        "accepted_condition": true,
+        "final_cash": -36806.058348833314,
+        "final_subscribers": 999.8022407207626,
+        "search_cash_fail": true,
+        "search_rate_fail": false
+      },
+      "high": {
+        "cash_fail": true,
+        "rate_fail": true,
+        "accepted": false,
+        "final_cash": -36960.57346902445,
+        "final_subscribers": 900.6489236770364
+      },
+      "confirm_flip": false
+    },
+    {
+      "run": 15,
+      "seed": 20261235,
+      "condition": "B",
+      "plan": {
+        "builds": [
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          []
+        ],
+        "power_frac": 0.25,
+        "spectrum": [
+          0.5,
+          0.5
+        ]
+      },
+      "low": {
+        "cash_fail": false,
+        "rate_fail": true,
+        "accepted_joint": false,
+        "accepted_condition": true,
+        "final_cash": 191732.17361244734,
+        "final_subscribers": 816.1237468996719,
+        "search_cash_fail": false,
+        "search_rate_fail": true
+      },
+      "high": {
+        "cash_fail": false,
+        "rate_fail": true,
+        "accepted": false,
+        "final_cash": 191695.10021349482,
+        "final_subscribers": 850.5914202961535
+      },
+      "confirm_flip": false
+    },
+    {
+      "run": 15,
+      "seed": 20261235,
+      "condition": "C",
+      "plan": {
+        "builds": [
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [
+            "small_1"
+          ],
+          []
+        ],
+        "power_frac": 1.0,
+        "spectrum": [
+          0.7,
+          0.3
+        ]
+      },
+      "low": {
+        "cash_fail": false,
+        "rate_fail": false,
+        "accepted_joint": true,
+        "accepted_condition": true,
+        "final_cash": 166338.1015933344,
+        "final_subscribers": 945.2510287338282,
+        "search_cash_fail": false,
+        "search_rate_fail": false
+      },
+      "high": {
+        "cash_fail": false,
+        "rate_fail": true,
+        "accepted": false,
+        "final_cash": 166167.56583959068,
+        "final_subscribers": 919.1656879226647
+      },
+      "confirm_flip": true
+    },
+    {
+      "run": 16,
+      "seed": 20261236,
+      "condition": "A",
+      "plan": {
+        "builds": [
+          [
+            "small_1"
+          ],
+          [
+            "small_2"
+          ],
+          [
+            "small_3"
+          ],
+          [
+            "subthz_0"
+          ],
+          [
+            "subthz_1"
+          ],
+          [
+            "subthz_2"
+          ],
+          [
+            "subthz_3"
+          ],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          []
+        ],
+        "power_frac": 1.0,
+        "spectrum": [
+          0.7,
+          0.3
+        ]
+      },
+      "low": {
+        "cash_fail": true,
+        "rate_fail": false,
+        "accepted_joint": false,
+        "accepted_condition": true,
+        "final_cash": -36806.058348833314,
+        "final_subscribers": 999.8022407207626,
+        "search_cash_fail": true,
+        "search_rate_fail": false
+      },
+      "high": {
+        "cash_fail": true,
+        "rate_fail": true,
+        "accepted": false,
+        "final_cash": -36942.77389292304,
+        "final_subscribers": 910.9305921020763
+      },
+      "confirm_flip": false
+    },
+    {
+      "run": 16,
+      "seed": 20261236,
+      "condition": "B",
+      "plan": {
+        "builds": [
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          []
+        ],
+        "power_frac": 0.25,
+        "spectrum": [
+          0.5,
+          0.5
+        ]
+      },
+      "low": {
+        "cash_fail": false,
+        "rate_fail": true,
+        "accepted_joint": false,
+        "accepted_condition": true,
+        "final_cash": 191732.16701359284,
+        "final_subscribers": 816.1070827846522,
+        "search_cash_fail": false,
+        "search_rate_fail": true
+      },
+      "high": {
+        "cash_fail": false,
+        "rate_fail": true,
+        "accepted": false,
+        "final_cash": 191698.16924671503,
+        "final_subscribers": 856.9060133081268
+      },
+      "confirm_flip": false
+    },
+    {
+      "run": 16,
+      "seed": 20261236,
+      "condition": "C",
+      "plan": {
+        "builds": [
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [
+            "small_1"
+          ],
+          []
+        ],
+        "power_frac": 1.0,
+        "spectrum": [
+          0.7,
+          0.3
+        ]
+      },
+      "low": {
+        "cash_fail": false,
+        "rate_fail": false,
+        "accepted_joint": true,
+        "accepted_condition": true,
+        "final_cash": 166338.1015933344,
+        "final_subscribers": 945.2510287338282,
+        "search_cash_fail": false,
+        "search_rate_fail": false
+      },
+      "high": {
+        "cash_fail": false,
+        "rate_fail": false,
+        "accepted": true,
+        "final_cash": 166171.6303556406,
+        "final_subscribers": 918.9230490663067
+      },
+      "confirm_flip": false
+    },
+    {
+      "run": 17,
+      "seed": 20261237,
+      "condition": "A",
+      "plan": {
+        "builds": [
+          [
+            "small_1"
+          ],
+          [
+            "small_2"
+          ],
+          [
+            "small_3"
+          ],
+          [
+            "subthz_0"
+          ],
+          [
+            "subthz_1"
+          ],
+          [
+            "subthz_2"
+          ],
+          [
+            "subthz_3"
+          ],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          []
+        ],
+        "power_frac": 1.0,
+        "spectrum": [
+          0.7,
+          0.3
+        ]
+      },
+      "low": {
+        "cash_fail": true,
+        "rate_fail": false,
+        "accepted_joint": false,
+        "accepted_condition": true,
+        "final_cash": -36806.058348833314,
+        "final_subscribers": 999.8022407207626,
+        "search_cash_fail": true,
+        "search_rate_fail": false
+      },
+      "high": {
+        "cash_fail": true,
+        "rate_fail": true,
+        "accepted": false,
+        "final_cash": -36939.67319409607,
+        "final_subscribers": 919.3196089104309
+      },
+      "confirm_flip": false
+    },
+    {
+      "run": 17,
+      "seed": 20261237,
+      "condition": "B",
+      "plan": {
+        "builds": [
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          []
+        ],
+        "power_frac": 0.25,
+        "spectrum": [
+          0.5,
+          0.5
+        ]
+      },
+      "low": {
+        "cash_fail": false,
+        "rate_fail": true,
+        "accepted_joint": false,
+        "accepted_condition": true,
+        "final_cash": 191732.1619459614,
+        "final_subscribers": 816.0686543977204,
+        "search_cash_fail": false,
+        "search_rate_fail": true
+      },
+      "high": {
+        "cash_fail": false,
+        "rate_fail": true,
+        "accepted": false,
+        "final_cash": 191700.01338774821,
+        "final_subscribers": 861.6869050977077
+      },
+      "confirm_flip": false
+    },
+    {
+      "run": 17,
+      "seed": 20261237,
+      "condition": "C",
+      "plan": {
+        "builds": [
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [
+            "small_1"
+          ],
+          []
+        ],
+        "power_frac": 1.0,
+        "spectrum": [
+          0.7,
+          0.3
+        ]
+      },
+      "low": {
+        "cash_fail": false,
+        "rate_fail": false,
+        "accepted_joint": true,
+        "accepted_condition": true,
+        "final_cash": 166338.1015933344,
+        "final_subscribers": 945.2510287338282,
+        "search_cash_fail": false,
+        "search_rate_fail": false
+      },
+      "high": {
+        "cash_fail": false,
+        "rate_fail": false,
+        "accepted": true,
+        "final_cash": 166178.92786035617,
+        "final_subscribers": 927.3077864465688
+      },
+      "confirm_flip": false
+    },
+    {
+      "run": 18,
+      "seed": 20261238,
+      "condition": "A",
+      "plan": {
+        "builds": [
+          [
+            "small_1"
+          ],
+          [
+            "small_2"
+          ],
+          [
+            "small_3"
+          ],
+          [
+            "subthz_0"
+          ],
+          [
+            "subthz_1"
+          ],
+          [
+            "subthz_2"
+          ],
+          [
+            "subthz_3"
+          ],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          []
+        ],
+        "power_frac": 1.0,
+        "spectrum": [
+          0.7,
+          0.3
+        ]
+      },
+      "low": {
+        "cash_fail": true,
+        "rate_fail": false,
+        "accepted_joint": false,
+        "accepted_condition": true,
+        "final_cash": -36806.058348833314,
+        "final_subscribers": 999.8022407207626,
+        "search_cash_fail": true,
+        "search_rate_fail": false
+      },
+      "high": {
+        "cash_fail": true,
+        "rate_fail": true,
+        "accepted": false,
+        "final_cash": -36942.940911614256,
+        "final_subscribers": 920.0034401000569
+      },
+      "confirm_flip": false
+    },
+    {
+      "run": 18,
+      "seed": 20261238,
+      "condition": "B",
+      "plan": {
+        "builds": [
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          []
+        ],
+        "power_frac": 0.25,
+        "spectrum": [
+          0.5,
+          0.5
+        ]
+      },
+      "low": {
+        "cash_fail": false,
+        "rate_fail": true,
+        "accepted_joint": false,
+        "accepted_condition": true,
+        "final_cash": 191732.18773806578,
+        "final_subscribers": 816.1666939161126,
+        "search_cash_fail": false,
+        "search_rate_fail": true
+      },
+      "high": {
+        "cash_fail": false,
+        "rate_fail": false,
+        "accepted": true,
+        "final_cash": 191703.40552916162,
+        "final_subscribers": 872.4404784297473
+      },
+      "confirm_flip": false
+    },
+    {
+      "run": 18,
+      "seed": 20261238,
+      "condition": "C",
+      "plan": {
+        "builds": [
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [
+            "small_1"
+          ],
+          []
+        ],
+        "power_frac": 1.0,
+        "spectrum": [
+          0.7,
+          0.3
+        ]
+      },
+      "low": {
+        "cash_fail": false,
+        "rate_fail": false,
+        "accepted_joint": true,
+        "accepted_condition": true,
+        "final_cash": 166338.1015933344,
+        "final_subscribers": 945.2510287338282,
+        "search_cash_fail": false,
+        "search_rate_fail": false
+      },
+      "high": {
+        "cash_fail": false,
+        "rate_fail": false,
+        "accepted": true,
+        "final_cash": 166183.59654592612,
+        "final_subscribers": 930.638695278384
+      },
+      "confirm_flip": false
+    },
+    {
+      "run": 19,
+      "seed": 20261239,
+      "condition": "A",
+      "plan": {
+        "builds": [
+          [
+            "small_1"
+          ],
+          [
+            "small_2"
+          ],
+          [
+            "small_3"
+          ],
+          [
+            "subthz_0"
+          ],
+          [
+            "subthz_1"
+          ],
+          [
+            "subthz_2"
+          ],
+          [
+            "subthz_3"
+          ],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          []
+        ],
+        "power_frac": 1.0,
+        "spectrum": [
+          0.7,
+          0.3
+        ]
+      },
+      "low": {
+        "cash_fail": true,
+        "rate_fail": false,
+        "accepted_joint": false,
+        "accepted_condition": true,
+        "final_cash": -36806.058348833314,
+        "final_subscribers": 999.8022407207626,
+        "search_cash_fail": true,
+        "search_rate_fail": false
+      },
+      "high": {
+        "cash_fail": true,
+        "rate_fail": true,
+        "accepted": false,
+        "final_cash": -36939.270866983716,
+        "final_subscribers": 913.5462247318446
+      },
+      "confirm_flip": false
+    },
+    {
+      "run": 19,
+      "seed": 20261239,
+      "condition": "B",
+      "plan": {
+        "builds": [
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          []
+        ],
+        "power_frac": 0.25,
+        "spectrum": [
+          0.5,
+          0.5
+        ]
+      },
+      "low": {
+        "cash_fail": false,
+        "rate_fail": true,
+        "accepted_joint": false,
+        "accepted_condition": true,
+        "final_cash": 191732.19472125976,
+        "final_subscribers": 816.1860400026993,
+        "search_cash_fail": false,
+        "search_rate_fail": true
+      },
+      "high": {
+        "cash_fail": false,
+        "rate_fail": true,
+        "accepted": false,
+        "final_cash": 191701.55441429975,
+        "final_subscribers": 865.6710430373801
+      },
+      "confirm_flip": false
+    },
+    {
+      "run": 19,
+      "seed": 20261239,
+      "condition": "C",
+      "plan": {
+        "builds": [
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [
+            "small_1"
+          ],
+          []
+        ],
+        "power_frac": 1.0,
+        "spectrum": [
+          0.7,
+          0.3
+        ]
+      },
+      "low": {
+        "cash_fail": false,
+        "rate_fail": false,
+        "accepted_joint": true,
+        "accepted_condition": true,
+        "final_cash": 166338.1015933344,
+        "final_subscribers": 945.2510287338282,
+        "search_cash_fail": false,
+        "search_rate_fail": false
+      },
+      "high": {
+        "cash_fail": false,
+        "rate_fail": false,
+        "accepted": true,
+        "final_cash": 166177.8921833696,
+        "final_subscribers": 926.984199114015
+      },
+      "confirm_flip": false
+    },
+    {
+      "run": 20,
+      "seed": 20261240,
+      "condition": "A",
+      "plan": {
+        "builds": [
+          [
+            "small_1"
+          ],
+          [
+            "small_2"
+          ],
+          [
+            "small_3"
+          ],
+          [
+            "subthz_0"
+          ],
+          [
+            "subthz_1"
+          ],
+          [
+            "subthz_2"
+          ],
+          [
+            "subthz_3"
+          ],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          []
+        ],
+        "power_frac": 1.0,
+        "spectrum": [
+          0.7,
+          0.3
+        ]
+      },
+      "low": {
+        "cash_fail": true,
+        "rate_fail": false,
+        "accepted_joint": false,
+        "accepted_condition": true,
+        "final_cash": -36806.058348833314,
+        "final_subscribers": 999.8022407207626,
+        "search_cash_fail": true,
+        "search_rate_fail": false
+      },
+      "high": {
+        "cash_fail": true,
+        "rate_fail": true,
+        "accepted": false,
+        "final_cash": -36928.17221907808,
+        "final_subscribers": 926.0149222225384
+      },
+      "confirm_flip": false
+    },
+    {
+      "run": 20,
+      "seed": 20261240,
+      "condition": "B",
+      "plan": {
+        "builds": [
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          []
+        ],
+        "power_frac": 0.25,
+        "spectrum": [
+          0.5,
+          0.5
+        ]
+      },
+      "low": {
+        "cash_fail": false,
+        "rate_fail": true,
+        "accepted_joint": false,
+        "accepted_condition": true,
+        "final_cash": 191732.15730851382,
+        "final_subscribers": 816.0628201138934,
+        "search_cash_fail": false,
+        "search_rate_fail": true
+      },
+      "high": {
+        "cash_fail": false,
+        "rate_fail": true,
+        "accepted": false,
+        "final_cash": 191695.39679790527,
+        "final_subscribers": 850.1951239182964
+      },
+      "confirm_flip": false
+    },
+    {
+      "run": 20,
+      "seed": 20261240,
+      "condition": "C",
+      "plan": {
+        "builds": [
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [
+            "small_1"
+          ],
+          []
+        ],
+        "power_frac": 1.0,
+        "spectrum": [
+          0.7,
+          0.3
+        ]
+      },
+      "low": {
+        "cash_fail": false,
+        "rate_fail": false,
+        "accepted_joint": true,
+        "accepted_condition": true,
+        "final_cash": 166338.1015933344,
+        "final_subscribers": 945.2510287338282,
+        "search_cash_fail": false,
+        "search_rate_fail": false
+      },
+      "high": {
+        "cash_fail": false,
+        "rate_fail": false,
+        "accepted": true,
+        "final_cash": 166166.82253525176,
+        "final_subscribers": 916.5136947187189
+      },
+      "confirm_flip": false
+    },
+    {
+      "run": 21,
+      "seed": 20261241,
+      "condition": "A",
+      "plan": {
+        "builds": [
+          [
+            "small_1"
+          ],
+          [
+            "small_2"
+          ],
+          [
+            "small_3"
+          ],
+          [
+            "subthz_0"
+          ],
+          [
+            "subthz_1"
+          ],
+          [
+            "subthz_2"
+          ],
+          [
+            "subthz_3"
+          ],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          []
+        ],
+        "power_frac": 1.0,
+        "spectrum": [
+          0.7,
+          0.3
+        ]
+      },
+      "low": {
+        "cash_fail": true,
+        "rate_fail": false,
+        "accepted_joint": false,
+        "accepted_condition": true,
+        "final_cash": -36806.058348833314,
+        "final_subscribers": 999.8022407207626,
+        "search_cash_fail": true,
+        "search_rate_fail": false
+      },
+      "high": {
+        "cash_fail": true,
+        "rate_fail": true,
+        "accepted": false,
+        "final_cash": -36924.783604672295,
+        "final_subscribers": 930.0048667672102
+      },
+      "confirm_flip": false
+    },
+    {
+      "run": 21,
+      "seed": 20261241,
+      "condition": "B",
+      "plan": {
+        "builds": [
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          []
+        ],
+        "power_frac": 0.25,
+        "spectrum": [
+          0.5,
+          0.5
+        ]
+      },
+      "low": {
+        "cash_fail": false,
+        "rate_fail": true,
+        "accepted_joint": false,
+        "accepted_condition": true,
+        "final_cash": 191732.1632609624,
+        "final_subscribers": 816.0621707608691,
+        "search_cash_fail": false,
+        "search_rate_fail": true
+      },
+      "high": {
+        "cash_fail": false,
+        "rate_fail": true,
+        "accepted": false,
+        "final_cash": 191693.39092295384,
+        "final_subscribers": 845.7240868444849
+      },
+      "confirm_flip": false
+    },
+    {
+      "run": 21,
+      "seed": 20261241,
+      "condition": "C",
+      "plan": {
+        "builds": [
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [
+            "small_1"
+          ],
+          []
+        ],
+        "power_frac": 1.0,
+        "spectrum": [
+          0.7,
+          0.3
+        ]
+      },
+      "low": {
+        "cash_fail": false,
+        "rate_fail": false,
+        "accepted_joint": true,
+        "accepted_condition": true,
+        "final_cash": 166338.1015933344,
+        "final_subscribers": 945.2510287338282,
+        "search_cash_fail": false,
+        "search_rate_fail": false
+      },
+      "high": {
+        "cash_fail": false,
+        "rate_fail": false,
+        "accepted": true,
+        "final_cash": 166181.41469846212,
+        "final_subscribers": 931.3436115071166
+      },
+      "confirm_flip": false
+    },
+    {
+      "run": 22,
+      "seed": 20261242,
+      "condition": "A",
+      "plan": {
+        "builds": [
+          [
+            "small_1"
+          ],
+          [
+            "small_2"
+          ],
+          [
+            "small_3"
+          ],
+          [
+            "subthz_0"
+          ],
+          [
+            "subthz_1"
+          ],
+          [
+            "subthz_2"
+          ],
+          [
+            "subthz_3"
+          ],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          []
+        ],
+        "power_frac": 1.0,
+        "spectrum": [
+          0.7,
+          0.3
+        ]
+      },
+      "low": {
+        "cash_fail": true,
+        "rate_fail": false,
+        "accepted_joint": false,
+        "accepted_condition": true,
+        "final_cash": -36806.058348833314,
+        "final_subscribers": 999.8022407207626,
+        "search_cash_fail": true,
+        "search_rate_fail": false
+      },
+      "high": {
+        "cash_fail": true,
+        "rate_fail": true,
+        "accepted": false,
+        "final_cash": -36915.655077259755,
+        "final_subscribers": 939.098847006579
+      },
+      "confirm_flip": false
+    },
+    {
+      "run": 22,
+      "seed": 20261242,
+      "condition": "B",
+      "plan": {
+        "builds": [
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          []
+        ],
+        "power_frac": 0.25,
+        "spectrum": [
+          0.5,
+          0.5
+        ]
+      },
+      "low": {
+        "cash_fail": false,
+        "rate_fail": true,
+        "accepted_joint": false,
+        "accepted_condition": true,
+        "final_cash": 191732.1715621793,
+        "final_subscribers": 816.1058245064586,
+        "search_cash_fail": false,
+        "search_rate_fail": true
+      },
+      "high": {
+        "cash_fail": false,
+        "rate_fail": true,
+        "accepted": false,
+        "final_cash": 191697.74733345216,
+        "final_subscribers": 854.4217922752957
+      },
+      "confirm_flip": false
+    },
+    {
+      "run": 22,
+      "seed": 20261242,
+      "condition": "C",
+      "plan": {
+        "builds": [
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [
+            "small_1"
+          ],
+          []
+        ],
+        "power_frac": 1.0,
+        "spectrum": [
+          0.7,
+          0.3
+        ]
+      },
+      "low": {
+        "cash_fail": false,
+        "rate_fail": false,
+        "accepted_joint": true,
+        "accepted_condition": true,
+        "final_cash": 166338.1015933344,
+        "final_subscribers": 945.2510287338282,
+        "search_cash_fail": false,
+        "search_rate_fail": false
+      },
+      "high": {
+        "cash_fail": false,
+        "rate_fail": false,
+        "accepted": true,
+        "final_cash": 166171.24469750578,
+        "final_subscribers": 921.5795460086903
+      },
+      "confirm_flip": false
+    },
+    {
+      "run": 23,
+      "seed": 20261243,
+      "condition": "A",
+      "plan": {
+        "builds": [
+          [
+            "small_1"
+          ],
+          [
+            "small_2"
+          ],
+          [
+            "small_3"
+          ],
+          [
+            "subthz_0"
+          ],
+          [
+            "subthz_1"
+          ],
+          [
+            "subthz_2"
+          ],
+          [
+            "subthz_3"
+          ],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          []
+        ],
+        "power_frac": 1.0,
+        "spectrum": [
+          0.7,
+          0.3
+        ]
+      },
+      "low": {
+        "cash_fail": true,
+        "rate_fail": false,
+        "accepted_joint": false,
+        "accepted_condition": true,
+        "final_cash": -36806.058348833314,
+        "final_subscribers": 999.8022407207626,
+        "search_cash_fail": true,
+        "search_rate_fail": false
+      },
+      "high": {
+        "cash_fail": true,
+        "rate_fail": true,
+        "accepted": false,
+        "final_cash": -36937.862481560885,
+        "final_subscribers": 919.6551242059547
+      },
+      "confirm_flip": false
+    },
+    {
+      "run": 23,
+      "seed": 20261243,
+      "condition": "B",
+      "plan": {
+        "builds": [
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          []
+        ],
+        "power_frac": 0.25,
+        "spectrum": [
+          0.5,
+          0.5
+        ]
+      },
+      "low": {
+        "cash_fail": false,
+        "rate_fail": true,
+        "accepted_joint": false,
+        "accepted_condition": true,
+        "final_cash": 191732.16867463023,
+        "final_subscribers": 816.0842691662885,
+        "search_cash_fail": false,
+        "search_rate_fail": true
+      },
+      "high": {
+        "cash_fail": false,
+        "rate_fail": true,
+        "accepted": false,
+        "final_cash": 191699.82299786535,
+        "final_subscribers": 860.6141112516019
+      },
+      "confirm_flip": false
+    },
+    {
+      "run": 23,
+      "seed": 20261243,
+      "condition": "C",
+      "plan": {
+        "builds": [
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [
+            "small_1"
+          ],
+          []
+        ],
+        "power_frac": 1.0,
+        "spectrum": [
+          0.7,
+          0.3
+        ]
+      },
+      "low": {
+        "cash_fail": false,
+        "rate_fail": false,
+        "accepted_joint": true,
+        "accepted_condition": true,
+        "final_cash": 166338.1015933344,
+        "final_subscribers": 945.2510287338282,
+        "search_cash_fail": false,
+        "search_rate_fail": false
+      },
+      "high": {
+        "cash_fail": false,
+        "rate_fail": false,
+        "accepted": true,
+        "final_cash": 166182.0827745556,
+        "final_subscribers": 931.2371329782568
+      },
+      "confirm_flip": false
+    },
+    {
+      "run": 24,
+      "seed": 20261244,
+      "condition": "A",
+      "plan": {
+        "builds": [
+          [
+            "small_1"
+          ],
+          [
+            "small_2"
+          ],
+          [
+            "small_3"
+          ],
+          [
+            "subthz_0"
+          ],
+          [
+            "subthz_1"
+          ],
+          [
+            "subthz_2"
+          ],
+          [
+            "subthz_3"
+          ],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          []
+        ],
+        "power_frac": 1.0,
+        "spectrum": [
+          0.7,
+          0.3
+        ]
+      },
+      "low": {
+        "cash_fail": true,
+        "rate_fail": false,
+        "accepted_joint": false,
+        "accepted_condition": true,
+        "final_cash": -36806.058348833314,
+        "final_subscribers": 999.8022407207626,
+        "search_cash_fail": true,
+        "search_rate_fail": false
+      },
+      "high": {
+        "cash_fail": true,
+        "rate_fail": true,
+        "accepted": false,
+        "final_cash": -36911.791723572074,
+        "final_subscribers": 936.9240939868234
+      },
+      "confirm_flip": false
+    },
+    {
+      "run": 24,
+      "seed": 20261244,
+      "condition": "B",
+      "plan": {
+        "builds": [
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          []
+        ],
+        "power_frac": 0.25,
+        "spectrum": [
+          0.5,
+          0.5
+        ]
+      },
+      "low": {
+        "cash_fail": false,
+        "rate_fail": true,
+        "accepted_joint": false,
+        "accepted_condition": true,
+        "final_cash": 191732.18897431294,
+        "final_subscribers": 816.1741395837122,
+        "search_cash_fail": false,
+        "search_rate_fail": true
+      },
+      "high": {
+        "cash_fail": false,
+        "rate_fail": true,
+        "accepted": false,
+        "final_cash": 191695.3186479762,
+        "final_subscribers": 846.4308959401721
+      },
+      "confirm_flip": false
+    },
+    {
+      "run": 24,
+      "seed": 20261244,
+      "condition": "C",
+      "plan": {
+        "builds": [
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [
+            "small_1"
+          ],
+          []
+        ],
+        "power_frac": 1.0,
+        "spectrum": [
+          0.7,
+          0.3
+        ]
+      },
+      "low": {
+        "cash_fail": false,
+        "rate_fail": false,
+        "accepted_joint": true,
+        "accepted_condition": true,
+        "final_cash": 166338.1015933344,
+        "final_subscribers": 945.2510287338282,
+        "search_cash_fail": false,
+        "search_rate_fail": false
+      },
+      "high": {
+        "cash_fail": false,
+        "rate_fail": false,
+        "accepted": true,
+        "final_cash": 166177.13289504126,
+        "final_subscribers": 919.0682322437673
+      },
+      "confirm_flip": false
+    },
+    {
+      "run": 25,
+      "seed": 20261245,
+      "condition": "A",
+      "plan": {
+        "builds": [
+          [
+            "small_1"
+          ],
+          [
+            "small_2"
+          ],
+          [
+            "small_3"
+          ],
+          [
+            "subthz_0"
+          ],
+          [
+            "subthz_1"
+          ],
+          [
+            "subthz_2"
+          ],
+          [
+            "subthz_3"
+          ],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          []
+        ],
+        "power_frac": 1.0,
+        "spectrum": [
+          0.7,
+          0.3
+        ]
+      },
+      "low": {
+        "cash_fail": true,
+        "rate_fail": false,
+        "accepted_joint": false,
+        "accepted_condition": true,
+        "final_cash": -36806.058348833314,
+        "final_subscribers": 999.8022407207626,
+        "search_cash_fail": true,
+        "search_rate_fail": false
+      },
+      "high": {
+        "cash_fail": true,
+        "rate_fail": true,
+        "accepted": false,
+        "final_cash": -36956.578175044386,
+        "final_subscribers": 917.59750155174
+      },
+      "confirm_flip": false
+    },
+    {
+      "run": 25,
+      "seed": 20261245,
+      "condition": "B",
+      "plan": {
+        "builds": [
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          []
+        ],
+        "power_frac": 0.25,
+        "spectrum": [
+          0.5,
+          0.5
+        ]
+      },
+      "low": {
+        "cash_fail": false,
+        "rate_fail": true,
+        "accepted_joint": false,
+        "accepted_condition": true,
+        "final_cash": 191732.1874443907,
+        "final_subscribers": 816.163000134237,
+        "search_cash_fail": false,
+        "search_rate_fail": true
+      },
+      "high": {
+        "cash_fail": false,
+        "rate_fail": true,
+        "accepted": false,
+        "final_cash": 191701.3388645078,
+        "final_subscribers": 868.3032484943205
+      },
+      "confirm_flip": false
+    },
+    {
+      "run": 25,
+      "seed": 20261245,
+      "condition": "C",
+      "plan": {
+        "builds": [
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [
+            "small_1"
+          ],
+          []
+        ],
+        "power_frac": 1.0,
+        "spectrum": [
+          0.7,
+          0.3
+        ]
+      },
+      "low": {
+        "cash_fail": false,
+        "rate_fail": false,
+        "accepted_joint": true,
+        "accepted_condition": true,
+        "final_cash": 166338.1015933344,
+        "final_subscribers": 945.2510287338282,
+        "search_cash_fail": false,
+        "search_rate_fail": false
+      },
+      "high": {
+        "cash_fail": false,
+        "rate_fail": false,
+        "accepted": true,
+        "final_cash": 166179.61784760092,
+        "final_subscribers": 931.6615876447509
+      },
+      "confirm_flip": false
+    },
+    {
+      "run": 26,
+      "seed": 20261246,
+      "condition": "A",
+      "plan": {
+        "builds": [
+          [
+            "small_1"
+          ],
+          [
+            "small_2"
+          ],
+          [
+            "small_3"
+          ],
+          [
+            "subthz_0"
+          ],
+          [
+            "subthz_1"
+          ],
+          [
+            "subthz_2"
+          ],
+          [
+            "subthz_3"
+          ],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          []
+        ],
+        "power_frac": 1.0,
+        "spectrum": [
+          0.7,
+          0.3
+        ]
+      },
+      "low": {
+        "cash_fail": true,
+        "rate_fail": false,
+        "accepted_joint": false,
+        "accepted_condition": true,
+        "final_cash": -36806.058348833314,
+        "final_subscribers": 999.8022407207626,
+        "search_cash_fail": true,
+        "search_rate_fail": false
+      },
+      "high": {
+        "cash_fail": true,
+        "rate_fail": true,
+        "accepted": false,
+        "final_cash": -36918.02201484852,
+        "final_subscribers": 928.4914685521853
+      },
+      "confirm_flip": false
+    },
+    {
+      "run": 26,
+      "seed": 20261246,
+      "condition": "B",
+      "plan": {
+        "builds": [
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          []
+        ],
+        "power_frac": 0.25,
+        "spectrum": [
+          0.5,
+          0.5
+        ]
+      },
+      "low": {
+        "cash_fail": false,
+        "rate_fail": true,
+        "accepted_joint": false,
+        "accepted_condition": true,
+        "final_cash": 191732.19129794854,
+        "final_subscribers": 816.174725111379,
+        "search_cash_fail": false,
+        "search_rate_fail": true
+      },
+      "high": {
+        "cash_fail": false,
+        "rate_fail": true,
+        "accepted": false,
+        "final_cash": 191697.4970803128,
+        "final_subscribers": 854.182158443742
+      },
+      "confirm_flip": false
+    },
+    {
+      "run": 26,
+      "seed": 20261246,
+      "condition": "C",
+      "plan": {
+        "builds": [
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [
+            "small_1"
+          ],
+          []
+        ],
+        "power_frac": 1.0,
+        "spectrum": [
+          0.7,
+          0.3
+        ]
+      },
+      "low": {
+        "cash_fail": false,
+        "rate_fail": false,
+        "accepted_joint": true,
+        "accepted_condition": true,
+        "final_cash": 166338.1015933344,
+        "final_subscribers": 945.2510287338282,
+        "search_cash_fail": false,
+        "search_rate_fail": false
+      },
+      "high": {
+        "cash_fail": false,
+        "rate_fail": true,
+        "accepted": false,
+        "final_cash": 166169.59377093232,
+        "final_subscribers": 915.4948760769346
+      },
+      "confirm_flip": true
+    },
+    {
+      "run": 27,
+      "seed": 20261247,
+      "condition": "A",
+      "plan": {
+        "builds": [
+          [
+            "small_1"
+          ],
+          [
+            "small_2"
+          ],
+          [
+            "small_3"
+          ],
+          [
+            "subthz_0"
+          ],
+          [
+            "subthz_1"
+          ],
+          [
+            "subthz_2"
+          ],
+          [
+            "subthz_3"
+          ],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          []
+        ],
+        "power_frac": 1.0,
+        "spectrum": [
+          0.7,
+          0.3
+        ]
+      },
+      "low": {
+        "cash_fail": true,
+        "rate_fail": false,
+        "accepted_joint": false,
+        "accepted_condition": true,
+        "final_cash": -36806.058348833314,
+        "final_subscribers": 999.8022407207626,
+        "search_cash_fail": true,
+        "search_rate_fail": false
+      },
+      "high": {
+        "cash_fail": true,
+        "rate_fail": true,
+        "accepted": false,
+        "final_cash": -36953.509930175685,
+        "final_subscribers": 908.3898968924854
+      },
+      "confirm_flip": false
+    },
+    {
+      "run": 27,
+      "seed": 20261247,
+      "condition": "B",
+      "plan": {
+        "builds": [
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          []
+        ],
+        "power_frac": 0.25,
+        "spectrum": [
+          0.5,
+          0.5
+        ]
+      },
+      "low": {
+        "cash_fail": false,
+        "rate_fail": true,
+        "accepted_joint": false,
+        "accepted_condition": true,
+        "final_cash": 191732.1479835957,
+        "final_subscribers": 816.0362394548666,
+        "search_cash_fail": false,
+        "search_rate_fail": true
+      },
+      "high": {
+        "cash_fail": false,
+        "rate_fail": true,
+        "accepted": false,
+        "final_cash": 191694.4329180195,
+        "final_subscribers": 849.0198889372984
+      },
+      "confirm_flip": false
+    },
+    {
+      "run": 27,
+      "seed": 20261247,
+      "condition": "C",
+      "plan": {
+        "builds": [
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [
+            "small_1"
+          ],
+          []
+        ],
+        "power_frac": 1.0,
+        "spectrum": [
+          0.7,
+          0.3
+        ]
+      },
+      "low": {
+        "cash_fail": false,
+        "rate_fail": false,
+        "accepted_joint": true,
+        "accepted_condition": true,
+        "final_cash": 166338.1015933344,
+        "final_subscribers": 945.2510287338282,
+        "search_cash_fail": false,
+        "search_rate_fail": false
+      },
+      "high": {
+        "cash_fail": false,
+        "rate_fail": false,
+        "accepted": true,
+        "final_cash": 166167.88362565165,
+        "final_subscribers": 920.8630124534724
+      },
+      "confirm_flip": false
+    },
+    {
+      "run": 28,
+      "seed": 20261248,
+      "condition": "A",
+      "plan": {
+        "builds": [
+          [
+            "small_1"
+          ],
+          [
+            "small_2"
+          ],
+          [
+            "small_3"
+          ],
+          [
+            "subthz_0"
+          ],
+          [
+            "subthz_1"
+          ],
+          [
+            "subthz_2"
+          ],
+          [
+            "subthz_3"
+          ],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          []
+        ],
+        "power_frac": 1.0,
+        "spectrum": [
+          0.7,
+          0.3
+        ]
+      },
+      "low": {
+        "cash_fail": true,
+        "rate_fail": false,
+        "accepted_joint": false,
+        "accepted_condition": true,
+        "final_cash": -36806.058348833314,
+        "final_subscribers": 999.8022407207626,
+        "search_cash_fail": true,
+        "search_rate_fail": false
+      },
+      "high": {
+        "cash_fail": true,
+        "rate_fail": true,
+        "accepted": false,
+        "final_cash": -36947.90929521918,
+        "final_subscribers": 917.116839370017
+      },
+      "confirm_flip": false
+    },
+    {
+      "run": 28,
+      "seed": 20261248,
+      "condition": "B",
+      "plan": {
+        "builds": [
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          []
+        ],
+        "power_frac": 0.25,
+        "spectrum": [
+          0.5,
+          0.5
+        ]
+      },
+      "low": {
+        "cash_fail": false,
+        "rate_fail": true,
+        "accepted_joint": false,
+        "accepted_condition": true,
+        "final_cash": 191732.19480063632,
+        "final_subscribers": 816.1836406574201,
+        "search_cash_fail": false,
+        "search_rate_fail": true
+      },
+      "high": {
+        "cash_fail": false,
+        "rate_fail": true,
+        "accepted": false,
+        "final_cash": 191696.07821277436,
+        "final_subscribers": 857.5018409073831
+      },
+      "confirm_flip": false
+    },
+    {
+      "run": 28,
+      "seed": 20261248,
+      "condition": "C",
+      "plan": {
+        "builds": [
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [
+            "small_1"
+          ],
+          []
+        ],
+        "power_frac": 1.0,
+        "spectrum": [
+          0.7,
+          0.3
+        ]
+      },
+      "low": {
+        "cash_fail": false,
+        "rate_fail": false,
+        "accepted_joint": true,
+        "accepted_condition": true,
+        "final_cash": 166338.1015933344,
+        "final_subscribers": 945.2510287338282,
+        "search_cash_fail": false,
+        "search_rate_fail": false
+      },
+      "high": {
+        "cash_fail": false,
+        "rate_fail": false,
+        "accepted": true,
+        "final_cash": 166176.05555935443,
+        "final_subscribers": 932.187230213292
+      },
+      "confirm_flip": false
+    },
+    {
+      "run": 29,
+      "seed": 20261249,
+      "condition": "A",
+      "plan": {
+        "builds": [
+          [
+            "small_1"
+          ],
+          [
+            "small_2"
+          ],
+          [
+            "small_3"
+          ],
+          [
+            "subthz_0"
+          ],
+          [
+            "subthz_1"
+          ],
+          [
+            "subthz_2"
+          ],
+          [
+            "subthz_3"
+          ],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          []
+        ],
+        "power_frac": 1.0,
+        "spectrum": [
+          0.7,
+          0.3
+        ]
+      },
+      "low": {
+        "cash_fail": true,
+        "rate_fail": false,
+        "accepted_joint": false,
+        "accepted_condition": true,
+        "final_cash": -36806.058348833314,
+        "final_subscribers": 999.8022407207626,
+        "search_cash_fail": true,
+        "search_rate_fail": false
+      },
+      "high": {
+        "cash_fail": true,
+        "rate_fail": true,
+        "accepted": false,
+        "final_cash": -36931.915863844166,
+        "final_subscribers": 931.0515098880442
+      },
+      "confirm_flip": false
+    },
+    {
+      "run": 29,
+      "seed": 20261249,
+      "condition": "B",
+      "plan": {
+        "builds": [
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          []
+        ],
+        "power_frac": 0.25,
+        "spectrum": [
+          0.5,
+          0.5
+        ]
+      },
+      "low": {
+        "cash_fail": false,
+        "rate_fail": true,
+        "accepted_joint": false,
+        "accepted_condition": true,
+        "final_cash": 191732.18006680207,
+        "final_subscribers": 816.134326517452,
+        "search_cash_fail": false,
+        "search_rate_fail": true
+      },
+      "high": {
+        "cash_fail": false,
+        "rate_fail": true,
+        "accepted": false,
+        "final_cash": 191697.52950034296,
+        "final_subscribers": 854.3156629996831
+      },
+      "confirm_flip": false
+    },
+    {
+      "run": 29,
+      "seed": 20261249,
+      "condition": "C",
+      "plan": {
+        "builds": [
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [
+            "small_1"
+          ],
+          []
+        ],
+        "power_frac": 1.0,
+        "spectrum": [
+          0.7,
+          0.3
+        ]
+      },
+      "low": {
+        "cash_fail": false,
+        "rate_fail": false,
+        "accepted_joint": true,
+        "accepted_condition": true,
+        "final_cash": 166338.1015933344,
+        "final_subscribers": 945.2510287338282,
+        "search_cash_fail": false,
+        "search_rate_fail": false
+      },
+      "high": {
+        "cash_fail": false,
+        "rate_fail": false,
+        "accepted": true,
+        "final_cash": 166173.22344718152,
+        "final_subscribers": 920.4726555133288
+      },
+      "confirm_flip": false
+    },
+    {
+      "run": 30,
+      "seed": 20261250,
+      "condition": "A",
+      "plan": {
+        "builds": [
+          [
+            "small_1"
+          ],
+          [
+            "small_2"
+          ],
+          [
+            "small_3"
+          ],
+          [
+            "subthz_0"
+          ],
+          [
+            "subthz_1"
+          ],
+          [
+            "subthz_2"
+          ],
+          [
+            "subthz_3"
+          ],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          []
+        ],
+        "power_frac": 1.0,
+        "spectrum": [
+          0.7,
+          0.3
+        ]
+      },
+      "low": {
+        "cash_fail": true,
+        "rate_fail": false,
+        "accepted_joint": false,
+        "accepted_condition": true,
+        "final_cash": -36806.058348833314,
+        "final_subscribers": 999.8022407207626,
+        "search_cash_fail": true,
+        "search_rate_fail": false
+      },
+      "high": {
+        "cash_fail": true,
+        "rate_fail": true,
+        "accepted": false,
+        "final_cash": -36929.54272732329,
+        "final_subscribers": 922.2743729304474
+      },
+      "confirm_flip": false
+    },
+    {
+      "run": 30,
+      "seed": 20261250,
+      "condition": "B",
+      "plan": {
+        "builds": [
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          []
+        ],
+        "power_frac": 0.25,
+        "spectrum": [
+          0.5,
+          0.5
+        ]
+      },
+      "low": {
+        "cash_fail": false,
+        "rate_fail": true,
+        "accepted_joint": false,
+        "accepted_condition": true,
+        "final_cash": 191732.18907836787,
+        "final_subscribers": 816.1667312546522,
+        "search_cash_fail": false,
+        "search_rate_fail": true
+      },
+      "high": {
+        "cash_fail": false,
+        "rate_fail": true,
+        "accepted": false,
+        "final_cash": 191698.14882137004,
+        "final_subscribers": 855.4862075034598
+      },
+      "confirm_flip": false
+    },
+    {
+      "run": 30,
+      "seed": 20261250,
+      "condition": "C",
+      "plan": {
+        "builds": [
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [
+            "small_1"
+          ],
+          []
+        ],
+        "power_frac": 1.0,
+        "spectrum": [
+          0.7,
+          0.3
+        ]
+      },
+      "low": {
+        "cash_fail": false,
+        "rate_fail": false,
+        "accepted_joint": true,
+        "accepted_condition": true,
+        "final_cash": 166338.1015933344,
+        "final_subscribers": 945.2510287338282,
+        "search_cash_fail": false,
+        "search_rate_fail": false
+      },
+      "high": {
+        "cash_fail": false,
+        "rate_fail": false,
+        "accepted": true,
+        "final_cash": 166177.6600747744,
+        "final_subscribers": 920.538167483655
+      },
+      "confirm_flip": false
+    },
+    {
+      "run": 31,
+      "seed": 20261251,
+      "condition": "A",
+      "plan": {
+        "builds": [
+          [
+            "small_1"
+          ],
+          [
+            "small_2"
+          ],
+          [
+            "small_3"
+          ],
+          [
+            "subthz_0"
+          ],
+          [
+            "subthz_1"
+          ],
+          [
+            "subthz_2"
+          ],
+          [
+            "subthz_3"
+          ],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          []
+        ],
+        "power_frac": 1.0,
+        "spectrum": [
+          0.7,
+          0.3
+        ]
+      },
+      "low": {
+        "cash_fail": true,
+        "rate_fail": false,
+        "accepted_joint": false,
+        "accepted_condition": true,
+        "final_cash": -36806.058348833314,
+        "final_subscribers": 999.8022407207626,
+        "search_cash_fail": true,
+        "search_rate_fail": false
+      },
+      "high": {
+        "cash_fail": true,
+        "rate_fail": true,
+        "accepted": false,
+        "final_cash": -36937.014094129714,
+        "final_subscribers": 918.2453642742627
+      },
+      "confirm_flip": false
+    },
+    {
+      "run": 31,
+      "seed": 20261251,
+      "condition": "B",
+      "plan": {
+        "builds": [
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          []
+        ],
+        "power_frac": 0.25,
+        "spectrum": [
+          0.5,
+          0.5
+        ]
+      },
+      "low": {
+        "cash_fail": false,
+        "rate_fail": true,
+        "accepted_joint": false,
+        "accepted_condition": true,
+        "final_cash": 191732.17057271075,
+        "final_subscribers": 816.1208389449389,
+        "search_cash_fail": false,
+        "search_rate_fail": true
+      },
+      "high": {
+        "cash_fail": false,
+        "rate_fail": true,
+        "accepted": false,
+        "final_cash": 191696.2209948212,
+        "final_subscribers": 850.3573538005865
+      },
+      "confirm_flip": false
+    },
+    {
+      "run": 31,
+      "seed": 20261251,
+      "condition": "C",
+      "plan": {
+        "builds": [
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [
+            "small_1"
+          ],
+          []
+        ],
+        "power_frac": 1.0,
+        "spectrum": [
+          0.7,
+          0.3
+        ]
+      },
+      "low": {
+        "cash_fail": false,
+        "rate_fail": false,
+        "accepted_joint": true,
+        "accepted_condition": true,
+        "final_cash": 166338.1015933344,
+        "final_subscribers": 945.2510287338282,
+        "search_cash_fail": false,
+        "search_rate_fail": false
+      },
+      "high": {
+        "cash_fail": false,
+        "rate_fail": false,
+        "accepted": true,
+        "final_cash": 166179.90878780468,
+        "final_subscribers": 929.774406490772
+      },
+      "confirm_flip": false
+    },
+    {
+      "run": 32,
+      "seed": 20261252,
+      "condition": "A",
+      "plan": {
+        "builds": [
+          [
+            "small_1"
+          ],
+          [
+            "small_2"
+          ],
+          [
+            "small_3"
+          ],
+          [
+            "subthz_0"
+          ],
+          [
+            "subthz_1"
+          ],
+          [
+            "subthz_2"
+          ],
+          [
+            "subthz_3"
+          ],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          []
+        ],
+        "power_frac": 1.0,
+        "spectrum": [
+          0.7,
+          0.3
+        ]
+      },
+      "low": {
+        "cash_fail": true,
+        "rate_fail": false,
+        "accepted_joint": false,
+        "accepted_condition": true,
+        "final_cash": -36806.058348833314,
+        "final_subscribers": 999.8022407207626,
+        "search_cash_fail": true,
+        "search_rate_fail": false
+      },
+      "high": {
+        "cash_fail": true,
+        "rate_fail": true,
+        "accepted": false,
+        "final_cash": -36922.76295820034,
+        "final_subscribers": 923.9532189098393
+      },
+      "confirm_flip": false
+    },
+    {
+      "run": 32,
+      "seed": 20261252,
+      "condition": "B",
+      "plan": {
+        "builds": [
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          []
+        ],
+        "power_frac": 0.25,
+        "spectrum": [
+          0.5,
+          0.5
+        ]
+      },
+      "low": {
+        "cash_fail": false,
+        "rate_fail": true,
+        "accepted_joint": false,
+        "accepted_condition": true,
+        "final_cash": 191732.1688148495,
+        "final_subscribers": 816.0750411520615,
+        "search_cash_fail": false,
+        "search_rate_fail": true
+      },
+      "high": {
+        "cash_fail": false,
+        "rate_fail": true,
+        "accepted": false,
+        "final_cash": 191699.3977202565,
+        "final_subscribers": 857.348516591793
+      },
+      "confirm_flip": false
+    },
+    {
+      "run": 32,
+      "seed": 20261252,
+      "condition": "C",
+      "plan": {
+        "builds": [
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [
+            "small_1"
+          ],
+          []
+        ],
+        "power_frac": 1.0,
+        "spectrum": [
+          0.7,
+          0.3
+        ]
+      },
+      "low": {
+        "cash_fail": false,
+        "rate_fail": false,
+        "accepted_joint": true,
+        "accepted_condition": true,
+        "final_cash": 166338.1015933344,
+        "final_subscribers": 945.2510287338282,
+        "search_cash_fail": false,
+        "search_rate_fail": false
+      },
+      "high": {
+        "cash_fail": false,
+        "rate_fail": false,
+        "accepted": true,
+        "final_cash": 166178.36145363646,
+        "final_subscribers": 918.6826821213258
+      },
+      "confirm_flip": false
+    },
+    {
+      "run": 33,
+      "seed": 20261253,
+      "condition": "A",
+      "plan": {
+        "builds": [
+          [
+            "small_1"
+          ],
+          [
+            "small_2"
+          ],
+          [
+            "small_3"
+          ],
+          [
+            "subthz_0"
+          ],
+          [
+            "subthz_1"
+          ],
+          [
+            "subthz_2"
+          ],
+          [
+            "subthz_3"
+          ],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          []
+        ],
+        "power_frac": 1.0,
+        "spectrum": [
+          0.7,
+          0.3
+        ]
+      },
+      "low": {
+        "cash_fail": true,
+        "rate_fail": false,
+        "accepted_joint": false,
+        "accepted_condition": true,
+        "final_cash": -36806.058348833314,
+        "final_subscribers": 999.8022407207626,
+        "search_cash_fail": true,
+        "search_rate_fail": false
+      },
+      "high": {
+        "cash_fail": true,
+        "rate_fail": true,
+        "accepted": false,
+        "final_cash": -36930.47034819343,
+        "final_subscribers": 939.6950887376715
+      },
+      "confirm_flip": false
+    },
+    {
+      "run": 33,
+      "seed": 20261253,
+      "condition": "B",
+      "plan": {
+        "builds": [
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          []
+        ],
+        "power_frac": 0.25,
+        "spectrum": [
+          0.5,
+          0.5
+        ]
+      },
+      "low": {
+        "cash_fail": false,
+        "rate_fail": true,
+        "accepted_joint": false,
+        "accepted_condition": true,
+        "final_cash": 191732.18923169613,
+        "final_subscribers": 816.1723986489386,
+        "search_cash_fail": false,
+        "search_rate_fail": true
+      },
+      "high": {
+        "cash_fail": false,
+        "rate_fail": true,
+        "accepted": false,
+        "final_cash": 191699.71597703133,
+        "final_subscribers": 861.3024481470972
+      },
+      "confirm_flip": false
+    },
+    {
+      "run": 33,
+      "seed": 20261253,
+      "condition": "C",
+      "plan": {
+        "builds": [
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [
+            "small_1"
+          ],
+          []
+        ],
+        "power_frac": 1.0,
+        "spectrum": [
+          0.7,
+          0.3
+        ]
+      },
+      "low": {
+        "cash_fail": false,
+        "rate_fail": false,
+        "accepted_joint": true,
+        "accepted_condition": true,
+        "final_cash": 166338.1015933344,
+        "final_subscribers": 945.2510287338282,
+        "search_cash_fail": false,
+        "search_rate_fail": false
+      },
+      "high": {
+        "cash_fail": false,
+        "rate_fail": false,
+        "accepted": true,
+        "final_cash": 166166.99536720663,
+        "final_subscribers": 915.9394586951992
+      },
+      "confirm_flip": false
+    },
+    {
+      "run": 34,
+      "seed": 20261254,
+      "condition": "A",
+      "plan": {
+        "builds": [
+          [
+            "small_1"
+          ],
+          [
+            "small_2"
+          ],
+          [
+            "small_3"
+          ],
+          [
+            "subthz_0"
+          ],
+          [
+            "subthz_1"
+          ],
+          [
+            "subthz_2"
+          ],
+          [
+            "subthz_3"
+          ],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          []
+        ],
+        "power_frac": 1.0,
+        "spectrum": [
+          0.7,
+          0.3
+        ]
+      },
+      "low": {
+        "cash_fail": true,
+        "rate_fail": false,
+        "accepted_joint": false,
+        "accepted_condition": true,
+        "final_cash": -36806.058348833314,
+        "final_subscribers": 999.8022407207626,
+        "search_cash_fail": true,
+        "search_rate_fail": false
+      },
+      "high": {
+        "cash_fail": true,
+        "rate_fail": true,
+        "accepted": false,
+        "final_cash": -36930.7685914059,
+        "final_subscribers": 920.9192669436012
+      },
+      "confirm_flip": false
+    },
+    {
+      "run": 34,
+      "seed": 20261254,
+      "condition": "B",
+      "plan": {
+        "builds": [
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          []
+        ],
+        "power_frac": 0.25,
+        "spectrum": [
+          0.5,
+          0.5
+        ]
+      },
+      "low": {
+        "cash_fail": false,
+        "rate_fail": true,
+        "accepted_joint": false,
+        "accepted_condition": true,
+        "final_cash": 191732.15225401183,
+        "final_subscribers": 816.070782178365,
+        "search_cash_fail": false,
+        "search_rate_fail": true
+      },
+      "high": {
+        "cash_fail": false,
+        "rate_fail": true,
+        "accepted": false,
+        "final_cash": 191697.10763436116,
+        "final_subscribers": 854.9718391030873
+      },
+      "confirm_flip": false
+    },
+    {
+      "run": 34,
+      "seed": 20261254,
+      "condition": "C",
+      "plan": {
+        "builds": [
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [
+            "small_1"
+          ],
+          []
+        ],
+        "power_frac": 1.0,
+        "spectrum": [
+          0.7,
+          0.3
+        ]
+      },
+      "low": {
+        "cash_fail": false,
+        "rate_fail": false,
+        "accepted_joint": true,
+        "accepted_condition": true,
+        "final_cash": 166338.1015933344,
+        "final_subscribers": 945.2510287338282,
+        "search_cash_fail": false,
+        "search_rate_fail": false
+      },
+      "high": {
+        "cash_fail": false,
+        "rate_fail": false,
+        "accepted": true,
+        "final_cash": 166163.03373528091,
+        "final_subscribers": 913.7497935511954
+      },
+      "confirm_flip": false
+    },
+    {
+      "run": 35,
+      "seed": 20261255,
+      "condition": "A",
+      "plan": {
+        "builds": [
+          [
+            "small_1"
+          ],
+          [
+            "small_2"
+          ],
+          [
+            "small_3"
+          ],
+          [
+            "subthz_0"
+          ],
+          [
+            "subthz_1"
+          ],
+          [
+            "subthz_2"
+          ],
+          [
+            "subthz_3"
+          ],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          []
+        ],
+        "power_frac": 1.0,
+        "spectrum": [
+          0.7,
+          0.3
+        ]
+      },
+      "low": {
+        "cash_fail": true,
+        "rate_fail": false,
+        "accepted_joint": false,
+        "accepted_condition": true,
+        "final_cash": -36806.058348833314,
+        "final_subscribers": 999.8022407207626,
+        "search_cash_fail": true,
+        "search_rate_fail": false
+      },
+      "high": {
+        "cash_fail": true,
+        "rate_fail": true,
+        "accepted": false,
+        "final_cash": -36937.37349150815,
+        "final_subscribers": 913.7780924863035
+      },
+      "confirm_flip": false
+    },
+    {
+      "run": 35,
+      "seed": 20261255,
+      "condition": "B",
+      "plan": {
+        "builds": [
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          []
+        ],
+        "power_frac": 0.25,
+        "spectrum": [
+          0.5,
+          0.5
+        ]
+      },
+      "low": {
+        "cash_fail": false,
+        "rate_fail": true,
+        "accepted_joint": false,
+        "accepted_condition": true,
+        "final_cash": 191732.18942009294,
+        "final_subscribers": 816.1611112699195,
+        "search_cash_fail": false,
+        "search_rate_fail": true
+      },
+      "high": {
+        "cash_fail": false,
+        "rate_fail": true,
+        "accepted": false,
+        "final_cash": 191698.65052986937,
+        "final_subscribers": 859.1359085063058
+      },
+      "confirm_flip": false
+    },
+    {
+      "run": 35,
+      "seed": 20261255,
+      "condition": "C",
+      "plan": {
+        "builds": [
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [
+            "small_1"
+          ],
+          []
+        ],
+        "power_frac": 1.0,
+        "spectrum": [
+          0.7,
+          0.3
+        ]
+      },
+      "low": {
+        "cash_fail": false,
+        "rate_fail": false,
+        "accepted_joint": true,
+        "accepted_condition": true,
+        "final_cash": 166338.1015933344,
+        "final_subscribers": 945.2510287338282,
+        "search_cash_fail": false,
+        "search_rate_fail": false
+      },
+      "high": {
+        "cash_fail": false,
+        "rate_fail": false,
+        "accepted": true,
+        "final_cash": 166176.42896509654,
+        "final_subscribers": 926.3136425172879
+      },
+      "confirm_flip": false
+    },
+    {
+      "run": 36,
+      "seed": 20261256,
+      "condition": "A",
+      "plan": {
+        "builds": [
+          [
+            "small_1"
+          ],
+          [
+            "small_2"
+          ],
+          [
+            "small_3"
+          ],
+          [
+            "subthz_0"
+          ],
+          [
+            "subthz_1"
+          ],
+          [
+            "subthz_2"
+          ],
+          [
+            "subthz_3"
+          ],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          []
+        ],
+        "power_frac": 1.0,
+        "spectrum": [
+          0.7,
+          0.3
+        ]
+      },
+      "low": {
+        "cash_fail": true,
+        "rate_fail": false,
+        "accepted_joint": false,
+        "accepted_condition": true,
+        "final_cash": -36806.058348833314,
+        "final_subscribers": 999.8022407207626,
+        "search_cash_fail": true,
+        "search_rate_fail": false
+      },
+      "high": {
+        "cash_fail": true,
+        "rate_fail": true,
+        "accepted": false,
+        "final_cash": -36933.33438640769,
+        "final_subscribers": 925.4632976679566
+      },
+      "confirm_flip": false
+    },
+    {
+      "run": 36,
+      "seed": 20261256,
+      "condition": "B",
+      "plan": {
+        "builds": [
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          []
+        ],
+        "power_frac": 0.25,
+        "spectrum": [
+          0.5,
+          0.5
+        ]
+      },
+      "low": {
+        "cash_fail": false,
+        "rate_fail": true,
+        "accepted_joint": false,
+        "accepted_condition": true,
+        "final_cash": 191732.18749106297,
+        "final_subscribers": 816.1600806912819,
+        "search_cash_fail": false,
+        "search_rate_fail": true
+      },
+      "high": {
+        "cash_fail": false,
+        "rate_fail": true,
+        "accepted": false,
+        "final_cash": 191698.9609920994,
+        "final_subscribers": 859.4307516681553
+      },
+      "confirm_flip": false
+    },
+    {
+      "run": 36,
+      "seed": 20261256,
+      "condition": "C",
+      "plan": {
+        "builds": [
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [
+            "small_1"
+          ],
+          []
+        ],
+        "power_frac": 1.0,
+        "spectrum": [
+          0.7,
+          0.3
+        ]
+      },
+      "low": {
+        "cash_fail": false,
+        "rate_fail": false,
+        "accepted_joint": true,
+        "accepted_condition": true,
+        "final_cash": 166338.1015933344,
+        "final_subscribers": 945.2510287338282,
+        "search_cash_fail": false,
+        "search_rate_fail": false
+      },
+      "high": {
+        "cash_fail": false,
+        "rate_fail": false,
+        "accepted": true,
+        "final_cash": 166180.197234238,
+        "final_subscribers": 928.1723026912722
+      },
+      "confirm_flip": false
+    },
+    {
+      "run": 37,
+      "seed": 20261257,
+      "condition": "A",
+      "plan": {
+        "builds": [
+          [
+            "small_1"
+          ],
+          [
+            "small_2"
+          ],
+          [
+            "small_3"
+          ],
+          [
+            "subthz_0"
+          ],
+          [
+            "subthz_1"
+          ],
+          [
+            "subthz_2"
+          ],
+          [
+            "subthz_3"
+          ],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          []
+        ],
+        "power_frac": 1.0,
+        "spectrum": [
+          0.7,
+          0.3
+        ]
+      },
+      "low": {
+        "cash_fail": true,
+        "rate_fail": false,
+        "accepted_joint": false,
+        "accepted_condition": true,
+        "final_cash": -36806.058348833314,
+        "final_subscribers": 999.8022407207626,
+        "search_cash_fail": true,
+        "search_rate_fail": false
+      },
+      "high": {
+        "cash_fail": true,
+        "rate_fail": true,
+        "accepted": false,
+        "final_cash": -36950.08711122295,
+        "final_subscribers": 900.6003387904472
+      },
+      "confirm_flip": false
+    },
+    {
+      "run": 37,
+      "seed": 20261257,
+      "condition": "B",
+      "plan": {
+        "builds": [
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          []
+        ],
+        "power_frac": 0.25,
+        "spectrum": [
+          0.5,
+          0.5
+        ]
+      },
+      "low": {
+        "cash_fail": false,
+        "rate_fail": true,
+        "accepted_joint": false,
+        "accepted_condition": true,
+        "final_cash": 191732.17677142596,
+        "final_subscribers": 816.113629998982,
+        "search_cash_fail": false,
+        "search_rate_fail": true
+      },
+      "high": {
+        "cash_fail": false,
+        "rate_fail": true,
+        "accepted": false,
+        "final_cash": 191698.9244018309,
+        "final_subscribers": 856.697425922729
+      },
+      "confirm_flip": false
+    },
+    {
+      "run": 37,
+      "seed": 20261257,
+      "condition": "C",
+      "plan": {
+        "builds": [
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [
+            "small_1"
+          ],
+          []
+        ],
+        "power_frac": 1.0,
+        "spectrum": [
+          0.7,
+          0.3
+        ]
+      },
+      "low": {
+        "cash_fail": false,
+        "rate_fail": false,
+        "accepted_joint": true,
+        "accepted_condition": true,
+        "final_cash": 166338.1015933344,
+        "final_subscribers": 945.2510287338282,
+        "search_cash_fail": false,
+        "search_rate_fail": false
+      },
+      "high": {
+        "cash_fail": false,
+        "rate_fail": false,
+        "accepted": true,
+        "final_cash": 166174.44247986248,
+        "final_subscribers": 921.7848389616344
+      },
+      "confirm_flip": false
+    },
+    {
+      "run": 38,
+      "seed": 20261258,
+      "condition": "A",
+      "plan": {
+        "builds": [
+          [
+            "small_1"
+          ],
+          [
+            "small_2"
+          ],
+          [
+            "small_3"
+          ],
+          [
+            "subthz_0"
+          ],
+          [
+            "subthz_1"
+          ],
+          [
+            "subthz_2"
+          ],
+          [
+            "subthz_3"
+          ],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          []
+        ],
+        "power_frac": 1.0,
+        "spectrum": [
+          0.7,
+          0.3
+        ]
+      },
+      "low": {
+        "cash_fail": true,
+        "rate_fail": false,
+        "accepted_joint": false,
+        "accepted_condition": true,
+        "final_cash": -36806.058348833314,
+        "final_subscribers": 999.8022407207626,
+        "search_cash_fail": true,
+        "search_rate_fail": false
+      },
+      "high": {
+        "cash_fail": true,
+        "rate_fail": true,
+        "accepted": false,
+        "final_cash": -36935.04109721453,
+        "final_subscribers": 923.7491301275656
+      },
+      "confirm_flip": false
+    },
+    {
+      "run": 38,
+      "seed": 20261258,
+      "condition": "B",
+      "plan": {
+        "builds": [
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          []
+        ],
+        "power_frac": 0.25,
+        "spectrum": [
+          0.5,
+          0.5
+        ]
+      },
+      "low": {
+        "cash_fail": false,
+        "rate_fail": true,
+        "accepted_joint": false,
+        "accepted_condition": true,
+        "final_cash": 191732.1779220003,
+        "final_subscribers": 816.126670888229,
+        "search_cash_fail": false,
+        "search_rate_fail": true
+      },
+      "high": {
+        "cash_fail": false,
+        "rate_fail": true,
+        "accepted": false,
+        "final_cash": 191700.87350336238,
+        "final_subscribers": 863.129780309701
+      },
+      "confirm_flip": false
+    },
+    {
+      "run": 38,
+      "seed": 20261258,
+      "condition": "C",
+      "plan": {
+        "builds": [
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [
+            "small_1"
+          ],
+          []
+        ],
+        "power_frac": 1.0,
+        "spectrum": [
+          0.7,
+          0.3
+        ]
+      },
+      "low": {
+        "cash_fail": false,
+        "rate_fail": false,
+        "accepted_joint": true,
+        "accepted_condition": true,
+        "final_cash": 166338.1015933344,
+        "final_subscribers": 945.2510287338282,
+        "search_cash_fail": false,
+        "search_rate_fail": false
+      },
+      "high": {
+        "cash_fail": false,
+        "rate_fail": false,
+        "accepted": true,
+        "final_cash": 166181.14197678262,
+        "final_subscribers": 931.0011430416795
+      },
+      "confirm_flip": false
+    },
+    {
+      "run": 39,
+      "seed": 20261259,
+      "condition": "A",
+      "plan": {
+        "builds": [
+          [
+            "small_1"
+          ],
+          [
+            "small_2"
+          ],
+          [
+            "small_3"
+          ],
+          [
+            "subthz_0"
+          ],
+          [
+            "subthz_1"
+          ],
+          [
+            "subthz_2"
+          ],
+          [
+            "subthz_3"
+          ],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          []
+        ],
+        "power_frac": 1.0,
+        "spectrum": [
+          0.7,
+          0.3
+        ]
+      },
+      "low": {
+        "cash_fail": true,
+        "rate_fail": false,
+        "accepted_joint": false,
+        "accepted_condition": true,
+        "final_cash": -36806.058348833314,
+        "final_subscribers": 999.8022407207626,
+        "search_cash_fail": true,
+        "search_rate_fail": false
+      },
+      "high": {
+        "cash_fail": true,
+        "rate_fail": true,
+        "accepted": false,
+        "final_cash": -36947.7164013423,
+        "final_subscribers": 906.4968664571237
+      },
+      "confirm_flip": false
+    },
+    {
+      "run": 39,
+      "seed": 20261259,
+      "condition": "B",
+      "plan": {
+        "builds": [
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          []
+        ],
+        "power_frac": 0.25,
+        "spectrum": [
+          0.5,
+          0.5
+        ]
+      },
+      "low": {
+        "cash_fail": false,
+        "rate_fail": true,
+        "accepted_joint": false,
+        "accepted_condition": true,
+        "final_cash": 191732.16406094038,
+        "final_subscribers": 816.0765764840122,
+        "search_cash_fail": false,
+        "search_rate_fail": true
+      },
+      "high": {
+        "cash_fail": false,
+        "rate_fail": true,
+        "accepted": false,
+        "final_cash": 191698.8802498783,
+        "final_subscribers": 856.3364610442854
+      },
+      "confirm_flip": false
+    },
+    {
+      "run": 39,
+      "seed": 20261259,
+      "condition": "C",
+      "plan": {
+        "builds": [
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [
+            "small_1"
+          ],
+          []
+        ],
+        "power_frac": 1.0,
+        "spectrum": [
+          0.7,
+          0.3
+        ]
+      },
+      "low": {
+        "cash_fail": false,
+        "rate_fail": false,
+        "accepted_joint": true,
+        "accepted_condition": true,
+        "final_cash": 166338.1015933344,
+        "final_subscribers": 945.2510287338282,
+        "search_cash_fail": false,
+        "search_rate_fail": false
+      },
+      "high": {
+        "cash_fail": false,
+        "rate_fail": false,
+        "accepted": true,
+        "final_cash": 166176.35461805394,
+        "final_subscribers": 925.7227224781083
+      },
+      "confirm_flip": false
+    },
+    {
+      "run": 40,
+      "seed": 20261260,
+      "condition": "A",
+      "plan": {
+        "builds": [
+          [
+            "small_1"
+          ],
+          [
+            "small_2"
+          ],
+          [
+            "small_3"
+          ],
+          [
+            "subthz_0"
+          ],
+          [
+            "subthz_1"
+          ],
+          [
+            "subthz_2"
+          ],
+          [
+            "subthz_3"
+          ],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          []
+        ],
+        "power_frac": 1.0,
+        "spectrum": [
+          0.7,
+          0.3
+        ]
+      },
+      "low": {
+        "cash_fail": true,
+        "rate_fail": false,
+        "accepted_joint": false,
+        "accepted_condition": true,
+        "final_cash": -36806.058348833314,
+        "final_subscribers": 999.8022407207626,
+        "search_cash_fail": true,
+        "search_rate_fail": false
+      },
+      "high": {
+        "cash_fail": true,
+        "rate_fail": true,
+        "accepted": false,
+        "final_cash": -36915.14142116046,
+        "final_subscribers": 932.1444056236687
+      },
+      "confirm_flip": false
+    },
+    {
+      "run": 40,
+      "seed": 20261260,
+      "condition": "B",
+      "plan": {
+        "builds": [
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          []
+        ],
+        "power_frac": 0.25,
+        "spectrum": [
+          0.5,
+          0.5
+        ]
+      },
+      "low": {
+        "cash_fail": false,
+        "rate_fail": true,
+        "accepted_joint": false,
+        "accepted_condition": true,
+        "final_cash": 191732.18024961566,
+        "final_subscribers": 816.1363808104899,
+        "search_cash_fail": false,
+        "search_rate_fail": true
+      },
+      "high": {
+        "cash_fail": false,
+        "rate_fail": true,
+        "accepted": false,
+        "final_cash": 191698.8331065366,
+        "final_subscribers": 859.7235638951488
+      },
+      "confirm_flip": false
+    },
+    {
+      "run": 40,
+      "seed": 20261260,
+      "condition": "C",
+      "plan": {
+        "builds": [
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [
+            "small_1"
+          ],
+          []
+        ],
+        "power_frac": 1.0,
+        "spectrum": [
+          0.7,
+          0.3
+        ]
+      },
+      "low": {
+        "cash_fail": false,
+        "rate_fail": false,
+        "accepted_joint": true,
+        "accepted_condition": true,
+        "final_cash": 166338.1015933344,
+        "final_subscribers": 945.2510287338282,
+        "search_cash_fail": false,
+        "search_rate_fail": false
+      },
+      "high": {
+        "cash_fail": false,
+        "rate_fail": false,
+        "accepted": true,
+        "final_cash": 166179.3312811112,
+        "final_subscribers": 919.0333242444134
+      },
+      "confirm_flip": false
+    },
+    {
+      "run": 41,
+      "seed": 20261261,
+      "condition": "A",
+      "plan": {
+        "builds": [
+          [
+            "small_1"
+          ],
+          [
+            "small_2"
+          ],
+          [
+            "small_3"
+          ],
+          [
+            "subthz_0"
+          ],
+          [
+            "subthz_1"
+          ],
+          [
+            "subthz_2"
+          ],
+          [
+            "subthz_3"
+          ],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          []
+        ],
+        "power_frac": 1.0,
+        "spectrum": [
+          0.7,
+          0.3
+        ]
+      },
+      "low": {
+        "cash_fail": true,
+        "rate_fail": false,
+        "accepted_joint": false,
+        "accepted_condition": true,
+        "final_cash": -36806.058348833314,
+        "final_subscribers": 999.8022407207626,
+        "search_cash_fail": true,
+        "search_rate_fail": false
+      },
+      "high": {
+        "cash_fail": true,
+        "rate_fail": true,
+        "accepted": false,
+        "final_cash": -36943.8990628697,
+        "final_subscribers": 918.6950148236019
+      },
+      "confirm_flip": false
+    },
+    {
+      "run": 41,
+      "seed": 20261261,
+      "condition": "B",
+      "plan": {
+        "builds": [
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          []
+        ],
+        "power_frac": 0.25,
+        "spectrum": [
+          0.5,
+          0.5
+        ]
+      },
+      "low": {
+        "cash_fail": false,
+        "rate_fail": true,
+        "accepted_joint": false,
+        "accepted_condition": true,
+        "final_cash": 191732.17613794148,
+        "final_subscribers": 816.1137891214969,
+        "search_cash_fail": false,
+        "search_rate_fail": true
+      },
+      "high": {
+        "cash_fail": false,
+        "rate_fail": true,
+        "accepted": false,
+        "final_cash": 191698.68795412622,
+        "final_subscribers": 857.3573925248153
+      },
+      "confirm_flip": false
+    },
+    {
+      "run": 41,
+      "seed": 20261261,
+      "condition": "C",
+      "plan": {
+        "builds": [
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [
+            "small_1"
+          ],
+          []
+        ],
+        "power_frac": 1.0,
+        "spectrum": [
+          0.7,
+          0.3
+        ]
+      },
+      "low": {
+        "cash_fail": false,
+        "rate_fail": false,
+        "accepted_joint": true,
+        "accepted_condition": true,
+        "final_cash": 166338.1015933344,
+        "final_subscribers": 945.2510287338282,
+        "search_cash_fail": false,
+        "search_rate_fail": false
+      },
+      "high": {
+        "cash_fail": false,
+        "rate_fail": false,
+        "accepted": true,
+        "final_cash": 166175.41385243196,
+        "final_subscribers": 926.3993419866541
+      },
+      "confirm_flip": false
+    },
+    {
+      "run": 42,
+      "seed": 20261262,
+      "condition": "A",
+      "plan": {
+        "builds": [
+          [
+            "small_1"
+          ],
+          [
+            "small_2"
+          ],
+          [
+            "small_3"
+          ],
+          [
+            "subthz_0"
+          ],
+          [
+            "subthz_1"
+          ],
+          [
+            "subthz_2"
+          ],
+          [
+            "subthz_3"
+          ],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          []
+        ],
+        "power_frac": 1.0,
+        "spectrum": [
+          0.7,
+          0.3
+        ]
+      },
+      "low": {
+        "cash_fail": true,
+        "rate_fail": false,
+        "accepted_joint": false,
+        "accepted_condition": true,
+        "final_cash": -36806.058348833314,
+        "final_subscribers": 999.8022407207626,
+        "search_cash_fail": true,
+        "search_rate_fail": false
+      },
+      "high": {
+        "cash_fail": true,
+        "rate_fail": true,
+        "accepted": false,
+        "final_cash": -36930.436602343354,
+        "final_subscribers": 917.3019811183835
+      },
+      "confirm_flip": false
+    },
+    {
+      "run": 42,
+      "seed": 20261262,
+      "condition": "B",
+      "plan": {
+        "builds": [
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          []
+        ],
+        "power_frac": 0.25,
+        "spectrum": [
+          0.5,
+          0.5
+        ]
+      },
+      "low": {
+        "cash_fail": false,
+        "rate_fail": true,
+        "accepted_joint": false,
+        "accepted_condition": true,
+        "final_cash": 191732.1922027406,
+        "final_subscribers": 816.1767290603499,
+        "search_cash_fail": false,
+        "search_rate_fail": true
+      },
+      "high": {
+        "cash_fail": false,
+        "rate_fail": true,
+        "accepted": false,
+        "final_cash": 191699.39008888855,
+        "final_subscribers": 860.5733533874887
+      },
+      "confirm_flip": false
+    },
+    {
+      "run": 42,
+      "seed": 20261262,
+      "condition": "C",
+      "plan": {
+        "builds": [
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [
+            "small_1"
+          ],
+          []
+        ],
+        "power_frac": 1.0,
+        "spectrum": [
+          0.7,
+          0.3
+        ]
+      },
+      "low": {
+        "cash_fail": false,
+        "rate_fail": false,
+        "accepted_joint": true,
+        "accepted_condition": true,
+        "final_cash": 166338.1015933344,
+        "final_subscribers": 945.2510287338282,
+        "search_cash_fail": false,
+        "search_rate_fail": false
+      },
+      "high": {
+        "cash_fail": false,
+        "rate_fail": false,
+        "accepted": true,
+        "final_cash": 166170.55357734676,
+        "final_subscribers": 921.1440703550638
+      },
+      "confirm_flip": false
+    },
+    {
+      "run": 43,
+      "seed": 20261263,
+      "condition": "A",
+      "plan": {
+        "builds": [
+          [
+            "small_1"
+          ],
+          [
+            "small_2"
+          ],
+          [
+            "small_3"
+          ],
+          [
+            "subthz_0"
+          ],
+          [
+            "subthz_1"
+          ],
+          [
+            "subthz_2"
+          ],
+          [
+            "subthz_3"
+          ],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          []
+        ],
+        "power_frac": 1.0,
+        "spectrum": [
+          0.7,
+          0.3
+        ]
+      },
+      "low": {
+        "cash_fail": true,
+        "rate_fail": false,
+        "accepted_joint": false,
+        "accepted_condition": true,
+        "final_cash": -36806.058348833314,
+        "final_subscribers": 999.8022407207626,
+        "search_cash_fail": true,
+        "search_rate_fail": false
+      },
+      "high": {
+        "cash_fail": true,
+        "rate_fail": true,
+        "accepted": false,
+        "final_cash": -36922.9929701318,
+        "final_subscribers": 931.8431892797643
+      },
+      "confirm_flip": false
+    },
+    {
+      "run": 43,
+      "seed": 20261263,
+      "condition": "B",
+      "plan": {
+        "builds": [
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          []
+        ],
+        "power_frac": 0.25,
+        "spectrum": [
+          0.5,
+          0.5
+        ]
+      },
+      "low": {
+        "cash_fail": false,
+        "rate_fail": true,
+        "accepted_joint": false,
+        "accepted_condition": true,
+        "final_cash": 191732.15772482764,
+        "final_subscribers": 816.0661929398362,
+        "search_cash_fail": false,
+        "search_rate_fail": true
+      },
+      "high": {
+        "cash_fail": false,
+        "rate_fail": true,
+        "accepted": false,
+        "final_cash": 191695.7575344825,
+        "final_subscribers": 852.7106230699679
+      },
+      "confirm_flip": false
+    },
+    {
+      "run": 43,
+      "seed": 20261263,
+      "condition": "C",
+      "plan": {
+        "builds": [
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [
+            "small_1"
+          ],
+          []
+        ],
+        "power_frac": 1.0,
+        "spectrum": [
+          0.7,
+          0.3
+        ]
+      },
+      "low": {
+        "cash_fail": false,
+        "rate_fail": false,
+        "accepted_joint": true,
+        "accepted_condition": true,
+        "final_cash": 166338.1015933344,
+        "final_subscribers": 945.2510287338282,
+        "search_cash_fail": false,
+        "search_rate_fail": false
+      },
+      "high": {
+        "cash_fail": false,
+        "rate_fail": false,
+        "accepted": true,
+        "final_cash": 166175.71318172957,
+        "final_subscribers": 927.9935577742483
+      },
+      "confirm_flip": false
+    },
+    {
+      "run": 44,
+      "seed": 20261264,
+      "condition": "A",
+      "plan": {
+        "builds": [
+          [
+            "small_1"
+          ],
+          [
+            "small_2"
+          ],
+          [
+            "small_3"
+          ],
+          [
+            "subthz_0"
+          ],
+          [
+            "subthz_1"
+          ],
+          [
+            "subthz_2"
+          ],
+          [
+            "subthz_3"
+          ],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          []
+        ],
+        "power_frac": 1.0,
+        "spectrum": [
+          0.7,
+          0.3
+        ]
+      },
+      "low": {
+        "cash_fail": true,
+        "rate_fail": false,
+        "accepted_joint": false,
+        "accepted_condition": true,
+        "final_cash": -36806.058348833314,
+        "final_subscribers": 999.8022407207626,
+        "search_cash_fail": true,
+        "search_rate_fail": false
+      },
+      "high": {
+        "cash_fail": true,
+        "rate_fail": true,
+        "accepted": false,
+        "final_cash": -36945.4546059703,
+        "final_subscribers": 922.5504951975483
+      },
+      "confirm_flip": false
+    },
+    {
+      "run": 44,
+      "seed": 20261264,
+      "condition": "B",
+      "plan": {
+        "builds": [
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          []
+        ],
+        "power_frac": 0.25,
+        "spectrum": [
+          0.5,
+          0.5
+        ]
+      },
+      "low": {
+        "cash_fail": false,
+        "rate_fail": true,
+        "accepted_joint": false,
+        "accepted_condition": true,
+        "final_cash": 191732.17535482414,
+        "final_subscribers": 816.1151736667078,
+        "search_cash_fail": false,
+        "search_rate_fail": true
+      },
+      "high": {
+        "cash_fail": false,
+        "rate_fail": true,
+        "accepted": false,
+        "final_cash": 191700.47385203405,
+        "final_subscribers": 861.9681241931938
+      },
+      "confirm_flip": false
+    },
+    {
+      "run": 44,
+      "seed": 20261264,
+      "condition": "C",
+      "plan": {
+        "builds": [
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [
+            "small_1"
+          ],
+          []
+        ],
+        "power_frac": 1.0,
+        "spectrum": [
+          0.7,
+          0.3
+        ]
+      },
+      "low": {
+        "cash_fail": false,
+        "rate_fail": false,
+        "accepted_joint": true,
+        "accepted_condition": true,
+        "final_cash": 166338.1015933344,
+        "final_subscribers": 945.2510287338282,
+        "search_cash_fail": false,
+        "search_rate_fail": false
+      },
+      "high": {
+        "cash_fail": false,
+        "rate_fail": false,
+        "accepted": true,
+        "final_cash": 166177.21029863795,
+        "final_subscribers": 920.6816169793522
+      },
+      "confirm_flip": false
+    },
+    {
+      "run": 45,
+      "seed": 20261265,
+      "condition": "A",
+      "plan": {
+        "builds": [
+          [
+            "small_1"
+          ],
+          [
+            "small_2"
+          ],
+          [
+            "small_3"
+          ],
+          [
+            "subthz_0"
+          ],
+          [
+            "subthz_1"
+          ],
+          [
+            "subthz_2"
+          ],
+          [
+            "subthz_3"
+          ],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          []
+        ],
+        "power_frac": 1.0,
+        "spectrum": [
+          0.7,
+          0.3
+        ]
+      },
+      "low": {
+        "cash_fail": true,
+        "rate_fail": false,
+        "accepted_joint": false,
+        "accepted_condition": true,
+        "final_cash": -36806.058348833314,
+        "final_subscribers": 999.8022407207626,
+        "search_cash_fail": true,
+        "search_rate_fail": false
+      },
+      "high": {
+        "cash_fail": true,
+        "rate_fail": true,
+        "accepted": false,
+        "final_cash": -36934.93562680735,
+        "final_subscribers": 925.084756453622
+      },
+      "confirm_flip": false
+    },
+    {
+      "run": 45,
+      "seed": 20261265,
+      "condition": "B",
+      "plan": {
+        "builds": [
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          []
+        ],
+        "power_frac": 0.25,
+        "spectrum": [
+          0.5,
+          0.5
+        ]
+      },
+      "low": {
+        "cash_fail": false,
+        "rate_fail": true,
+        "accepted_joint": false,
+        "accepted_condition": true,
+        "final_cash": 191732.18798027787,
+        "final_subscribers": 816.1646354017115,
+        "search_cash_fail": false,
+        "search_rate_fail": true
+      },
+      "high": {
+        "cash_fail": false,
+        "rate_fail": true,
+        "accepted": false,
+        "final_cash": 191698.81740964972,
+        "final_subscribers": 859.7785522224642
+      },
+      "confirm_flip": false
+    },
+    {
+      "run": 45,
+      "seed": 20261265,
+      "condition": "C",
+      "plan": {
+        "builds": [
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [
+            "small_1"
+          ],
+          []
+        ],
+        "power_frac": 1.0,
+        "spectrum": [
+          0.7,
+          0.3
+        ]
+      },
+      "low": {
+        "cash_fail": false,
+        "rate_fail": false,
+        "accepted_joint": true,
+        "accepted_condition": true,
+        "final_cash": 166338.1015933344,
+        "final_subscribers": 945.2510287338282,
+        "search_cash_fail": false,
+        "search_rate_fail": false
+      },
+      "high": {
+        "cash_fail": false,
+        "rate_fail": false,
+        "accepted": true,
+        "final_cash": 166174.25445588422,
+        "final_subscribers": 924.5629390307208
+      },
+      "confirm_flip": false
+    },
+    {
+      "run": 46,
+      "seed": 20261266,
+      "condition": "A",
+      "plan": {
+        "builds": [
+          [
+            "small_1"
+          ],
+          [
+            "small_2"
+          ],
+          [
+            "small_3"
+          ],
+          [
+            "subthz_0"
+          ],
+          [
+            "subthz_1"
+          ],
+          [
+            "subthz_2"
+          ],
+          [
+            "subthz_3"
+          ],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          []
+        ],
+        "power_frac": 1.0,
+        "spectrum": [
+          0.7,
+          0.3
+        ]
+      },
+      "low": {
+        "cash_fail": true,
+        "rate_fail": false,
+        "accepted_joint": false,
+        "accepted_condition": true,
+        "final_cash": -36806.058348833314,
+        "final_subscribers": 999.8022407207626,
+        "search_cash_fail": true,
+        "search_rate_fail": false
+      },
+      "high": {
+        "cash_fail": true,
+        "rate_fail": true,
+        "accepted": false,
+        "final_cash": -36946.01709379587,
+        "final_subscribers": 915.1362649610984
+      },
+      "confirm_flip": false
+    },
+    {
+      "run": 46,
+      "seed": 20261266,
+      "condition": "B",
+      "plan": {
+        "builds": [
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          []
+        ],
+        "power_frac": 0.25,
+        "spectrum": [
+          0.5,
+          0.5
+        ]
+      },
+      "low": {
+        "cash_fail": false,
+        "rate_fail": true,
+        "accepted_joint": false,
+        "accepted_condition": true,
+        "final_cash": 191732.1635441371,
+        "final_subscribers": 816.1082836723857,
+        "search_cash_fail": false,
+        "search_rate_fail": true
+      },
+      "high": {
+        "cash_fail": false,
+        "rate_fail": true,
+        "accepted": false,
+        "final_cash": 191699.0093315297,
+        "final_subscribers": 857.8206193192113
+      },
+      "confirm_flip": false
+    },
+    {
+      "run": 46,
+      "seed": 20261266,
+      "condition": "C",
+      "plan": {
+        "builds": [
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [
+            "small_1"
+          ],
+          []
+        ],
+        "power_frac": 1.0,
+        "spectrum": [
+          0.7,
+          0.3
+        ]
+      },
+      "low": {
+        "cash_fail": false,
+        "rate_fail": false,
+        "accepted_joint": true,
+        "accepted_condition": true,
+        "final_cash": 166338.1015933344,
+        "final_subscribers": 945.2510287338282,
+        "search_cash_fail": false,
+        "search_rate_fail": false
+      },
+      "high": {
+        "cash_fail": false,
+        "rate_fail": false,
+        "accepted": true,
+        "final_cash": 166180.64929101017,
+        "final_subscribers": 922.98410769531
+      },
+      "confirm_flip": false
+    },
+    {
+      "run": 47,
+      "seed": 20261267,
+      "condition": "A",
+      "plan": {
+        "builds": [
+          [
+            "small_1"
+          ],
+          [
+            "small_2"
+          ],
+          [
+            "small_3"
+          ],
+          [
+            "subthz_0"
+          ],
+          [
+            "subthz_1"
+          ],
+          [
+            "subthz_2"
+          ],
+          [
+            "subthz_3"
+          ],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          []
+        ],
+        "power_frac": 1.0,
+        "spectrum": [
+          0.7,
+          0.3
+        ]
+      },
+      "low": {
+        "cash_fail": true,
+        "rate_fail": false,
+        "accepted_joint": false,
+        "accepted_condition": true,
+        "final_cash": -36806.058348833314,
+        "final_subscribers": 999.8022407207626,
+        "search_cash_fail": true,
+        "search_rate_fail": false
+      },
+      "high": {
+        "cash_fail": true,
+        "rate_fail": true,
+        "accepted": false,
+        "final_cash": -36935.92210766311,
+        "final_subscribers": 920.5930036599866
+      },
+      "confirm_flip": false
+    },
+    {
+      "run": 47,
+      "seed": 20261267,
+      "condition": "B",
+      "plan": {
+        "builds": [
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          []
+        ],
+        "power_frac": 0.25,
+        "spectrum": [
+          0.5,
+          0.5
+        ]
+      },
+      "low": {
+        "cash_fail": false,
+        "rate_fail": true,
+        "accepted_joint": false,
+        "accepted_condition": true,
+        "final_cash": 191732.19118639856,
+        "final_subscribers": 816.1777254537626,
+        "search_cash_fail": false,
+        "search_rate_fail": true
+      },
+      "high": {
+        "cash_fail": false,
+        "rate_fail": true,
+        "accepted": false,
+        "final_cash": 191697.46532008704,
+        "final_subscribers": 856.1039467624901
+      },
+      "confirm_flip": false
+    },
+    {
+      "run": 47,
+      "seed": 20261267,
+      "condition": "C",
+      "plan": {
+        "builds": [
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [
+            "small_1"
+          ],
+          []
+        ],
+        "power_frac": 1.0,
+        "spectrum": [
+          0.7,
+          0.3
+        ]
+      },
+      "low": {
+        "cash_fail": false,
+        "rate_fail": false,
+        "accepted_joint": true,
+        "accepted_condition": true,
+        "final_cash": 166338.1015933344,
+        "final_subscribers": 945.2510287338282,
+        "search_cash_fail": false,
+        "search_rate_fail": false
+      },
+      "high": {
+        "cash_fail": false,
+        "rate_fail": false,
+        "accepted": true,
+        "final_cash": 166174.51914751684,
+        "final_subscribers": 921.7289667664161
+      },
+      "confirm_flip": false
+    },
+    {
+      "run": 48,
+      "seed": 20261268,
+      "condition": "A",
+      "plan": {
+        "builds": [
+          [
+            "small_1"
+          ],
+          [
+            "small_2"
+          ],
+          [
+            "small_3"
+          ],
+          [
+            "subthz_0"
+          ],
+          [
+            "subthz_1"
+          ],
+          [
+            "subthz_2"
+          ],
+          [
+            "subthz_3"
+          ],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          []
+        ],
+        "power_frac": 1.0,
+        "spectrum": [
+          0.7,
+          0.3
+        ]
+      },
+      "low": {
+        "cash_fail": true,
+        "rate_fail": false,
+        "accepted_joint": false,
+        "accepted_condition": true,
+        "final_cash": -36806.058348833314,
+        "final_subscribers": 999.8022407207626,
+        "search_cash_fail": true,
+        "search_rate_fail": false
+      },
+      "high": {
+        "cash_fail": true,
+        "rate_fail": true,
+        "accepted": false,
+        "final_cash": -36921.55571327323,
+        "final_subscribers": 928.9885643916148
+      },
+      "confirm_flip": false
+    },
+    {
+      "run": 48,
+      "seed": 20261268,
+      "condition": "B",
+      "plan": {
+        "builds": [
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          []
+        ],
+        "power_frac": 0.25,
+        "spectrum": [
+          0.5,
+          0.5
+        ]
+      },
+      "low": {
+        "cash_fail": false,
+        "rate_fail": true,
+        "accepted_joint": false,
+        "accepted_condition": true,
+        "final_cash": 191732.1668278486,
+        "final_subscribers": 816.0816468796925,
+        "search_cash_fail": false,
+        "search_rate_fail": true
+      },
+      "high": {
+        "cash_fail": false,
+        "rate_fail": true,
+        "accepted": false,
+        "final_cash": 191700.22408999642,
+        "final_subscribers": 863.290410974153
+      },
+      "confirm_flip": false
+    },
+    {
+      "run": 48,
+      "seed": 20261268,
+      "condition": "C",
+      "plan": {
+        "builds": [
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [
+            "small_1"
+          ],
+          []
+        ],
+        "power_frac": 1.0,
+        "spectrum": [
+          0.7,
+          0.3
+        ]
+      },
+      "low": {
+        "cash_fail": false,
+        "rate_fail": false,
+        "accepted_joint": true,
+        "accepted_condition": true,
+        "final_cash": 166338.1015933344,
+        "final_subscribers": 945.2510287338282,
+        "search_cash_fail": false,
+        "search_rate_fail": false
+      },
+      "high": {
+        "cash_fail": false,
+        "rate_fail": false,
+        "accepted": true,
+        "final_cash": 166181.94589806578,
+        "final_subscribers": 929.9484061507967
+      },
+      "confirm_flip": false
+    },
+    {
+      "run": 49,
+      "seed": 20261269,
+      "condition": "A",
+      "plan": {
+        "builds": [
+          [
+            "small_1"
+          ],
+          [
+            "small_2"
+          ],
+          [
+            "small_3"
+          ],
+          [
+            "subthz_0"
+          ],
+          [
+            "subthz_1"
+          ],
+          [
+            "subthz_2"
+          ],
+          [
+            "subthz_3"
+          ],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          []
+        ],
+        "power_frac": 1.0,
+        "spectrum": [
+          0.7,
+          0.3
+        ]
+      },
+      "low": {
+        "cash_fail": true,
+        "rate_fail": false,
+        "accepted_joint": false,
+        "accepted_condition": true,
+        "final_cash": -36806.058348833314,
+        "final_subscribers": 999.8022407207626,
+        "search_cash_fail": true,
+        "search_rate_fail": false
+      },
+      "high": {
+        "cash_fail": true,
+        "rate_fail": true,
+        "accepted": false,
+        "final_cash": -36929.05806793164,
+        "final_subscribers": 929.0493920962582
+      },
+      "confirm_flip": false
+    },
+    {
+      "run": 49,
+      "seed": 20261269,
+      "condition": "B",
+      "plan": {
+        "builds": [
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          []
+        ],
+        "power_frac": 0.25,
+        "spectrum": [
+          0.5,
+          0.5
+        ]
+      },
+      "low": {
+        "cash_fail": false,
+        "rate_fail": true,
+        "accepted_joint": false,
+        "accepted_condition": true,
+        "final_cash": 191732.18821431135,
+        "final_subscribers": 816.1646709888663,
+        "search_cash_fail": false,
+        "search_rate_fail": true
+      },
+      "high": {
+        "cash_fail": false,
+        "rate_fail": true,
+        "accepted": false,
+        "final_cash": 191701.00411228975,
+        "final_subscribers": 863.5993667800242
+      },
+      "confirm_flip": false
+    },
+    {
+      "run": 49,
+      "seed": 20261269,
+      "condition": "C",
+      "plan": {
+        "builds": [
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [
+            "small_1"
+          ],
+          []
+        ],
+        "power_frac": 1.0,
+        "spectrum": [
+          0.7,
+          0.3
+        ]
+      },
+      "low": {
+        "cash_fail": false,
+        "rate_fail": false,
+        "accepted_joint": true,
+        "accepted_condition": true,
+        "final_cash": 166338.1015933344,
+        "final_subscribers": 945.2510287338282,
+        "search_cash_fail": false,
+        "search_rate_fail": false
+      },
+      "high": {
+        "cash_fail": false,
+        "rate_fail": false,
+        "accepted": true,
+        "final_cash": 166187.30104964896,
+        "final_subscribers": 937.7646232649284
+      },
+      "confirm_flip": false
+    }
+  ]
+}

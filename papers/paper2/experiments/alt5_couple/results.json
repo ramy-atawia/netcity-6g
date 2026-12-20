@@ -1,0 +1,31 @@
+{
+  "alt": "alt5_couple",
+  "scenario": "S1_short_list",
+  "n_runs": 50,
+  "conditions": {
+    "A": {
+      "cash_fail_share": 1.0,
+      "rate_fail_share": 1.0,
+      "accepted_share": 0.0
+    },
+    "B": {
+      "cash_fail_share": 0.0,
+      "rate_fail_share": 0.98,
+      "accepted_share": 0.02
+    },
+    "C": {
+      "cash_fail_share": 0.0,
+      "rate_fail_share": 0.12,
+      "accepted_share": 0.88
+    }
+  },
+  "within_1pct_band": false,
+  "notes": "Search on analytical twin (closed-form PL, Shannon, EARTH-style); confirm every returned plan on denser TR 38.901-style map with LOS/NLOS probability, shadowing, and interference. Metrics are high-fidelity post-checks. confirm_flip_share = accepted on low but fail on high. No SUMO mobility; fidelity gap vs letter Alt2 documented in NOTES.md.",
+  "confirm_flip_share": 0.04,
+  "confirm_flip_share_by_condition": {
+    "A": 0.0,
+    "B": 0.0,
+    "C": 0.12
+  },
+  "runtime_s": 111.46095943450928
+}
