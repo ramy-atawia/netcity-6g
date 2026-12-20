@@ -257,12 +257,64 @@ def run_regime(base: dict, spec: dict, seed_base: int) -> dict:
     }
 
 
+SHORT = {
+    "deep_pocket": "Deep pocket",
+    "easy_traffic": "Light traffic",
+    "as_frozen": "Frozen city",
+    "open_se": "Open cap",
+    "revenue_saves": "Five-year revenue",
+    "power_bill": "Five-year power",
+    "aodt_street": "AODT street",
+    "street_five_year": "Street, five years",
+}
+CHECKS = ["A", "A+", "B", "B+", "C"]
+MISS_HEADER = ["A\ncash", "A+\ncash", "B\ndemand", "B+\ndemand", "C"]
+DANGER_KEY = {
+    "A": "false_accept_cash",
+    "A+": "false_accept_cash",
+    "B": "false_accept_demand",
+    "B+": "false_accept_demand",
+    "C": "false_accept_cash",
+}
+
+
+def _pct(row: dict, name: str, key: str) -> float:
+    value = row["conditions"][name][key]
+    return 0.0 if value is None else 100.0 * value
+
+
+def _tone(value: float, tol: float) -> tuple[float, float, float]:
+    if value <= tol:
+        span = value / tol if tol else 0.0
+        return (0.90 - 0.18 * span, 0.95 - 0.08 * span, 0.90)
+    span = min(1.0, (value - tol) / max(100.0 - tol, 1.0))
+    return (0.78 + 0.16 * span, 0.48 - 0.28 * span, 0.16)
+
+
+def _grid(ax, matrix: np.ndarray, row_labels: list[str], col_labels: list[str], tol: float | None, title: str, fmt) -> None:
+    ax.set_xlim(0, matrix.shape[1])
+    ax.set_ylim(matrix.shape[0], 0)
+    ax.set_xticks([i + 0.5 for i in range(matrix.shape[1])])
+    ax.set_xticklabels(col_labels)
+    ax.set_yticks([i + 0.5 for i in range(matrix.shape[0])])
+    ax.set_yticklabels(row_labels)
+    ax.tick_params(length=0)
+    ax.set_title(title, loc="left", pad=8)
+    for spine in ax.spines.values():
+        spine.set_visible(False)
+    for r in range(matrix.shape[0]):
+        for c in range(matrix.shape[1]):
+            value = float(matrix[r, c])
+            color = _tone(value, tol) if tol is not None else (0.93, 0.94, 0.95)
+            ax.add_patch(plt.Rectangle((c, r), 1, 1, facecolor=color, edgecolor="white", linewidth=2))
+            ax.text(c + 0.5, r + 0.5, fmt(value), ha="center", va="center", fontsize=11, color=INK)
+
+
 def draw(rows: list[dict], path: Path) -> None:
     plt.rcParams.update(
         {
-            "font.size": 10,
-            "axes.titlesize": 12,
-            "axes.labelsize": 11,
+            "font.size": 11,
+            "axes.titlesize": 13,
             "figure.facecolor": "white",
             "axes.facecolor": "white",
             "text.color": INK,
@@ -271,33 +323,26 @@ def draw(rows: list[dict], path: Path) -> None:
             "ytick.color": INK,
         }
     )
-    names = ["A", "A+", "B", "B+"]
-    colors = {"A": GREY, "A+": AMBER, "B": "#D0D5DA", "B+": SLATE}
-    danger = {"A": "false_accept_cash", "A+": "false_accept_cash", "B": "false_accept_demand", "B+": "false_accept_demand"}
-    x = np.arange(len(rows))
-    width = 0.18
-    fig, axes = plt.subplots(2, 1, figsize=(9.2, 6.4), sharex=True)
-    for ax, key, title, ylab in (
-        (axes[0], "danger", "Share of accepted plans that miss the true test", "False accepts"),
-        (axes[1], "false_reject_of_C", "Share of C's plans that this baseline drops", "False rejects"),
-    ):
-        for i, name in enumerate(names):
-            if key == "danger":
-                vals = [100.0 * (rows[r]["conditions"][name][danger[name]] or 0.0) for r in range(len(rows))]
-            else:
-                vals = [100.0 * (rows[r]["conditions"][name][key] or 0.0) for r in range(len(rows))]
-            ax.bar(x + (i - 1.5) * width, vals, width, color=colors[name], label=name if ax is axes[0] else None)
-        ax.axhline(2.0 if key == "danger" else 10.0, color=GREEN, linestyle="--", linewidth=1.0)
-        ax.set_ylabel(ylab + " (%)")
-        ax.set_title(title)
-        ax.set_ylim(bottom=0)
-    axes[0].legend(frameon=False, ncol=4, loc="upper right")
-    axes[1].set_xticks(x)
-    axes[1].set_xticklabels([spec["label"] for spec in REGIMES])
+    labels = [f"{SHORT.get(row['id'], row['label'])}  ·  {row['seeds']} seeds" for row in rows]
+    misses = np.array([[_pct(row, name, DANGER_KEY[name]) for name in CHECKS] for row in rows])
+    drops = np.array([[_pct(row, name, "false_reject_of_C") for name in CHECKS] for row in rows])
+    counts = np.array([[row["conditions"][name]["n_accepted"] for name in CHECKS] for row in rows], dtype=float)
+
+    fig, axes = plt.subplots(1, 2, figsize=(12.4, 6.6))
+    _grid(axes[0], misses, labels, MISS_HEADER, 2.0, "Miss on the audit this check leaves out (%)", lambda v: f"{v:.1f}")
+    _grid(axes[1], drops, labels, CHECKS, 10.0, "Plans kept by C that this check drops (%)", lambda v: f"{v:.1f}")
     fig.tight_layout()
     path.parent.mkdir(parents=True, exist_ok=True)
     fig.savefig(path, dpi=160)
     fig.savefig(path.with_suffix(".pdf"))
+    plt.close(fig)
+
+    fig, ax = plt.subplots(figsize=(8.6, 6.6))
+    _grid(ax, counts, labels, CHECKS, None, "Plans accepted, summed over seeds", lambda v: f"{int(v):,}")
+    fig.tight_layout()
+    counts_path = path.with_name("scenario_counts.png")
+    fig.savefig(counts_path, dpi=160)
+    fig.savefig(counts_path.with_suffix(".pdf"))
     plt.close(fig)
 
 
