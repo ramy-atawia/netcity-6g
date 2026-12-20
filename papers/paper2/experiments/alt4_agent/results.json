@@ -1,0 +1,48 @@
+{
+  "alt": "4",
+  "scenario": "S1_short_list",
+  "n_runs": 50,
+  "conditions": {
+    "A": {
+      "cash_fail_share": 0.064147,
+      "rate_fail_share": 0.0,
+      "accepted_share": 0.256721
+    },
+    "B": {
+      "cash_fail_share": 0.0,
+      "rate_fail_share": 0.718077,
+      "accepted_share": 0.852459
+    },
+    "C": {
+      "cash_fail_share": 0.0,
+      "rate_fail_share": 0.0,
+      "accepted_share": 0.240328
+    }
+  },
+  "within_1pct_band": true,
+  "invalid_proposal_share": 0.046875,
+  "notes": "alt4 proposer+twin; budget=64/run; mode=heuristic_random; invalid_proposal_share=0.0469; SEM detail in diagnostics",
+  "diagnostics": {
+    "proposal_budget": 64,
+    "q_tilde": 0.9,
+    "sem": {
+      "A": {
+        "cash_fail_share": 0.000609,
+        "rate_fail_share": 0.0,
+        "accepted_share": 0.002505
+      },
+      "B": {
+        "cash_fail_share": 0.0,
+        "rate_fail_share": 0.002939,
+        "accepted_share": 0.0
+      },
+      "C": {
+        "cash_fail_share": 0.0,
+        "rate_fail_share": 0.0,
+        "accepted_share": 0.002505
+      }
+    },
+    "invalid_proposal_share_sem": 0.0,
+    "mean_band": 0.01
+  }
+}
