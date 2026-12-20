@@ -1,0 +1,279 @@
+{
+  "tolerances": {
+    "false_accept_max": 0.02,
+    "false_reject_of_C_max": 0.1,
+    "good_enough": "A and A+ are judged on cash misses. B and B+ are judged on demand misses. Each must also keep at least 90% of the plans C accepts."
+  },
+  "regimes": [
+    {
+      "id": "deep_pocket",
+      "label": "Deep pocket $5M cash",
+      "note": "Day-0 cash covers every build and the frozen two-week operating bill.",
+      "seeds": 30,
+      "horizon_days": 14,
+      "slots_per_day": 8,
+      "conditions": {
+        "A": {
+          "n_accepted": 12660,
+          "false_accept_cash": 0.0,
+          "false_accept_demand": 0.0,
+          "false_reject_of_C": 0.0,
+          "good_enough": true
+        },
+        "A+": {
+          "n_accepted": 12660,
+          "false_accept_cash": 0.0,
+          "false_accept_demand": 0.0,
+          "false_reject_of_C": 0.0,
+          "good_enough": true
+        },
+        "B": {
+          "n_accepted": 46080,
+          "false_accept_cash": 0.0,
+          "false_accept_demand": 0.7244791666666667,
+          "false_reject_of_C": 0.0,
+          "good_enough": false
+        },
+        "B+": {
+          "n_accepted": 11544,
+          "false_accept_cash": 0.0,
+          "false_accept_demand": 0.062370062370062374,
+          "false_reject_of_C": 0.14597156398104266,
+          "good_enough": false
+        },
+        "C": {
+          "n_accepted": 12660,
+          "false_accept_cash": 0.0,
+          "false_accept_demand": 0.0,
+          "false_reject_of_C": 0.0,
+          "good_enough": true
+        }
+      }
+    },
+    {
+      "id": "easy_traffic",
+      "label": "Light traffic ~10 GB/month",
+      "note": "About 10\u201315 GB per subscriber per month. The 0.85 demand cap is easy to clear.",
+      "seeds": 30,
+      "horizon_days": 14,
+      "slots_per_day": 8,
+      "conditions": {
+        "A": {
+          "n_accepted": 45936,
+          "false_accept_cash": 0.06269592476489028,
+          "false_accept_demand": 0.0,
+          "false_reject_of_C": 0.0,
+          "good_enough": false
+        },
+        "A+": {
+          "n_accepted": 43056,
+          "false_accept_cash": 0.0,
+          "false_accept_demand": 0.0,
+          "false_reject_of_C": 0.0,
+          "good_enough": true
+        },
+        "B": {
+          "n_accepted": 43200,
+          "false_accept_cash": 0.0,
+          "false_accept_demand": 0.0,
+          "false_reject_of_C": 0.0,
+          "good_enough": true
+        },
+        "B+": {
+          "n_accepted": 43200,
+          "false_accept_cash": 0.0,
+          "false_accept_demand": 0.0,
+          "false_reject_of_C": 0.0,
+          "good_enough": true
+        },
+        "C": {
+          "n_accepted": 43056,
+          "false_accept_cash": 0.0,
+          "false_accept_demand": 0.0,
+          "false_reject_of_C": 0.0,
+          "good_enough": true
+        }
+      }
+    },
+    {
+      "id": "as_frozen",
+      "label": "Frozen city 14 days",
+      "note": "The letter freeze: $0.60 per month, two weeks, spectral efficiency capped at 2 bit/s/Hz.",
+      "seeds": 30,
+      "horizon_days": 14,
+      "slots_per_day": 8,
+      "conditions": {
+        "A": {
+          "n_accepted": 12660,
+          "false_accept_cash": 0.21990521327014217,
+          "false_accept_demand": 0.0,
+          "false_reject_of_C": 0.0,
+          "good_enough": false
+        },
+        "A+": {
+          "n_accepted": 9876,
+          "false_accept_cash": 0.0,
+          "false_accept_demand": 0.0,
+          "false_reject_of_C": 0.0,
+          "good_enough": true
+        },
+        "B": {
+          "n_accepted": 43200,
+          "false_accept_cash": 0.0,
+          "false_accept_demand": 0.7705555555555555,
+          "false_reject_of_C": 0.0,
+          "good_enough": false
+        },
+        "B+": {
+          "n_accepted": 8880,
+          "false_accept_cash": 0.0,
+          "false_accept_demand": 0.07702702702702703,
+          "false_reject_of_C": 0.17132442284325639,
+          "good_enough": false
+        },
+        "C": {
+          "n_accepted": 9876,
+          "false_accept_cash": 0.0,
+          "false_accept_demand": 0.0,
+          "false_reject_of_C": 0.0,
+          "good_enough": true
+        }
+      }
+    },
+    {
+      "id": "open_se",
+      "label": "Open cap 8 bit/s/Hz",
+      "note": "Same city, spectral efficiency allowed up to 8 bit/s/Hz so interference can change the rate.",
+      "seeds": 30,
+      "horizon_days": 14,
+      "slots_per_day": 8,
+      "conditions": {
+        "A": {
+          "n_accepted": 45798,
+          "false_accept_cash": 0.06288484213284423,
+          "false_accept_demand": 0.0,
+          "false_reject_of_C": 0.0,
+          "good_enough": false
+        },
+        "A+": {
+          "n_accepted": 42918,
+          "false_accept_cash": 0.0,
+          "false_accept_demand": 0.0,
+          "false_reject_of_C": 0.0,
+          "good_enough": true
+        },
+        "B": {
+          "n_accepted": 43200,
+          "false_accept_cash": 0.0,
+          "false_accept_demand": 0.0031944444444444446,
+          "false_reject_of_C": 0.0,
+          "good_enough": true
+        },
+        "B+": {
+          "n_accepted": 43160,
+          "false_accept_cash": 0.0,
+          "false_accept_demand": 0.0022706209453197406,
+          "false_reject_of_C": 0.0,
+          "good_enough": true
+        },
+        "C": {
+          "n_accepted": 42918,
+          "false_accept_cash": 0.0,
+          "false_accept_demand": 0.0,
+          "false_reject_of_C": 0.0,
+          "good_enough": true
+        }
+      }
+    },
+    {
+      "id": "revenue_saves",
+      "label": "Revenue 5 years, $30/mo",
+      "note": "Five years, $1 per subscriber per day, site opex near the published annual figures. The 14-day energy cap is lifted. Churn is about 1.5% per month.",
+      "seeds": 12,
+      "horizon_days": 1825,
+      "slots_per_day": 1,
+      "conditions": {
+        "A": {
+          "n_accepted": 4344,
+          "false_accept_cash": 0.03314917127071823,
+          "false_accept_demand": 0.0,
+          "false_reject_of_C": 0.0,
+          "good_enough": false
+        },
+        "A+": {
+          "n_accepted": 120,
+          "false_accept_cash": 0.0,
+          "false_accept_demand": 0.0,
+          "false_reject_of_C": 0.9714285714285714,
+          "good_enough": false
+        },
+        "B": {
+          "n_accepted": 18288,
+          "false_accept_cash": 0.0,
+          "false_accept_demand": 0.7696850393700787,
+          "false_reject_of_C": 0.0,
+          "good_enough": false
+        },
+        "B+": {
+          "n_accepted": 5100,
+          "false_accept_cash": 0.0,
+          "false_accept_demand": 0.18588235294117647,
+          "false_reject_of_C": 0.014285714285714285,
+          "good_enough": false
+        },
+        "C": {
+          "n_accepted": 4200,
+          "false_accept_cash": 0.0,
+          "false_accept_demand": 0.0,
+          "false_reject_of_C": 0.0,
+          "good_enough": true
+        }
+      }
+    },
+    {
+      "id": "power_bill",
+      "label": "Power bill 5 years, 12 kW",
+      "note": "Five years, about $1.50 per month, macro draw about 12 kW. The 14-day energy cap is lifted so the cash path, not the joule cap, decides solvency.",
+      "seeds": 12,
+      "horizon_days": 1825,
+      "slots_per_day": 1,
+      "conditions": {
+        "A": {
+          "n_accepted": 4344,
+          "false_accept_cash": 0.9917127071823204,
+          "false_accept_demand": 0.0,
+          "false_reject_of_C": 0.0,
+          "good_enough": false
+        },
+        "A+": {
+          "n_accepted": 120,
+          "false_accept_cash": 0.7,
+          "false_accept_demand": 0.0,
+          "false_reject_of_C": 0.0,
+          "good_enough": false
+        },
+        "B": {
+          "n_accepted": 3312,
+          "false_accept_cash": 0.7019927536231884,
+          "false_accept_demand": 0.967391304347826,
+          "false_reject_of_C": 0.0,
+          "good_enough": false
+        },
+        "B+": {
+          "n_accepted": 36,
+          "false_accept_cash": 0.0,
+          "false_accept_demand": 0.0,
+          "false_reject_of_C": 0.0,
+          "good_enough": true
+        },
+        "C": {
+          "n_accepted": 36,
+          "false_accept_cash": 0.0,
+          "false_accept_demand": 0.0,
+          "false_reject_of_C": 0.0,
+          "good_enough": true
+        }
+      }
+    }
+  ]
+}
