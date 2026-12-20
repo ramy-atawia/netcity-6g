@@ -129,6 +129,44 @@ REGIMES = [
             "Sub-THz keeps the exponent model. Ray count, bounces, and materials are not used."
         ),
     },
+    {
+        "id": "street_five_year",
+        "label": "Street, 5 years\n25–46 GB, kW",
+        "seeds": 12,
+        "patch": {
+            "horizon_days": 1825,
+            "slots_per_day": 1,
+            "caps": {"e_max_j": 1.0e15},
+            "demand": {
+                "bytes_per_sub_day_start": 25.0e9 / 30.0,
+                "bytes_per_sub_day_end": 46.0e9 / 30.0,
+            },
+            "prices": {"rho": 1.0, "rent_per_site_day": 8.0, "backhaul_per_site_day": 4.0},
+            "churn": {"delta_m_scale": 0.4, "new_market_per_day": 0.15, "exit_per_day": 0.1},
+            "candidates": {
+                "macro": {"freq_ghz": 3.6, "p_max_w": 19.95, "fixed_opex": 7.0, "p0_w": 3000.0},
+                "small": {"fixed_opex": 2.0, "p0_w": 200.0},
+                "subthz": {"fixed_opex": 4.0, "p0_w": 1100.0},
+            },
+            "radio_knobs": {
+                "pl_model": "umi",
+                "min_link_m": 10.0,
+                "h_bs_m": 2.5,
+                "h_ut_m": 1.5,
+                "los_d2_umi_m": 36.0,
+                "sigma_los_db": 4.0,
+                "sigma_nlos_db": 7.82,
+            },
+        },
+        "note": (
+            "One case with the pieces that match a real plan. "
+            "Radio is the Aerial street gNB: 3.6 GHz, 43 dBm, urban-micro path loss, panel at 2.5 m, user at 1.5 m. "
+            "Traffic runs from 25 GB per subscriber per month to 46 GB, the Ericsson smartphone path from the end of 2026 to 2032. "
+            "The account is five years at $1 per subscriber per day. "
+            "Site draw is 3 kW on the macro, 200 W on a small cell, and 1.1 kW on sub-THz. "
+            "The 14-day energy cap is lifted. Sub-THz propagation stays on the exponent model."
+        ),
+    },
 ]
 
 

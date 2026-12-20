@@ -319,6 +319,51 @@
           "good_enough": true
         }
       }
+    },
+    {
+      "id": "street_five_year",
+      "label": "Street, 5 years 25\u201346 GB, kW",
+      "note": "One case with the pieces that match a real plan. Radio is the Aerial street gNB: 3.6 GHz, 43 dBm, urban-micro path loss, panel at 2.5 m, user at 1.5 m. Traffic runs from 25 GB per subscriber per month to 46 GB, the Ericsson smartphone path from the end of 2026 to 2032. The account is five years at $1 per subscriber per day. Site draw is 3 kW on the macro, 200 W on a small cell, and 1.1 kW on sub-THz. The 14-day energy cap is lifted. Sub-THz propagation stays on the exponent model.",
+      "seeds": 12,
+      "horizon_days": 1825,
+      "slots_per_day": 1,
+      "conditions": {
+        "A": {
+          "n_accepted": 16956,
+          "false_accept_cash": 0.007077140835102618,
+          "false_accept_demand": 0.0,
+          "false_reject_of_C": 0.0,
+          "good_enough": true
+        },
+        "A+": {
+          "n_accepted": 4104,
+          "false_accept_cash": 0.0,
+          "false_accept_demand": 0.0,
+          "false_reject_of_C": 0.7562366357804704,
+          "good_enough": false
+        },
+        "B": {
+          "n_accepted": 18288,
+          "false_accept_cash": 0.0,
+          "false_accept_demand": 0.0,
+          "false_reject_of_C": 0.0,
+          "good_enough": true
+        },
+        "B+": {
+          "n_accepted": 18288,
+          "false_accept_cash": 0.0,
+          "false_accept_demand": 0.0,
+          "false_reject_of_C": 0.0,
+          "good_enough": true
+        },
+        "C": {
+          "n_accepted": 16836,
+          "false_accept_cash": 0.0,
+          "false_accept_demand": 0.0,
+          "false_reject_of_C": 0.0,
+          "good_enough": true
+        }
+      }
     }
   ]
 }
