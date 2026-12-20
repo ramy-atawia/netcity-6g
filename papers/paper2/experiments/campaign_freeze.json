@@ -87,6 +87,7 @@
   },
   "radio_knobs": {
     "q_tilde": 0.90,
+    "rsrp_thr_dbm": -90.0,
     "energy_nominal_frac": 0.60,
     "ho_hysteresis_lin": 1.5,
     "demand_seed_sigma_db": 1.0,
@@ -99,7 +100,11 @@
   "power_levels": [0.25, 0.5, 0.75, 1.0],
   "spectrum_splits": [[0.5, 0.5], [0.7, 0.3], [0.3, 0.7]],
   "proposal_budget": 64,
-  "conditions": ["A", "B", "C", "C-flat"],
+  "conditions": ["A", "A+", "B", "B+", "C", "C-flat"],
+  "smarter_baselines": {
+    "A+": "Real radio constraints, plus a static reserve: new-site build cost plus horizon times fixed OPEX (rent, backhaul, maintenance) must fit in day-0 cash. Energy, revenue, and churn stay out of the search. The true cash path is the audit.",
+    "B+": "Real cash update, with served demand replaced by a noise-limited score: strongest-server rate, no co-channel term and no fast fade, at the initial subscriber stock. A received-power coverage fraction at rsrp_thr_dbm is recorded beside it. The true slot map is the audit."
+  },
   "metrics": [
     "cash_fail_share",
     "rate_fail_share",

@@ -67,6 +67,20 @@ def _pack(mask_search: np.ndarray, tech: np.ndarray, cash: np.ndarray, q, k, e, 
     }
 
 
+def slot_sets(high: dict) -> dict[str, np.ndarray]:
+    """Acceptance masks on one fidelity. A+ and B+ keep a cheap model of the side they are weak on."""
+    tech = high["tech_ok"]
+    cash = high["cash_ok"]
+    return {
+        "A": tech,
+        "A+": tech & high["penalty_ok"],
+        "B": high["cash_ok_blind"],
+        "B+": high["snr_ok"] & high["cash_ok_snr"],
+        "C": tech & cash,
+        "C-flat": tech,
+    }
+
+
 def _alt4_from_high(high: dict, n: int, seed: int, budget: int) -> dict:
     """Heuristic proposer: a seeded subset of the same grid, scored on the slot map."""
     rng = np.random.default_rng(seed + 17)
@@ -77,13 +91,13 @@ def _alt4_from_high(high: dict, n: int, seed: int, budget: int) -> dict:
     def sub(mask_full: np.ndarray) -> np.ndarray:
         return mask_full & chosen
 
-    a = sub(high["tech_ok"])
-    b = sub(high["cash_ok_blind"])
-    c = sub(high["tech_ok"] & high["cash_ok"])
+    sets = slot_sets(high)
+    a = sub(sets["A"])
+    b = sub(sets["B"])
+    c = sub(sets["C"])
     packed = {
-        "A": _pack(a, high["tech_ok"], high["cash_ok"], high["q_mean"], high["k_h"], high["e_tot"], high["m_h"], high["slot_fail"], high["churn_sum"]),
-        "B": _pack(b, high["tech_ok"], high["cash_ok"], high["q_mean"], high["k_h"], high["e_tot"], high["m_h"], high["slot_fail"], high["churn_sum"]),
-        "C": _pack(c, high["tech_ok"], high["cash_ok"], high["q_mean"], high["k_h"], high["e_tot"], high["m_h"], high["slot_fail"], high["churn_sum"]),
+        name: _pack(sub(sets[name]), high["tech_ok"], high["cash_ok"], high["q_mean"], high["k_h"], high["e_tot"], high["m_h"], high["slot_fail"], high["churn_sum"])
+        for name in ("A", "B", "C")
     }
     for cond, mask in (("A", a), ("B", b), ("C", c)):
         packed[cond]["accepted_share"] = float(mask.sum() / len(pick))
@@ -95,26 +109,21 @@ def _alt4_from_high(high: dict, n: int, seed: int, budget: int) -> dict:
 def score_seed(twin: Twin, seed: int, budget: int) -> dict:
     low = twin.evaluate(seed, "analytical")
     high = twin.evaluate(seed, "slot")
-    # Search sets.
-    a_low = low["tech_ok"]
-    b_low = low["cash_ok_blind"]
-    c_low = low["tech_ok"] & low["cash_ok"]
-    a_high = high["tech_ok"]
-    b_high = high["cash_ok_blind"]
-    c_high = high["tech_ok"] & high["cash_ok"]
+    low_sets = slot_sets(low)
+    high_sets = slot_sets(high)
+    a_low, b_low, c_low = low_sets["A"], low_sets["B"], low_sets["C"]
+    a_high, b_high, c_high = high_sets["A"], high_sets["B"], high_sets["C"]
+
+    def pack_map(ev: dict, sets: dict, names: list[str]) -> dict:
+        return {
+            name: _pack(sets[name], ev["tech_ok"], ev["cash_ok"], ev["q_mean"], ev["k_h"], ev["e_tot"], ev["m_h"], ev["slot_fail"], ev["churn_sum"])
+            for name in names
+        }
+
     # C-flat is tech-only on the slot map (cash audited after).
     out = {
-        "alt1": {
-            "A": _pack(a_low, low["tech_ok"], low["cash_ok"], low["q_mean"], low["k_h"], low["e_tot"], low["m_h"], low["slot_fail"], low["churn_sum"]),
-            "B": _pack(b_low, low["tech_ok"], low["cash_ok"], low["q_mean"], low["k_h"], low["e_tot"], low["m_h"], low["slot_fail"], low["churn_sum"]),
-            "C": _pack(c_low, low["tech_ok"], low["cash_ok"], low["q_mean"], low["k_h"], low["e_tot"], low["m_h"], low["slot_fail"], low["churn_sum"]),
-        },
-        "alt3": {
-            "A": _pack(a_high, high["tech_ok"], high["cash_ok"], high["q_mean"], high["k_h"], high["e_tot"], high["m_h"], high["slot_fail"], high["churn_sum"]),
-            "B": _pack(b_high, high["tech_ok"], high["cash_ok"], high["q_mean"], high["k_h"], high["e_tot"], high["m_h"], high["slot_fail"], high["churn_sum"]),
-            "C": _pack(c_high, high["tech_ok"], high["cash_ok"], high["q_mean"], high["k_h"], high["e_tot"], high["m_h"], high["slot_fail"], high["churn_sum"]),
-            "C-flat": _pack(a_high, high["tech_ok"], high["cash_ok"], high["q_mean"], high["k_h"], high["e_tot"], high["m_h"], high["slot_fail"], high["churn_sum"]),
-        },
+        "alt1": pack_map(low, low_sets, ["A", "A+", "B", "B+", "C"]),
+        "alt3": pack_map(high, high_sets, ["A", "A+", "B", "B+", "C", "C-flat"]),
         "alt5": {
             # Search on analytical. Fail shares and means use the slot map on that accepted set.
             "A": _pack(a_low, high["tech_ok"], high["cash_ok"], high["q_mean"], high["k_h"], high["e_tot"], high["m_h"], high["slot_fail"], high["churn_sum"]),
@@ -135,8 +144,8 @@ def run_scenario(freeze_path: Path, scenario: str, n_runs: int, seed_base: int) 
     cfg = load_cfg(freeze_path, scenario)
     twin = Twin(cfg)
     keys = {
-        "alt1": ["A", "B", "C"],
-        "alt3": ["A", "B", "C", "C-flat"],
+        "alt1": ["A", "A+", "B", "B+", "C"],
+        "alt3": ["A", "A+", "B", "B+", "C", "C-flat"],
         "alt4": ["A", "B", "C"],
         "alt5": ["A", "B", "C"],
     }

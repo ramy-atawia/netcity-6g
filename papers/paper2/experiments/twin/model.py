@@ -296,11 +296,33 @@ class Twin:
         e_tot = e_day.sum(axis=1)
         min_cash = cash[:, 1:].min(axis=1)
         cash_ok = (i_plus <= k0) & (min_cash >= 0.0)
+        q_min = float(cfg["caps"]["q_min"])
         tech_ok = (
-            (q_mean >= float(cfg["caps"]["q_min"]))
+            (q_mean >= q_min)
             & (e_tot <= float(cfg["caps"]["e_max_j"]))
             & (ho_rate <= float(cfg["caps"]["r_ho_max"]))
         )
+        # A+: static reserve. Build plus fixed OPEX over the horizon, no energy, revenue, or churn.
+        penalty = i_plus + float(days) * opex_fixed
+        penalty_ok = penalty <= k0
+        # Cheap radio scores. Coverage at a fixed received-power threshold, and a noise-limited
+        # served-demand fraction (no co-channel interference, no fast fade) at the opening subscriber stock.
+        q_cov, q_snr = self._cheap_radio(power, gain, spec, bw, demand_factor)
+        cov_ok = q_cov >= q_min
+        snr_ok = q_snr >= q_min
+        cash_s = np.zeros((n, days + 1))
+        subs_s = np.zeros((n, days + 1))
+        cash_s[:, 0] = k0
+        subs_s[:, 0] = m0
+        for d in range(days):
+            q_riv = q0 + (q1 - q0) * (d / max(days - 1, 1))
+            invest = i_plus if d == 0 else 0.0
+            opex = opex_fixed + eta * e_day[:, d]
+            revenue = rho * subs_s[:, d] * q_snr
+            cash_s[:, d + 1] = cash_s[:, d] + revenue - opex - invest
+            flow = scale * np.tanh(steep * (q_snr - q_riv))
+            subs_s[:, d + 1] = np.maximum(0.0, subs_s[:, d] + flow + n_plus - n_minus)
+        cash_ok_snr = (i_plus <= k0) & (cash_s[:, 1:].min(axis=1) >= 0.0)
         # Radio-blind cash for condition B: revenue uses q_tilde, energy uses a nominal load.
         q_tilde = float(cfg["radio_knobs"]["q_tilde"])
         nom = float(cfg["radio_knobs"]["energy_nominal_frac"])
@@ -331,4 +353,57 @@ class Twin:
             "cash_ok_blind": cash_ok_blind,
             "opex_fixed_day": opex_fixed,
             "i_plus": i_plus,
+            "penalty": penalty,
+            "penalty_ok": penalty_ok,
+            "q_cov": q_cov,
+            "q_snr": q_snr,
+            "cov_ok": cov_ok,
+            "snr_ok": snr_ok,
+            "cash_ok_snr": cash_ok_snr,
         }
+
+    def _cheap_radio(
+        self,
+        power: np.ndarray,
+        gain: np.ndarray,
+        spec: np.ndarray,
+        bw: np.ndarray,
+        demand_factor: float,
+    ) -> tuple[np.ndarray, np.ndarray]:
+        """Coverage fraction and noise-limited served demand. No interference and no fast fade."""
+        cfg = self.cfg
+        thr_dbm = float(cfg["radio_knobs"].get("rsrp_thr_dbm", -90.0))
+        thr_w = 10 ** ((thr_dbm - 30.0) / 10.0)
+        rx = power[:, :, None] * gain[None, :, :]
+        rsrp = rx.max(axis=1)
+        q_cov = (rsrp >= thr_w).mean(axis=1)
+
+        n, s_count = power.shape
+        b_count = gain.shape[1]
+        server = np.argmax(rx, axis=1)
+        sig = rx[np.arange(n)[:, None], server, np.arange(b_count)[None, :]]
+        bw_s = bw[server]
+        su = spec[:, 0][:, None]
+        se_cap = float(cfg["radio_knobs"]["se_cap_bps_hz"])
+        noise_u = NOISE_W_PER_HZ * np.maximum(bw_s * su, 1.0)
+        noise_e = NOISE_W_PER_HZ * np.maximum(bw_s * spec[:, 1][:, None], 1.0)
+        se_u = np.minimum(np.log2(1.0 + sig / noise_u), se_cap)
+        se_e = np.minimum(np.log2(1.0 + sig / noise_e), se_cap)
+        rate = (bw_s * su) * se_u + (bw_s * spec[:, 1][:, None]) * se_e
+        attached = np.zeros((n, s_count))
+        np.add.at(attached, (np.arange(n)[:, None], server), 1.0)
+        share = 1.0 / np.maximum(attached[np.arange(n)[:, None], server], 1.0)
+        rate = rate * share
+
+        days = int(cfg["horizon_days"])
+        demand0 = float(cfg["demand"]["bytes_per_sub_day_start"])
+        demand1 = float(cfg["demand"]["bytes_per_sub_day_end"])
+        span = np.arange(days) / max(days - 1, 1)
+        bits_per_sub = float(np.mean(demand0 + (demand1 - demand0) * span) * 8.0 * demand_factor)
+        pop_share = self.population / self.population.sum()
+        block_bits = float(cfg["initial"]["subscribers"]) * pop_share * bits_per_sub
+        cap_bits = rate * float(cfg["seconds_per_day"])
+        served = np.minimum(cap_bits, block_bits[None, :])
+        dem = float(block_bits.sum())
+        q_snr = served.sum(axis=1) / dem if dem > 0 else np.ones(n)
+        return q_cov, q_snr

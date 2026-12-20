@@ -1,0 +1,55 @@
+{
+  "scenario": "S1_short_list",
+  "fidelity": "slot",
+  "n_runs": 50,
+  "seed_base": 20261220,
+  "n_candidates": 1536,
+  "q_min": 0.85,
+  "q_cov_mean": 1.0,
+  "q_cov_saturated_share": 1.0,
+  "mean_q_snr_minus_q_on_C": -0.001789351999355583,
+  "definitions": {
+    "A+": "Real radio constraints, plus a static reserve: new-site build cost plus horizon times fixed OPEX (rent, backhaul, maintenance) must fit in day-0 cash. Energy, revenue, and churn stay out of the search. The true cash path is the audit.",
+    "B+": "Real cash update, with served demand replaced by a noise-limited score: strongest-server rate, no co-channel term and no fast fade, at the initial subscriber stock. A received-power coverage fraction at rsrp_thr_dbm is recorded beside it. The true slot map is the audit."
+  },
+  "A": {
+    "n_accepted_plans": 21501,
+    "cash_fail_share": 0.20817636389005162,
+    "demand_fail_share": 0.0,
+    "tech_fail_share": 0.0,
+    "mean_q": 0.916655822706665,
+    "mean_K_H": 34222.1239815806
+  },
+  "A+": {
+    "n_accepted_plans": 17025,
+    "cash_fail_share": 0.0,
+    "demand_fail_share": 0.0,
+    "tech_fail_share": 0.0,
+    "mean_q": 0.9094517360195326,
+    "mean_K_H": 47786.466936869845
+  },
+  "B": {
+    "n_accepted_plans": 72000,
+    "cash_fail_share": 0.0,
+    "demand_fail_share": 0.7597083333333333,
+    "tech_fail_share": 0.7635416666666667,
+    "mean_q": 0.7672057291876573,
+    "mean_K_H": 77467.97935130194
+  },
+  "B+": {
+    "n_accepted_plans": 15576,
+    "cash_fail_share": 0.0,
+    "demand_fail_share": 0.08943246019517206,
+    "tech_fail_share": 0.09636620441705188,
+    "mean_q": 0.9109984554060553,
+    "mean_K_H": 48529.47538291039
+  },
+  "C": {
+    "n_accepted_plans": 17025,
+    "cash_fail_share": 0.0,
+    "demand_fail_share": 0.0,
+    "tech_fail_share": 0.0,
+    "mean_q": 0.9094517360195326,
+    "mean_K_H": 47786.466936869845
+  }
+}
