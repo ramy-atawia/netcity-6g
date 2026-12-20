@@ -1,0 +1,1083 @@
+{
+  "alt": "3",
+  "scenario": "S1_short_list",
+  "n_runs": 50,
+  "conditions": {
+    "A": {
+      "cash_fail_share": 0.014461538461538463,
+      "rate_fail_share": 0.0,
+      "accepted_share": 0.25235897435897436
+    },
+    "B": {
+      "cash_fail_share": 0.0,
+      "rate_fail_share": 0.7467179487179487,
+      "accepted_share": 0.9846153846153847
+    },
+    "C": {
+      "cash_fail_share": 0.0,
+      "rate_fail_share": 0.0,
+      "accepted_share": 0.2378974358974359
+    }
+  },
+  "within_1pct_band": true,
+  "notes": "alt3 DES radio + cash wrapper; scenario=S1_short_list; n_runs=50; n_candidates=780; workers=8; elapsed_s=460.2",
+  "n_candidates": 780,
+  "per_seed": {
+    "A": [
+      {
+        "accepted_share": 0.2987179487179487,
+        "cash_fail_share": 0.015384615384615385,
+        "rate_fail_share": 0.0,
+        "n_accepted": 233,
+        "n_candidates": 780
+      },
+      {
+        "accepted_share": 0.2230769230769231,
+        "cash_fail_share": 0.015384615384615385,
+        "rate_fail_share": 0.0,
+        "n_accepted": 174,
+        "n_candidates": 780
+      },
+      {
+        "accepted_share": 0.18333333333333332,
+        "cash_fail_share": 0.007692307692307693,
+        "rate_fail_share": 0.0,
+        "n_accepted": 143,
+        "n_candidates": 780
+      },
+      {
+        "accepted_share": 0.22948717948717948,
+        "cash_fail_share": 0.015384615384615385,
+        "rate_fail_share": 0.0,
+        "n_accepted": 179,
+        "n_candidates": 780
+      },
+      {
+        "accepted_share": 0.20512820512820512,
+        "cash_fail_share": 0.015384615384615385,
+        "rate_fail_share": 0.0,
+        "n_accepted": 160,
+        "n_candidates": 780
+      },
+      {
+        "accepted_share": 0.26282051282051283,
+        "cash_fail_share": 0.011538461538461539,
+        "rate_fail_share": 0.0,
+        "n_accepted": 205,
+        "n_candidates": 780
+      },
+      {
+        "accepted_share": 0.23717948717948717,
+        "cash_fail_share": 0.015384615384615385,
+        "rate_fail_share": 0.0,
+        "n_accepted": 185,
+        "n_candidates": 780
+      },
+      {
+        "accepted_share": 0.28974358974358977,
+        "cash_fail_share": 0.015384615384615385,
+        "rate_fail_share": 0.0,
+        "n_accepted": 226,
+        "n_candidates": 780
+      },
+      {
+        "accepted_share": 0.26153846153846155,
+        "cash_fail_share": 0.015384615384615385,
+        "rate_fail_share": 0.0,
+        "n_accepted": 204,
+        "n_candidates": 780
+      },
+      {
+        "accepted_share": 0.2923076923076923,
+        "cash_fail_share": 0.015384615384615385,
+        "rate_fail_share": 0.0,
+        "n_accepted": 228,
+        "n_candidates": 780
+      },
+      {
+        "accepted_share": 0.20897435897435898,
+        "cash_fail_share": 0.011538461538461539,
+        "rate_fail_share": 0.0,
+        "n_accepted": 163,
+        "n_candidates": 780
+      },
+      {
+        "accepted_share": 0.28974358974358977,
+        "cash_fail_share": 0.015384615384615385,
+        "rate_fail_share": 0.0,
+        "n_accepted": 226,
+        "n_candidates": 780
+      },
+      {
+        "accepted_share": 0.30128205128205127,
+        "cash_fail_share": 0.015384615384615385,
+        "rate_fail_share": 0.0,
+        "n_accepted": 235,
+        "n_candidates": 780
+      },
+      {
+        "accepted_share": 0.18846153846153846,
+        "cash_fail_share": 0.015384615384615385,
+        "rate_fail_share": 0.0,
+        "n_accepted": 147,
+        "n_candidates": 780
+      },
+      {
+        "accepted_share": 0.3153846153846154,
+        "cash_fail_share": 0.015384615384615385,
+        "rate_fail_share": 0.0,
+        "n_accepted": 246,
+        "n_candidates": 780
+      },
+      {
+        "accepted_share": 0.24102564102564103,
+        "cash_fail_share": 0.015384615384615385,
+        "rate_fail_share": 0.0,
+        "n_accepted": 188,
+        "n_candidates": 780
+      },
+      {
+        "accepted_share": 0.2923076923076923,
+        "cash_fail_share": 0.015384615384615385,
+        "rate_fail_share": 0.0,
+        "n_accepted": 228,
+        "n_candidates": 780
+      },
+      {
+        "accepted_share": 0.2141025641025641,
+        "cash_fail_share": 0.015384615384615385,
+        "rate_fail_share": 0.0,
+        "n_accepted": 167,
+        "n_candidates": 780
+      },
+      {
+        "accepted_share": 0.23333333333333334,
+        "cash_fail_share": 0.011538461538461539,
+        "rate_fail_share": 0.0,
+        "n_accepted": 182,
+        "n_candidates": 780
+      },
+      {
+        "accepted_share": 0.18974358974358974,
+        "cash_fail_share": 0.015384615384615385,
+        "rate_fail_share": 0.0,
+        "n_accepted": 148,
+        "n_candidates": 780
+      },
+      {
+        "accepted_share": 0.21666666666666667,
+        "cash_fail_share": 0.015384615384615385,
+        "rate_fail_share": 0.0,
+        "n_accepted": 169,
+        "n_candidates": 780
+      },
+      {
+        "accepted_share": 0.258974358974359,
+        "cash_fail_share": 0.015384615384615385,
+        "rate_fail_share": 0.0,
+        "n_accepted": 202,
+        "n_candidates": 780
+      },
+      {
+        "accepted_share": 0.24102564102564103,
+        "cash_fail_share": 0.007692307692307693,
+        "rate_fail_share": 0.0,
+        "n_accepted": 188,
+        "n_candidates": 780
+      },
+      {
+        "accepted_share": 0.1935897435897436,
+        "cash_fail_share": 0.011538461538461539,
+        "rate_fail_share": 0.0,
+        "n_accepted": 151,
+        "n_candidates": 780
+      },
+      {
+        "accepted_share": 0.2846153846153846,
+        "cash_fail_share": 0.015384615384615385,
+        "rate_fail_share": 0.0,
+        "n_accepted": 222,
+        "n_candidates": 780
+      },
+      {
+        "accepted_share": 0.20256410256410257,
+        "cash_fail_share": 0.015384615384615385,
+        "rate_fail_share": 0.0,
+        "n_accepted": 158,
+        "n_candidates": 780
+      },
+      {
+        "accepted_share": 0.36153846153846153,
+        "cash_fail_share": 0.015384615384615385,
+        "rate_fail_share": 0.0,
+        "n_accepted": 282,
+        "n_candidates": 780
+      },
+      {
+        "accepted_share": 0.34102564102564104,
+        "cash_fail_share": 0.015384615384615385,
+        "rate_fail_share": 0.0,
+        "n_accepted": 266,
+        "n_candidates": 780
+      },
+      {
+        "accepted_share": 0.24358974358974358,
+        "cash_fail_share": 0.015384615384615385,
+        "rate_fail_share": 0.0,
+        "n_accepted": 190,
+        "n_candidates": 780
+      },
+      {
+        "accepted_share": 0.19743589743589743,
+        "cash_fail_share": 0.011538461538461539,
+        "rate_fail_share": 0.0,
+        "n_accepted": 154,
+        "n_candidates": 780
+      },
+      {
+        "accepted_share": 0.3076923076923077,
+        "cash_fail_share": 0.015384615384615385,
+        "rate_fail_share": 0.0,
+        "n_accepted": 240,
+        "n_candidates": 780
+      },
+      {
+        "accepted_share": 0.29743589743589743,
+        "cash_fail_share": 0.015384615384615385,
+        "rate_fail_share": 0.0,
+        "n_accepted": 232,
+        "n_candidates": 780
+      },
+      {
+        "accepted_share": 0.2858974358974359,
+        "cash_fail_share": 0.015384615384615385,
+        "rate_fail_share": 0.0,
+        "n_accepted": 223,
+        "n_candidates": 780
+      },
+      {
+        "accepted_share": 0.24871794871794872,
+        "cash_fail_share": 0.015384615384615385,
+        "rate_fail_share": 0.0,
+        "n_accepted": 194,
+        "n_candidates": 780
+      },
+      {
+        "accepted_share": 0.29743589743589743,
+        "cash_fail_share": 0.015384615384615385,
+        "rate_fail_share": 0.0,
+        "n_accepted": 232,
+        "n_candidates": 780
+      },
+      {
+        "accepted_share": 0.2551282051282051,
+        "cash_fail_share": 0.011538461538461539,
+        "rate_fail_share": 0.0,
+        "n_accepted": 199,
+        "n_candidates": 780
+      },
+      {
+        "accepted_share": 0.25256410256410255,
+        "cash_fail_share": 0.015384615384615385,
+        "rate_fail_share": 0.0,
+        "n_accepted": 197,
+        "n_candidates": 780
+      },
+      {
+        "accepted_share": 0.2564102564102564,
+        "cash_fail_share": 0.015384615384615385,
+        "rate_fail_share": 0.0,
+        "n_accepted": 200,
+        "n_candidates": 780
+      },
+      {
+        "accepted_share": 0.26282051282051283,
+        "cash_fail_share": 0.015384615384615385,
+        "rate_fail_share": 0.0,
+        "n_accepted": 205,
+        "n_candidates": 780
+      },
+      {
+        "accepted_share": 0.30128205128205127,
+        "cash_fail_share": 0.015384615384615385,
+        "rate_fail_share": 0.0,
+        "n_accepted": 235,
+        "n_candidates": 780
+      },
+      {
+        "accepted_share": 0.25769230769230766,
+        "cash_fail_share": 0.015384615384615385,
+        "rate_fail_share": 0.0,
+        "n_accepted": 201,
+        "n_candidates": 780
+      },
+      {
+        "accepted_share": 0.21025641025641026,
+        "cash_fail_share": 0.015384615384615385,
+        "rate_fail_share": 0.0,
+        "n_accepted": 164,
+        "n_candidates": 780
+      },
+      {
+        "accepted_share": 0.26153846153846155,
+        "cash_fail_share": 0.015384615384615385,
+        "rate_fail_share": 0.0,
+        "n_accepted": 204,
+        "n_candidates": 780
+      },
+      {
+        "accepted_share": 0.24743589743589745,
+        "cash_fail_share": 0.015384615384615385,
+        "rate_fail_share": 0.0,
+        "n_accepted": 193,
+        "n_candidates": 780
+      },
+      {
+        "accepted_share": 0.2,
+        "cash_fail_share": 0.015384615384615385,
+        "rate_fail_share": 0.0,
+        "n_accepted": 156,
+        "n_candidates": 780
+      },
+      {
+        "accepted_share": 0.22692307692307692,
+        "cash_fail_share": 0.015384615384615385,
+        "rate_fail_share": 0.0,
+        "n_accepted": 177,
+        "n_candidates": 780
+      },
+      {
+        "accepted_share": 0.22948717948717948,
+        "cash_fail_share": 0.015384615384615385,
+        "rate_fail_share": 0.0,
+        "n_accepted": 179,
+        "n_candidates": 780
+      },
+      {
+        "accepted_share": 0.2641025641025641,
+        "cash_fail_share": 0.015384615384615385,
+        "rate_fail_share": 0.0,
+        "n_accepted": 206,
+        "n_candidates": 780
+      },
+      {
+        "accepted_share": 0.20512820512820512,
+        "cash_fail_share": 0.011538461538461539,
+        "rate_fail_share": 0.0,
+        "n_accepted": 160,
+        "n_candidates": 780
+      },
+      {
+        "accepted_share": 0.2512820512820513,
+        "cash_fail_share": 0.011538461538461539,
+        "rate_fail_share": 0.0,
+        "n_accepted": 196,
+        "n_candidates": 780
+      }
+    ],
+    "B": [
+      {
+        "accepted_share": 0.9846153846153847,
+        "cash_fail_share": 0.0,
+        "rate_fail_share": 0.7012820512820512,
+        "n_accepted": 768,
+        "n_candidates": 780
+      },
+      {
+        "accepted_share": 0.9846153846153847,
+        "cash_fail_share": 0.0,
+        "rate_fail_share": 0.7769230769230769,
+        "n_accepted": 768,
+        "n_candidates": 780
+      },
+      {
+        "accepted_share": 0.9846153846153847,
+        "cash_fail_share": 0.0,
+        "rate_fail_share": 0.808974358974359,
+        "n_accepted": 768,
+        "n_candidates": 780
+      },
+      {
+        "accepted_share": 0.9846153846153847,
+        "cash_fail_share": 0.0,
+        "rate_fail_share": 0.7705128205128206,
+        "n_accepted": 768,
+        "n_candidates": 780
+      },
+      {
+        "accepted_share": 0.9846153846153847,
+        "cash_fail_share": 0.0,
+        "rate_fail_share": 0.7948717948717948,
+        "n_accepted": 768,
+        "n_candidates": 780
+      },
+      {
+        "accepted_share": 0.9846153846153847,
+        "cash_fail_share": 0.0,
+        "rate_fail_share": 0.7333333333333333,
+        "n_accepted": 768,
+        "n_candidates": 780
+      },
+      {
+        "accepted_share": 0.9846153846153847,
+        "cash_fail_share": 0.0,
+        "rate_fail_share": 0.7628205128205128,
+        "n_accepted": 768,
+        "n_candidates": 780
+      },
+      {
+        "accepted_share": 0.9846153846153847,
+        "cash_fail_share": 0.0,
+        "rate_fail_share": 0.7102564102564103,
+        "n_accepted": 768,
+        "n_candidates": 780
+      },
+      {
+        "accepted_share": 0.9846153846153847,
+        "cash_fail_share": 0.0,
+        "rate_fail_share": 0.7384615384615385,
+        "n_accepted": 768,
+        "n_candidates": 780
+      },
+      {
+        "accepted_share": 0.9846153846153847,
+        "cash_fail_share": 0.0,
+        "rate_fail_share": 0.7076923076923077,
+        "n_accepted": 768,
+        "n_candidates": 780
+      },
+      {
+        "accepted_share": 0.9846153846153847,
+        "cash_fail_share": 0.0,
+        "rate_fail_share": 0.7871794871794872,
+        "n_accepted": 768,
+        "n_candidates": 780
+      },
+      {
+        "accepted_share": 0.9846153846153847,
+        "cash_fail_share": 0.0,
+        "rate_fail_share": 0.7102564102564103,
+        "n_accepted": 768,
+        "n_candidates": 780
+      },
+      {
+        "accepted_share": 0.9846153846153847,
+        "cash_fail_share": 0.0,
+        "rate_fail_share": 0.6987179487179487,
+        "n_accepted": 768,
+        "n_candidates": 780
+      },
+      {
+        "accepted_share": 0.9846153846153847,
+        "cash_fail_share": 0.0,
+        "rate_fail_share": 0.8115384615384615,
+        "n_accepted": 768,
+        "n_candidates": 780
+      },
+      {
+        "accepted_share": 0.9846153846153847,
+        "cash_fail_share": 0.0,
+        "rate_fail_share": 0.6846153846153846,
+        "n_accepted": 768,
+        "n_candidates": 780
+      },
+      {
+        "accepted_share": 0.9846153846153847,
+        "cash_fail_share": 0.0,
+        "rate_fail_share": 0.7589743589743589,
+        "n_accepted": 768,
+        "n_candidates": 780
+      },
+      {
+        "accepted_share": 0.9846153846153847,
+        "cash_fail_share": 0.0,
+        "rate_fail_share": 0.7076923076923077,
+        "n_accepted": 768,
+        "n_candidates": 780
+      },
+      {
+        "accepted_share": 0.9846153846153847,
+        "cash_fail_share": 0.0,
+        "rate_fail_share": 0.7858974358974359,
+        "n_accepted": 768,
+        "n_candidates": 780
+      },
+      {
+        "accepted_share": 0.9846153846153847,
+        "cash_fail_share": 0.0,
+        "rate_fail_share": 0.7628205128205128,
+        "n_accepted": 768,
+        "n_candidates": 780
+      },
+      {
+        "accepted_share": 0.9846153846153847,
+        "cash_fail_share": 0.0,
+        "rate_fail_share": 0.8102564102564103,
+        "n_accepted": 768,
+        "n_candidates": 780
+      },
+      {
+        "accepted_share": 0.9846153846153847,
+        "cash_fail_share": 0.0,
+        "rate_fail_share": 0.7833333333333333,
+        "n_accepted": 768,
+        "n_candidates": 780
+      },
+      {
+        "accepted_share": 0.9846153846153847,
+        "cash_fail_share": 0.0,
+        "rate_fail_share": 0.7410256410256411,
+        "n_accepted": 768,
+        "n_candidates": 780
+      },
+      {
+        "accepted_share": 0.9846153846153847,
+        "cash_fail_share": 0.0,
+        "rate_fail_share": 0.7512820512820513,
+        "n_accepted": 768,
+        "n_candidates": 780
+      },
+      {
+        "accepted_share": 0.9846153846153847,
+        "cash_fail_share": 0.0,
+        "rate_fail_share": 0.8025641025641026,
+        "n_accepted": 768,
+        "n_candidates": 780
+      },
+      {
+        "accepted_share": 0.9846153846153847,
+        "cash_fail_share": 0.0,
+        "rate_fail_share": 0.7153846153846154,
+        "n_accepted": 768,
+        "n_candidates": 780
+      },
+      {
+        "accepted_share": 0.9846153846153847,
+        "cash_fail_share": 0.0,
+        "rate_fail_share": 0.7974358974358975,
+        "n_accepted": 768,
+        "n_candidates": 780
+      },
+      {
+        "accepted_share": 0.9846153846153847,
+        "cash_fail_share": 0.0,
+        "rate_fail_share": 0.6384615384615384,
+        "n_accepted": 768,
+        "n_candidates": 780
+      },
+      {
+        "accepted_share": 0.9846153846153847,
+        "cash_fail_share": 0.0,
+        "rate_fail_share": 0.658974358974359,
+        "n_accepted": 768,
+        "n_candidates": 780
+      },
+      {
+        "accepted_share": 0.9846153846153847,
+        "cash_fail_share": 0.0,
+        "rate_fail_share": 0.7564102564102564,
+        "n_accepted": 768,
+        "n_candidates": 780
+      },
+      {
+        "accepted_share": 0.9846153846153847,
+        "cash_fail_share": 0.0,
+        "rate_fail_share": 0.7987179487179488,
+        "n_accepted": 768,
+        "n_candidates": 780
+      },
+      {
+        "accepted_share": 0.9846153846153847,
+        "cash_fail_share": 0.0,
+        "rate_fail_share": 0.6923076923076923,
+        "n_accepted": 768,
+        "n_candidates": 780
+      },
+      {
+        "accepted_share": 0.9846153846153847,
+        "cash_fail_share": 0.0,
+        "rate_fail_share": 0.7025641025641025,
+        "n_accepted": 768,
+        "n_candidates": 780
+      },
+      {
+        "accepted_share": 0.9846153846153847,
+        "cash_fail_share": 0.0,
+        "rate_fail_share": 0.7141025641025641,
+        "n_accepted": 768,
+        "n_candidates": 780
+      },
+      {
+        "accepted_share": 0.9846153846153847,
+        "cash_fail_share": 0.0,
+        "rate_fail_share": 0.7512820512820513,
+        "n_accepted": 768,
+        "n_candidates": 780
+      },
+      {
+        "accepted_share": 0.9846153846153847,
+        "cash_fail_share": 0.0,
+        "rate_fail_share": 0.7025641025641025,
+        "n_accepted": 768,
+        "n_candidates": 780
+      },
+      {
+        "accepted_share": 0.9846153846153847,
+        "cash_fail_share": 0.0,
+        "rate_fail_share": 0.7410256410256411,
+        "n_accepted": 768,
+        "n_candidates": 780
+      },
+      {
+        "accepted_share": 0.9846153846153847,
+        "cash_fail_share": 0.0,
+        "rate_fail_share": 0.7474358974358974,
+        "n_accepted": 768,
+        "n_candidates": 780
+      },
+      {
+        "accepted_share": 0.9846153846153847,
+        "cash_fail_share": 0.0,
+        "rate_fail_share": 0.7435897435897436,
+        "n_accepted": 768,
+        "n_candidates": 780
+      },
+      {
+        "accepted_share": 0.9846153846153847,
+        "cash_fail_share": 0.0,
+        "rate_fail_share": 0.7371794871794872,
+        "n_accepted": 768,
+        "n_candidates": 780
+      },
+      {
+        "accepted_share": 0.9846153846153847,
+        "cash_fail_share": 0.0,
+        "rate_fail_share": 0.6987179487179487,
+        "n_accepted": 768,
+        "n_candidates": 780
+      },
+      {
+        "accepted_share": 0.9846153846153847,
+        "cash_fail_share": 0.0,
+        "rate_fail_share": 0.7423076923076923,
+        "n_accepted": 768,
+        "n_candidates": 780
+      },
+      {
+        "accepted_share": 0.9846153846153847,
+        "cash_fail_share": 0.0,
+        "rate_fail_share": 0.7897435897435897,
+        "n_accepted": 768,
+        "n_candidates": 780
+      },
+      {
+        "accepted_share": 0.9846153846153847,
+        "cash_fail_share": 0.0,
+        "rate_fail_share": 0.7384615384615385,
+        "n_accepted": 768,
+        "n_candidates": 780
+      },
+      {
+        "accepted_share": 0.9846153846153847,
+        "cash_fail_share": 0.0,
+        "rate_fail_share": 0.7525641025641026,
+        "n_accepted": 768,
+        "n_candidates": 780
+      },
+      {
+        "accepted_share": 0.9846153846153847,
+        "cash_fail_share": 0.0,
+        "rate_fail_share": 0.8,
+        "n_accepted": 768,
+        "n_candidates": 780
+      },
+      {
+        "accepted_share": 0.9846153846153847,
+        "cash_fail_share": 0.0,
+        "rate_fail_share": 0.7730769230769231,
+        "n_accepted": 768,
+        "n_candidates": 780
+      },
+      {
+        "accepted_share": 0.9846153846153847,
+        "cash_fail_share": 0.0,
+        "rate_fail_share": 0.7705128205128206,
+        "n_accepted": 768,
+        "n_candidates": 780
+      },
+      {
+        "accepted_share": 0.9846153846153847,
+        "cash_fail_share": 0.0,
+        "rate_fail_share": 0.735897435897436,
+        "n_accepted": 768,
+        "n_candidates": 780
+      },
+      {
+        "accepted_share": 0.9846153846153847,
+        "cash_fail_share": 0.0,
+        "rate_fail_share": 0.791025641025641,
+        "n_accepted": 768,
+        "n_candidates": 780
+      },
+      {
+        "accepted_share": 0.9846153846153847,
+        "cash_fail_share": 0.0,
+        "rate_fail_share": 0.7448717948717949,
+        "n_accepted": 768,
+        "n_candidates": 780
+      }
+    ],
+    "C": [
+      {
+        "accepted_share": 0.2833333333333333,
+        "cash_fail_share": 0.0,
+        "rate_fail_share": 0.0,
+        "n_accepted": 221,
+        "n_candidates": 780
+      },
+      {
+        "accepted_share": 0.2076923076923077,
+        "cash_fail_share": 0.0,
+        "rate_fail_share": 0.0,
+        "n_accepted": 162,
+        "n_candidates": 780
+      },
+      {
+        "accepted_share": 0.17564102564102563,
+        "cash_fail_share": 0.0,
+        "rate_fail_share": 0.0,
+        "n_accepted": 137,
+        "n_candidates": 780
+      },
+      {
+        "accepted_share": 0.2141025641025641,
+        "cash_fail_share": 0.0,
+        "rate_fail_share": 0.0,
+        "n_accepted": 167,
+        "n_candidates": 780
+      },
+      {
+        "accepted_share": 0.18974358974358974,
+        "cash_fail_share": 0.0,
+        "rate_fail_share": 0.0,
+        "n_accepted": 148,
+        "n_candidates": 780
+      },
+      {
+        "accepted_share": 0.2512820512820513,
+        "cash_fail_share": 0.0,
+        "rate_fail_share": 0.0,
+        "n_accepted": 196,
+        "n_candidates": 780
+      },
+      {
+        "accepted_share": 0.22179487179487178,
+        "cash_fail_share": 0.0,
+        "rate_fail_share": 0.0,
+        "n_accepted": 173,
+        "n_candidates": 780
+      },
+      {
+        "accepted_share": 0.2743589743589744,
+        "cash_fail_share": 0.0,
+        "rate_fail_share": 0.0,
+        "n_accepted": 214,
+        "n_candidates": 780
+      },
+      {
+        "accepted_share": 0.24615384615384617,
+        "cash_fail_share": 0.0,
+        "rate_fail_share": 0.0,
+        "n_accepted": 192,
+        "n_candidates": 780
+      },
+      {
+        "accepted_share": 0.27692307692307694,
+        "cash_fail_share": 0.0,
+        "rate_fail_share": 0.0,
+        "n_accepted": 216,
+        "n_candidates": 780
+      },
+      {
+        "accepted_share": 0.19743589743589743,
+        "cash_fail_share": 0.0,
+        "rate_fail_share": 0.0,
+        "n_accepted": 154,
+        "n_candidates": 780
+      },
+      {
+        "accepted_share": 0.2743589743589744,
+        "cash_fail_share": 0.0,
+        "rate_fail_share": 0.0,
+        "n_accepted": 214,
+        "n_candidates": 780
+      },
+      {
+        "accepted_share": 0.2858974358974359,
+        "cash_fail_share": 0.0,
+        "rate_fail_share": 0.0,
+        "n_accepted": 223,
+        "n_candidates": 780
+      },
+      {
+        "accepted_share": 0.17307692307692307,
+        "cash_fail_share": 0.0,
+        "rate_fail_share": 0.0,
+        "n_accepted": 135,
+        "n_candidates": 780
+      },
+      {
+        "accepted_share": 0.3,
+        "cash_fail_share": 0.0,
+        "rate_fail_share": 0.0,
+        "n_accepted": 234,
+        "n_candidates": 780
+      },
+      {
+        "accepted_share": 0.22564102564102564,
+        "cash_fail_share": 0.0,
+        "rate_fail_share": 0.0,
+        "n_accepted": 176,
+        "n_candidates": 780
+      },
+      {
+        "accepted_share": 0.27692307692307694,
+        "cash_fail_share": 0.0,
+        "rate_fail_share": 0.0,
+        "n_accepted": 216,
+        "n_candidates": 780
+      },
+      {
+        "accepted_share": 0.1987179487179487,
+        "cash_fail_share": 0.0,
+        "rate_fail_share": 0.0,
+        "n_accepted": 155,
+        "n_candidates": 780
+      },
+      {
+        "accepted_share": 0.22179487179487178,
+        "cash_fail_share": 0.0,
+        "rate_fail_share": 0.0,
+        "n_accepted": 173,
+        "n_candidates": 780
+      },
+      {
+        "accepted_share": 0.17435897435897435,
+        "cash_fail_share": 0.0,
+        "rate_fail_share": 0.0,
+        "n_accepted": 136,
+        "n_candidates": 780
+      },
+      {
+        "accepted_share": 0.2012820512820513,
+        "cash_fail_share": 0.0,
+        "rate_fail_share": 0.0,
+        "n_accepted": 157,
+        "n_candidates": 780
+      },
+      {
+        "accepted_share": 0.24358974358974358,
+        "cash_fail_share": 0.0,
+        "rate_fail_share": 0.0,
+        "n_accepted": 190,
+        "n_candidates": 780
+      },
+      {
+        "accepted_share": 0.23333333333333334,
+        "cash_fail_share": 0.0,
+        "rate_fail_share": 0.0,
+        "n_accepted": 182,
+        "n_candidates": 780
+      },
+      {
+        "accepted_share": 0.18205128205128204,
+        "cash_fail_share": 0.0,
+        "rate_fail_share": 0.0,
+        "n_accepted": 142,
+        "n_candidates": 780
+      },
+      {
+        "accepted_share": 0.2692307692307692,
+        "cash_fail_share": 0.0,
+        "rate_fail_share": 0.0,
+        "n_accepted": 210,
+        "n_candidates": 780
+      },
+      {
+        "accepted_share": 0.18717948717948718,
+        "cash_fail_share": 0.0,
+        "rate_fail_share": 0.0,
+        "n_accepted": 146,
+        "n_candidates": 780
+      },
+      {
+        "accepted_share": 0.34615384615384615,
+        "cash_fail_share": 0.0,
+        "rate_fail_share": 0.0,
+        "n_accepted": 270,
+        "n_candidates": 780
+      },
+      {
+        "accepted_share": 0.32564102564102565,
+        "cash_fail_share": 0.0,
+        "rate_fail_share": 0.0,
+        "n_accepted": 254,
+        "n_candidates": 780
+      },
+      {
+        "accepted_share": 0.2282051282051282,
+        "cash_fail_share": 0.0,
+        "rate_fail_share": 0.0,
+        "n_accepted": 178,
+        "n_candidates": 780
+      },
+      {
+        "accepted_share": 0.1858974358974359,
+        "cash_fail_share": 0.0,
+        "rate_fail_share": 0.0,
+        "n_accepted": 145,
+        "n_candidates": 780
+      },
+      {
+        "accepted_share": 0.2923076923076923,
+        "cash_fail_share": 0.0,
+        "rate_fail_share": 0.0,
+        "n_accepted": 228,
+        "n_candidates": 780
+      },
+      {
+        "accepted_share": 0.28205128205128205,
+        "cash_fail_share": 0.0,
+        "rate_fail_share": 0.0,
+        "n_accepted": 220,
+        "n_candidates": 780
+      },
+      {
+        "accepted_share": 0.2705128205128205,
+        "cash_fail_share": 0.0,
+        "rate_fail_share": 0.0,
+        "n_accepted": 211,
+        "n_candidates": 780
+      },
+      {
+        "accepted_share": 0.23333333333333334,
+        "cash_fail_share": 0.0,
+        "rate_fail_share": 0.0,
+        "n_accepted": 182,
+        "n_candidates": 780
+      },
+      {
+        "accepted_share": 0.28205128205128205,
+        "cash_fail_share": 0.0,
+        "rate_fail_share": 0.0,
+        "n_accepted": 220,
+        "n_candidates": 780
+      },
+      {
+        "accepted_share": 0.24358974358974358,
+        "cash_fail_share": 0.0,
+        "rate_fail_share": 0.0,
+        "n_accepted": 190,
+        "n_candidates": 780
+      },
+      {
+        "accepted_share": 0.23717948717948717,
+        "cash_fail_share": 0.0,
+        "rate_fail_share": 0.0,
+        "n_accepted": 185,
+        "n_candidates": 780
+      },
+      {
+        "accepted_share": 0.24102564102564103,
+        "cash_fail_share": 0.0,
+        "rate_fail_share": 0.0,
+        "n_accepted": 188,
+        "n_candidates": 780
+      },
+      {
+        "accepted_share": 0.24743589743589745,
+        "cash_fail_share": 0.0,
+        "rate_fail_share": 0.0,
+        "n_accepted": 193,
+        "n_candidates": 780
+      },
+      {
+        "accepted_share": 0.2858974358974359,
+        "cash_fail_share": 0.0,
+        "rate_fail_share": 0.0,
+        "n_accepted": 223,
+        "n_candidates": 780
+      },
+      {
+        "accepted_share": 0.2423076923076923,
+        "cash_fail_share": 0.0,
+        "rate_fail_share": 0.0,
+        "n_accepted": 189,
+        "n_candidates": 780
+      },
+      {
+        "accepted_share": 0.19487179487179487,
+        "cash_fail_share": 0.0,
+        "rate_fail_share": 0.0,
+        "n_accepted": 152,
+        "n_candidates": 780
+      },
+      {
+        "accepted_share": 0.24615384615384617,
+        "cash_fail_share": 0.0,
+        "rate_fail_share": 0.0,
+        "n_accepted": 192,
+        "n_candidates": 780
+      },
+      {
+        "accepted_share": 0.23205128205128206,
+        "cash_fail_share": 0.0,
+        "rate_fail_share": 0.0,
+        "n_accepted": 181,
+        "n_candidates": 780
+      },
+      {
+        "accepted_share": 0.18461538461538463,
+        "cash_fail_share": 0.0,
+        "rate_fail_share": 0.0,
+        "n_accepted": 144,
+        "n_candidates": 780
+      },
+      {
+        "accepted_share": 0.21153846153846154,
+        "cash_fail_share": 0.0,
+        "rate_fail_share": 0.0,
+        "n_accepted": 165,
+        "n_candidates": 780
+      },
+      {
+        "accepted_share": 0.2141025641025641,
+        "cash_fail_share": 0.0,
+        "rate_fail_share": 0.0,
+        "n_accepted": 167,
+        "n_candidates": 780
+      },
+      {
+        "accepted_share": 0.24871794871794872,
+        "cash_fail_share": 0.0,
+        "rate_fail_share": 0.0,
+        "n_accepted": 194,
+        "n_candidates": 780
+      },
+      {
+        "accepted_share": 0.1935897435897436,
+        "cash_fail_share": 0.0,
+        "rate_fail_share": 0.0,
+        "n_accepted": 151,
+        "n_candidates": 780
+      },
+      {
+        "accepted_share": 0.23974358974358975,
+        "cash_fail_share": 0.0,
+        "rate_fail_share": 0.0,
+        "n_accepted": 187,
+        "n_candidates": 780
+      }
+    ]
+  }
+}

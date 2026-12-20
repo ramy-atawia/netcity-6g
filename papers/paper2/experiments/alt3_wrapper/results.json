@@ -1,0 +1,24 @@
+{
+  "alt": "3",
+  "scenario": "S1_short_list",
+  "n_runs": 50,
+  "conditions": {
+    "A": {
+      "cash_fail_share": 0.014461538461538463,
+      "rate_fail_share": 0.0,
+      "accepted_share": 0.25235897435897436
+    },
+    "B": {
+      "cash_fail_share": 0.0,
+      "rate_fail_share": 0.7467179487179487,
+      "accepted_share": 0.9846153846153847
+    },
+    "C": {
+      "cash_fail_share": 0.0,
+      "rate_fail_share": 0.0,
+      "accepted_share": 0.2378974358974359
+    }
+  },
+  "within_1pct_band": true,
+  "notes": "alt3 DES radio + cash wrapper; scenario=S1_short_list; n_runs=50; n_candidates=780; workers=8; elapsed_s=460.2"
+}
