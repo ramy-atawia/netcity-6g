@@ -344,6 +344,112 @@ def draw(rows: list[dict], path: Path) -> None:
     fig.savefig(counts_path, dpi=160)
     fig.savefig(counts_path.with_suffix(".pdf"))
     plt.close(fig)
+    draw_lines(rows, path.with_name("scenario_lines.png"))
+
+
+LINE_COLOR = {"A": GREY, "A+": AMBER, "B": "#8AA0B2", "B+": SLATE}
+LINE_MARK = {"A": "o", "A+": "s", "B": "D", "B+": "^"}
+
+
+def draw_lines(rows: list[dict], path: Path) -> None:
+    labels = [SHORT.get(row["id"], row["label"]) for row in rows]
+    x = np.arange(len(rows))
+    fig, axes = plt.subplots(2, 1, figsize=(11.2, 7.2), sharex=True)
+    series = (
+        (axes[0], "danger", 2.0, "Miss on the audit this check leaves out"),
+        (axes[1], "drop", 10.0, "Plans kept by C that this check drops"),
+    )
+    for ax, kind, tol, title in series:
+        for name in ("A", "A+", "B", "B+"):
+            if kind == "danger":
+                ys = [_pct(row, name, DANGER_KEY[name]) for row in rows]
+            else:
+                ys = [_pct(row, name, "false_reject_of_C") for row in rows]
+            ax.plot(
+                x,
+                ys,
+                color=LINE_COLOR[name],
+                marker=LINE_MARK[name],
+                linewidth=2.0,
+                markersize=7,
+                label=name,
+            )
+        ax.axhline(tol, color=GREEN, linestyle="--", linewidth=1.0)
+        ax.set_ylabel("Percent")
+        ax.set_title(title, loc="left")
+        ax.set_ylim(-3, 105)
+        ax.spines["top"].set_visible(False)
+        ax.spines["right"].set_visible(False)
+    axes[1].legend(frameon=False, ncol=4, loc="upper left")
+    axes[1].set_xticks(x)
+    axes[1].set_xticklabels(labels, rotation=25, ha="right")
+    fig.tight_layout()
+    path.parent.mkdir(parents=True, exist_ok=True)
+    fig.savefig(path, dpi=160)
+    fig.savefig(path.with_suffix(".pdf"))
+    plt.close(fig)
+
+
+def draw_clouds(path: Path, seed_base: int) -> None:
+    """One seed per scenario. Green plans pass the joint test."""
+    freeze = json.loads(FREEZE.read_text())
+    base = load_cfg(FREEZE, "S1_short_list")
+    fig, axes = plt.subplots(2, 4, figsize=(14.6, 7.4))
+    for ax, spec in zip(axes.ravel(), REGIMES):
+        cfg = _merge(base, spec["patch"])
+        twin = Twin(cfg)
+        q_parts = []
+        cash_parts = []
+        joint_parts = []
+        # A single seed can accept nothing. Keep the first seed, then add seeds until C accepts some.
+        for i in range(int(spec["seeds"])):
+            high = twin.evaluate(seed_base + i, "slot")
+            sets = slot_sets(high)
+            q_parts.append(high["q_mean"])
+            cash_parts.append(high["k_min"] / 1000.0)
+            joint_parts.append(sets["C"])
+            if int(np.concatenate(joint_parts).sum()) > 0 and i >= 1:
+                break
+        q = np.concatenate(q_parts)
+        cash = np.concatenate(cash_parts)
+        joint = np.concatenate(joint_parts)
+        rest = ~joint
+        if int(rest.sum()) > 900:
+            rng = np.random.default_rng(0)
+            keep = rng.choice(np.flatnonzero(rest), size=900, replace=False)
+            rest_q, rest_cash = q[keep], cash[keep]
+        else:
+            rest_q, rest_cash = q[rest], cash[rest]
+        ax.scatter(rest_q, rest_cash, s=8, c=GREY, alpha=0.35, linewidths=0, rasterized=True)
+        ax.scatter(
+            q[joint],
+            cash[joint],
+            s=28,
+            c=GREEN,
+            alpha=0.9,
+            linewidths=0.4,
+            edgecolors="white",
+            zorder=3,
+            rasterized=True,
+            label="C accepts",
+        )
+        ax.axvline(float(cfg["caps"]["q_min"]), color=GREEN, linestyle="--", linewidth=0.8)
+        ax.axhline(0.0, color=INK, linewidth=0.6)
+        ax.set_title(SHORT.get(spec["id"], spec["id"]), loc="left", fontsize=11)
+        ax.set_xlim(0, 1.02)
+        ax.spines["top"].set_visible(False)
+        ax.spines["right"].set_visible(False)
+        print(spec["id"], "cloud", int(joint.sum()), "/", len(q), flush=True)
+    for ax in axes[1, :]:
+        ax.set_xlabel("Served demand")
+    for ax in axes[:, 0]:
+        ax.set_ylabel("Minimum cash ($000)")
+    axes[0, 0].legend(frameon=False, loc="lower left", markerscale=1.6)
+    fig.tight_layout()
+    path.parent.mkdir(parents=True, exist_ok=True)
+    fig.savefig(path, dpi=150)
+    fig.savefig(path.with_suffix(".pdf"))
+    plt.close(fig)
 
 
 def main() -> None:

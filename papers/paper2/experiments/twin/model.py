@@ -389,6 +389,7 @@ class Twin:
             "q_mean": q_mean,
             "e_tot": e_tot,
             "k_h": cash[:, -1],
+            "k_min": min_cash,
             "m_h": subs[:, -1],
             "churn_sum": churn.sum(axis=1),
             "slot_fail": slot_fail,
